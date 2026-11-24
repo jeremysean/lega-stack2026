@@ -1,0 +1,14 @@
+.cache/
+runs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Generated documents (rebuild with docs/semifinal/build_proposal.py, docs/semifinal/ppid/build_ppid.py)
+docs/semifinal/proposal_draft.html
+docs/semifinal/proposal_draft.pdf
+docs/semifinal/ppid/*.pdf   # includes the PPID form (NIK, KTP): never commit
+docs/semifinal/ppid/*.html
+# Organiser files and Word drafts stay out of git
+*.docx

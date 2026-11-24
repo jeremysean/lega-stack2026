@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lega · Operator dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dash">
+  <div class="sim-banner">SIMULATED DATA · not real Transjakarta data</div>
+  <header class="dash-head">
+    <h1>Route 1 · Blok M → Kota</h1>
+    <div class="sub">Each dot is a bus, coloured by load. A red ring marks a bunching alert: two buses within one stop, the leader at least two levels fuller.</div>
+  </header>
+  <div id="corridor" class="corridor"></div>
+  <div id="alerts" class="alerts"></div>
+  <div class="legend">
+    <span><i class="dot l1"></i>Seats</span><span><i class="dot l2"></i>Standing</span>
+    <span><i class="dot l3"></i>Crowded</span><span><i class="dot l4"></i>Full</span>
+  </div>
+
+<script>
+const CLS = { SEATS_AVAILABLE: "l1", STANDING: "l2", CROWDED: "l3", FULL: "l4" };
+
+async function refresh() {
+  const data = await (await fetch("/api/fleet")).json();
+  const n = data.stops.length - 1;
+  const pct = p => (100 * p / n).toFixed(2) + "%";
+  const stops = data.stops.map((s, i) =>
+    `<div class="stop" style="left:${pct(i)}"><span class="tick"></span><span class="name">${s}</span></div>`).join("");
+  const buses = data.buses.map(b =>
+    `<div class="bus-dot ${CLS[b.level]} ${b.bunching_alert ? "alert" : ""}" style="left:${pct(b.position)}"
+          title="${b.bus_id}: ${b.riders} riders"></div>`).join("");
+  document.getElementById("corridor").innerHTML = `<div class="line"></div>${stops}${buses}`;
+
+  const alerts = data.buses.filter(b => b.bunching_alert);
+  document.getElementById("alerts").innerHTML = alerts.length
+    ? `<b>Bunching alert:</b> ${alerts.map(b => b.bus_id).join(", ")}`
+    : "No bunching alert.";
+}
+refresh();
+setInterval(refresh, 2000);
+</script>
+</body>
+</html>

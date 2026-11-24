@@ -1,0 +1,69 @@
+:root {
+  --navy: #121a2b; --navy2: #2c3a5c; --ink: #1f2a44; --muted: #9aa5ba;
+  --l1: #30a46c; --l2: #f5a524; --l3: #e5762b; --l4: #e5484d;
+  --women: #f3a6c8; --door: #f5a524; --badge: #3e63dd;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; }
+.sim-banner { background: #fff2a8; color: #5c4a00; font-weight: bold; text-align: center; padding: 6px; font-size: 14px; }
+
+/* ---------- halte display ---------- */
+body.screen { background: var(--navy); color: #fff; min-height: 100vh; }
+.board-head { display: flex; justify-content: space-between; align-items: flex-start; padding: 20px 28px 14px; border-bottom: 2px solid var(--navy2); }
+.board-head h1 { margin: 0; font-size: 34px; }
+.head-right { text-align: right; }
+.clock { font-size: 30px; margin-top: 8px; }
+select { background: var(--navy2); color: #fff; border: 0; padding: 6px 8px; border-radius: 6px; font-size: 14px; }
+.sub { color: var(--muted); font-size: 16px; margin-top: 4px; }
+.row { display: grid; grid-template-columns: 64px 200px 230px 1fr; gap: 20px; align-items: center; padding: 22px 28px; border-bottom: 1px solid var(--navy2); }
+.badge { width: 56px; height: 56px; border-radius: 50%; background: var(--badge); display: grid; place-items: center; font-size: 28px; font-weight: bold; }
+.mins { font-size: 38px; font-weight: bold; }
+.fresh { color: #8a93a6; font-size: 13px; margin-top: 4px; }
+.level { display: flex; gap: 14px; align-items: center; }
+.word { font-size: 28px; font-weight: bold; }
+.meter { display: inline-flex; align-items: flex-end; gap: 3px; height: 34px; }
+.person { width: 12px; height: 32px; margin-right: 4px; border-radius: 6px 6px 3px 3px; }
+.bar { width: 6px; display: inline-block; }
+.bar.off { background: #3a4560; }
+.strip { min-width: 260px; }
+.strip-labels { display: flex; font-size: 13px; color: var(--muted); }
+.strip-labels span:first-child { width: 36%; color: var(--women); }
+.strip-labels span { font-weight: bold; }
+.bus { position: relative; display: flex; height: 50px; margin: 4px 0 10px; }
+.seg { height: 100%; }
+.seg.women { width: 36%; border-radius: 22px 0 0 22px; border-right: 2px solid var(--navy); }
+.seg.mixed { flex: 1; border-radius: 0 6px 6px 0; }
+.door { position: absolute; bottom: -7px; width: 9%; height: 5px; background: var(--door); }
+.door.d1 { left: 27%; } .door.d2 { left: 72%; }
+.board-foot { color: var(--muted); font-size: 14px; padding: 18px 28px; }
+.empty { padding: 28px; color: var(--muted); }
+
+.l1, .bar.l1, .person.l1 { background: var(--l1); }
+.l2, .bar.l2, .person.l2 { background: var(--l2); }
+.l3, .bar.l3, .person.l3 { background: var(--l3); }
+.l4, .bar.l4, .person.l4 { background: var(--l4); }
+.t-l1 { color: var(--l1) !important; } .t-l2 { color: var(--l2) !important; }
+.t-l3 { color: var(--l3) !important; } .t-l4 { color: var(--l4) !important; }
+
+@media (max-width: 760px) {
+  .row { grid-template-columns: 48px 1fr; gap: 10px 14px; padding: 16px; }
+  .badge { width: 44px; height: 44px; font-size: 22px; }
+  .level, .strip { grid-column: 1 / -1; }
+  .board-head { padding: 16px; } .board-head h1 { font-size: 26px; }
+}
+
+/* ---------- operator dashboard ---------- */
+body.dash { background: #f7f8fa; color: var(--ink); }
+.dash-head { padding: 20px 28px 0; }
+.dash-head h1 { margin: 0 0 6px; font-size: 24px; }
+.dash-head .sub { color: #5b6475; font-size: 14px; }
+.corridor { position: relative; height: 170px; margin: 30px 60px 10px; }
+.corridor .line { position: absolute; top: 60px; left: 0; right: 0; height: 4px; background: #8a93a6; border-radius: 2px; }
+.stop { position: absolute; top: 54px; transform: translateX(-50%); }
+.stop .tick { display: block; width: 2px; height: 16px; background: #5b6475; margin: 0 auto; }
+.stop .name { position: absolute; top: 22px; left: 50%; transform: rotate(45deg); transform-origin: left top; font-size: 11px; white-space: nowrap; color: #5b6475; }
+.bus-dot { position: absolute; top: 50px; width: 22px; height: 22px; border-radius: 50%; transform: translateX(-50%); border: 2px solid #fff; transition: left 0.5s linear; }
+.bus-dot.alert { box-shadow: 0 0 0 4px var(--l4); }
+.alerts { margin: 40px 28px 0; padding: 12px 16px; background: #fff; border: 1px solid #e1e4ea; border-radius: 8px; }
+.legend { display: flex; gap: 18px; margin: 16px 28px; font-size: 13px; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }

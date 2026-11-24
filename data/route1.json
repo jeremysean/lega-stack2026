@@ -1,0 +1,42 @@
+{
+  "route": "1",
+  "name": "Blok M - Kota",
+  "direction": "Toward Kota",
+  "_note": "SIMULATION INPUT. Stop order and all numbers are illustrative placeholders. Verify stop order against the TJ app; replace rates with real data if Transjakarta shares any.",
+  "headway_s": 240,
+  "demand_scale": 0.6,
+  "_demand_note": "Multiplies every board_per_min. 0.6 was tuned so the demo shows a peak-hour mix of levels. It is a demo setting, not a measurement.",
+  "stops": [
+    {"id": "blok-m", "name": "Blok M", "board_per_min": 6.0, "alight_share": 0.00},
+    {"id": "asean", "name": "ASEAN", "board_per_min": 2.0, "alight_share": 0.05},
+    {"id": "bundaran-senayan", "name": "Bundaran Senayan", "board_per_min": 3.0, "alight_share": 0.08},
+    {"id": "gbk", "name": "Gelora Bung Karno", "board_per_min": 2.5, "alight_share": 0.08},
+    {"id": "polda", "name": "Polda Metro Jaya", "board_per_min": 2.0, "alight_share": 0.08},
+    {"id": "benhil", "name": "Bendungan Hilir", "board_per_min": 4.0, "alight_share": 0.10},
+    {"id": "karet", "name": "Karet", "board_per_min": 5.0, "alight_share": 0.10},
+    {"id": "dukuh-atas", "name": "Dukuh Atas", "board_per_min": 7.0, "alight_share": 0.20},
+    {"id": "tosari", "name": "Tosari", "board_per_min": 4.0, "alight_share": 0.10},
+    {"id": "bundaran-hi", "name": "Bundaran HI", "board_per_min": 6.0, "alight_share": 0.15},
+    {"id": "sarinah", "name": "Sarinah", "board_per_min": 3.0, "alight_share": 0.12},
+    {"id": "bank-indonesia", "name": "Bank Indonesia", "board_per_min": 2.5, "alight_share": 0.12},
+    {"id": "monas", "name": "Monumen Nasional", "board_per_min": 3.0, "alight_share": 0.15},
+    {"id": "harmoni", "name": "Harmoni", "board_per_min": 3.0, "alight_share": 0.25},
+    {"id": "sawah-besar", "name": "Sawah Besar", "board_per_min": 1.0, "alight_share": 0.20},
+    {"id": "mangga-besar", "name": "Mangga Besar", "board_per_min": 1.0, "alight_share": 0.20},
+    {"id": "glodok", "name": "Glodok", "board_per_min": 0.5, "alight_share": 0.30},
+    {"id": "kota", "name": "Kota", "board_per_min": 0.0, "alight_share": 1.00}
+  ],
+  "segment_travel_s": [95, 110, 90, 100, 120, 110, 100, 80, 90, 85, 95, 100, 120, 90, 85, 100, 110],
+  "bus": {
+    "_note": "Placeholder capacity for a 12 m BRT bus. Replace with the manufacturer's rated capacity.",
+    "seats": 30,
+    "capacity": 85,
+    "women_area_share": 0.3
+  },
+  "level_thresholds": {
+    "_note": "Load factor (riders / zone capacity) upper bounds per level. PLACEHOLDER until reference [11] is found.",
+    "SEATS_AVAILABLE": 0.35,
+    "STANDING": 0.70,
+    "CROWDED": 0.90
+  }
+}
