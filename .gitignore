@@ -16,3 +16,8 @@ docs/semifinal/ppid/*.html
 
 # STACK page artwork is extracted from the organiser template by build_ppid.py
 docs/semifinal/ppid/assets/stack_bg.jpg
+
+# Semifinal submission build (build_proposal.py --final) and the signed declaration scan
+docs/semifinal/InfokanPiaoLiang_Lega_Proposal.*
+docs/semifinal/*_raw.pdf
+docs/semifinal/declaration_signed.pdf
