@@ -1,26 +1,18 @@
-.cache/
-runs/
+# Python
 __pycache__/
 *.pyc
+*.egg-info/
 .pytest_cache/
 .venv/
+build/
+dist/
 
-# Generated documents (rebuild with docs/semifinal/build_proposal.py, docs/semifinal/ppid/build_ppid.py)
-docs/semifinal/proposal_draft.html
-docs/semifinal/proposal_draft.pdf
-# PPID PDFs: signed letter, form (NIK, KTP), merged package. Never commit (3/4 renders are tracked explicitly)
-docs/semifinal/ppid/*.pdf
-docs/semifinal/ppid/*.html
-# Organiser files and Word drafts stay out of git
+# Caches and local run outputs
+.cache/
+runs/
+
+# Secrets and local settings
+.env
+
+# Word drafts
 *.docx
-
-# STACK page artwork is extracted from the organiser template by build_ppid.py
-docs/semifinal/ppid/assets/stack_bg.jpg
-
-# Semifinal submission build (build_proposal.py --final) and the signed declaration scan
-docs/semifinal/InfokanPiaoLiang_Lega_Proposal.*
-docs/semifinal/*_raw.pdf
-docs/semifinal/declaration_signed.pdf
-
-# raw survey responses (respondent data); the summary lives in the proposal and HANDOVER
-docs/semifinal/survei_penumpang.xlsx

@@ -1,80 +1,110 @@
-# Lega: live bus occupancy for Transjakarta halte (prototype)
+# Lega: live bus crowding for Transjakarta bus stops
 
-Team InfokanPiaoLiang · STACK 2026 (GDGoC ITB) · Case 2
+Team InfokanPiaoLiang · STACK 2026 (GDGoC ITB) · Case 2: Stronger Communities and Everyday Services
 
-> **This prototype runs on SIMULATED data.** None of it comes from Transjakarta, and every page shows a "SIMULATED DATA" banner.
+Lega tells passengers at a Transjakarta bus stop how full each upcoming bus is, and where inside it they will find room (women's area or mixed area). It counts passengers from the cabin CCTV that buses already carry, deletes the image after counting, and attaches a crowding level to each bus's arrival estimate.
 
-## Status (24 Nov 2026)
+> **This prototype runs on SIMULATED buses.** None of the bus data comes from Transjakarta, and every screen fed by simulated data shows a "SIMULATED DATA" banner. Not affiliated with or endorsed by PT Transjakarta.
+
+## Core user flow
+
+A simulated bus leaves a bus stop. The engine counts heads on a cabin frame and returns a level per area. The bus stop screen and the passenger view downstream show the bus with its level and "Measured at <stop>". The operator monitor shows the same bus.
+
+## Status
+
+Updated as the Final build progresses. Last update: 8 Dec 2026.
 
 | Part | Status |
 |---|---|
-| Corridor simulator, route 1 Blok M → Kota (`lega/sim.py`) | Works, simulated |
-| Occupancy API with live push (`lega/api.py`) | Works |
-| Halte display (`web/halte.html`): ETA, stops away, "as of" halte, level, women's / mixed zones | Works on simulated data |
-| Operator dashboard (`web/dashboard.html`): corridor strip, bunching alert | Works on simulated data |
-| Tests (`tests/`) | 4 simulator tests pass |
-| Occupancy engine | Moved to the **lega-engine** repo on 24 Nov 2026 |
-| Mobile rider view, ✓ ✗ feedback, GTFS-Realtime export | **Not started** |
+| Corridor simulator, route 1 Blok M to Kota (`lega/sim.py`) | Works, simulated |
+| Crowding API with live push (`lega/api.py`) | Works |
+| Bus stop screen (`web/halte.html`) | Works on simulated data |
+| Operator dashboard (`web/dashboard.html`) | Works on simulated data |
+| Occupancy engine (`engine/`): head detector, floor mapping, zone levels | Works on still frames. Floor mapping tested on an example camera profile only. |
+| Engine wired into the live flow | Planned for the Final build |
+| Passenger view, pinned route page | Planned for the Final build |
+| GTFS-Realtime feed | Planned for the Final build |
 
-## Run
+## Repository layout
 
-From this folder:
+```
+lega/        app package: API (FastAPI + Server-Sent Events) and corridor simulator
+web/         bus stop screen, operator dashboard, shared stylesheet
+data/        route 1 simulation input
+tests/       app tests
+engine/      occupancy engine package (lega-engine): detector, floor mapping, benchmarks, training scripts
+             weights go in engine/models/ (see engine/models/README.md)
+```
+
+## Setup
+
+Supported environment: Windows, macOS or Linux, Python 3.10 to 3.13, a current Chrome, Edge, Firefox or Safari.
+
+App only (enough for the simulated demo):
 
 ```
 pip install -r requirements.txt
-uvicorn lega.api:app --reload
+python -m pytest -q
+python -m uvicorn lega.api:app --port 8000
 ```
 
 Then open:
-- Halte display: http://localhost:8000/halte.html?stop=bundaran-hi (pick any halte from the dropdown)
+- Bus stop screen: http://localhost:8000/halte.html?stop=bundaran-hi
 - Operator dashboard: http://localhost:8000/dashboard.html
 
-Two environment variables control the demo: `LEGA_SPEED` sets simulated seconds per real second (default 5), and `LEGA_SEED` fixes the random seed so the demo repeats (default 7).
+Environment variables: `LEGA_SPEED` sets simulated seconds per real second (default 5). `LEGA_SEED` fixes the random seed so the demo repeats (default 7).
 
-Tests: `python -m pytest -q`.
+Engine (counting on frames):
 
-## Occupancy engine (separate repo)
-
-The **lega-engine** repo (sibling folder `../lega-engine`) turns cabin CCTV frames into head counts and zone levels. It holds the detector, camera profiles, training notebooks, benchmarks and dataset sources. Its current model misses by 1.32 heads per frame on the XiamenBus bus-CCTV test set. The simulated demo runs without it. Once the app reads camera frames, it will install a tagged engine release (see `requirements.txt`) and call:
-
-```python
-from lega_engine import HeadDetector, Profile, estimate
+```
+pip install -e "./engine[dev]"
+python -m pytest -q engine/tests
+lega-engine weights
+lega-engine count <folder of images> --out runs/count
 ```
 
-The engine's models carry AGPL-3.0 / CC-BY-NC-4.0 licences, which limit them to research and the competition (see [ADR-001](docs/adr/ADR-001-prototype-vs-target-stack.md)).
+## Demo access
 
-## How the simulation works
+- Public URL: to be added before Final Day.
+- Local fallback: the setup above, no internet needed after install.
 
-- Buses leave Blok M about every 4 minutes, with random variation.
-- Riders arrive at each halte, and boarding takes longer as more riders wait. A late bus meets more riders, dwells longer and falls further behind; the bus behind it catches up and carries fewer riders. The simulator models this bunching mechanism, so the "packed bus, then emptier bus" pattern comes out of the rules with no script.
-- When a bus leaves a halte, the simulator emits a reading for the women's area, the mixed area and the whole bus. The occupancy engine will emit the same reading from cabin camera frames.
-- Levels: Seats / Standing / Crowded / Full, mapped to GTFS-Realtime occupancy status.
+## Known limitations
 
-## Placeholders to replace (see `data/route1.json`)
+- Buses, positions and passenger flows are simulated. Stop order and rates in `data/route1.json` are illustrative.
+- The detector was trained and tested on XiamenBus (Chinese city-bus ceiling CCTV, 352 x 288 fisheye). On its 222 held-out test frames the count error is 1.32 heads per frame. Train and test frames share buses and cameras, and we expect a larger error on Transjakarta cameras. We have no Transjakarta cabin frames yet.
+- The detector reports some false heads on empty buses and misses small heads at the far end of the aisle.
+- Floor mapping uses an example camera profile. No real Transjakarta camera is calibrated.
+- The model weights carry research-only licences (see THIRD_PARTY.md).
 
-- **Stop order** for route 1: check it against the TJ app.
-- **Boarding rates, alighting shares, travel times, `demand_scale`**: illustrative values, tuned for the demo.
-- **Bus capacity (30 seats / 85 total) and women's-area share (30%)**: replace with the manufacturer's rated figures.
-- **Level thresholds**: placeholders until we cite a standing-density standard (proposal reference [11]).
+## Final Day record
 
-## API
+| Item | Value |
+|---|---|
+| Starting commit | to be tagged `final-start` at check-in, 16 Dec 2026 |
+| Final commit | to be tagged `final-submitted` at the cutoff |
+| Final Day changes | to be filled at the cutoff |
 
-- `GET /api/stops`: list of halte
-- `GET /api/stops/{id}/arrivals`: next buses with ETA, stops away, measurement halte, levels per zone, `simulated: true`
-- `GET /api/stops/{id}/stream`: the same data, pushed every 2 s (Server-Sent Events)
-- `GET /api/fleet`: every bus on the corridor with its load level and bunching flag
+## History of this repository
 
-## Proposal and team docs
+This repository is a copy of the team's private development repositories with internal documents removed (proposal sources, correspondence, survey files, planning notes). Commit dates and authors are unchanged.
 
-Everything for the STACK semifinal lives in [`docs/`](docs/). Start with [`docs/HANDOVER.md`](docs/HANDOVER.md): status, deadlines and next steps.
+- App history comes from the private `lega` repository, from its first commit on 24 Nov 2026.
+- The engine was developed 22 to 24 Nov 2026 outside git and first committed on 8 Dec 2026. Evidence of the earlier work: benchmark results dated 23 and 24 Nov in `engine/benchmarks/results/`, and the 1.32 result reported in our semifinal proposal (submitted 30 Nov 2026).
 
-- Proposal: `docs/semifinal/proposal_draft.md`; render with `python docs/semifinal/build_proposal.py` (needs `pip install markdown pypdf` and Microsoft Edge on Windows; prints the content-page count).
-- Figures and display mockups: `docs/semifinal/figures/` (`make_mockups.py` rebuilds the halte and app mockups).
-- Transjakarta PPID request: `docs/semifinal/ppid/` (`build_ppid.py`). Video script: `docs/semifinal/video_script.md`.
-- Evidence: `docs/evidence/` (bunching tally + screenshots), survey and load-log protocol in `docs/semifinal/evidence_survey_and_load_log.md`.
+The committee may ask the team to show the private repositories.
 
-Generated PDFs/HTML are not committed; rebuild them. Reference photos (`resource/`, `image/`) and the organiser's handbooks stay outside git.
+## Team and contributions
+
+| Member | Role | Contributions |
+|---|---|---|
+| Stevan Pohan | Leader, Product Manager | Problem framing, scope and timeline, Transjakarta outreach, passenger survey, proposal and video |
+| Jeremy Sean | AI Engineer | Occupancy engine: dataset search, detector training and benchmark, floor mapping and zone levels |
+| Takeshi Henderson | Software Engineer (full-stack) | Corridor simulator, API, bus stop screen, operator dashboard |
+
+Final build contributions are added as they land.
 
 ## Third-party resources and AI assistance
 
-FastAPI, Uvicorn, pytest. The lega-engine README lists the engine's credits. Claude (Anthropic) helped write the simulator, API, pages and tests; the team reviews the code and answers for it.
+Libraries, datasets and models with their licences: [THIRD_PARTY.md](THIRD_PARTY.md).
+
+Claude (Anthropic) was used to help structure the proposal, improve the wording, and assist with coding (simulator, API, pages, engine, training notebooks, tests and docs). The team made all design decisions, verified the results, and answers for the code.
