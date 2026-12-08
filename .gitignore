@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# Caches (Ultralytics settings, Hugging Face)
+.cache/
+
+# Model weights: 5 MB each, third-party licences (AGPL / CC-BY-NC). Distribute via GitHub Releases.
+models/*
+!models/README.md
+
+# Datasets: never commit (size, licences, faces). See docs/datasets.md for sources.
+data/*
+!data/README.md
+
+# Local outputs
+runs/
+samples/
+training/upload/
+training/output/
+# Kaggle-executed notebooks contain dataset images (faces); keep only the generated, empty ones
+*-executed.ipynb

@@ -1,0 +1,62 @@
+[
+  {
+    "weights": "lega_bus_best.pt",
+    "imgsz": 640,
+    "conf": 0.15,
+    "count_MAE": 2.06,
+    "count_RMSE": 2.73,
+    "bias": 1.68,
+    "rel_err": 0.164,
+    "precision": 0.828,
+    "recall": 0.928,
+    "F1": 0.875
+  },
+  {
+    "weights": "lega_bus_best.pt",
+    "imgsz": 640,
+    "conf": 0.2,
+    "count_MAE": 1.52,
+    "count_RMSE": 2.09,
+    "bias": 0.85,
+    "rel_err": 0.124,
+    "precision": 0.863,
+    "recall": 0.916,
+    "F1": 0.889
+  },
+  {
+    "weights": "lega_bus_best.pt",
+    "imgsz": 640,
+    "conf": 0.25,
+    "count_MAE": 1.32,
+    "count_RMSE": 1.89,
+    "bias": 0.24,
+    "rel_err": 0.107,
+    "precision": 0.888,
+    "recall": 0.904,
+    "F1": 0.896
+  },
+  {
+    "weights": "lega_bus_best.pt",
+    "imgsz": 640,
+    "conf": 0.3,
+    "count_MAE": 1.31,
+    "count_RMSE": 2.02,
+    "bias": -0.34,
+    "rel_err": 0.097,
+    "precision": 0.908,
+    "recall": 0.886,
+    "F1": 0.897
+  },
+  {
+    "weights": "lega_bus_best.pt",
+    "imgsz": 640,
+    "conf": 0.4,
+    "count_MAE": 1.78,
+    "count_RMSE": 2.64,
+    "bias": -1.34,
+    "rel_err": 0.121,
+    "precision": 0.937,
+    "recall": 0.846,
+    "F1": 0.89
+  }
+]

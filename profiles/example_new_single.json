@@ -1,0 +1,34 @@
+{
+  "_note": "EXAMPLE ONLY. Image points are invented for a 1280x720 frame. Calibrate from a real empty-bus frame per camera: pick >=4 points whose floor position you know (pole bases, door edges, seat-row ends), and use the point ~1.6 m above them (head height).",
+  "bus_model": "new_single_brt (12 m, front + rear cabin cameras)",
+  "floor": {"length_m": 12.0, "width_m": 2.5, "x_from": "front of passenger area"},
+  "zones": {
+    "women":       {"group": "women", "polygon_m": [[0.0, 0.0], [3.0, 0.0], [3.0, 2.5], [0.0, 2.5]], "standing_area_m2": 2.5},
+    "mixed_front": {"group": "mixed", "polygon_m": [[3.0, 0.0], [6.5, 0.0], [6.5, 2.5], [3.0, 2.5]], "standing_area_m2": 3.0},
+    "mixed_rear":  {"group": "mixed", "polygon_m": [[6.5, 0.0], [10.5, 0.0], [10.5, 2.5], [6.5, 2.5]], "standing_area_m2": 3.5}
+  },
+  "cameras": {
+    "front": {
+      "image_size": [1280, 720],
+      "owns": ["women", "mixed_front"],
+      "head_plane_points": {
+        "image":   [[160, 700], [1120, 700], [760, 260], [520, 260]],
+        "floor_m": [[0.0, 0.0], [0.0, 2.5], [6.5, 2.5], [6.5, 0.0]]
+      }
+    },
+    "rear": {
+      "image_size": [1280, 720],
+      "owns": ["mixed_rear"],
+      "head_plane_points": {
+        "image":   [[160, 700], [1120, 700], [760, 260], [520, 260]],
+        "floor_m": [[10.5, 2.5], [10.5, 0.0], [4.5, 0.0], [4.5, 2.5]]
+      }
+    }
+  },
+  "levels_persons_per_m2": {
+    "_note": "PLACEHOLDER thresholds (heads per m2 of standing area, seated heads included in v0). Replace with a cited standard (proposal ref [11]).",
+    "SEATS_AVAILABLE": 1.5,
+    "STANDING": 3.0,
+    "CROWDED": 4.5
+  }
+}

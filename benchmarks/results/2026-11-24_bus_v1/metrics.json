@@ -1,0 +1,64 @@
+{
+  "before": {
+    "base": {
+      "conf": 0.05,
+      "count_MAE": 4.48,
+      "bias": -4.1,
+      "rel_err": 0.382,
+      "precision": 0.763,
+      "recall": 0.537,
+      "F1": 0.631,
+      "calibrated_MAE": 2.76,
+      "calibrated_rel_err": 0.279,
+      "mAP50_pseudo": 0.273,
+      "calib_a_b": [
+        1.018,
+        3.374
+      ],
+      "test_images": 222,
+      "test_heads": 3074
+    },
+    "lega_scut": {
+      "conf": 0.05,
+      "count_MAE": 5.58,
+      "bias": -5.56,
+      "rel_err": 0.425,
+      "precision": 0.855,
+      "recall": 0.512,
+      "F1": 0.641,
+      "calibrated_MAE": 3.07,
+      "calibrated_rel_err": 0.31,
+      "mAP50_pseudo": 0.406,
+      "calib_a_b": [
+        1.317,
+        3.012
+      ],
+      "test_images": 222,
+      "test_heads": 3074
+    }
+  },
+  "after": {
+    "conf": 0.25,
+    "count_MAE": 1.32,
+    "bias": 0.24,
+    "rel_err": 0.107,
+    "precision": 0.888,
+    "recall": 0.904,
+    "F1": 0.896,
+    "calibrated_MAE": 1.34,
+    "calibrated_rel_err": 0.112,
+    "mAP50_pseudo": 0.822,
+    "calib_a_b": [
+      1.008,
+      -0.119
+    ],
+    "test_images": 222,
+    "test_heads": 3074
+  },
+  "start": "lega",
+  "epochs": 60,
+  "imgsz": 640,
+  "train_data": "XiamenBus train (786) pseudo-boxes, val 100",
+  "eval": "XiamenBus test (222) vs head points",
+  "protocol": "conf + calibration chosen on val"
+}
