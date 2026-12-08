@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lega-engine"
+version = "0.1.0"
+description = "Lega occupancy engine: bus-cabin CCTV frames -> head count -> crowding level per zone"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python>=4.9",
+    "ultralytics>=8.4.211",
+]
+
+[project.optional-dependencies]
+# benchmarks and dataset preparation (point-annotated .mat files, plots, Hugging Face downloads)
+eval = ["scipy>=1.10", "matplotlib>=3.7", "huggingface_hub>=0.23", "pillow>=10"]
+dev = ["pytest>=8", "lega-engine[eval]"]
+
+[project.scripts]
+lega-engine = "lega_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

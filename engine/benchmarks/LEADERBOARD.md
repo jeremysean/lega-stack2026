@@ -1,0 +1,20 @@
+# Leaderboard
+
+**Frozen benchmark:** the XiamenBus **test** split (222 bus-cabin CCTV frames, 3,074 head points), scored by `benchmarks/eval_points.py`. Lower count MAE wins; recall and precision break ties. Pick thresholds on a validation split.
+
+Each new row needs the date, the weights (add the SHA-256 to `src/lega_engine/weights.py` if the model may become champion), the training recipe, the conf you would ship, and its result file in `benchmarks/results/`.
+
+| Date | Weights | Trained on | Conf | Count MAE | Precision | Recall | Result file | Status |
+|---|---|---|---|---|---|---|---|---|
+| 2026-11-24 | `lega_bus_best.pt` (`bus`) | base → SCUT → XiamenBus pseudo-boxes | 0.25 | **1.32** | 0.89 | 0.90 | `results/2026-11-24_bus_v1/metrics.json`, `results/2026-11-24_xiamenbus_test_bus_cpu.json` | **champion** |
+| 2026-11-24 | `lega_head_best.pt` (`scut`) | base → SCUT-HEAD A+B | 0.05 (val) | 5.58 (calibrated 3.07) | 0.86 | 0.51 | `results/2026-11-24_bus_v1/metrics.json` ("before") | superseded |
+| 2026-11-24 | `yolo26n_crowdhuman_head.pt` (`base`) | CrowdHuman | 0.05 (val) | 4.48 (calibrated 2.76) | 0.76 | 0.54 | same | fallback |
+
+CPU sweep of base/scut at conf 0.1–0.4 and imgsz 640/960: `results/2026-11-24_xiamenbus_test_base_vs_scut_cpu.json` (best: base 6.23, scut 6.48 at conf 0.1; imgsz 960 is worse).
+
+## Other test sets
+
+| Date | Weights | Test set | Result |
+|---|---|---|---|
+| 2026-11-23 | `scut` | SCUT-HEAD Part A test (500) | mAP50 0.949, count MAE 1.67 (base: 0.757, 15.04). `results/2026-11-23_scut_v1/` |
+| 2026-11-24 | `bus` | 2 empty Transjakarta photos (press collage, TikTok clip) | 3 and 1 false heads (`scut`: 1 and 0) |
