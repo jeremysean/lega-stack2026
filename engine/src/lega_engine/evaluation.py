@@ -3,6 +3,7 @@
 Used by benchmarks/eval_points.py and training/make_xiamenbus_yolo.py. The Kaggle notebooks carry a copy of
 match() so they run without this package; keep them in sync if you change the rule.
 """
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -24,7 +25,9 @@ def match(boxes: np.ndarray, confs: np.ndarray, pts: np.ndarray) -> tuple[int, i
     tp = 0
     for i in np.argsort(-confs):
         x1, y1, x2, y2 = boxes[i]
-        inside = (~used) & (pts[:, 0] >= x1) & (pts[:, 0] <= x2) & (pts[:, 1] >= y1) & (pts[:, 1] <= y2)
+        inside = (
+            (~used) & (pts[:, 0] >= x1) & (pts[:, 0] <= x2) & (pts[:, 1] >= y1) & (pts[:, 1] <= y2)
+        )
         if inside.any():
             cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
             idx = np.where(inside)[0]
@@ -45,10 +48,13 @@ def score(preds: dict, points: dict, conf: float) -> dict:
         TP, FP, FN = TP + tp, FP + fp, FN + fn
     err = np.array(err)
     prec, rec = TP / max(TP + FP, 1), TP / max(TP + FN, 1)
-    return {"conf": conf,
-            "count_MAE": round(float(np.abs(err).mean()), 2),
-            "count_RMSE": round(float(np.sqrt((err ** 2).mean())), 2),
-            "bias": round(float(err.mean()), 2),
-            "rel_err": round(float(np.mean(rel)), 3),
-            "precision": round(prec, 3), "recall": round(rec, 3),
-            "F1": round(2 * prec * rec / max(prec + rec, 1e-9), 3)}
+    return {
+        "conf": conf,
+        "count_MAE": round(float(np.abs(err).mean()), 2),
+        "count_RMSE": round(float(np.sqrt((err**2).mean())), 2),
+        "bias": round(float(err.mean()), 2),
+        "rel_err": round(float(np.mean(rel)), 3),
+        "precision": round(prec, 3),
+        "recall": round(rec, 3),
+        "F1": round(2 * prec * rec / max(prec + rec, 1e-9), 3),
+    }

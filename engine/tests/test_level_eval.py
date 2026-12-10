@@ -3,8 +3,14 @@ import importlib.util
 from pathlib import Path
 
 import pytest
-
-from lega_engine.level_eval import cohen_kappa, confusion, fit_cuts, loo_predict, parse_level, predict
+from lega_engine.level_eval import (
+    cohen_kappa,
+    confusion,
+    fit_cuts,
+    loo_predict,
+    parse_level,
+    predict,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -41,7 +47,9 @@ def test_parse_level():
 
 
 def _load_script():
-    spec = importlib.util.spec_from_file_location("eval_levels", ROOT / "benchmarks" / "eval_levels.py")
+    spec = importlib.util.spec_from_file_location(
+        "eval_levels", ROOT / "benchmarks" / "eval_levels.py"
+    )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -52,9 +60,9 @@ def test_labels_agreed_level_and_template(tmp_path):
     with open(p, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["file", "bus_type", "view", "level_a", "level_b", "level_final", "heads_hand"])
-        w.writerow(["a.jpg", "single_new", "cabin_cctv", "L2", "L2", "", "7"])   # agree
-        w.writerow(["b.jpg", "single_old", "press", "L2", "L3", "L3", ""])       # adjudicated
-        w.writerow(["c.jpg", "single_old", "press", "L1", "L3", "", ""])         # unresolved -> skipped
+        w.writerow(["a.jpg", "single_new", "cabin_cctv", "L2", "L2", "", "7"])  # agree
+        w.writerow(["b.jpg", "single_old", "press", "L2", "L3", "L3", ""])  # adjudicated
+        w.writerow(["c.jpg", "single_old", "press", "L1", "L3", "", ""])  # unresolved -> skipped
     rows, skipped = _load_script().load_labels(p)
     assert [(r["file"], r["level"]) for r in rows] == [("a.jpg", 2), ("b.jpg", 3)]
     assert rows[0]["heads_hand"] == 7
