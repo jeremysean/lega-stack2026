@@ -1,0 +1,119 @@
+"""Shared data contract between the engine side and the app side.
+
+Changes here need approval from both developers (CONTRIBUTING.md).
+"""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
+
+Level = Literal["SEATS_AVAILABLE", "STANDING", "CROWDED", "FULL"]
+Area = Literal["women", "mixed"]
+BusType = Literal["SB", "MB", "AB", "MAXI", "LE"]
+# T3 layout calibrated, T2 bus type known, T1 door counts only, T0 nothing usable (plan section 3.6).
+Tier = Literal["T0", "T1", "T2", "T3"]
+Confidence = Literal["high", "medium", "low"]
+Phase = Literal["departure", "arrival"]
+
+
+class _Contract(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class AreaCount(_Contract):
+    area: Area
+    passengers: int = Field(ge=0)
+    load_factor: float = Field(ge=0)
+    level: Level
+
+
+class Reading(_Contract):
+    """One measurement of one bus at one stop. Key: vehicle_id, trip_id, stop_sequence, phase.
+
+    trip_id and stop_id are GTFS IDs from the TJ feed. stop_id is the platform the bus called at.
+    """
+
+    vehicle_id: str = Field(min_length=1)
+    trip_id: str = Field(min_length=1)
+    stop_id: str = Field(min_length=1)
+    stop_sequence: int = Field(ge=0)
+    phase: Phase
+    passengers: int = Field(ge=0)
+    load_factor: float = Field(ge=0)
+    level: Level
+    areas: tuple[AreaCount, ...] = ()
+    tier: Literal["T1", "T2", "T3"]
+    confidence: Confidence
+    model_version: str | None = None
+    profile_version: str | None = None
+    measured_at: AwareDatetime
+    simulated: bool
+
+    @model_validator(mode="after")
+    def _check_tier(self) -> Reading:
+        if self.tier == "T3":
+            if sorted(a.area for a in self.areas) != ["mixed", "women"]:
+                raise ValueError("a T3 reading has exactly one women and one mixed area")
+            if sum(a.passengers for a in self.areas) != self.passengers:
+                raise ValueError("area passengers must add up to passengers")
+            if self.profile_version is None:
+                raise ValueError("a T3 reading needs profile_version")
+        elif self.areas:
+            raise ValueError("only a T3 reading has areas")
+        if self.tier != "T1" and self.model_version is None:
+            raise ValueError("a camera reading needs model_version")
+        return self
+
+
+class Vehicle(_Contract):
+    vehicle_id: str = Field(min_length=1)
+    bus_type: BusType
+    layout_id: str | None = None
+    tier: Tier
+    simulated: bool
+
+    @model_validator(mode="after")
+    def _check_layout(self) -> Vehicle:
+        if self.tier == "T3" and self.layout_id is None:
+            raise ValueError("a T3 vehicle needs layout_id")
+        return self
+
+
+class Arrival(_Contract):
+    """A bus coming to stop_id. reading is None when there is no recent data.
+
+    stop_id is a GTFS platform ID, one door group of a bus stop. direction is where the bus
+    heads next from that platform, so a loop route shows a different one on each side.
+    """
+
+    vehicle_id: str = Field(min_length=1)
+    route_id: str = Field(min_length=1)
+    trip_id: str = Field(min_length=1)
+    stop_id: str = Field(min_length=1)
+    direction: str = Field(min_length=1)
+    eta_s: int = Field(ge=0)
+    stops_away: int = Field(ge=0)
+    reading: Reading | None
+    simulated: bool
+
+
+class LevelInfo(_Contract):
+    id: Level
+    bars: int = Field(ge=1, le=4)
+    gtfs_rt: str
+
+
+class BusTypeCapacity(_Contract):
+    seats: int = Field(gt=0)
+    hand_grips: int = Field(ge=0)
+    capacity: int = Field(gt=0)
+    upper_bounds: dict[Literal["SEATS_AVAILABLE", "STANDING", "CROWDED"], float]
+
+
+class Levels(_Contract):
+    source: str
+    rule: str
+    levels: tuple[LevelInfo, ...]
+    bus_types: dict[BusType, BusTypeCapacity]
