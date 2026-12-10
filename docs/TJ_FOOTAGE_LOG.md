@@ -43,7 +43,7 @@ How faces were blurred, in memory, so no clear frame was written to disk:
 2. The CrowdHuman head model (`yolo26n_crowdhuman_head.pt`), blurring the face part of each head box and keeping the crown, so heads stay countable.
 3. A check of every frame by eye, with hand-drawn boxes for faces both detectors missed (11 frames in the first 31, all 9 clip 6 frames).
 
-Before blurring, the champion (`lega_bus_best.pt`, conf 0.25, imgsz 640) ran on each clear frame. Its head boxes are in `champion_predictions_clear.json` next to the frames, so the blur cannot bias the item 12 result. A later model can only be scored on the blurred frames.
+Before blurring, the champion (`lega_bus_best.pt`, conf 0.25, imgsz 640) ran on each clear frame. Its head boxes are in `champion_predictions_clear.json` next to the frames, so the blur cannot bias the item 12 result. A later model can only be scored on the blurred frames, and blur halves what the champion finds (see below). Compare a later model with the champion's blurred score only.
 
 | Frame | Clip | Bus | Load as seen | Champion heads (clear frame) |
 |---|---|---|---|---|
@@ -93,6 +93,18 @@ By load: 8 empty, 14 seats available, 8 standing, 10 crowded or full. By bus: 26
 Clip 6 frames were picked from a scan of the whole trip, one frame every 10 s, counted in memory. The bus was busiest between minutes 15 and 22. Three candidates were dropped because they showed the street or a station, not the cabin.
 
 **First signal for item 12.** The champion finds far fewer heads than the frames show, for example 2 to 5 heads in standing frames with 10 or more people in view. These frames are filmed by hand at eye level, and the champion trained on ceiling CCTV. This is the unseen-layout result Judge 1 asked for. Report it as its own row.
+
+**First count, 11 Dec.** Claude counted the visible heads in all 40 blurred frames, as a first estimate before the two-person labels. Visible heads only: people fully hidden behind others are not counted, so the true number of passengers is higher. The champion ran on the clear frames, and again on the blurred frames to measure the blur.
+
+| Load as seen | Frames | Visible heads per frame | Champion, clear | Found | Champion, blurred | Found |
+|---|---|---|---|---|---|---|
+| Empty | 8 | 0.6 | 0.5 | 80% | 0.5 | 80% |
+| Seats available | 14 | 6.9 | 3.6 | 53% | 1.8 | 26% |
+| Standing | 8 | 9.8 | 4.1 | 42% | 2.5 | 26% |
+| Crowded or full | 10 | 10.2 | 4.5 | 44% | 2.3 | 23% |
+| All | 40 | 7.0 | 3.3 | 47% | 1.8 | 26% |
+
+On ceiling CCTV (XiamenBus test, 222 frames) the champion finds 90% of heads. At eye level it finds 47%, and fewer as the bus fills, because the people nearest the camera hide the rest. Its count stays near 4 from seats available to crowded, so at eye level it cannot tell those loads apart. Blur cuts what it finds to 26%. Per-frame counts are in `tj_head_counts_ai_first_pass.csv` next to the frames.
 
 **Women's area in the footage.** `tj_08_0446` shows the "Ruang Khusus Wanita" sign and red seats at the front section of an articulated bus. `tj_07_5300` shows the pink "Ruang Khusus Perempuan" sign at the front of a single bus. Both match section 4 of [TJ_PUBLIC_DATA.md](TJ_PUBLIC_DATA.md): the women's area runs from the driver to the middle door.
 
