@@ -1,0 +1,127 @@
+import builtins
+import io
+import random
+from datetime import datetime, timezone
+
+import pytest
+
+from lega.capture import CaptureWorker, FrameBankSource
+from lega.framebank import BANK, FrameBank
+from lega.registry import default_registry
+from lega.sim import CORRIDOR_1, Corridor, Departure, load_config
+
+START = datetime(2026, 12, 11, 7, 0, tzinfo=timezone.utc)
+
+
+class CountingSource:
+    """Each frame's bytes are the number of heads it shows, so the counter below is exact."""
+
+    def __init__(self):
+        self.asked: list[int] = []
+
+    def grab(self, expected_heads: int) -> bytes:
+        self.asked.append(expected_heads)
+        return str(expected_heads).encode()
+
+
+def exact_worker(source=None) -> CaptureWorker:
+    return CaptureWorker(source or CountingSource(), lambda b: int(b), "fake@0", START)
+
+
+def departure(model_id: str, women: int, mixed: int) -> Departure:
+    return Departure(
+        vehicle=default_registry().vehicle("1-R07-001", model_id),
+        trip_id="1-R07",
+        stop_id="G00027",
+        stop_sequence=3,
+        women=women,
+        mixed=mixed,
+        time_s=600,
+    )
+
+
+@pytest.fixture
+def no_file_writes(monkeypatch):
+    real_open = builtins.open
+
+    def guarded(file, mode="r", *args, **kwargs):
+        if any(c in mode for c in "wax+"):
+            raise AssertionError(f"capture wrote a file: {file}")
+        return real_open(file, mode, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "open", guarded)
+    monkeypatch.setattr(io, "open", guarded)
+
+
+def test_departure_in_reading_out_no_file_written(no_file_writes):
+    readings = []
+    worker = exact_worker()
+    corridor = Corridor(
+        load_config(CORRIDOR_1), seed=2, on_departure=[lambda d: readings.append(worker.capture(d))]
+    )
+    corridor.run(3600)
+    assert len(readings) > 50
+    assert {r.tier for r in readings} == {"T2", "T3"}
+    for r in readings:
+        assert r.simulated
+        assert r.trip_id == "1-R07"
+        assert r.phase == "departure"
+        assert r.model_version == "fake@0"
+
+
+def test_t2_spreads_the_bus_over_its_cameras():
+    source = CountingSource()
+    r = exact_worker(source).capture(departure("zhongtong_lck6180gc", 20, 60))
+    # older_articulated: 2 cameras, visibility 0.6, so each sees 24 of 80.
+    assert source.asked == [24, 24]
+    assert (r.tier, r.confidence, r.passengers, r.level, r.areas) == (
+        "T2",
+        "medium",
+        80,
+        "CROWDED",
+        (),
+    )
+    assert r.measured_at == datetime(2026, 12, 11, 7, 10, tzinfo=timezone.utc)
+
+
+def test_t3_reads_each_area():
+    r = exact_worker().capture(departure("skywell_njl6126bev", 20, 20))
+    women, mixed = r.areas
+    assert (women.area, women.passengers, women.level) == ("women", 20, "FULL")
+    assert (mixed.area, mixed.passengers, mixed.level) == ("mixed", 20, "SEATS_AVAILABLE")
+    assert (r.passengers, r.confidence, r.profile_version) == (40, "high", "example_new_single")
+
+
+def test_engine_undercount_lowers_the_level():
+    worker = CaptureWorker(CountingSource(), lambda b: int(b) - 5, "fake@0", START)
+    r = worker.capture(departure("mb_oh1626", 10, 40))  # SB 65: 50 passengers is CROWDED
+    assert (r.passengers, r.level) == (40, "STANDING")
+
+
+def test_frame_bank_source_reads_a_frame_near_the_expected_count(tmp_path):
+    images = tmp_path / "img"
+    images.mkdir()
+    for n in (3, 12, 30):
+        (images / f"{n}.jpg").write_bytes(str(n).encode())
+    bank = FrameBank(
+        {"image_dir": "img", "frames": [{"file": f"{n}.jpg", "heads": n} for n in (3, 12, 30)]},
+        tmp_path,
+    )
+    source = FrameBankSource(bank, random.Random(0))
+    assert source.grab(10) == b"12"
+    assert source.grab(99) == b"30"
+
+
+def test_real_engine_on_the_frame_bank():
+    pytest.importorskip("ultralytics")
+    pytest.importorskip("lega_engine")
+    bank = FrameBank.load(BANK)
+    if not (bank.image_dir / bank.frames[0].file).exists():
+        pytest.skip("frame bank images are not downloaded")
+    from lega.capture import engine_counter
+
+    count, version = engine_counter()
+    worker = CaptureWorker(FrameBankSource(bank, random.Random(0)), count, version, START)
+    r = worker.capture(departure("zhongtong_lck6180gc", 20, 60))
+    assert r.model_version.startswith("lega_bus_best.pt@")
+    assert 50 <= r.passengers <= 110

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import random
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from itertools import pairwise
 from pathlib import Path
@@ -49,6 +50,19 @@ class Reading:
     simulated: bool = True
 
 
+@dataclass(frozen=True)
+class Departure:
+    """A bus leaving a stop: the event that triggers a capture. women and mixed are the simulated truth."""
+
+    vehicle: SimVehicle
+    trip_id: str
+    stop_id: str
+    stop_sequence: int
+    women: int
+    mixed: int
+    time_s: float
+
+
 @dataclass
 class Bus:
     bus_id: str
@@ -75,6 +89,7 @@ class Corridor:
     next_dispatch_s: float = 0.0
     dispatched: int = 0
     registry: Registry | None = None
+    on_departure: list[Callable[[Departure], None]] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self.rng = random.Random(self.seed)
@@ -138,6 +153,17 @@ class Corridor:
 
     def _depart(self, bus: Bus) -> None:
         bus.reading = self.make_reading(bus)
+        event = Departure(
+            vehicle=bus.vehicle,
+            trip_id=self.cfg["source"]["trip_id"],
+            stop_id=self.stops[bus.stop_index]["id"],
+            stop_sequence=bus.stop_index,
+            women=bus.women,
+            mixed=bus.mixed,
+            time_s=self.time_s,
+        )
+        for handler in self.on_departure:
+            handler(event)
         if bus.stop_index >= len(self.stops) - 1:
             bus.state = "done"
             return
