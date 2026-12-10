@@ -17,7 +17,7 @@ jobs:
       - name: Install
         # The engine imports ultralytics only when a model loads, so the tests skip the heavy install.
         run: |
-          pip install -r requirements.txt -r requirements-dev.txt numpy opencv-python-headless
+          pip install -r requirements.txt numpy opencv-python-headless
           pip install -e ./engine --no-deps
       - name: Lint
         run: |
