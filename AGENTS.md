@@ -29,6 +29,14 @@ python -m pytest -q engine/tests
 - Keep blocking work (inference, file reads) off the async event loop.
 - Use the existing Server-Sent Events push. Do not add polling.
 
+## Web clients
+
+- Plain HTML, JS and web components. No framework, no build step.
+- Colours, type and spacing come from `web/tokens.css`. No raw hex in page CSS.
+- A level always has a word and a bar count. Colour never carries meaning alone.
+- Touch targets are 44 px or more. Everything interactive works by keyboard.
+- Every screen carries "Concept for Transjakarta. Not affiliated." No TJ logo.
+
 ## Data and privacy
 
 - Never write a camera frame to disk outside the evaluation sampler.
@@ -38,6 +46,10 @@ python -m pytest -q engine/tests
 ## Contract
 
 `lega/models.py` is the shared data contract between the engine side and the app side. Do not change it unless the task asks for it, and say so in the summary.
+
+## GitHub
+
+- Do not push, open or merge pull requests, comment on issues or pull requests, or change repository settings unless asked.
 
 ## Before you finish
 

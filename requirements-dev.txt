@@ -1,4 +1,0 @@
-ruff==0.12.10
-pre-commit>=3.7
-pytest>=8
-httpx2>=2.13

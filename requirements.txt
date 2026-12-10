@@ -1,5 +1,8 @@
 fastapi>=0.110
 uvicorn>=0.29
+# Development: tests, lint, git hooks
 pytest>=8
+ruff==0.12.10
+pre-commit>=3.7
 # Occupancy engine (in this repository). Not needed for the simulated demo:
 # pip install -e "./engine[dev]"
