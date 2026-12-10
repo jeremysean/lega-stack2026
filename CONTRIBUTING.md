@@ -17,7 +17,9 @@ pre-commit install
 - `main` always runs the demo.
 - One branch per task, named `<name>/<task>`, for example `jeremy/engine-capture` or `takeshi/pinned-page`.
 - Open a pull request into `main` when the task works. Keep it small enough to review in 15 minutes.
-- The other developer reviews and merges. Merge with a merge commit (no squash), so each author's commits stay in the history.
+- Every change reaches `main` through a pull request, and CI must pass. GitHub requires no approval, so you merge your own pull request once CI passes.
+- Ask the other developer to review, and wait for an approval, when the pull request changes code they own, changes the demo flow, or changes `lega/models.py`. Docs, fixes and work inside your own area need no review.
+- Merge with a merge commit (no squash), so each author's commits stay in the history.
 - Merge into `main` at least once a day. Pull `main` into your branch before you open the pull request.
 - Changes to `lega/models.py` (the shared data contract) need approval from both developers.
 
