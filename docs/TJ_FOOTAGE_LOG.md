@@ -1,0 +1,91 @@
+# Public TJ cabin footage for the test set (item 30, #24)
+
+Started 10 Dec 2026 by Jeremy. Rules from plan section 6: evaluation only, never train on it. Neutral scenes only, no incident or harassment clips. Blur faces before labelling. Frames live in `STACK/resource/tj_footage/` (outside every repo), never in `lega-stack2026`. Log the source URL and timestamp of each frame.
+
+## What the search found
+
+- In-cabin CCTV clips that reach the news are almost all incidents: harassment, crashes, smoke, a driver braking hard. The rules exclude all of them.
+- TJ buses carry several cabin cameras. The driver's monitor on an electric bus shows a grid of about nine views, including views from above the aisle and at each door. Drivers check the door views before closing the doors. These clips confirm where TJ points its cameras. The monitor is filmed with a phone, so the frames are too small to label.
+- Passenger and bus fan uploads give clear, neutral cabin views from the aisle, from empty to full. Their camera sits at eye level, lower than a ceiling camera. That is the closest public match we have.
+- No official TJ channel turned up with cabin footage. The handle `@PTTransJakarta` returns 404.
+
+## Candidate clips
+
+Clips 1 to 5 and 7 to 9 were downloaded on 10 Dec 2026 with Jeremy's approval, at each clip's best quality, into `STACK/resource/tj_footage/raw/`, and deleted after the frames were cut. Clip 6 failed on 10 Dec (YouTube returned HTTP 500 ten times) and downloaded on a retry the same night. Its frames are not cut yet. Clip 9 was stopped at its first 17 minutes, because it slowed to 120 KB/s. Clips 10 to 12 were only viewed.
+
+| # | Clip | Uploader type | What it shows | Use | Status |
+|---|---|---|---|---|---|
+| 1 | [Bus naik dari kosong sebentar langsung penuh](https://www.youtube.com/shorts/kzf372FW9ow) | Passenger short | Single bus, aisle view from the rear to the driver, filling from empty to full | Every level in one camera position. Best candidate. | Used, 4 frames |
+| 2 | [Suasana sore di dalam bus yang kosong](https://www.youtube.com/shorts/Xjw48dKWWcY) | Bus fan short | Empty bus in the afternoon | Empty bus slice | Used, 3 frames |
+| 3 | [Kondisi sepi di TransJakarta 9D](https://www.youtube.com/shorts/x4WDIL3Bkpw) | Passenger short | Quiet bus during office hours | Empty and seats-available frames | Used, 3 frames |
+| 4 | [Di dalam TransJakarta 6Q](https://www.youtube.com/shorts/nNdO-Yx3zFw) | Passenger short | Often empty bus | Empty bus slice | Used, 2 frames |
+| 5 | [TransJakarta 5C, very crowded night ride](https://www.youtube.com/shorts/lX9z4D4mymY) | Passenger short | Crowded bus at night, Cililitan to Juanda | Full and crowded frames, night lighting | Used, 4 frames |
+| 6 | [Full trip koridor 1 with Zhong Tong articulated bus](https://www.youtube.com/watch?v=tLbcYqAT-j4) | Ride vlog, 51 min | Corridor 1, articulated bus, Blok M to Kota | Our demo corridor and bus type. Frames at several loads. | Downloaded on retry, frames not cut yet |
+| 7 | [Koridor 1 Blok M to Kali Besar Barat with Skywell electric bus](https://www.youtube.com/watch?v=NrVhGJZjCnk) | Ride vlog | Corridor 1, new electric single bus | New single bus layout | Used, 10 frames |
+| 8 | [Taking a look inside a Transjakarta articulated bus](https://www.youtube.com/watch?v=Wuzl8DuUb1Y) | Bus fan, 5 min | Articulated bus walkthrough | Articulated layout, joint section | Used, 3 frames |
+| 9 | [Full trip TJ koridor 9C](https://www.youtube.com/watch?v=VYfh7xIfQag) | Ride vlog | Route 9C, Pinang Ranti to Bundaran Senayan | Extra loads and lighting | Used, 2 frames (first 17 min only) |
+| 10 | [CCTV bus listrik Transjakarta berwarna](https://www.youtube.com/shorts/F4HZ8k_vCmA) | Passenger short | Driver's monitor, grid of about nine cabin camera views | Camera positions for the layout profiles. Too small to label. | Viewed |
+| 11 | [Driver melihat CCTV sebelum tutup pintu](https://www.youtube.com/shorts/_r5-IPnK3qk) | Passenger short | Driver checks the door cameras before leaving | Door camera position | Viewed |
+| 12 | [CCTV di seluruh sudut bus](https://www.youtube.com/shorts/JFiYxPcPA6c) | Passenger short | Driver's monitor filmed from the side | Camera positions only | Viewed |
+
+Target: 30 to 50 frames, about 10 empty, 10 seats available, 10 standing, 10 crowded or full, with both single and articulated buses.
+
+## Excluded
+
+Incident clips seen in the search and left out under the rules: harassment reports (VIVA, Tribun Bekasi, BeritaSatu), a crash with SKK Migas, smoke in a bus (BeritaSatu), a passenger removed for odour (Republika), a driver braking hard, and a head-on crash on the elevated busway (iNews).
+
+## Frame log
+
+31 frames in `STACK/resource/tj_footage/frames/`, named `tj_<clip #>_<mmss>.jpg`. "Load as seen" is Jeremy's first look. The labels for item 12 come from two people.
+
+How faces were blurred, in memory, so no clear frame was written to disk:
+1. OpenCV YuNet face detector at two scales.
+2. The CrowdHuman head model (`yolo26n_crowdhuman_head.pt`), blurring the face part of each head box and keeping the crown, so heads stay countable.
+3. A check of every frame by eye, with hand-drawn boxes for faces both detectors missed (11 frames).
+
+Before blurring, the champion (`lega_bus_best.pt`, conf 0.25, imgsz 640) ran on each clear frame. Its head boxes are in `champion_predictions_clear.json` next to the frames, so the blur cannot bias the item 12 result. A later model can only be scored on the blurred frames.
+
+| Frame | Clip | Bus | Load as seen | Champion heads (clear frame) |
+|---|---|---|---|---|
+| tj_01_0002 | 1 | Single | Empty | 2 |
+| tj_01_0013 | 1 | Single | Empty | 2 |
+| tj_01_0038 | 1 | Single | Seats available | 6 |
+| tj_01_0047 | 1 | Single | Standing | 5 |
+| tj_02_0000 | 2 | Single | Empty | 0 |
+| tj_02_0003 | 2 | Single | Empty | 0 |
+| tj_02_0015 | 2 | Single | Empty | 0 |
+| tj_03_0001 | 3 | Single, route 9D | Seats available | 1 |
+| tj_03_0015 | 3 | Single, route 9D | Seats available | 1 |
+| tj_03_0027 | 3 | Single, route 9D | Seats available | 3 |
+| tj_04_0002 | 4 | Single, route 6Q | Seats available | 2 |
+| tj_04_0007 | 4 | Single, route 6Q | Seats available | 2 |
+| tj_05_0013 | 5 | Single, route 5C, night | Full | 0 |
+| tj_05_0040 | 5 | Single, route 5C, night | Full | 2 |
+| tj_05_0101 | 5 | Single, route 5C, night | Full | 1 |
+| tj_05_0103 | 5 | Single, route 5C, night | Full | 2 |
+| tj_07_0700 | 7 | Skywell electric single, corridor 1 | Standing | 4 |
+| tj_07_1200 | 7 | Skywell electric single, corridor 1 | Standing | 3 |
+| tj_07_1400 | 7 | Skywell electric single, corridor 1 | Crowded | 4 |
+| tj_07_1600 | 7 | Skywell electric single, corridor 1 | Crowded | 2 |
+| tj_07_2000 | 7 | Skywell electric single, corridor 1 | Standing | 5 |
+| tj_07_2400 | 7 | Skywell electric single, corridor 1 | Standing | 2 |
+| tj_07_2800 | 7 | Skywell electric single, corridor 1 | Standing | 3 |
+| tj_07_4900 | 7 | Skywell electric single, corridor 1 | Seats available | 2 |
+| tj_07_5000 | 7 | Skywell electric single, corridor 1 | Seats available | 2 |
+| tj_07_5300 | 7 | Skywell electric single, corridor 1 | Seats available, women's area in view | 0 |
+| tj_08_0315 | 8 | Zhong Tong articulated | Empty | 0 |
+| tj_08_0420 | 8 | Zhong Tong articulated | Empty, view through the joint | 0 |
+| tj_08_0446 | 8 | Zhong Tong articulated | Empty, women's area in view | 0 |
+| tj_09_0300 | 9 | Articulated, route 9C | Seats available | 2 |
+| tj_09_0345 | 9 | Articulated, route 9C | Seats available | 6 |
+
+By load: 8 empty, 11 seats available, 6 standing, 6 crowded or full. By bus: 26 single, 5 articulated.
+
+**First signal for item 12.** The champion finds far fewer heads than the frames show, for example 2 to 5 heads in standing frames with 10 or more people in view. These frames are filmed by hand at eye level, and the champion trained on ceiling CCTV. This is the unseen-layout result Judge 1 asked for. Report it as its own row.
+
+**Women's area in the footage.** `tj_08_0446` shows the "Ruang Khusus Wanita" sign and red seats at the front section of an articulated bus. `tj_07_5300` shows the pink "Ruang Khusus Perempuan" sign at the front of a single bus. Both match section 4 of [TJ_PUBLIC_DATA.md](TJ_PUBLIC_DATA.md): the women's area runs from the driver to the middle door.
+
+## Still open
+
+1. Label each frame with two people for item 12 (level and head count).
+2. More articulated frames at standing and crowded loads. All 5 articulated frames are empty or seats available. Clip 6 (corridor 1, Zhong Tong) is downloaded and can fill this.
