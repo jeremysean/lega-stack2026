@@ -639,7 +639,7 @@ Answered since 8 Dec: Jeremy sends TJ emails in the PPID thread. The 2 Dec PPID 
 
 ## 12. What stays private
 
-Since 11 Dec the team works in this repo only. The earlier private repo `jeremysean/lega` is archived and read-only. It keeps material that must not become public:
+Since 10 Dec the team works in this repo only. The earlier private repo `jeremysean/lega` is archived and read-only. It keeps material that must not become public:
 
 | Material | Why it stays private |
 |---|---|
@@ -662,14 +662,14 @@ Everything lives in `jeremysean/lega-stack2026`: code, CI, working rules, this p
 | Docs: README, CHANGELOG, THIRD_PARTY, this plan, benchmark results | Same pull request flow as code |
 | Non-code tasks (photos, tests with passengers, deck) | An issue each, closed with a comment that records the result |
 
-- History is real. App commits start 24 Nov, the engine's first commit is 8 Dec, and the docs in `docs/` were added on 11 Dec. No backdated commits. The README says how the repo was built.
+- History is real. App commits start 24 Nov, the engine's first commit is 8 Dec, and the docs in `docs/` were added on 10 Dec. No backdated commits. The README says how the repo was built.
 - No staging branch. `main` must always run the demo, CI guards it, and the demo laptop runs a tag.
 
 ---
 
 ## 14. GitHub workflow and setup
 
-Set up on 10 Dec (item 22). The 10 issues of the private repo moved here on 11 Dec as #20 to #29. Takeshi's 12 issues were created on 11 Dec as #31 to #42.
+Set up on 10 Dec (item 22). The 10 issues of the private repo moved here on 10 Dec as #20 to #29. Takeshi's 12 issues were created on 10 Dec as #31 to #42.
 
 ### 14.1 What we use
 
