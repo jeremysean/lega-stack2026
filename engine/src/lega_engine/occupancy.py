@@ -6,6 +6,7 @@ Camera profile (JSON, one per bus model; see profiles/):
   levels:  density thresholds (persons per m2) -> level. PLACEHOLDER until Lega proposal reference [11].
 Only counts leave this module; frames are never stored.
 """
+
 from __future__ import annotations
 
 import json
@@ -45,7 +46,7 @@ class Profile:
     homographies: dict[str, np.ndarray] = field(default_factory=dict)
 
     @classmethod
-    def load(cls, path: str | Path) -> "Profile":
+    def load(cls, path: str | Path) -> Profile:
         raw = json.loads(Path(path).read_text(encoding="utf-8"))
         p = cls(raw)
         for name, cam in raw["cameras"].items():
@@ -67,7 +68,7 @@ class Profile:
 
 def estimate(profile: Profile, heads_by_camera: dict[str, list[Head]]) -> dict:
     """Assign each head to a zone owned by its camera; return per-zone counts, density and level."""
-    counts = {z: 0 for z in profile.zones}
+    counts = dict.fromkeys(profile.zones, 0)
     unowned = 0
     per_camera = {}
     for cam_name, heads in heads_by_camera.items():
@@ -101,4 +102,9 @@ def estimate(profile: Profile, heads_by_camera: dict[str, list[Head]]) -> dict:
     for g in groups.values():
         g["persons_per_m2"] = round(g["heads"] / g["area_m2"], 2)
         g["level"] = profile.level(g["persons_per_m2"])
-    return {"zones": zones, "groups": groups, "heads_per_camera": per_camera, "unowned_heads": unowned}
+    return {
+        "zones": zones,
+        "groups": groups,
+        "heads_per_camera": per_camera,
+        "unowned_heads": unowned,
+    }

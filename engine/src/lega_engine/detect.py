@@ -5,6 +5,7 @@ XiamenBus test count MAE 1.32, precision 0.89, recall 0.90 at conf 0.25). See do
 Licences: base model AGPL-3.0 + CC-BY-NC-4.0; XiamenBus imagery has no stated licence
 -> research/competition use only.
 """
+
 from __future__ import annotations
 
 import os
@@ -15,7 +16,7 @@ import numpy as np
 
 from .weights import REPO_ROOT, resolve
 
-DEFAULT_CONF = 0.25   # chosen on XiamenBus val for the 'bus' model
+DEFAULT_CONF = 0.25  # chosen on XiamenBus val for the 'bus' model
 DEFAULT_IMGSZ = 640
 
 
@@ -33,8 +34,13 @@ class Head:
 
 
 class HeadDetector:
-    def __init__(self, weights: str | Path | None = None, conf: float = DEFAULT_CONF,
-                 imgsz: int = DEFAULT_IMGSZ, device: str | None = None):
+    def __init__(
+        self,
+        weights: str | Path | None = None,
+        conf: float = DEFAULT_CONF,
+        imgsz: int = DEFAULT_IMGSZ,
+        device: str | None = None,
+    ):
         """weights: None (champion), a registry name ('bus', 'scut', 'base') or a file path."""
         if (REPO_ROOT / "pyproject.toml").exists():
             # source checkout: keep Ultralytics settings inside the repo (and off a nearly full C: drive)
@@ -49,9 +55,11 @@ class HeadDetector:
 
     def detect(self, image: np.ndarray) -> list[Head]:
         """image: BGR array (as from cv2.imread). Returns head boxes in pixel coordinates."""
-        result = self.model.predict(image, conf=self.conf, imgsz=self.imgsz, device=self.device, verbose=False)[0]
+        result = self.model.predict(
+            image, conf=self.conf, imgsz=self.imgsz, device=self.device, verbose=False
+        )[0]
         boxes = result.boxes
         return [
             Head(*map(float, xyxy), float(c))
-            for xyxy, c in zip(boxes.xyxy.tolist(), boxes.conf.tolist())
+            for xyxy, c in zip(boxes.xyxy.tolist(), boxes.conf.tolist(), strict=True)
         ]

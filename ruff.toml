@@ -1,0 +1,20 @@
+target-version = "py310"
+line-length = 100
+extend-exclude = ["engine/training/*.ipynb"]
+
+[lint]
+select = [
+    "F",    # pyflakes: unused names, undefined names
+    "E", "W",
+    "I",    # import order
+    "B",    # likely bugs
+    "UP",   # outdated syntax
+    "SIM",  # needless complexity
+    "RET",  # redundant returns
+    "PIE",
+    "C4",   # comprehensions
+    "PERF", # slow patterns
+    "ERA",  # commented-out code
+]
+# The formatter wraps code at line-length. Long strings and comments stay readable as they are.
+ignore = ["E501"]

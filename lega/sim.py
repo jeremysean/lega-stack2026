@@ -5,11 +5,13 @@ falls behind, and is caught by the next bus, which then runs emptier.
 Each time a bus leaves a halte it produces an occupancy *reading*, the same thing the
 real occupancy engine would produce from cabin camera frames.
 """
+
 from __future__ import annotations
 
 import json
 import random
 from dataclasses import dataclass, field
+from itertools import pairwise
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "route1.json"
@@ -121,7 +123,8 @@ class Corridor:
             self.waiting[i] -= 1
             boarded += 1
             wants_women_area = (
-                self.rng.random() < WOMEN_SHARE_OF_RIDERS and self.rng.random() < WOMEN_PREFER_WOMEN_AREA
+                self.rng.random() < WOMEN_SHARE_OF_RIDERS
+                and self.rng.random() < WOMEN_PREFER_WOMEN_AREA
             )
             if wants_women_area and bus.women < self.women_cap:
                 bus.women += 1
@@ -191,34 +194,47 @@ class Corridor:
             if bus.reading is None or bus.stop_index >= target:
                 continue
             r = bus.reading
-            out.append({
-                "route": self.cfg["route"],
-                "bus_id": bus.bus_id,
-                "eta_min": max(1, round(self.eta_s(bus, target) / 60)),
-                "stops_away": target - bus.stop_index,
-                "measured_at_stop": self.stops[r.stop_index]["name"],
-                "measured_ago_s": round(self.time_s - r.time_s),
-                "levels": r.levels,
-                "gtfs_rt": {k: GTFS_RT[v] for k, v in r.levels.items()},
-                "load_pct": {
-                    "women": round(100 * r.women / self.women_cap),
-                    "mixed": round(100 * r.mixed / self.mixed_cap),
-                },
-                "simulated": r.simulated,
-            })
+            out.append(
+                {
+                    "route": self.cfg["route"],
+                    "bus_id": bus.bus_id,
+                    "eta_min": max(1, round(self.eta_s(bus, target) / 60)),
+                    "stops_away": target - bus.stop_index,
+                    "measured_at_stop": self.stops[r.stop_index]["name"],
+                    "measured_ago_s": round(self.time_s - r.time_s),
+                    "levels": r.levels,
+                    "gtfs_rt": {k: GTFS_RT[v] for k, v in r.levels.items()},
+                    "load_pct": {
+                        "women": round(100 * r.women / self.women_cap),
+                        "mixed": round(100 * r.mixed / self.mixed_cap),
+                    },
+                    "simulated": r.simulated,
+                }
+            )
         out.sort(key=lambda a: a["eta_min"])
         return out[:limit]
 
     def fleet(self) -> list[dict]:
         """Corridor view for the operator dashboard, with a simple bunching flag."""
         rows = []
-        for bus in sorted(self.buses, key=lambda b: (b.stop_index, b.state == "travel"), reverse=True):
+        for bus in sorted(
+            self.buses, key=lambda b: (b.stop_index, b.state == "travel"), reverse=True
+        ):
             pos = bus.stop_index + (0.5 if bus.state == "travel" else 0.0)
-            level = bus.reading.levels["bus"] if bus.reading else self.level(bus.riders / self.capacity)
-            rows.append({"bus_id": bus.bus_id, "position": pos, "level": level,
-                         "riders": bus.riders, "simulated": True})
+            level = (
+                bus.reading.levels["bus"] if bus.reading else self.level(bus.riders / self.capacity)
+            )
+            rows.append(
+                {
+                    "bus_id": bus.bus_id,
+                    "position": pos,
+                    "level": level,
+                    "riders": bus.riders,
+                    "simulated": True,
+                }
+            )
         # Bunching: two consecutive buses within one stop, leader at least two levels fuller.
-        for lead, follow in zip(rows, rows[1:]):
+        for lead, follow in pairwise(rows):
             gap = lead["position"] - follow["position"]
             diff = LEVELS.index(lead["level"]) - LEVELS.index(follow["level"])
             if gap <= 1.0 and diff >= 2:
