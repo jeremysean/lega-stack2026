@@ -98,7 +98,7 @@ async def stream(stop_id: str) -> StreamingResponse:
 
 @app.get("/")
 async def index() -> RedirectResponse:
-    return RedirectResponse("/halte.html?stop=bundaran-hi")
+    return RedirectResponse("/halte.html?stop=G00034")
 
 
 app.mount("/", StaticFiles(directory=WEB), name="web")

@@ -49,7 +49,7 @@ python -m uvicorn lega.api:app --port 8000
 ```
 
 Then open:
-- Bus stop screen: http://localhost:8000/halte.html?stop=bundaran-hi
+- Bus stop screen: http://localhost:8000/halte.html?stop=G00034
 - Operator dashboard: http://localhost:8000/dashboard.html
 
 Environment variables: `LEGA_SPEED` sets simulated seconds per real second (default 5). `LEGA_SEED` fixes the random seed so the demo repeats (default 7).
@@ -72,7 +72,7 @@ Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md) for branches, commits, chec
 
 ## Known limitations
 
-- Buses, positions and passenger flows are simulated. Stop order and rates in `data/route1.json` are illustrative.
+- Buses, positions and passenger flows are simulated. Corridor 1 stops, travel times and headway come from the Transjakarta GTFS feed (trip `1-R07`). Boarding rates per stop and bus capacity in `data/route1.json` are placeholders.
 - The detector was trained and tested on XiamenBus (Chinese city-bus ceiling CCTV, 352 x 288 fisheye). On its 222 held-out test frames the count error is 1.32 heads per frame. Train and test frames share buses and cameras, and we expect a larger error on Transjakarta cameras. We have no Transjakarta cabin frames yet.
 - The detector reports some false heads on empty buses and misses small heads at the far end of the aisle.
 - Floor mapping uses an example camera profile. No real Transjakarta camera is calibrated.
