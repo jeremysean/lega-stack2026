@@ -49,7 +49,7 @@ python -m pytest -q engine/tests
 
 ## GitHub
 
-- Do not push, open or merge pull requests, comment on issues or pull requests, or change repository settings.
+- Do not push, open or merge pull requests, comment on issues or pull requests, or change repository settings unless asked.
 
 ## Before you finish
 
