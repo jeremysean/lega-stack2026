@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import numpy as np
-
 from lega_engine.detect import Head
 from lega_engine.occupancy import Profile, estimate, fit_homography, to_floor
 

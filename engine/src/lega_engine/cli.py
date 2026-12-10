@@ -10,6 +10,7 @@ Show / download weights:
 
 Previews blur every detected head by default (privacy). Use --no-blur only on images you may show unblurred.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -37,7 +38,9 @@ def preview(image, heads, blur: bool):
             k = max(3, ((x2 - x1) // 3) | 1)
             out[y1:y2, x1:x2] = cv2.GaussianBlur(roi, (k, k), 0)
         cv2.rectangle(out, (x1, y1), (x2, y2), (0, 200, 255), 2)
-    cv2.putText(out, f"heads: {len(heads)}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 200, 255), 2)
+    cv2.putText(
+        out, f"heads: {len(heads)}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 200, 255), 2
+    )
     return out
 
 
@@ -57,7 +60,9 @@ def cmd_count(args) -> None:
         heads = det.detect(img)
         ms = (time.perf_counter() - t0) * 1000
         rows.append({"file": f.name, "heads": len(heads), "ms": round(ms)})
-        cv2.imwrite(str(out_dir / f"{f.stem}_heads.jpg"), preview(img, heads, blur=not args.no_blur))
+        cv2.imwrite(
+            str(out_dir / f"{f.stem}_heads.jpg"), preview(img, heads, blur=not args.no_blur)
+        )
         print(f"{f.name}: {len(heads)} heads ({ms:.0f} ms)")
     with open(out_dir / "counts.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=["file", "heads", "ms"])
@@ -90,8 +95,11 @@ def cmd_weights(args) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(prog="lega-engine")
-    ap.add_argument("--weights", default=None,
-                    help="registry name (bus, scut, base) or a .pt path; default = champion")
+    ap.add_argument(
+        "--weights",
+        default=None,
+        help="registry name (bus, scut, base) or a .pt path; default = champion",
+    )
     ap.add_argument("--conf", type=float, default=DEFAULT_CONF)
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("count", help="count heads in every image of a folder")
@@ -104,7 +112,11 @@ def main() -> None:
     e.add_argument("--frame", action="append", required=True, help="camera=path, repeatable")
     e.set_defaults(func=cmd_estimate)
     w = sub.add_parser("weights", help="list model files and whether they are present")
-    w.add_argument("--fetch", choices=[n for n, m in W.MODELS.items() if m.hf], help="download from Hugging Face")
+    w.add_argument(
+        "--fetch",
+        choices=[n for n, m in W.MODELS.items() if m.hf],
+        help="download from Hugging Face",
+    )
     w.set_defaults(func=cmd_weights)
     args = ap.parse_args()
     args.func(args)
