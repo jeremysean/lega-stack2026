@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        # The engine imports ultralytics only when a model loads, so the tests skip the heavy install.
+        run: |
+          pip install -r requirements.txt -r requirements-dev.txt numpy opencv-python-headless
+          pip install -e ./engine --no-deps
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: App tests
+        run: python -m pytest -q tests
+      - name: Engine tests
+        run: python -m pytest -q engine/tests
