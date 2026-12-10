@@ -4,7 +4,6 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-
 from lega_engine import weights as W
 from lega_engine.evaluation import match, score
 

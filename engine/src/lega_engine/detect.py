@@ -61,5 +61,5 @@ class HeadDetector:
         boxes = result.boxes
         return [
             Head(*map(float, xyxy), float(c))
-            for xyxy, c in zip(boxes.xyxy.tolist(), boxes.conf.tolist())
+            for xyxy, c in zip(boxes.xyxy.tolist(), boxes.conf.tolist(), strict=True)
         ]

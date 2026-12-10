@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import random
 from dataclasses import dataclass, field
+from itertools import pairwise
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "route1.json"
@@ -233,7 +234,7 @@ class Corridor:
                 }
             )
         # Bunching: two consecutive buses within one stop, leader at least two levels fuller.
-        for lead, follow in zip(rows, rows[1:]):
+        for lead, follow in pairwise(rows):
             gap = lead["position"] - follow["position"]
             diff = LEVELS.index(lead["level"]) - LEVELS.index(follow["level"])
             if gap <= 1.0 and diff >= 2:

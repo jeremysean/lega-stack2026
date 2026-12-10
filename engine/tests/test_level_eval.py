@@ -3,7 +3,6 @@ import importlib.util
 from pathlib import Path
 
 import pytest
-
 from lega_engine.level_eval import (
     cohen_kappa,
     confusion,

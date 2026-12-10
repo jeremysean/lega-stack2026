@@ -62,7 +62,7 @@ def collect_matches(models, img_dir, names, pts_by_name):
                 device="cpu",
                 verbose=False,
             )
-            for n, r in zip(batch, res):
+            for n, r in zip(batch, res, strict=True):
                 pts = pts_by_name[n]
                 for x1, y1, x2, y2 in r.boxes.xyxy.numpy():
                     inside = (
@@ -100,7 +100,11 @@ def main() -> None:
 
     src, out = ROOT / args.src, ROOT / args.out
     split_names = {
-        s: [l.strip() for l in (src / "splits" / f"{s}.txt").read_text().splitlines() if l.strip()]
+        s: [
+            line.strip()
+            for line in (src / "splits" / f"{s}.txt").read_text().splitlines()
+            if line.strip()
+        ]
         for s in ("train", "test")
     }
     pts = {

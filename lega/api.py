@@ -49,7 +49,7 @@ def _stop_or_404(stop_id: str) -> dict:
     try:
         return corridor.stops[corridor.stop_index(stop_id)]
     except KeyError:
-        raise HTTPException(404, f"unknown stop '{stop_id}'")
+        raise HTTPException(404, f"unknown stop '{stop_id}'") from None
 
 
 def _board(stop_id: str) -> dict:

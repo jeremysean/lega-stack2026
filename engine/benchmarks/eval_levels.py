@@ -37,7 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / ".cache" / "yolo"))
 sys.path.insert(0, str(ROOT / "src"))  # works without `pip install -e .`
-from lega_engine.level_eval import (
+from lega_engine.level_eval import (  # noqa: E402 (needs the sys.path line above)
     cohen_kappa,
     confusion,
     fit_cuts,
@@ -80,7 +80,9 @@ def evaluate(rows: list[dict], counts: dict[str, int]) -> dict:
     pred = loo_predict(cnt, true)
     out = {
         "n": len(rows),
-        "level_accuracy": round(sum(p == t for p, t in zip(pred, true)) / len(rows), 3),
+        "level_accuracy": round(
+            sum(p == t for p, t in zip(pred, true, strict=True)) / len(rows), 3
+        ),
         "within_one_level": round(within_one(true, pred), 3),
         "confusion_rows_true_cols_pred": confusion(true, pred),
         "cuts_on_all_frames": fit_cuts(cnt, true),
@@ -89,7 +91,7 @@ def evaluate(rows: list[dict], counts: dict[str, int]) -> dict:
     }
     for key, field in (("by_bus_type", "bus_type"), ("by_view", "view")):
         groups = defaultdict(list)
-        for r, p in zip(rows, pred):
+        for r, p in zip(rows, pred, strict=True):
             groups[r[field]].append(p == r["level"])
         out[key] = {
             g: {"n": len(v), "accuracy": round(sum(v) / len(v), 3)}
@@ -105,7 +107,7 @@ def evaluate(rows: list[dict], counts: dict[str, int]) -> dict:
         }
     out["frames"] = [
         {"file": r["file"], "level": r["level"], "pred": p, "heads": counts[r["file"]]}
-        for r, p in zip(rows, pred)
+        for r, p in zip(rows, pred, strict=True)
     ]
     return out
 
@@ -121,7 +123,6 @@ def main() -> None:
     args = ap.parse_args()
 
     import cv2
-
     from lega_engine.detect import DEFAULT_CONF, HeadDetector
 
     data = ROOT / args.data

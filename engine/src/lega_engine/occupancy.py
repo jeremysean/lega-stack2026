@@ -46,7 +46,7 @@ class Profile:
     homographies: dict[str, np.ndarray] = field(default_factory=dict)
 
     @classmethod
-    def load(cls, path: str | Path) -> "Profile":
+    def load(cls, path: str | Path) -> Profile:
         raw = json.loads(Path(path).read_text(encoding="utf-8"))
         p = cls(raw)
         for name, cam in raw["cameras"].items():
@@ -68,7 +68,7 @@ class Profile:
 
 def estimate(profile: Profile, heads_by_camera: dict[str, list[Head]]) -> dict:
     """Assign each head to a zone owned by its camera; return per-zone counts, density and level."""
-    counts = {z: 0 for z in profile.zones}
+    counts = dict.fromkeys(profile.zones, 0)
     unowned = 0
     per_camera = {}
     for cam_name, heads in heads_by_camera.items():

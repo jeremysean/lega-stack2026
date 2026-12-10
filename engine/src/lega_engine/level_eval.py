@@ -49,7 +49,7 @@ def loo_predict(counts, levels) -> list[int]:
 def confusion(true, pred) -> list[list[int]]:
     """4x4 matrix, rows = true level L1..L4, columns = predicted level."""
     m = [[0] * 4 for _ in LEVELS]
-    for t, p in zip(true, pred):
+    for t, p in zip(true, pred, strict=True):
         m[t - 1][p - 1] += 1
     return m
 

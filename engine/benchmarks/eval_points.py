@@ -48,9 +48,9 @@ def main() -> None:
     data = ROOT / args.data
     sub = data / f"{args.split}_data"
     names = [
-        l.strip()
-        for l in (data / "splits" / f"{args.split}.txt").read_text().splitlines()
-        if l.strip()
+        line.strip()
+        for line in (data / "splits" / f"{args.split}.txt").read_text().splitlines()
+        if line.strip()
     ]
     gts = {n: load_points(sub / "ground_truth" / f"{Path(n).stem}.mat") for n in names}
     print(
@@ -77,7 +77,7 @@ def main() -> None:
                     device=args.device,
                     verbose=False,
                 )
-                for n, r in zip(batch, res):
+                for n, r in zip(batch, res, strict=True):
                     preds[n] = (r.boxes.xyxy.cpu().numpy(), r.boxes.conf.cpu().numpy())
             for c in args.confs:
                 row = {"weights": path.name, "imgsz": sz, **score(preds, gts, c)}
