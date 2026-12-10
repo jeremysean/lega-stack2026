@@ -1,0 +1,60 @@
+# Camera coverage
+
+How much of each zone the cabin cameras can count, before we have a single Transjakarta CCTV frame. The result is the expected share of passengers in a zone that the detector counts. It replaces the placeholder visibility factors in `data/registry.json`.
+
+## Method
+
+1. **Layout.** Each bus type is a top view of the passenger area in metres: zones, doors, seat strips along both walls and the cabin cameras. Files are in `engine/layouts/`.
+2. **Camera mount.** Each camera has a position, a facing direction, a height, a downward tilt, a lens width and an image size.
+3. **Projection.** Every 10 cm floor cell is projected into each camera that owns its zone. A seated head sits at 1.15 m, a standing head at 1.6 m, and a head is 0.22 m tall. The projection gives the head's size in pixels at the detector input, after the resize to `imgsz`.
+4. **Detection chance.** A measured curve turns head size into the chance the detector finds that head. A cell's chance is the best chance among its cameras.
+5. **Coverage.** A zone's coverage is the mean chance over its cells, with seats and standing floor also reported apart.
+6. **Sensitivity.** Height, tilt, lens width and camera position each move one at a time across a plausible range.
+
+The recall curve already includes occlusion. It is measured on real, often crowded bus frames where seat backs, poles and other passengers hide heads, so the model does not add a separate occlusion term.
+
+## Inputs and where they come from
+
+| Input | Value | Source | Grade |
+|---|---|---|---|
+| Cameras per bus type and where they sit | Older single: 1 at the front looking back. New single: front looking back, rear looking forward, 4 door cameras. Older articulated: 1 at the front of each carriage looking back | Team on-site check, 26 Nov 2026 (semifinal Figure 2) | A, positions approximate |
+| Women's area | Front of the bus. On the articulated bus, from the driver to door 2 | Same check, TJ public data | A |
+| Bus length | 12 m single, 18 m articulated | TJ bus types | A |
+| Door and zone positions | Scaled from Figure 2 | Our own drawing | B |
+| Detection by head size | 69% at 24 to 28 px, 86% at 32 to 40 px, 94% at 40 to 50 px, 98% from 50 px | Champion on 222 XiamenBus test frames, `benchmarks/results/2026-12-11_recall_by_size_xiamenbus_test.json` | A for 24 px and up |
+| Below 24 px | Falls to zero at 8 px | Assumption. XiamenBus has no smaller heads | C |
+| Mount height, tilt, lens, image | 2.2 m, 30 degrees down, 100 degrees wide, 1280 x 720 | Assumption. Asked from Transjakarta (PPID request item A.2) | C, covered by the sensitivity run |
+
+XiamenBus test boxes come from a head-size-by-position model fitted on detected heads (`training/make_xiamenbus_yolo.py`), not from hand-drawn boxes. The sizes are estimates, so the curve's x-axis carries that uncertainty too.
+
+## Results
+
+Expected share of passengers counted, at the current detector input of 640 px. "Range" is the lowest and highest value across the sensitivity sweep. "At 1280" runs the same detector at a 1280 px input.
+
+| Layout | Zone | Coverage | Range | Never seen | At 1280 |
+|---|---|---|---|---|---|
+| Older single (1 camera) | Women | 0.64 | 0.48 to 0.77 | 27% | 0.72 |
+| | Mixed | 0.16 | 0.08 to 0.29 | 29% | 0.54 |
+| New single (2 cabin cameras) | Women | 0.64 | 0.48 to 0.77 | 27% | 0.72 |
+| | Mixed front | 0.39 | 0.22 to 0.57 | 0% | 0.82 |
+| | Mixed rear | 0.52 | 0.39 to 0.63 | 4% | 0.83 |
+| Older articulated (2 cameras) | Women | 0.42 | 0.31 to 0.52 | 10% | 0.73 |
+| | Mixed front | 0.03 | 0.00 to 0.15 | 9% | 0.41 |
+| | Mixed rear | 0.36 | 0.26 to 0.46 | 12% | 0.67 |
+
+Full numbers: `benchmarks/results/2026-12-11_coverage.json`. Top-view maps: `docs/coverage/*.png` (dark blue is counted almost always, pale is rarely counted, red is outside every camera's view).
+
+## What it means
+
+- **Far heads are the gap.** On a 720p image shrunk to 640 px, a head 4 m from the camera is about 15 px tall and one 7 m away about 8 px. Both are below the measured range, which starts at 24 px.
+- **Running the detector at 1280 px is the cheapest fix.** It raises every zone, most of all the far ones. The cost is about 4 times the compute per frame, from 60 to 85 ms to roughly 250 to 350 ms on CPU, which still fits one reading per door-close event.
+- **The cells right under each camera are never seen.** A tilted ceiling camera cannot see the floor below it. On the single buses that is the 27% of the women's area next to the driver.
+- **The articulated joint is barely counted.** Only the front camera owns it, and it sits about 8 m away.
+- **Coverage becomes the visibility factor per zone.** The engine divides the head count by it. The sensitivity range is the error band to report with each level.
+
+## Limits and next steps
+
+- Mount height, tilt and lens are assumed. One real empty-bus frame per layout fixes them, and the same frame calibrates the engine's head-plane points.
+- The curve is measured on a 352 x 288 camera upscaled to 640. A 1280 input on a 720p camera is outside that setting. The XiamenBus sizes it relies on are estimates.
+- Coverage treats all passengers alike. In a crush, standing passengers hide more of the seated ones than the XiamenBus frames show, so coverage at FULL is likely lower than in the table.
+- Reproduce: `python benchmarks/recall_by_size.py ...` then `python benchmarks/coverage_map.py ...` (usage in each script).
