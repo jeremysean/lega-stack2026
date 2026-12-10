@@ -5,7 +5,7 @@ How the team works in this repository. The engine has its own rule for replacing
 ## Setup
 
 ```
-pip install -r requirements.txt -r requirements-dev.txt
+pip install -r requirements.txt
 pip install -e "./engine[dev]"
 pre-commit install
 ```
