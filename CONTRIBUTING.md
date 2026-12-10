@@ -25,8 +25,16 @@ pre-commit install
 
 ## Commits
 
-- Subject line in the imperative mood, capitalised, 50 characters or less, no full stop: `Add levels endpoint`, `Fix stale reading on reconnect`.
-- An optional area prefix helps when reading the log: `engine:`, `api:`, `web:`, `sim:`, `docs:`, `ci:`.
+Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). Pull request titles use the same format.
+
+```
+<type>(<scope>): <description>
+```
+
+- Type: `feat` (new feature), `fix` (bug fix), `docs`, `test`, `refactor`, `perf`, `build` (dependencies, packaging), `ci`, `chore`.
+- Scope is optional and names the area: `engine`, `api`, `sim`, `web`, `data`.
+- Description in the imperative mood, lower case, no full stop, 72 characters or less for the whole line: `feat(api): add levels endpoint`, `fix(web): stop stale reading on reconnect`.
+- Add `!` after the type or scope for a breaking change, for example a change to the data contract: `feat(api)!: rename area_id to area`.
 - Leave the second line blank. Use a body only to explain why, or what changed from before. Wrap it at 72 characters.
 - One logical change per commit. Two fixes are two commits.
 - Commit work that runs and passes the tests. Use `git stash` to park unfinished work.
