@@ -14,6 +14,8 @@ from dataclasses import dataclass, field
 from itertools import pairwise
 from pathlib import Path
 
+from .registry import Registry, SimVehicle, default_registry
+
 DATA = Path(__file__).resolve().parent.parent / "data"
 ROUTES = DATA / "routes"
 TRIPS = DATA / "brt_trips.json"
@@ -50,6 +52,7 @@ class Reading:
 @dataclass
 class Bus:
     bus_id: str
+    vehicle: SimVehicle
     women: int = 0
     mixed: int = 0
     stop_index: int = 0  # current halte (dwelling) or last halte left (travelling)
@@ -71,45 +74,38 @@ class Corridor:
     waiting: list[float] = field(default_factory=list)
     next_dispatch_s: float = 0.0
     dispatched: int = 0
+    registry: Registry | None = None
 
     def __post_init__(self) -> None:
         self.rng = random.Random(self.seed)
         self.stops = self.cfg["stops"]
         self.segments = self.cfg["segment_travel_s"]
-        bus = self.cfg["bus"]
-        self.capacity = bus["capacity"]
-        self.women_cap = round(bus["capacity"] * bus["women_area_share"])
-        self.mixed_cap = self.capacity - self.women_cap
-        self.thresholds = self.cfg["level_thresholds"]
+        self.registry = self.registry or default_registry()
         self.waiting = [0.0] * len(self.stops)
         if len(self.segments) != len(self.stops) - 1:
             raise ValueError("segment_travel_s must have one entry per pair of consecutive stops")
 
     # ---------- levels ----------
-    def level(self, load_factor: float) -> str:
-        for name in ("SEATS_AVAILABLE", "STANDING", "CROWDED"):
-            if load_factor <= self.thresholds[name]:
-                return name
-        return "FULL"
-
     def make_reading(self, bus: Bus) -> Reading:
-        lf_w = bus.women / self.women_cap
-        lf_m = bus.mixed / self.mixed_cap
-        lf = bus.riders / self.capacity
+        v = bus.vehicle
+        lf_w = bus.women / v.women_cap
+        lf_m = bus.mixed / v.mixed_cap
+        lf = bus.riders / v.capacity
         return Reading(
             bus_id=bus.bus_id,
             stop_index=bus.stop_index,
             time_s=self.time_s,
             women=bus.women,
             mixed=bus.mixed,
-            levels={"women": self.level(lf_w), "mixed": self.level(lf_m), "bus": self.level(lf)},
+            levels={"women": v.level(lf_w), "mixed": v.level(lf_m), "bus": v.level(lf)},
             load_factor=round(lf, 2),
         )
 
     # ---------- dynamics ----------
     def _dispatch(self) -> None:
         self.dispatched += 1
-        bus = Bus(bus_id=f"{self.cfg['source']['trip_id']}-{self.dispatched:03d}")
+        bus_id = f"{self.cfg['source']['trip_id']}-{self.dispatched:03d}"
+        bus = Bus(bus_id, self.registry.new_vehicle(bus_id, self.cfg["route"], self.rng))
         self.buses.append(bus)
         self._arrive(bus)
         jitter = self.rng.uniform(-0.25, 0.25)
@@ -123,18 +119,19 @@ class Corridor:
         bus.women -= alight_w
         bus.mixed -= alight_m
         boarded = 0
-        while self.waiting[i] >= 1 and bus.riders < self.capacity:
+        v = bus.vehicle
+        while self.waiting[i] >= 1 and bus.riders < v.capacity:
             self.waiting[i] -= 1
             boarded += 1
             wants_women_area = (
                 self.rng.random() < WOMEN_SHARE_OF_RIDERS
                 and self.rng.random() < WOMEN_PREFER_WOMEN_AREA
             )
-            if wants_women_area and bus.women < self.women_cap:
+            if wants_women_area and bus.women < v.women_cap:
                 bus.women += 1
-            elif bus.mixed < self.mixed_cap:
+            elif bus.mixed < v.mixed_cap:
                 bus.mixed += 1
-            elif bus.women < self.women_cap:
+            elif bus.women < v.women_cap:
                 bus.women += 1
         bus.state = "dwell"
         bus.remaining_s = BASE_DWELL_S + DWELL_PER_RIDER_S * (boarded + alight_w + alight_m)
@@ -210,9 +207,11 @@ class Corridor:
                     "levels": r.levels,
                     "gtfs_rt": {k: GTFS_RT[v] for k, v in r.levels.items()},
                     "load_pct": {
-                        "women": round(100 * r.women / self.women_cap),
-                        "mixed": round(100 * r.mixed / self.mixed_cap),
+                        "women": round(100 * r.women / bus.vehicle.women_cap),
+                        "mixed": round(100 * r.mixed / bus.vehicle.mixed_cap),
                     },
+                    "bus_type": bus.vehicle.bus_type,
+                    "tier": bus.vehicle.tier,
                     "simulated": r.simulated,
                 }
             )
@@ -227,7 +226,9 @@ class Corridor:
         ):
             pos = bus.stop_index + (0.5 if bus.state == "travel" else 0.0)
             level = (
-                bus.reading.levels["bus"] if bus.reading else self.level(bus.riders / self.capacity)
+                bus.reading.levels["bus"]
+                if bus.reading
+                else bus.vehicle.level(bus.riders / bus.vehicle.capacity)
             )
             rows.append(
                 {
@@ -235,6 +236,9 @@ class Corridor:
                     "position": pos,
                     "level": level,
                     "riders": bus.riders,
+                    "bus_type": bus.vehicle.bus_type,
+                    "bus_model": bus.vehicle.bus_model,
+                    "tier": bus.vehicle.tier,
                     "simulated": True,
                 }
             )

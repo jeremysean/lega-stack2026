@@ -16,8 +16,8 @@ def test_capacity_never_exceeded():
     for _ in range(7200):
         c.step()
         for b in c.buses:
-            assert 0 <= b.women <= c.women_cap
-            assert 0 <= b.mixed <= c.mixed_cap
+            assert 0 <= b.women <= b.vehicle.women_cap
+            assert 0 <= b.mixed <= b.vehicle.mixed_cap
 
 
 def test_arrivals_sorted_and_upstream_only():
@@ -37,9 +37,12 @@ def test_same_seed_is_repeatable():
     assert make(5).arrivals(TOSARI) == make(5).arrivals(TOSARI)
 
 
-def test_level_thresholds():
-    c = Corridor(load_config(), seed=0)
-    assert c.level(0.0) == "SEATS_AVAILABLE"
-    assert c.level(0.5) == "STANDING"
-    assert c.level(0.8) == "CROWDED"
-    assert c.level(1.0) == "FULL"
+def test_every_bus_has_a_type_and_a_tier():
+    c = make()
+    rows = c.fleet()
+    assert rows
+    for row in rows:
+        assert row["bus_type"] in {"SB", "AB", "MAXI"}
+        assert row["tier"] in {"T2", "T3"}
+    for a in c.arrivals(BUNDARAN_HI):
+        assert a["tier"] in {"T2", "T3"}
