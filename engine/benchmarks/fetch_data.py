@@ -5,6 +5,7 @@
 Only datasets with a direct, public download are scripted. Others (PHD on Baidu, Roboflow sets that need an
 account, SCUT-HEAD for Kaggle) are described in docs/datasets.md.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -39,10 +40,14 @@ def fetch(name: str) -> None:
         members = [m for m in zf.namelist() if not m.endswith(d["skip_suffix"])]
         for m in members:
             target = (dest / m).resolve()
-            if not str(target).startswith(str(dest.resolve())):   # refuse path traversal in the archive
+            if not str(target).startswith(
+                str(dest.resolve())
+            ):  # refuse path traversal in the archive
                 raise SystemExit(f"unsafe path in archive: {m}")
         zf.extractall(dest, members)
-    print(f"{name}: {len(members)} files in {dest} (sha256 of zip: {hashlib.sha256(z.read_bytes()).hexdigest()[:16]}...)")
+    print(
+        f"{name}: {len(members)} files in {dest} (sha256 of zip: {hashlib.sha256(z.read_bytes()).hexdigest()[:16]}...)"
+    )
 
 
 if __name__ == "__main__":

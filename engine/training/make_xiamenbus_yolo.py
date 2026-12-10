@@ -19,6 +19,7 @@ Usage (from the repo root, after `python benchmarks/fetch_data.py xiamenbus`):
 Then zip the output folder together with models/lega_head_best.pt and upload as one private Kaggle dataset
 (the script does this: training/upload/lega_xiamenbus_yolo.zip).
 """
+
 from __future__ import annotations
 
 import argparse
@@ -34,7 +35,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / ".cache" / "yolo"))
-sys.path.insert(0, str(ROOT / "src"))   # works without `pip install -e .`
+sys.path.insert(0, str(ROOT / "src"))  # works without `pip install -e .`
 from lega_engine.evaluation import load_points  # noqa: E402
 from lega_engine.weights import resolve  # noqa: E402
 
@@ -45,7 +46,7 @@ FIT_CONF = 0.3
 def features(x, y, W, H):
     yn = np.asarray(y) / H
     xo = np.abs(np.asarray(x) / W - 0.5)
-    return np.stack([np.ones_like(yn), yn, yn ** 2, xo, xo ** 2, yn * xo], 1)
+    return np.stack([np.ones_like(yn), yn, yn**2, xo, xo**2, yn * xo], 1)
 
 
 def collect_matches(models, img_dir, names, pts_by_name):
@@ -53,12 +54,23 @@ def collect_matches(models, img_dir, names, pts_by_name):
     rows, matched = [], {}
     for m in models:
         for k in range(0, len(names), 16):
-            batch = names[k:k + 16]
-            res = m.predict([str(img_dir / n) for n in batch], conf=FIT_CONF, imgsz=640, device="cpu", verbose=False)
+            batch = names[k : k + 16]
+            res = m.predict(
+                [str(img_dir / n) for n in batch],
+                conf=FIT_CONF,
+                imgsz=640,
+                device="cpu",
+                verbose=False,
+            )
             for n, r in zip(batch, res):
                 pts = pts_by_name[n]
                 for x1, y1, x2, y2 in r.boxes.xyxy.numpy():
-                    inside = (pts[:, 0] >= x1) & (pts[:, 0] <= x2) & (pts[:, 1] >= y1) & (pts[:, 1] <= y2)
+                    inside = (
+                        (pts[:, 0] >= x1)
+                        & (pts[:, 0] <= x2)
+                        & (pts[:, 1] >= y1)
+                        & (pts[:, 1] <= y2)
+                    )
                     if inside.sum() != 1:
                         continue
                     j = int(np.where(inside)[0][0])
@@ -74,8 +86,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default="data/xiamenbus/XiamenBus")
     ap.add_argument("--out", default="data/xiamenbus_yolo")
-    ap.add_argument("--weights", nargs="+", default=["scut", "base"],
-                    help="registry names or paths, best first (used only to size the boxes)")
+    ap.add_argument(
+        "--weights",
+        nargs="+",
+        default=["scut", "base"],
+        help="registry names or paths, best first (used only to size the boxes)",
+    )
     ap.add_argument("--zip", default="training/upload/lega_xiamenbus_yolo.zip")
     args = ap.parse_args()
 
@@ -83,26 +99,42 @@ def main() -> None:
     from ultralytics import YOLO
 
     src, out = ROOT / args.src, ROOT / args.out
-    split_names = {s: [l.strip() for l in (src / "splits" / f"{s}.txt").read_text().splitlines() if l.strip()]
-                   for s in ("train", "test")}
-    pts = {s: {n: load_points(src / f"{s}_data" / "ground_truth" / f"{Path(n).stem}.mat") for n in names}
-           for s, names in split_names.items()}
+    split_names = {
+        s: [l.strip() for l in (src / "splits" / f"{s}.txt").read_text().splitlines() if l.strip()]
+        for s in ("train", "test")
+    }
+    pts = {
+        s: {
+            n: load_points(src / f"{s}_data" / "ground_truth" / f"{Path(n).stem}.mat")
+            for n in names
+        }
+        for s, names in split_names.items()
+    }
     W, H = Image.open(src / "train_data" / "images" / split_names["train"][0]).size
 
     # 1-2. size model from TRAIN only
     models = [YOLO(str(resolve(w))) for w in args.weights]
-    rows, matched_train = collect_matches(models, src / "train_data" / "images", split_names["train"], pts["train"])
+    rows, matched_train = collect_matches(
+        models, src / "train_data" / "images", split_names["train"], pts["train"]
+    )
     X = features(rows[:, 0], rows[:, 1], W, H)
     cw, *_ = np.linalg.lstsq(X, np.log(rows[:, 2]), rcond=None)
     ch, *_ = np.linalg.lstsq(X, np.log(rows[:, 3]), rcond=None)
     dx, dy = float(np.median(rows[:, 4])), float(np.median(rows[:, 5]))
     pred_w, pred_h = np.exp(X @ cw), np.exp(X @ ch)
     fit = {
-        "image_size": [W, H], "fit_conf": FIT_CONF, "n_examples": int(len(rows)),
-        "coef_log_w": cw.round(4).tolist(), "coef_log_h": ch.round(4).tolist(),
+        "image_size": [W, H],
+        "fit_conf": FIT_CONF,
+        "n_examples": int(len(rows)),
+        "coef_log_w": cw.round(4).tolist(),
+        "coef_log_h": ch.round(4).tolist(),
         "median_offset_dx_dy": [round(dx, 3), round(dy, 3)],
-        "width_rel_err_median": round(float(np.median(np.abs(pred_w - rows[:, 2]) / rows[:, 2])), 3),
-        "height_rel_err_median": round(float(np.median(np.abs(pred_h - rows[:, 3]) / rows[:, 3])), 3),
+        "width_rel_err_median": round(
+            float(np.median(np.abs(pred_w - rows[:, 2]) / rows[:, 2])), 3
+        ),
+        "height_rel_err_median": round(
+            float(np.median(np.abs(pred_h - rows[:, 3]) / rows[:, 3])), 3
+        ),
     }
     print("size model:", fit)
 
@@ -123,16 +155,20 @@ def main() -> None:
             x1, y1, x2, y2 = max(0, x1), max(0, y1), min(W, x2), min(H, y2)
             if x2 - x1 < 1 or y2 - y1 < 1:
                 continue
-            lines.append(f"0 {(x1+x2)/2/W:.6f} {(y1+y2)/2/H:.6f} {(x2-x1)/W:.6f} {(y2-y1)/H:.6f}")
+            lines.append(
+                f"0 {(x1 + x2) / 2 / W:.6f} {(y1 + y2) / 2 / H:.6f} {(x2 - x1) / W:.6f} {(y2 - y1) / H:.6f}"
+            )
         return lines, n_det
 
     # 3. write dataset
     shutil.rmtree(out, ignore_errors=True)
     names_train = split_names["train"][:]
     random.Random(0).shuffle(names_train)
-    plan = {"val": ("train", sorted(names_train[:VAL_N]), matched_train),
-            "train": ("train", sorted(names_train[VAL_N:]), matched_train),
-            "test": ("test", split_names["test"], {})}   # test: never use detector boxes, only the size model
+    plan = {
+        "val": ("train", sorted(names_train[:VAL_N]), matched_train),
+        "train": ("train", sorted(names_train[VAL_N:]), matched_train),
+        "test": ("test", split_names["test"], {}),
+    }  # test: never use detector boxes, only the size model
     stats = {}
     for target, (split, names, matched) in plan.items():
         (out / "images" / target).mkdir(parents=True, exist_ok=True)
@@ -145,17 +181,30 @@ def main() -> None:
             n_heads += len(lines)
             n_det += nd
         stats[target] = {"images": len(names), "heads": n_heads, "boxes_from_detector": n_det}
-        (out / f"points_{target}.json").write_text(json.dumps({n: pts[split][n].round(2).tolist() for n in names}))
+        (out / f"points_{target}.json").write_text(
+            json.dumps({n: pts[split][n].round(2).tolist() for n in names})
+        )
     print("splits:", stats)
 
-    (out / "data.yaml").write_text("path: .\ntrain: images/train\nval: images/val\ntest: images/test\nnames:\n  0: head\n")
-    (out / "pseudo_boxes.json").write_text(json.dumps({"size_model": fit, "splits": stats,
-                                                        "source": "github.com/AIOTGzg/PA-CAE release v1.0.0"}, indent=2))
+    (out / "data.yaml").write_text(
+        "path: .\ntrain: images/train\nval: images/val\ntest: images/test\nnames:\n  0: head\n"
+    )
+    (out / "pseudo_boxes.json").write_text(
+        json.dumps(
+            {
+                "size_model": fit,
+                "splits": stats,
+                "source": "github.com/AIOTGzg/PA-CAE release v1.0.0",
+            },
+            indent=2,
+        )
+    )
     (out / "README.txt").write_text(
         "XiamenBus (github.com/AIOTGzg/PA-CAE) converted to YOLO with pseudo-boxes from head points.\n"
         "Imagery has no licence stated: research/competition use only, keep the Kaggle dataset PRIVATE.\n"
         "points_<split>.json = original head points (true ground truth for counting).\n"
-        "lega_head_best.pt = Lega's SCUT-HEAD fine-tune (start weights).\n")
+        "lega_head_best.pt = Lega's SCUT-HEAD fine-tune (start weights).\n"
+    )
 
     if args.zip:
         z = ROOT / args.zip

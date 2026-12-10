@@ -6,6 +6,7 @@ Camera profile (JSON, one per bus model; see profiles/):
   levels:  density thresholds (persons per m2) -> level. PLACEHOLDER until Lega proposal reference [11].
 Only counts leave this module; frames are never stored.
 """
+
 from __future__ import annotations
 
 import json
@@ -101,4 +102,9 @@ def estimate(profile: Profile, heads_by_camera: dict[str, list[Head]]) -> dict:
     for g in groups.values():
         g["persons_per_m2"] = round(g["heads"] / g["area_m2"], 2)
         g["level"] = profile.level(g["persons_per_m2"])
-    return {"zones": zones, "groups": groups, "heads_per_camera": per_camera, "unowned_heads": unowned}
+    return {
+        "zones": zones,
+        "groups": groups,
+        "heads_per_camera": per_camera,
+        "unowned_heads": unowned,
+    }

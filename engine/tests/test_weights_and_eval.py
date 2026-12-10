@@ -38,7 +38,7 @@ def test_match_counts_each_point_once():
     pts = np.array([[10.0, 10.0], [50.0, 50.0]])
     boxes = np.array([[0, 0, 20, 20], [5, 5, 25, 25], [100, 100, 110, 110]], float)
     confs = np.array([0.9, 0.8, 0.7])
-    assert match(boxes, confs, pts) == (1, 2, 1)   # duplicate box and the far box are FPs
+    assert match(boxes, confs, pts) == (1, 2, 1)  # duplicate box and the far box are FPs
 
 
 def test_score_perfect_and_threshold():
@@ -48,10 +48,17 @@ def test_score_perfect_and_threshold():
     assert score(preds, pts, 0.6)["recall"] == 0
 
 
-@pytest.mark.parametrize("gen, nb", [("make_scut_notebook.py", "scut_head_finetune.ipynb"),
-                                     ("make_bus_notebook.py", "bus_finetune.ipynb")])
+@pytest.mark.parametrize(
+    "gen, nb",
+    [
+        ("make_scut_notebook.py", "scut_head_finetune.ipynb"),
+        ("make_bus_notebook.py", "bus_finetune.ipynb"),
+    ],
+)
 def test_committed_notebooks_match_their_generators(gen, nb, tmp_path):
     """Edit the make_*.py generator, never the .ipynb; this fails if they drift apart."""
     before = (ROOT / "training" / nb).read_text(encoding="utf-8")
-    subprocess.run([sys.executable, str(ROOT / "training" / gen), "--out", str(tmp_path / nb)], check=True)
+    subprocess.run(
+        [sys.executable, str(ROOT / "training" / gen), "--out", str(tmp_path / nb)], check=True
+    )
     assert (tmp_path / nb).read_text(encoding="utf-8") == before, f"run: python training/{gen}"

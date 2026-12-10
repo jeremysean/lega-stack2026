@@ -8,6 +8,7 @@ Seat occupancy and door counts are planned, not built.
     det = HeadDetector()                    # champion weights, CPU
     heads = det.detect(cv2.imread("frame.jpg"))
 """
+
 from .detect import DEFAULT_CONF, Head, HeadDetector
 from .occupancy import LEVELS, Profile, estimate
 

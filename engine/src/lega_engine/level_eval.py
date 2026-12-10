@@ -8,6 +8,7 @@ Until a real camera profile is calibrated, a still frame's level is predicted fr
 three count cut points. The cut points are fitted with leave-one-out, so no frame is scored by cuts that
 saw its own label.
 """
+
 from __future__ import annotations
 
 from itertools import combinations_with_replacement
@@ -40,7 +41,7 @@ def loo_predict(counts, levels) -> list[int]:
     counts, levels = list(counts), list(levels)
     out = []
     for i in range(len(counts)):
-        cuts = fit_cuts(counts[:i] + counts[i + 1:], levels[:i] + levels[i + 1:])
+        cuts = fit_cuts(counts[:i] + counts[i + 1 :], levels[:i] + levels[i + 1 :])
         out.append(predict(counts[i], cuts))
     return out
 
@@ -75,5 +76,13 @@ def parse_level(value: str) -> int | None:
     return int(v)
 
 
-__all__ = ["LEVELS", "predict", "fit_cuts", "loo_predict", "confusion", "cohen_kappa", "within_one",
-           "parse_level"]
+__all__ = [
+    "LEVELS",
+    "predict",
+    "fit_cuts",
+    "loo_predict",
+    "confusion",
+    "cohen_kappa",
+    "within_one",
+    "parse_level",
+]

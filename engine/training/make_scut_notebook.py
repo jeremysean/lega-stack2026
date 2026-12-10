@@ -2,6 +2,7 @@
   python training/make_scut_notebook.py
 (tests/ checks that the committed notebook matches this generator.)
 """
+
 import argparse
 import json
 from pathlib import Path
@@ -14,8 +15,15 @@ def md(text):
 
 
 def code(text):
-    cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
-                  "source": text.strip("\n")})
+    cells.append(
+        {
+            "cell_type": "code",
+            "metadata": {},
+            "execution_count": None,
+            "outputs": [],
+            "source": text.strip("\n"),
+        }
+    )
 
 
 md(r"""
@@ -270,9 +278,16 @@ md(r"""
 3. Save `metrics.json` (+ `results.png`) to `benchmarks/results/<date>_<name>/` and add a row to `benchmarks/LEADERBOARD.md`.
 """)
 
-nb = {"cells": cells, "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
-      "language_info": {"name": "python"}, "kaggle": {"accelerator": "gpu", "isInternetEnabled": True}},
-      "nbformat": 4, "nbformat_minor": 5}
+nb = {
+    "cells": cells,
+    "metadata": {
+        "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
+        "language_info": {"name": "python"},
+        "kaggle": {"accelerator": "gpu", "isInternetEnabled": True},
+    },
+    "nbformat": 4,
+    "nbformat_minor": 5,
+}
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default=str(Path(__file__).with_name("scut_head_finetune.ipynb")))
 out = Path(ap.parse_args().out)

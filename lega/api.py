@@ -4,6 +4,7 @@ Run:  uvicorn lega.api:app --reload      (from the lega/ folder)
 Env:  LEGA_SPEED  simulated seconds per real second (default 5)
       LEGA_SEED   random seed for a repeatable demo (default 7)
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -75,7 +76,11 @@ async def arrivals(stop_id: str) -> dict:
 
 @app.get("/api/fleet")
 async def fleet() -> dict:
-    return {"stops": [s["name"] for s in corridor.stops], "buses": corridor.fleet(), "simulated": True}
+    return {
+        "stops": [s["name"] for s in corridor.stops],
+        "buses": corridor.fleet(),
+        "simulated": True,
+    }
 
 
 @app.get("/api/stops/{stop_id}/stream")
