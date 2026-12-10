@@ -85,7 +85,10 @@ def test_t2_spreads_the_bus_over_its_cameras():
 
 
 def test_t3_reads_each_area():
-    r = exact_worker().capture(departure("skywell_njl6126bev", 20, 20))
+    source = CountingSource()
+    r = exact_worker(source).capture(departure("skywell_njl6126bev", 20, 20))
+    # new_single: 6 cameras at visibility 0.95, 2 on the women's area and 4 on the mixed area.
+    assert source.asked == [10, 9, 5, 5, 5, 4]
     women, mixed = r.areas
     assert (women.area, women.passengers, women.level) == ("women", 20, "FULL")
     assert (mixed.area, mixed.passengers, mixed.level) == ("mixed", 20, "SEATS_AVAILABLE")

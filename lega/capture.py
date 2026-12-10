@@ -53,17 +53,18 @@ class CaptureWorker:
 
     def _estimate(self, passengers: int, views: int, v: SimVehicle) -> int:
         """Passengers in one scope, estimated from `views` frames that each show part of it."""
-        per_view = round(passengers * v.visibility / views)
-        heads = sum(self.count_heads(self.frames.grab(per_view)) for _ in range(views))
+        base, extra = divmod(round(passengers * v.visibility), views)
+        heads = sum(self.count_heads(self.frames.grab(base + (i < extra))) for i in range(views))
         return round(heads / v.visibility)
 
     def capture(self, d: Departure) -> Reading:
         v = d.vehicle
         areas: tuple[AreaCount, ...] = ()
         if v.tier == "T3":
-            # One stand-in view per area: the layout profile assigns each camera to its areas.
-            women = self._estimate(d.women, 1, v)
-            mixed = self._estimate(d.mixed, 1, v)
+            # The layout profile assigns each camera to an area. Cameras split by floor share.
+            women_views = max(1, round(v.cameras * v.women_cap / v.capacity))
+            women = self._estimate(d.women, women_views, v)
+            mixed = self._estimate(d.mixed, max(1, v.cameras - women_views), v)
             areas = (
                 AreaCount(
                     area="women",
