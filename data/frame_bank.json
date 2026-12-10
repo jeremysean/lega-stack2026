@@ -1,0 +1,1123 @@
+{
+ "_note": "Stand-in frames for the simulated capture worker. Built by python -m lega.framebank. Images are not in git.",
+ "source": "XiamenBus test split (github.com/AIOTGzg/PA-CAE v1.0.0), ceiling CCTV, 352x288. No imagery licence stated: research and competition use only.",
+ "heads": "true head count from the dataset's head points",
+ "image_dir": "engine/data/xiamenbus_yolo/images/test",
+ "frames": [
+  {
+   "file": "01215.jpg",
+   "heads": 1,
+   "engine_heads": 1
+  },
+  {
+   "file": "02001.jpg",
+   "heads": 1,
+   "engine_heads": 1
+  },
+  {
+   "file": "02138.jpg",
+   "heads": 1,
+   "engine_heads": 1
+  },
+  {
+   "file": "04350.jpg",
+   "heads": 1,
+   "engine_heads": 1
+  },
+  {
+   "file": "00416.jpg",
+   "heads": 2,
+   "engine_heads": 2
+  },
+  {
+   "file": "00628.jpg",
+   "heads": 2,
+   "engine_heads": 2
+  },
+  {
+   "file": "00712.jpg",
+   "heads": 2,
+   "engine_heads": 2
+  },
+  {
+   "file": "01450.jpg",
+   "heads": 2,
+   "engine_heads": 1
+  },
+  {
+   "file": "02792.jpg",
+   "heads": 2,
+   "engine_heads": 3
+  },
+  {
+   "file": "03812.jpg",
+   "heads": 2,
+   "engine_heads": 2
+  },
+  {
+   "file": "00436.jpg",
+   "heads": 3,
+   "engine_heads": 4
+  },
+  {
+   "file": "01164.jpg",
+   "heads": 3,
+   "engine_heads": 4
+  },
+  {
+   "file": "01168.jpg",
+   "heads": 3,
+   "engine_heads": 3
+  },
+  {
+   "file": "03038.jpg",
+   "heads": 3,
+   "engine_heads": 3
+  },
+  {
+   "file": "00051.jpg",
+   "heads": 4,
+   "engine_heads": 4
+  },
+  {
+   "file": "00361.jpg",
+   "heads": 4,
+   "engine_heads": 1
+  },
+  {
+   "file": "00391.jpg",
+   "heads": 4,
+   "engine_heads": 5
+  },
+  {
+   "file": "01418.jpg",
+   "heads": 4,
+   "engine_heads": 4
+  },
+  {
+   "file": "01758.jpg",
+   "heads": 4,
+   "engine_heads": 4
+  },
+  {
+   "file": "01939.jpg",
+   "heads": 4,
+   "engine_heads": 4
+  },
+  {
+   "file": "04104.jpg",
+   "heads": 4,
+   "engine_heads": 4
+  },
+  {
+   "file": "00078.jpg",
+   "heads": 5,
+   "engine_heads": 5
+  },
+  {
+   "file": "00935.jpg",
+   "heads": 5,
+   "engine_heads": 6
+  },
+  {
+   "file": "01109.jpg",
+   "heads": 5,
+   "engine_heads": 5
+  },
+  {
+   "file": "01336.jpg",
+   "heads": 5,
+   "engine_heads": 6
+  },
+  {
+   "file": "01582.jpg",
+   "heads": 5,
+   "engine_heads": 5
+  },
+  {
+   "file": "01815.jpg",
+   "heads": 5,
+   "engine_heads": 6
+  },
+  {
+   "file": "02804.jpg",
+   "heads": 5,
+   "engine_heads": 5
+  },
+  {
+   "file": "03136.jpg",
+   "heads": 5,
+   "engine_heads": 6
+  },
+  {
+   "file": "03288.jpg",
+   "heads": 5,
+   "engine_heads": 5
+  },
+  {
+   "file": "03434.jpg",
+   "heads": 5,
+   "engine_heads": 6
+  },
+  {
+   "file": "03730.jpg",
+   "heads": 5,
+   "engine_heads": 6
+  },
+  {
+   "file": "03911.jpg",
+   "heads": 5,
+   "engine_heads": 4
+  },
+  {
+   "file": "03929.jpg",
+   "heads": 5,
+   "engine_heads": 5
+  },
+  {
+   "file": "03980.jpg",
+   "heads": 5,
+   "engine_heads": 5
+  },
+  {
+   "file": "04280.jpg",
+   "heads": 5,
+   "engine_heads": 4
+  },
+  {
+   "file": "00164.jpg",
+   "heads": 6,
+   "engine_heads": 6
+  },
+  {
+   "file": "00304.jpg",
+   "heads": 6,
+   "engine_heads": 4
+  },
+  {
+   "file": "00310.jpg",
+   "heads": 6,
+   "engine_heads": 5
+  },
+  {
+   "file": "00631.jpg",
+   "heads": 6,
+   "engine_heads": 5
+  },
+  {
+   "file": "01398.jpg",
+   "heads": 6,
+   "engine_heads": 6
+  },
+  {
+   "file": "01525.jpg",
+   "heads": 6,
+   "engine_heads": 6
+  },
+  {
+   "file": "01893.jpg",
+   "heads": 6,
+   "engine_heads": 8
+  },
+  {
+   "file": "01947.jpg",
+   "heads": 6,
+   "engine_heads": 5
+  },
+  {
+   "file": "02465.jpg",
+   "heads": 6,
+   "engine_heads": 8
+  },
+  {
+   "file": "03217.jpg",
+   "heads": 6,
+   "engine_heads": 7
+  },
+  {
+   "file": "03378.jpg",
+   "heads": 6,
+   "engine_heads": 8
+  },
+  {
+   "file": "03478.jpg",
+   "heads": 6,
+   "engine_heads": 7
+  },
+  {
+   "file": "04248.jpg",
+   "heads": 6,
+   "engine_heads": 5
+  },
+  {
+   "file": "00256.jpg",
+   "heads": 7,
+   "engine_heads": 8
+  },
+  {
+   "file": "01585.jpg",
+   "heads": 7,
+   "engine_heads": 9
+  },
+  {
+   "file": "01961.jpg",
+   "heads": 7,
+   "engine_heads": 7
+  },
+  {
+   "file": "02529.jpg",
+   "heads": 7,
+   "engine_heads": 9
+  },
+  {
+   "file": "02785.jpg",
+   "heads": 7,
+   "engine_heads": 6
+  },
+  {
+   "file": "02994.jpg",
+   "heads": 7,
+   "engine_heads": 7
+  },
+  {
+   "file": "03246.jpg",
+   "heads": 7,
+   "engine_heads": 8
+  },
+  {
+   "file": "03543.jpg",
+   "heads": 7,
+   "engine_heads": 8
+  },
+  {
+   "file": "00868.jpg",
+   "heads": 8,
+   "engine_heads": 9
+  },
+  {
+   "file": "00994.jpg",
+   "heads": 8,
+   "engine_heads": 6
+  },
+  {
+   "file": "01188.jpg",
+   "heads": 8,
+   "engine_heads": 9
+  },
+  {
+   "file": "01313.jpg",
+   "heads": 8,
+   "engine_heads": 8
+  },
+  {
+   "file": "01358.jpg",
+   "heads": 8,
+   "engine_heads": 10
+  },
+  {
+   "file": "01502.jpg",
+   "heads": 8,
+   "engine_heads": 11
+  },
+  {
+   "file": "01503.jpg",
+   "heads": 8,
+   "engine_heads": 11
+  },
+  {
+   "file": "03151.jpg",
+   "heads": 8,
+   "engine_heads": 10
+  },
+  {
+   "file": "03722.jpg",
+   "heads": 8,
+   "engine_heads": 10
+  },
+  {
+   "file": "03769.jpg",
+   "heads": 8,
+   "engine_heads": 7
+  },
+  {
+   "file": "04040.jpg",
+   "heads": 8,
+   "engine_heads": 9
+  },
+  {
+   "file": "04107.jpg",
+   "heads": 8,
+   "engine_heads": 9
+  },
+  {
+   "file": "00067.jpg",
+   "heads": 9,
+   "engine_heads": 10
+  },
+  {
+   "file": "01031.jpg",
+   "heads": 9,
+   "engine_heads": 10
+  },
+  {
+   "file": "01290.jpg",
+   "heads": 9,
+   "engine_heads": 9
+  },
+  {
+   "file": "01779.jpg",
+   "heads": 9,
+   "engine_heads": 10
+  },
+  {
+   "file": "01838.jpg",
+   "heads": 9,
+   "engine_heads": 11
+  },
+  {
+   "file": "01946.jpg",
+   "heads": 9,
+   "engine_heads": 9
+  },
+  {
+   "file": "02393.jpg",
+   "heads": 9,
+   "engine_heads": 10
+  },
+  {
+   "file": "03169.jpg",
+   "heads": 9,
+   "engine_heads": 12
+  },
+  {
+   "file": "03691.jpg",
+   "heads": 9,
+   "engine_heads": 10
+  },
+  {
+   "file": "03744.jpg",
+   "heads": 9,
+   "engine_heads": 8
+  },
+  {
+   "file": "04080.jpg",
+   "heads": 9,
+   "engine_heads": 9
+  },
+  {
+   "file": "04084.jpg",
+   "heads": 9,
+   "engine_heads": 10
+  },
+  {
+   "file": "00096.jpg",
+   "heads": 10,
+   "engine_heads": 11
+  },
+  {
+   "file": "00163.jpg",
+   "heads": 10,
+   "engine_heads": 12
+  },
+  {
+   "file": "00250.jpg",
+   "heads": 10,
+   "engine_heads": 11
+  },
+  {
+   "file": "01795.jpg",
+   "heads": 10,
+   "engine_heads": 10
+  },
+  {
+   "file": "01812.jpg",
+   "heads": 10,
+   "engine_heads": 11
+  },
+  {
+   "file": "03179.jpg",
+   "heads": 10,
+   "engine_heads": 9
+  },
+  {
+   "file": "04334.jpg",
+   "heads": 10,
+   "engine_heads": 12
+  },
+  {
+   "file": "01349.jpg",
+   "heads": 11,
+   "engine_heads": 11
+  },
+  {
+   "file": "01789.jpg",
+   "heads": 11,
+   "engine_heads": 10
+  },
+  {
+   "file": "02965.jpg",
+   "heads": 11,
+   "engine_heads": 10
+  },
+  {
+   "file": "03249.jpg",
+   "heads": 11,
+   "engine_heads": 11
+  },
+  {
+   "file": "03272.jpg",
+   "heads": 11,
+   "engine_heads": 12
+  },
+  {
+   "file": "03530.jpg",
+   "heads": 11,
+   "engine_heads": 14
+  },
+  {
+   "file": "03869.jpg",
+   "heads": 11,
+   "engine_heads": 11
+  },
+  {
+   "file": "03997.jpg",
+   "heads": 11,
+   "engine_heads": 11
+  },
+  {
+   "file": "00398.jpg",
+   "heads": 12,
+   "engine_heads": 12
+  },
+  {
+   "file": "00821.jpg",
+   "heads": 12,
+   "engine_heads": 10
+  },
+  {
+   "file": "01237.jpg",
+   "heads": 12,
+   "engine_heads": 13
+  },
+  {
+   "file": "01997.jpg",
+   "heads": 12,
+   "engine_heads": 12
+  },
+  {
+   "file": "02743.jpg",
+   "heads": 12,
+   "engine_heads": 13
+  },
+  {
+   "file": "04082.jpg",
+   "heads": 12,
+   "engine_heads": 12
+  },
+  {
+   "file": "04127.jpg",
+   "heads": 12,
+   "engine_heads": 13
+  },
+  {
+   "file": "04389.jpg",
+   "heads": 12,
+   "engine_heads": 15
+  },
+  {
+   "file": "00440.jpg",
+   "heads": 13,
+   "engine_heads": 13
+  },
+  {
+   "file": "01019.jpg",
+   "heads": 13,
+   "engine_heads": 15
+  },
+  {
+   "file": "01330.jpg",
+   "heads": 13,
+   "engine_heads": 15
+  },
+  {
+   "file": "03438.jpg",
+   "heads": 13,
+   "engine_heads": 14
+  },
+  {
+   "file": "04106.jpg",
+   "heads": 13,
+   "engine_heads": 11
+  },
+  {
+   "file": "04213.jpg",
+   "heads": 13,
+   "engine_heads": 12
+  },
+  {
+   "file": "01393.jpg",
+   "heads": 14,
+   "engine_heads": 14
+  },
+  {
+   "file": "02061.jpg",
+   "heads": 14,
+   "engine_heads": 16
+  },
+  {
+   "file": "02513.jpg",
+   "heads": 14,
+   "engine_heads": 15
+  },
+  {
+   "file": "03680.jpg",
+   "heads": 14,
+   "engine_heads": 13
+  },
+  {
+   "file": "00340.jpg",
+   "heads": 15,
+   "engine_heads": 20
+  },
+  {
+   "file": "00420.jpg",
+   "heads": 15,
+   "engine_heads": 16
+  },
+  {
+   "file": "00776.jpg",
+   "heads": 15,
+   "engine_heads": 17
+  },
+  {
+   "file": "01333.jpg",
+   "heads": 15,
+   "engine_heads": 19
+  },
+  {
+   "file": "01575.jpg",
+   "heads": 15,
+   "engine_heads": 18
+  },
+  {
+   "file": "01621.jpg",
+   "heads": 15,
+   "engine_heads": 16
+  },
+  {
+   "file": "01886.jpg",
+   "heads": 15,
+   "engine_heads": 16
+  },
+  {
+   "file": "02835.jpg",
+   "heads": 15,
+   "engine_heads": 17
+  },
+  {
+   "file": "03611.jpg",
+   "heads": 15,
+   "engine_heads": 17
+  },
+  {
+   "file": "03903.jpg",
+   "heads": 15,
+   "engine_heads": 15
+  },
+  {
+   "file": "04164.jpg",
+   "heads": 15,
+   "engine_heads": 16
+  },
+  {
+   "file": "04352.jpg",
+   "heads": 15,
+   "engine_heads": 14
+  },
+  {
+   "file": "00214.jpg",
+   "heads": 16,
+   "engine_heads": 18
+  },
+  {
+   "file": "00569.jpg",
+   "heads": 16,
+   "engine_heads": 16
+  },
+  {
+   "file": "00717.jpg",
+   "heads": 16,
+   "engine_heads": 17
+  },
+  {
+   "file": "00720.jpg",
+   "heads": 16,
+   "engine_heads": 18
+  },
+  {
+   "file": "01754.jpg",
+   "heads": 16,
+   "engine_heads": 21
+  },
+  {
+   "file": "02435.jpg",
+   "heads": 16,
+   "engine_heads": 21
+  },
+  {
+   "file": "02439.jpg",
+   "heads": 16,
+   "engine_heads": 19
+  },
+  {
+   "file": "03018.jpg",
+   "heads": 16,
+   "engine_heads": 17
+  },
+  {
+   "file": "03318.jpg",
+   "heads": 16,
+   "engine_heads": 17
+  },
+  {
+   "file": "03648.jpg",
+   "heads": 16,
+   "engine_heads": 15
+  },
+  {
+   "file": "03966.jpg",
+   "heads": 16,
+   "engine_heads": 21
+  },
+  {
+   "file": "04168.jpg",
+   "heads": 16,
+   "engine_heads": 16
+  },
+  {
+   "file": "00692.jpg",
+   "heads": 17,
+   "engine_heads": 18
+  },
+  {
+   "file": "00752.jpg",
+   "heads": 17,
+   "engine_heads": 19
+  },
+  {
+   "file": "00816.jpg",
+   "heads": 17,
+   "engine_heads": 19
+  },
+  {
+   "file": "01257.jpg",
+   "heads": 17,
+   "engine_heads": 16
+  },
+  {
+   "file": "01356.jpg",
+   "heads": 17,
+   "engine_heads": 19
+  },
+  {
+   "file": "01869.jpg",
+   "heads": 17,
+   "engine_heads": 18
+  },
+  {
+   "file": "00543.jpg",
+   "heads": 18,
+   "engine_heads": 18
+  },
+  {
+   "file": "00553.jpg",
+   "heads": 18,
+   "engine_heads": 17
+  },
+  {
+   "file": "01565.jpg",
+   "heads": 18,
+   "engine_heads": 17
+  },
+  {
+   "file": "02135.jpg",
+   "heads": 18,
+   "engine_heads": 18
+  },
+  {
+   "file": "02172.jpg",
+   "heads": 18,
+   "engine_heads": 19
+  },
+  {
+   "file": "02228.jpg",
+   "heads": 18,
+   "engine_heads": 19
+  },
+  {
+   "file": "02607.jpg",
+   "heads": 18,
+   "engine_heads": 23
+  },
+  {
+   "file": "02667.jpg",
+   "heads": 18,
+   "engine_heads": 14
+  },
+  {
+   "file": "04258.jpg",
+   "heads": 18,
+   "engine_heads": 17
+  },
+  {
+   "file": "00762.jpg",
+   "heads": 19,
+   "engine_heads": 20
+  },
+  {
+   "file": "01551.jpg",
+   "heads": 19,
+   "engine_heads": 17
+  },
+  {
+   "file": "01568.jpg",
+   "heads": 19,
+   "engine_heads": 19
+  },
+  {
+   "file": "02615.jpg",
+   "heads": 19,
+   "engine_heads": 20
+  },
+  {
+   "file": "03694.jpg",
+   "heads": 19,
+   "engine_heads": 20
+  },
+  {
+   "file": "04259.jpg",
+   "heads": 19,
+   "engine_heads": 19
+  },
+  {
+   "file": "04397.jpg",
+   "heads": 19,
+   "engine_heads": 19
+  },
+  {
+   "file": "00229.jpg",
+   "heads": 20,
+   "engine_heads": 20
+  },
+  {
+   "file": "00601.jpg",
+   "heads": 20,
+   "engine_heads": 21
+  },
+  {
+   "file": "00953.jpg",
+   "heads": 20,
+   "engine_heads": 22
+  },
+  {
+   "file": "02247.jpg",
+   "heads": 20,
+   "engine_heads": 19
+  },
+  {
+   "file": "02313.jpg",
+   "heads": 20,
+   "engine_heads": 19
+  },
+  {
+   "file": "00667.jpg",
+   "heads": 21,
+   "engine_heads": 19
+  },
+  {
+   "file": "00698.jpg",
+   "heads": 21,
+   "engine_heads": 20
+  },
+  {
+   "file": "00719.jpg",
+   "heads": 21,
+   "engine_heads": 22
+  },
+  {
+   "file": "00937.jpg",
+   "heads": 21,
+   "engine_heads": 20
+  },
+  {
+   "file": "01049.jpg",
+   "heads": 21,
+   "engine_heads": 16
+  },
+  {
+   "file": "01113.jpg",
+   "heads": 21,
+   "engine_heads": 19
+  },
+  {
+   "file": "01788.jpg",
+   "heads": 21,
+   "engine_heads": 22
+  },
+  {
+   "file": "02253.jpg",
+   "heads": 21,
+   "engine_heads": 20
+  },
+  {
+   "file": "02451.jpg",
+   "heads": 21,
+   "engine_heads": 21
+  },
+  {
+   "file": "03567.jpg",
+   "heads": 21,
+   "engine_heads": 24
+  },
+  {
+   "file": "04017.jpg",
+   "heads": 21,
+   "engine_heads": 21
+  },
+  {
+   "file": "04136.jpg",
+   "heads": 21,
+   "engine_heads": 21
+  },
+  {
+   "file": "04217.jpg",
+   "heads": 21,
+   "engine_heads": 21
+  },
+  {
+   "file": "04303.jpg",
+   "heads": 21,
+   "engine_heads": 18
+  },
+  {
+   "file": "00542.jpg",
+   "heads": 22,
+   "engine_heads": 23
+  },
+  {
+   "file": "00662.jpg",
+   "heads": 22,
+   "engine_heads": 21
+  },
+  {
+   "file": "00721.jpg",
+   "heads": 22,
+   "engine_heads": 19
+  },
+  {
+   "file": "00728.jpg",
+   "heads": 22,
+   "engine_heads": 23
+  },
+  {
+   "file": "00840.jpg",
+   "heads": 22,
+   "engine_heads": 19
+  },
+  {
+   "file": "01757.jpg",
+   "heads": 22,
+   "engine_heads": 20
+  },
+  {
+   "file": "02355.jpg",
+   "heads": 22,
+   "engine_heads": 23
+  },
+  {
+   "file": "02764.jpg",
+   "heads": 22,
+   "engine_heads": 23
+  },
+  {
+   "file": "03689.jpg",
+   "heads": 22,
+   "engine_heads": 19
+  },
+  {
+   "file": "01090.jpg",
+   "heads": 23,
+   "engine_heads": 23
+  },
+  {
+   "file": "01115.jpg",
+   "heads": 23,
+   "engine_heads": 25
+  },
+  {
+   "file": "01242.jpg",
+   "heads": 23,
+   "engine_heads": 23
+  },
+  {
+   "file": "01691.jpg",
+   "heads": 23,
+   "engine_heads": 24
+  },
+  {
+   "file": "01707.jpg",
+   "heads": 23,
+   "engine_heads": 23
+  },
+  {
+   "file": "01799.jpg",
+   "heads": 23,
+   "engine_heads": 24
+  },
+  {
+   "file": "01959.jpg",
+   "heads": 23,
+   "engine_heads": 23
+  },
+  {
+   "file": "02043.jpg",
+   "heads": 23,
+   "engine_heads": 23
+  },
+  {
+   "file": "02367.jpg",
+   "heads": 23,
+   "engine_heads": 24
+  },
+  {
+   "file": "02434.jpg",
+   "heads": 23,
+   "engine_heads": 25
+  },
+  {
+   "file": "02651.jpg",
+   "heads": 23,
+   "engine_heads": 20
+  },
+  {
+   "file": "03477.jpg",
+   "heads": 23,
+   "engine_heads": 22
+  },
+  {
+   "file": "03505.jpg",
+   "heads": 23,
+   "engine_heads": 22
+  },
+  {
+   "file": "04358.jpg",
+   "heads": 23,
+   "engine_heads": 22
+  },
+  {
+   "file": "01261.jpg",
+   "heads": 24,
+   "engine_heads": 27
+  },
+  {
+   "file": "01289.jpg",
+   "heads": 24,
+   "engine_heads": 28
+  },
+  {
+   "file": "01978.jpg",
+   "heads": 24,
+   "engine_heads": 22
+  },
+  {
+   "file": "02360.jpg",
+   "heads": 24,
+   "engine_heads": 20
+  },
+  {
+   "file": "04192.jpg",
+   "heads": 24,
+   "engine_heads": 26
+  },
+  {
+   "file": "04381.jpg",
+   "heads": 24,
+   "engine_heads": 24
+  },
+  {
+   "file": "00393.jpg",
+   "heads": 25,
+   "engine_heads": 21
+  },
+  {
+   "file": "00716.jpg",
+   "heads": 25,
+   "engine_heads": 19
+  },
+  {
+   "file": "03705.jpg",
+   "heads": 25,
+   "engine_heads": 20
+  },
+  {
+   "file": "00402.jpg",
+   "heads": 26,
+   "engine_heads": 22
+  },
+  {
+   "file": "00596.jpg",
+   "heads": 26,
+   "engine_heads": 23
+  },
+  {
+   "file": "00637.jpg",
+   "heads": 26,
+   "engine_heads": 26
+  },
+  {
+   "file": "02524.jpg",
+   "heads": 27,
+   "engine_heads": 26
+  },
+  {
+   "file": "03649.jpg",
+   "heads": 28,
+   "engine_heads": 26
+  },
+  {
+   "file": "04309.jpg",
+   "heads": 28,
+   "engine_heads": 31
+  },
+  {
+   "file": "04364.jpg",
+   "heads": 28,
+   "engine_heads": 26
+  },
+  {
+   "file": "04196.jpg",
+   "heads": 29,
+   "engine_heads": 29
+  },
+  {
+   "file": "00284.jpg",
+   "heads": 30,
+   "engine_heads": 24
+  },
+  {
+   "file": "04261.jpg",
+   "heads": 31,
+   "engine_heads": 31
+  },
+  {
+   "file": "00443.jpg",
+   "heads": 36,
+   "engine_heads": 28
+  }
+ ],
+ "engine": {
+  "weights": "lega_bus_best.pt",
+  "sha256": "6c3f4be9e2cd2bc9bea6a3798ac5fa99d66f7eb449262492e88e41dfc7a234b4",
+  "conf": 0.25
+ }
+}
