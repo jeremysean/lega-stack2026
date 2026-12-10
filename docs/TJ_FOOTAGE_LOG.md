@@ -11,7 +11,7 @@ Started 10 Dec 2026 by Jeremy. Rules from plan section 6: evaluation only, never
 
 ## Candidate clips
 
-Clips 1 to 5 and 7 to 9 were downloaded on 10 Dec 2026 with Jeremy's approval, at each clip's best quality, into `STACK/resource/tj_footage/raw/`, and deleted after the frames were cut. Clip 6 failed on 10 Dec (YouTube returned HTTP 500 ten times) and downloaded on a retry the same night. Its frames are not cut yet. Clip 9 was stopped at its first 17 minutes, because it slowed to 120 KB/s. Clips 10 to 12 were only viewed.
+Clips 1 to 5 and 7 to 9 were downloaded on 10 Dec 2026 with Jeremy's approval, at each clip's best quality, into `STACK/resource/tj_footage/raw/`, and deleted after the frames were cut. Clip 6 failed on 10 Dec (YouTube returned HTTP 500 ten times), downloaded on a retry the same night at 1080p, and was deleted on 11 Dec after its frames were cut. Clip 9 was stopped at its first 17 minutes, because it slowed to 120 KB/s. Clips 10 to 12 were only viewed.
 
 | # | Clip | Uploader type | What it shows | Use | Status |
 |---|---|---|---|---|---|
@@ -20,7 +20,7 @@ Clips 1 to 5 and 7 to 9 were downloaded on 10 Dec 2026 with Jeremy's approval, a
 | 3 | [Kondisi sepi di TransJakarta 9D](https://www.youtube.com/shorts/x4WDIL3Bkpw) | Passenger short | Quiet bus during office hours | Empty and seats-available frames | Used, 3 frames |
 | 4 | [Di dalam TransJakarta 6Q](https://www.youtube.com/shorts/nNdO-Yx3zFw) | Passenger short | Often empty bus | Empty bus slice | Used, 2 frames |
 | 5 | [TransJakarta 5C, very crowded night ride](https://www.youtube.com/shorts/lX9z4D4mymY) | Passenger short | Crowded bus at night, Cililitan to Juanda | Full and crowded frames, night lighting | Used, 4 frames |
-| 6 | [Full trip koridor 1 with Zhong Tong articulated bus](https://www.youtube.com/watch?v=tLbcYqAT-j4) | Ride vlog, 51 min | Corridor 1, articulated bus, Blok M to Kota | Our demo corridor and bus type. Frames at several loads. | Downloaded on retry, frames not cut yet |
+| 6 | [Full trip koridor 1 with Zhong Tong articulated bus](https://www.youtube.com/watch?v=tLbcYqAT-j4) | Ride vlog, 51 min | Corridor 1, articulated bus, Blok M to Kota | Our demo corridor and bus type. Frames at several loads. | Used, 9 frames |
 | 7 | [Koridor 1 Blok M to Kali Besar Barat with Skywell electric bus](https://www.youtube.com/watch?v=NrVhGJZjCnk) | Ride vlog | Corridor 1, new electric single bus | New single bus layout | Used, 10 frames |
 | 8 | [Taking a look inside a Transjakarta articulated bus](https://www.youtube.com/watch?v=Wuzl8DuUb1Y) | Bus fan, 5 min | Articulated bus walkthrough | Articulated layout, joint section | Used, 3 frames |
 | 9 | [Full trip TJ koridor 9C](https://www.youtube.com/watch?v=VYfh7xIfQag) | Ride vlog | Route 9C, Pinang Ranti to Bundaran Senayan | Extra loads and lighting | Used, 2 frames (first 17 min only) |
@@ -36,14 +36,14 @@ Incident clips seen in the search and left out under the rules: harassment repor
 
 ## Frame log
 
-31 frames in `STACK/resource/tj_footage/frames/`, named `tj_<clip #>_<mmss>.jpg`. "Load as seen" is Jeremy's first look. The labels for item 12 come from two people.
+40 frames in `STACK/resource/tj_footage/frames/`, named `tj_<clip #>_<mmss>.jpg`. "Load as seen" is Jeremy's first look. The labels for item 12 come from two people.
 
 How faces were blurred, in memory, so no clear frame was written to disk:
 1. OpenCV YuNet face detector at two scales.
 2. The CrowdHuman head model (`yolo26n_crowdhuman_head.pt`), blurring the face part of each head box and keeping the crown, so heads stay countable.
-3. A check of every frame by eye, with hand-drawn boxes for faces both detectors missed (11 frames).
+3. A check of every frame by eye, with hand-drawn boxes for faces both detectors missed (11 frames in the first 31, all 9 clip 6 frames).
 
-Before blurring, the champion (`lega_bus_best.pt`, conf 0.25, imgsz 640) ran on each clear frame. Its head boxes are in `champion_predictions_clear.json` next to the frames, so the blur cannot bias the item 12 result. A later model can only be scored on the blurred frames.
+Before blurring, the champion (`lega_bus_best.pt`, conf 0.25, imgsz 640) ran on each clear frame. Its head boxes are in `champion_predictions_clear.json` next to the frames, so the blur cannot bias the item 12 result. A later model can only be scored on the blurred frames, and blur halves what the champion finds (see below). Compare a later model with the champion's blurred score only.
 
 | Frame | Clip | Bus | Load as seen | Champion heads (clear frame) |
 |---|---|---|---|---|
@@ -78,14 +78,37 @@ Before blurring, the champion (`lega_bus_best.pt`, conf 0.25, imgsz 640) ran on 
 | tj_08_0446 | 8 | Zhong Tong articulated | Empty, women's area in view | 0 |
 | tj_09_0300 | 9 | Articulated, route 9C | Seats available | 2 |
 | tj_09_0345 | 9 | Articulated, route 9C | Seats available | 6 |
+| tj_06_0730 | 6 | Zhong Tong articulated, corridor 1 | Seats available | 11 |
+| tj_06_0800 | 6 | Zhong Tong articulated, corridor 1 | Seats available | 6 |
+| tj_06_1030 | 6 | Zhong Tong articulated, corridor 1 | Seats available | 7 |
+| tj_06_1600 | 6 | Zhong Tong articulated, corridor 1 | Crowded | 8 |
+| tj_06_1630 | 6 | Zhong Tong articulated, corridor 1 | Crowded | 11 |
+| tj_06_1920 | 6 | Zhong Tong articulated, corridor 1 | Standing | 7 |
+| tj_06_2150 | 6 | Zhong Tong articulated, corridor 1 | Full | 10 |
+| tj_06_2900 | 6 | Zhong Tong articulated, corridor 1, evening | Crowded | 5 |
+| tj_06_3620 | 6 | Zhong Tong articulated, corridor 1, evening | Standing | 4 |
 
-By load: 8 empty, 11 seats available, 6 standing, 6 crowded or full. By bus: 26 single, 5 articulated.
+By load: 8 empty, 14 seats available, 8 standing, 10 crowded or full. By bus: 26 single, 14 articulated.
+
+Clip 6 frames were picked from a scan of the whole trip, one frame every 10 s, counted in memory. The bus was busiest between minutes 15 and 22. Three candidates were dropped because they showed the street or a station, not the cabin.
 
 **First signal for item 12.** The champion finds far fewer heads than the frames show, for example 2 to 5 heads in standing frames with 10 or more people in view. These frames are filmed by hand at eye level, and the champion trained on ceiling CCTV. This is the unseen-layout result Judge 1 asked for. Report it as its own row.
+
+**First count, 11 Dec.** Claude counted the visible heads in all 40 blurred frames, as a first estimate before the two-person labels. Visible heads only: people fully hidden behind others are not counted, so the true number of passengers is higher. The champion ran on the clear frames, and again on the blurred frames to measure the blur.
+
+| Load as seen | Frames | Visible heads per frame | Champion, clear | Found | Champion, blurred | Found |
+|---|---|---|---|---|---|---|
+| Empty | 8 | 0.6 | 0.5 | 80% | 0.5 | 80% |
+| Seats available | 14 | 6.9 | 3.6 | 53% | 1.8 | 26% |
+| Standing | 8 | 9.8 | 4.1 | 42% | 2.5 | 26% |
+| Crowded or full | 10 | 10.2 | 4.5 | 44% | 2.3 | 23% |
+| All | 40 | 7.0 | 3.3 | 47% | 1.8 | 26% |
+
+On ceiling CCTV (XiamenBus test, 222 frames) the champion finds 90% of heads. At eye level it finds 47%, and fewer as the bus fills, because the people nearest the camera hide the rest. Its count stays near 4 from seats available to crowded, so at eye level it cannot tell those loads apart. Blur cuts what it finds to 26%. Per-frame counts are in `tj_head_counts_ai_first_pass.csv` next to the frames.
 
 **Women's area in the footage.** `tj_08_0446` shows the "Ruang Khusus Wanita" sign and red seats at the front section of an articulated bus. `tj_07_5300` shows the pink "Ruang Khusus Perempuan" sign at the front of a single bus. Both match section 4 of [TJ_PUBLIC_DATA.md](TJ_PUBLIC_DATA.md): the women's area runs from the driver to the middle door.
 
 ## Still open
 
 1. Label each frame with two people for item 12 (level and head count).
-2. More articulated frames at standing and crowded loads. All 5 articulated frames are empty or seats available. Clip 6 (corridor 1, Zhong Tong) is downloaded and can fill this.
+2. Articulated frames at high load: clip 6 adds 6 standing, crowded or full frames on corridor 1. No empty articulated frame on corridor 1 yet.
