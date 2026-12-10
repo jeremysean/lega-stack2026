@@ -31,7 +31,7 @@ The repository contains no dataset files. Full list with links and roles: [engin
 
 Bus capacity per bus type comes from PT Transjakarta's written answer to our information request (PPID, December 2026). The project is not affiliated with or endorsed by PT Transjakarta.
 
-Corridor 1 stops, positions, travel times and headway in `data/route1.json` come from PT Transjakarta's public GTFS feed (https://gtfs.transjakarta.co.id/files/file_gtfs.zip, files dated 20 Nov 2026, trip `1-R07`). The feed states no licence. The repository keeps only this extract, and `python -m lega.gtfs` rebuilds it from a downloaded copy.
+Stops, door groups, positions, travel times and headways of the 31 BRT routes in `data/routes/` come from PT Transjakarta's public GTFS feed (https://gtfs.transjakarta.co.id/files/file_gtfs.zip, files dated 20 Nov 2026, trips listed in `data/brt_trips.json`). The feed states no licence. The repository keeps only these extracts, and `python -m lega.gtfs` rebuilds them from a downloaded copy.
 
 ## Deployment note
 

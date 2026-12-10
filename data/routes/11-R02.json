@@ -1,0 +1,195 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "11",
+  "name": "Pulo Gebang - Kampung Melayu",
+  "direction": "Toward Pulo Gebang",
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "11-R02"
+  },
+  "headway_s": 300,
+  "stops": [
+    {
+      "id": "G00669",
+      "station_id": "H00095P",
+      "name": "Kampung Melayu",
+      "doors": "D-E-F",
+      "lat": -6.224591,
+      "lon": 106.86688,
+      "toward": "Pulo Gebang",
+      "board_per_min": 1.61,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00558",
+      "station_id": "H00225P",
+      "name": "Stasiun Jatinegara",
+      "doors": "K-L-M",
+      "lat": -6.215562,
+      "lon": 106.868058,
+      "toward": "Pulo Gebang",
+      "board_per_min": 1.61,
+      "alight_share": 0.07
+    },
+    {
+      "id": "G00551",
+      "station_id": "H00037C",
+      "name": "Flyover Jatinegara",
+      "doors": "G-H-J",
+      "lat": -6.215123,
+      "lon": 106.873591,
+      "toward": "Pulo Gebang",
+      "board_per_min": 1.83,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00547",
+      "station_id": "H00145P",
+      "name": "Pasar Enjo",
+      "doors": "A-B-C",
+      "lat": -6.214854,
+      "lon": 106.878174,
+      "toward": "Pulo Gebang",
+      "board_per_min": 2.02,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00543",
+      "station_id": "H00076P",
+      "name": "Flyover Cipinang",
+      "doors": "A-B-C",
+      "lat": -6.21462,
+      "lon": 106.88224,
+      "toward": "Pulo Gebang",
+      "board_per_min": 2.18,
+      "alight_share": 0.09
+    },
+    {
+      "id": "G00539",
+      "station_id": "H00038P",
+      "name": "Cipinang",
+      "doors": "A-B-C",
+      "lat": -6.213631,
+      "lon": 106.889877,
+      "toward": "Pulo Gebang",
+      "board_per_min": 2.17,
+      "alight_share": 0.1
+    },
+    {
+      "id": "G00535",
+      "station_id": "H00226P",
+      "name": "Stasiun Klender",
+      "doors": "A-B-C",
+      "lat": -6.213498,
+      "lon": 106.898648,
+      "toward": "Pulo Gebang",
+      "board_per_min": 1.72,
+      "alight_share": 0.11
+    },
+    {
+      "id": "G00532",
+      "station_id": "H00054P",
+      "name": "Klender",
+      "doors": "A-B-C",
+      "lat": -6.213567,
+      "lon": 106.903081,
+      "toward": "Pulo Gebang",
+      "board_per_min": 1.9,
+      "alight_share": 0.12
+    },
+    {
+      "id": "G00528",
+      "station_id": "H00097P",
+      "name": "Kampung Sumur",
+      "doors": "A-B-C",
+      "lat": -6.214381,
+      "lon": 106.911898,
+      "toward": "Pulo Gebang",
+      "board_per_min": 1.68,
+      "alight_share": 0.14
+    },
+    {
+      "id": "G00525",
+      "station_id": "H00017P",
+      "name": "Buaran",
+      "doors": "A-B-C",
+      "lat": -6.215092,
+      "lon": 106.91771,
+      "toward": "Pulo Gebang",
+      "board_per_min": 2.02,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00522",
+      "station_id": "H00055P",
+      "name": "Simpang Buaran",
+      "doors": "A-B-C",
+      "lat": -6.21593,
+      "lon": 106.924384,
+      "toward": "Pulo Gebang",
+      "board_per_min": 2.11,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00520",
+      "station_id": "H00168P",
+      "name": "Flyover Pondok Kopi",
+      "doors": "D-E-F",
+      "lat": -6.216653,
+      "lon": 106.930552,
+      "toward": "Pulo Gebang",
+      "board_per_min": 2.74,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00518",
+      "station_id": "H00163P",
+      "name": "Penggilingan",
+      "doors": "A-B-C",
+      "lat": -6.214133,
+      "lon": 106.939575,
+      "toward": "Pulo Gebang",
+      "board_per_min": 1.53,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00515",
+      "station_id": "H00259P",
+      "name": "Walikota Jakarta Timur",
+      "doors": "A-B-C",
+      "lat": -6.212499,
+      "lon": 106.94537,
+      "toward": "Pulo Gebang",
+      "board_per_min": 1.89,
+      "alight_share": 0.5
+    },
+    {
+      "id": "G00513",
+      "station_id": "H00186P",
+      "name": "Pulo Gebang",
+      "doors": "A-B-C",
+      "lat": -6.213309,
+      "lon": 106.95327,
+      "toward": "Pulo Gebang",
+      "board_per_min": 0.0,
+      "alight_share": 1.0
+    }
+  ],
+  "segment_travel_s": [
+    611,
+    171,
+    141,
+    124,
+    237,
+    270,
+    135,
+    271,
+    179,
+    206,
+    190,
+    360,
+    229,
+    420
+  ]
+}

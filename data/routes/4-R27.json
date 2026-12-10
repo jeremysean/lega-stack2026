@@ -1,0 +1,219 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "4",
+  "name": "Pulo Gadung - Galunggung",
+  "direction": "Toward Pulo Gadung",
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "4-R27"
+  },
+  "headway_s": 450,
+  "stops": [
+    {
+      "id": "G00203",
+      "station_id": "H00283P",
+      "name": "Galunggung",
+      "doors": "D-E-F",
+      "lat": -6.204373,
+      "lon": 106.823432,
+      "toward": "Pulo Gadung",
+      "board_per_min": 0.97,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00734",
+      "station_id": "H00073P",
+      "name": "Halimun",
+      "doors": "D-E-F",
+      "lat": -6.20509323,
+      "lon": 106.83339357,
+      "toward": "Pulo Gadung",
+      "board_per_min": 1.6,
+      "alight_share": 0.06
+    },
+    {
+      "id": "G00700",
+      "station_id": "H00153P",
+      "name": "Pasar Rumput",
+      "doors": "D-E-F",
+      "lat": -6.207067,
+      "lon": 106.841128,
+      "toward": "Pulo Gadung",
+      "board_per_min": 0.56,
+      "alight_share": 0.07
+    },
+    {
+      "id": "B08301P",
+      "station_id": "B08301P",
+      "name": "Halte Manggarai Temporer 1",
+      "doors": "",
+      "lat": -6.209127,
+      "lon": 106.847159,
+      "toward": "Pulo Gadung",
+      "board_per_min": 0.55,
+      "alight_share": 0.07
+    },
+    {
+      "id": "G00196",
+      "station_id": "H00129P",
+      "name": "Flyover Pramuka",
+      "doors": "C-D",
+      "lat": -6.198864,
+      "lon": 106.854454,
+      "toward": "Pulo Gadung",
+      "board_per_min": 1.17,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00194",
+      "station_id": "H00146P",
+      "name": "Pasar Genjing",
+      "doors": "A-B",
+      "lat": -6.19439,
+      "lon": 106.860875,
+      "toward": "Pulo Gadung",
+      "board_per_min": 0.82,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00192",
+      "station_id": "H00255P",
+      "name": "Utan Kayu",
+      "doors": "A-B",
+      "lat": -6.192651,
+      "lon": 106.864555,
+      "toward": "Pulo Gadung",
+      "board_per_min": 0.88,
+      "alight_share": 0.09
+    },
+    {
+      "id": "G00191",
+      "station_id": "H00182P",
+      "name": "Pramuka Sari",
+      "doors": "C-D",
+      "lat": -6.192155,
+      "lon": 106.868584,
+      "toward": "Pulo Gadung",
+      "board_per_min": 1.44,
+      "alight_share": 0.1
+    },
+    {
+      "id": "B08047P",
+      "station_id": "B08047P",
+      "name": "Simpang Pramuka 1",
+      "doors": "",
+      "lat": -6.191823,
+      "lon": 106.873279,
+      "toward": "Pulo Gadung",
+      "board_per_min": 1.16,
+      "alight_share": 0.11
+    },
+    {
+      "id": "G00186",
+      "station_id": "H00254P",
+      "name": "Rawamangun",
+      "doors": "A-B",
+      "lat": -6.192881,
+      "lon": 106.880338,
+      "toward": "Pulo Gadung",
+      "board_per_min": 1.47,
+      "alight_share": 0.12
+    },
+    {
+      "id": "G00185",
+      "station_id": "H00230P",
+      "name": "Kayu Jati",
+      "doors": "C-D",
+      "lat": -6.193211,
+      "lon": 106.883674,
+      "toward": "Pulo Gadung",
+      "board_per_min": 0.94,
+      "alight_share": 0.14
+    },
+    {
+      "id": "G00182",
+      "station_id": "H00258P",
+      "name": "Velodrome",
+      "doors": "A-B",
+      "lat": -6.193414,
+      "lon": 106.888298,
+      "toward": "Pulo Gadung",
+      "board_per_min": 1.39,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00181",
+      "station_id": "H00161P",
+      "name": "Pemuda Rawamangun",
+      "doors": "J-K",
+      "lat": -6.193435,
+      "lon": 106.891694,
+      "toward": "Pulo Gadung",
+      "board_per_min": 1.28,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00177",
+      "station_id": "H00121P",
+      "name": "Layur",
+      "doors": "K-L",
+      "lat": -6.193489,
+      "lon": 106.899097,
+      "toward": "Pulo Gadung",
+      "board_per_min": 1.33,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00175",
+      "station_id": "H00252P",
+      "name": "Pemuda Merdeka",
+      "doors": "F-G",
+      "lat": -6.192395,
+      "lon": 106.904849,
+      "toward": "Pulo Gadung",
+      "board_per_min": 0.79,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00172",
+      "station_id": "H00152P",
+      "name": "Pasar Pulo Gadung",
+      "doors": "C-D",
+      "lat": -6.187451,
+      "lon": 106.905867,
+      "toward": "Pulo Gadung",
+      "board_per_min": 1.2,
+      "alight_share": 0.5
+    },
+    {
+      "id": "G00168",
+      "station_id": "H00184P",
+      "name": "Pulo Gadung",
+      "doors": "A-B-C",
+      "lat": -6.183148,
+      "lon": 106.908726,
+      "toward": "Pulo Gadung",
+      "board_per_min": 0.0,
+      "alight_share": 1.0
+    }
+  ],
+  "segment_travel_s": [
+    338,
+    245,
+    198,
+    1041,
+    241,
+    126,
+    124,
+    145,
+    219,
+    102,
+    141,
+    104,
+    227,
+    183,
+    176,
+    306
+  ]
+}

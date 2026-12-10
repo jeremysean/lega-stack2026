@@ -1,0 +1,243 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "6B",
+  "name": "Ragunan - Balai Kota via Semanggi",
+  "direction": "Toward Ragunan via Semanggi",
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "6B-R07"
+  },
+  "headway_s": 556,
+  "stops": [
+    {
+      "id": "G00066",
+      "station_id": "H00006P",
+      "name": "Balai Kota",
+      "doors": "A-B-C",
+      "lat": -6.180524,
+      "lon": 106.826441,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 0.6,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00040",
+      "station_id": "H00268S",
+      "name": "Kebon Sirih Arah Selatan",
+      "doors": "A-B-C",
+      "lat": -6.184195,
+      "lon": 106.8232317,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 1.07,
+      "alight_share": 0.06
+    },
+    {
+      "id": "G00035",
+      "station_id": "H00207P",
+      "name": "MH Thamrin",
+      "doors": "A-B-C",
+      "lat": -6.188043,
+      "lon": 106.823051,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 1.16,
+      "alight_share": 0.06
+    },
+    {
+      "id": "G00032",
+      "station_id": "H00022P",
+      "name": "Bundaran HI Astra",
+      "doors": "D-E-F",
+      "lat": -6.193842,
+      "lon": 106.823077,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 0.83,
+      "alight_share": 0.06
+    },
+    {
+      "id": "G00028",
+      "station_id": "H00251P",
+      "name": "Tosari",
+      "doors": "K-L-M",
+      "lat": -6.196742,
+      "lon": 106.823115,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 0.93,
+      "alight_share": 0.07
+    },
+    {
+      "id": "G00022",
+      "station_id": "H00047P",
+      "name": "Dukuh Atas",
+      "doors": "D-E-F",
+      "lat": -6.205733,
+      "lon": 106.822284,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 0.88,
+      "alight_share": 0.07
+    },
+    {
+      "id": "G00691",
+      "station_id": "H00099P",
+      "name": "Karet",
+      "doors": "G-H-J",
+      "lat": -6.212405,
+      "lon": 106.8201,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 1.02,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00666",
+      "station_id": "H00120S",
+      "name": "Widya Chandra Telkomsel Arah Timur",
+      "doors": "A-B-C",
+      "lat": -6.226484,
+      "lon": 106.817397,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 1.12,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00428",
+      "station_id": "H00109S",
+      "name": "Denpasar Arah Timur",
+      "doors": "D-E-F",
+      "lat": -6.232541,
+      "lon": 106.821562,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 0.8,
+      "alight_share": 0.09
+    },
+    {
+      "id": "G00271",
+      "station_id": "H00123P",
+      "name": "Mampang Prapatan",
+      "doors": "D-E-F",
+      "lat": -6.242737,
+      "lon": 106.825744,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 0.52,
+      "alight_share": 0.1
+    },
+    {
+      "id": "G00267",
+      "station_id": "H00049P",
+      "name": "Duren Tiga",
+      "doors": "C-D",
+      "lat": -6.252389,
+      "lon": 106.826988,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 1.11,
+      "alight_share": 0.11
+    },
+    {
+      "id": "G00264",
+      "station_id": "H00075P",
+      "name": "Warung Buncit",
+      "doors": "A-B",
+      "lat": -6.256965,
+      "lon": 106.828104,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 0.96,
+      "alight_share": 0.12
+    },
+    {
+      "id": "G00263",
+      "station_id": "H00262P",
+      "name": "Warung Jati",
+      "doors": "C-D",
+      "lat": -6.262356,
+      "lon": 106.829783,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 0.99,
+      "alight_share": 0.14
+    },
+    {
+      "id": "G00260",
+      "station_id": "H00021P",
+      "name": "Buncit Indah",
+      "doors": "A-B",
+      "lat": -6.274348,
+      "lon": 106.830336,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 0.99,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00258",
+      "station_id": "H00158P",
+      "name": "Pejaten",
+      "doors": "A-B",
+      "lat": -6.278422,
+      "lon": 106.829762,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 0.9,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00255",
+      "station_id": "H00081P",
+      "name": "Jati Padang",
+      "doors": "D-E-F",
+      "lat": -6.285349,
+      "lon": 106.826329,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 0.78,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00250",
+      "station_id": "H00221P",
+      "name": "Jati Barat",
+      "doors": "D-E-F",
+      "lat": -6.290979,
+      "lon": 106.823689,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 1.07,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00243",
+      "station_id": "H00044P",
+      "name": "Simpang Ragunan Ar-Raudhah",
+      "doors": "C-D",
+      "lat": -6.294671,
+      "lon": 106.822135,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 1.05,
+      "alight_share": 0.5
+    },
+    {
+      "id": "G00307",
+      "station_id": "H00191P",
+      "name": "Ragunan",
+      "doors": "F-G-H-J-K",
+      "lat": -6.30573,
+      "lon": 106.81895,
+      "toward": "Ragunan via Semanggi",
+      "board_per_min": 0.0,
+      "alight_share": 1.0
+    }
+  ],
+  "segment_travel_s": [
+    207,
+    118,
+    178,
+    96,
+    280,
+    219,
+    566,
+    230,
+    423,
+    301,
+    147,
+    173,
+    387,
+    130,
+    239,
+    191,
+    123,
+    400
+  ]
+}

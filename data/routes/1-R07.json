@@ -1,5 +1,5 @@
 {
-  "_note": "Stops, travel times and headway come from the TJ GTFS feed (python -m lega.gtfs). Demand per stop, demand_scale, bus and level_thresholds are hand-set placeholders.",
+  "_note": "Corridor 1, the scripted demo path. Stops, doors, travel times and headway come from the TJ GTFS feed (python -m lega.gtfs). Demand per stop and demand_scale are hand-set placeholders.",
   "route": "1",
   "name": "Blok M - Kota",
   "direction": "Toward Kali Besar Barat",
@@ -14,8 +14,10 @@
       "id": "P00017",
       "station_id": "H00014P",
       "name": "Blok M",
+      "doors": "",
       "lat": -6.243312,
       "lon": 106.80175,
+      "toward": "Kali Besar Barat",
       "board_per_min": 6.0,
       "alight_share": 0.0
     },
@@ -23,8 +25,10 @@
       "id": "G00012",
       "station_id": "H00265P",
       "name": "ASEAN",
+      "doors": "3D-3E-3F",
       "lat": -6.239911,
       "lon": 106.79897,
+      "toward": "Kali Besar Barat",
       "board_per_min": 2.0,
       "alight_share": 0.05
     },
@@ -32,8 +36,10 @@
       "id": "G00009",
       "station_id": "H00127P",
       "name": "Masjid Agung",
+      "doors": "A-B",
       "lat": -6.236472,
       "lon": 106.798412,
+      "toward": "Kali Besar Barat",
       "board_per_min": 2.0,
       "alight_share": 0.05
     },
@@ -41,8 +47,10 @@
       "id": "G00696",
       "station_id": "H00023P",
       "name": "Bundaran Senayan",
+      "doors": "K-L-M",
       "lat": -6.227766,
       "lon": 106.800954,
+      "toward": "Kali Besar Barat",
       "board_per_min": 3.0,
       "alight_share": 0.08
     },
@@ -50,8 +58,10 @@
       "id": "G00016",
       "station_id": "H00067P",
       "name": "Senayan Bank Jakarta",
+      "doors": "K-L-M",
       "lat": -6.224137,
       "lon": 106.805837,
+      "toward": "Kali Besar Barat",
       "board_per_min": 2.5,
       "alight_share": 0.08
     },
@@ -59,8 +69,10 @@
       "id": "G00017",
       "station_id": "H00176P",
       "name": "Polda Metro Jaya",
+      "doors": "A-B-C",
       "lat": -6.221044,
       "lon": 106.810241,
+      "toward": "Kali Besar Barat",
       "board_per_min": 2.0,
       "alight_share": 0.08
     },
@@ -68,8 +80,10 @@
       "id": "G00747",
       "station_id": "H00010P",
       "name": "Bendungan Hilir",
+      "doors": "K-L-M",
       "lat": -6.217046,
       "lon": 106.8153071,
+      "toward": "Kali Besar Barat",
       "board_per_min": 4.0,
       "alight_share": 0.1
     },
@@ -77,8 +91,10 @@
       "id": "G00690",
       "station_id": "H00099P",
       "name": "Karet",
+      "doors": "D-E-F",
       "lat": -6.212352,
       "lon": 106.819981,
+      "toward": "Kali Besar Barat",
       "board_per_min": 5.0,
       "alight_share": 0.1
     },
@@ -86,8 +102,10 @@
       "id": "G00024",
       "station_id": "H00047P",
       "name": "Dukuh Atas",
+      "doors": "K-L-M",
       "lat": -6.205621,
       "lon": 106.822203,
+      "toward": "Kali Besar Barat",
       "board_per_min": 7.0,
       "alight_share": 0.2
     },
@@ -95,8 +113,10 @@
       "id": "G00027",
       "station_id": "H00251P",
       "name": "Tosari",
+      "doors": "G-H-J",
       "lat": -6.196742,
       "lon": 106.823051,
+      "toward": "Kali Besar Barat",
       "board_per_min": 4.0,
       "alight_share": 0.1
     },
@@ -104,8 +124,10 @@
       "id": "G00034",
       "station_id": "H00022P",
       "name": "Bundaran HI Astra",
+      "doors": "K-L-M",
       "lat": -6.193601,
       "lon": 106.822983,
+      "toward": "Kali Besar Barat",
       "board_per_min": 6.0,
       "alight_share": 0.15
     },
@@ -113,8 +135,10 @@
       "id": "G00038",
       "station_id": "H00207P",
       "name": "MH Thamrin",
+      "doors": "K-L-M",
       "lat": -6.188038,
       "lon": 106.82296,
+      "toward": "Kali Besar Barat",
       "board_per_min": 3.0,
       "alight_share": 0.12
     },
@@ -122,8 +146,10 @@
       "id": "G00039",
       "station_id": "H00267S",
       "name": "Kebon Sirih Arah Utara",
+      "doors": "A-B-C",
       "lat": -6.182776,
       "lon": 106.8228,
+      "toward": "Kali Besar Barat",
       "board_per_min": 2.5,
       "alight_share": 0.12
     },
@@ -131,8 +157,10 @@
       "id": "G00753",
       "station_id": "H00131P",
       "name": "Monumen Nasional",
+      "doors": "S-T-U",
       "lat": -6.176135,
       "lon": 106.822809,
+      "toward": "Kali Besar Barat",
       "board_per_min": 3.0,
       "alight_share": 0.15
     },
@@ -140,8 +168,10 @@
       "id": "G00049",
       "station_id": "H00277P",
       "name": "Harmoni Arah Utara",
+      "doors": "A-B-C",
       "lat": -6.162684,
       "lon": 106.819639,
+      "toward": "Kali Besar Barat",
       "board_per_min": 3.0,
       "alight_share": 0.25
     },
@@ -149,8 +179,10 @@
       "id": "G00050",
       "station_id": "H00279P",
       "name": "Sawah Besar Arah Utara",
+      "doors": "A-B-C",
       "lat": -6.157418,
       "lon": 106.81846,
+      "toward": "Kali Besar Barat",
       "board_per_min": 1.0,
       "alight_share": 0.2
     },
@@ -158,8 +190,10 @@
       "id": "G00053",
       "station_id": "H00281P",
       "name": "Mangga Besar",
+      "doors": "A-B-C",
       "lat": -6.153266,
       "lon": 106.817481,
+      "toward": "Kali Besar Barat",
       "board_per_min": 1.0,
       "alight_share": 0.2
     },
@@ -167,8 +201,10 @@
       "id": "G00055",
       "station_id": "H00133P",
       "name": "Taman Sari",
+      "doors": "D-E-F",
       "lat": -6.149307,
       "lon": 106.816641,
+      "toward": "Kali Besar Barat",
       "board_per_min": 1.0,
       "alight_share": 0.2
     },
@@ -176,8 +212,10 @@
       "id": "G00057",
       "station_id": "H00068P",
       "name": "Glodok",
+      "doors": "D-E-F",
       "lat": -6.144448,
       "lon": 106.815417,
+      "toward": "Kali Besar Barat",
       "board_per_min": 0.5,
       "alight_share": 0.3
     },
@@ -185,8 +223,10 @@
       "id": "G00060",
       "station_id": "H00093P",
       "name": "Kali Besar",
+      "doors": "A-B-C",
       "lat": -6.135355,
       "lon": 106.81143,
+      "toward": "Kali Besar Barat",
       "board_per_min": 0.0,
       "alight_share": 1.0
     }
@@ -213,17 +253,5 @@
     344
   ],
   "demand_scale": 0.4,
-  "_demand_note": "Multiplies every board_per_min. 0.4 keeps the load per bus of the earlier tuning (0.6 at a 240 s headway) now that TJ's 360 s headway applies. It is a demo setting, not a measurement.",
-  "bus": {
-    "_note": "Placeholder capacity for a 12 m BRT bus. Replace with the manufacturer's rated capacity.",
-    "seats": 30,
-    "capacity": 85,
-    "women_area_share": 0.3
-  },
-  "level_thresholds": {
-    "_note": "Load factor (riders / zone capacity) upper bounds per level. PLACEHOLDER until reference [11] is found.",
-    "SEATS_AVAILABLE": 0.35,
-    "STANDING": 0.7,
-    "CROWDED": 0.9
-  }
+  "_demand_note": "Multiplies every board_per_min. 0.4 keeps the load per bus of the earlier tuning (0.6 at a 240 s headway) now that TJ's 360 s headway applies. It is a demo setting, not a measurement."
 }

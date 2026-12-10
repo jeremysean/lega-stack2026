@@ -1,0 +1,183 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "7",
+  "name": "Kampung Rambutan - Kampung Melayu",
+  "direction": "Toward Kampung Melayu",
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "7-R01"
+  },
+  "headway_s": 400,
+  "stops": [
+    {
+      "id": "G00311",
+      "station_id": "H00096P",
+      "name": "Kampung Rambutan",
+      "doors": "C-D",
+      "lat": -6.309801,
+      "lon": 106.882101,
+      "toward": "Kampung Melayu",
+      "board_per_min": 0.86,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00312",
+      "station_id": "H00238S",
+      "name": "Tanah Merdeka Arah Barat",
+      "doors": "A-B",
+      "lat": -6.308216,
+      "lon": 106.87393,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.46,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00315",
+      "station_id": "H00056P",
+      "name": "Flyover Raya Bogor",
+      "doors": "C-D",
+      "lat": -6.306618,
+      "lon": 106.86565,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.05,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00317",
+      "station_id": "H00196P",
+      "name": "Trikora",
+      "doors": "C-D",
+      "lat": -6.301945,
+      "lon": 106.868002,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.69,
+      "alight_share": 0.09
+    },
+    {
+      "id": "G00319",
+      "station_id": "H00147P",
+      "name": "Pasar Induk",
+      "doors": "C-D",
+      "lat": -6.294219,
+      "lon": 106.872017,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.27,
+      "alight_share": 0.1
+    },
+    {
+      "id": "G00321",
+      "station_id": "H00150P",
+      "name": "Kramat Jati",
+      "doors": "C-D",
+      "lat": -6.26881,
+      "lon": 106.866589,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.88,
+      "alight_share": 0.11
+    },
+    {
+      "id": "G00322",
+      "station_id": "H00171P",
+      "name": "Cililitan",
+      "doors": "A-B-C",
+      "lat": -6.262461,
+      "lon": 106.866348,
+      "toward": "Kampung Melayu",
+      "board_per_min": 0.87,
+      "alight_share": 0.12
+    },
+    {
+      "id": "G00332",
+      "station_id": "H00013P",
+      "name": "Cawang Cililitan",
+      "doors": "D-E-F",
+      "lat": -6.257672,
+      "lon": 106.86999,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.68,
+      "alight_share": 0.14
+    },
+    {
+      "id": "G00720",
+      "station_id": "H00030P",
+      "name": "Cawang Sentral",
+      "doors": "K-L-M",
+      "lat": -6.250475,
+      "lon": 106.873493,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.11,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00345",
+      "station_id": "H00276P",
+      "name": "Cawang",
+      "doors": "D-E-F",
+      "lat": -6.245883,
+      "lon": 106.871094,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.02,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00349",
+      "station_id": "H00028P",
+      "name": "Cawang Baru",
+      "doors": "C-D",
+      "lat": -6.243613,
+      "lon": 106.868748,
+      "toward": "Kampung Melayu",
+      "board_per_min": 0.97,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00350",
+      "station_id": "H00066P",
+      "name": "Gelanggang Remaja",
+      "doors": "A-B",
+      "lat": -6.235459,
+      "lon": 106.86793,
+      "toward": "Kampung Melayu",
+      "board_per_min": 2.13,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00353",
+      "station_id": "H00012P",
+      "name": "Bidara Cina",
+      "doors": "C-D",
+      "lat": -6.229726,
+      "lon": 106.867204,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.92,
+      "alight_share": 0.5
+    },
+    {
+      "id": "G00673",
+      "station_id": "H00095P",
+      "name": "Kampung Melayu",
+      "doors": "S-T-U",
+      "lat": -6.224675,
+      "lon": 106.866788,
+      "toward": "Kampung Melayu",
+      "board_per_min": 0.0,
+      "alight_share": 1.0
+    }
+  ],
+  "segment_travel_s": [
+    307,
+    280,
+    184,
+    273,
+    842,
+    208,
+    184,
+    246,
+    217,
+    136,
+    258,
+    179,
+    165
+  ]
+}

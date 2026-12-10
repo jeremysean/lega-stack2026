@@ -1,0 +1,183 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "7",
+  "name": "Kampung Rambutan - Kampung Melayu",
+  "direction": "Toward Kampung Rambutan",
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "7-R02"
+  },
+  "headway_s": 400,
+  "stops": [
+    {
+      "id": "G00672",
+      "station_id": "H00095P",
+      "name": "Kampung Melayu",
+      "doors": "N-P-R",
+      "lat": -6.224679,
+      "lon": 106.866996,
+      "toward": "Kampung Rambutan",
+      "board_per_min": 1.53,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00352",
+      "station_id": "H00012P",
+      "name": "Bidara Cina",
+      "doors": "A-B",
+      "lat": -6.229726,
+      "lon": 106.867262,
+      "toward": "Kampung Rambutan",
+      "board_per_min": 1.05,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00351",
+      "station_id": "H00066P",
+      "name": "Gelanggang Remaja",
+      "doors": "C-D",
+      "lat": -6.235433,
+      "lon": 106.867994,
+      "toward": "Kampung Rambutan",
+      "board_per_min": 1.09,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00348",
+      "station_id": "H00028P",
+      "name": "Cawang Baru",
+      "doors": "A-B",
+      "lat": -6.243619,
+      "lon": 106.868804,
+      "toward": "Kampung Rambutan",
+      "board_per_min": 2.1,
+      "alight_share": 0.09
+    },
+    {
+      "id": "G00347",
+      "station_id": "H00276P",
+      "name": "Cawang",
+      "doors": "K-L-M",
+      "lat": -6.245836,
+      "lon": 106.871212,
+      "toward": "Kampung Rambutan",
+      "board_per_min": 2.22,
+      "alight_share": 0.1
+    },
+    {
+      "id": "G00718",
+      "station_id": "H00030P",
+      "name": "Cawang Sentral",
+      "doors": "D-E-F",
+      "lat": -6.250384,
+      "lon": 106.873616,
+      "toward": "Kampung Rambutan",
+      "board_per_min": 0.99,
+      "alight_share": 0.11
+    },
+    {
+      "id": "G00766",
+      "station_id": "H00013P",
+      "name": "Cawang Cililitan",
+      "doors": "R-S-T",
+      "lat": -6.257707,
+      "lon": 106.870045,
+      "toward": "Kampung Rambutan",
+      "board_per_min": 1.68,
+      "alight_share": 0.12
+    },
+    {
+      "id": "G00327",
+      "station_id": "H00171P",
+      "name": "Cililitan",
+      "doors": "D-E-F",
+      "lat": -6.262484,
+      "lon": 106.866388,
+      "toward": "Kampung Rambutan",
+      "board_per_min": 0.8,
+      "alight_share": 0.14
+    },
+    {
+      "id": "G00320",
+      "station_id": "H00150P",
+      "name": "Kramat Jati",
+      "doors": "A-B",
+      "lat": -6.26876,
+      "lon": 106.866674,
+      "toward": "Kampung Rambutan",
+      "board_per_min": 2.15,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00318",
+      "station_id": "H00147P",
+      "name": "Pasar Induk",
+      "doors": "A-B",
+      "lat": -6.294223,
+      "lon": 106.8721,
+      "toward": "Kampung Rambutan",
+      "board_per_min": 1.68,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00316",
+      "station_id": "H00196P",
+      "name": "Trikora",
+      "doors": "A-B",
+      "lat": -6.301977,
+      "lon": 106.868061,
+      "toward": "Kampung Rambutan",
+      "board_per_min": 0.9,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00314",
+      "station_id": "H00056P",
+      "name": "Flyover Raya Bogor",
+      "doors": "A-B",
+      "lat": -6.3065,
+      "lon": 106.8657,
+      "toward": "Kampung Rambutan",
+      "board_per_min": 0.97,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00313",
+      "station_id": "H00239S",
+      "name": "Tanah Merdeka Arah Timur",
+      "doors": "C-D",
+      "lat": -6.307866,
+      "lon": 106.87389,
+      "toward": "Kampung Rambutan",
+      "board_per_min": 1.23,
+      "alight_share": 0.5
+    },
+    {
+      "id": "G00311",
+      "station_id": "H00096P",
+      "name": "Kampung Rambutan",
+      "doors": "C-D",
+      "lat": -6.309801,
+      "lon": 106.882101,
+      "toward": "Kampung Rambutan",
+      "board_per_min": 0.0,
+      "alight_share": 1.0
+    }
+  ],
+  "segment_travel_s": [
+    165,
+    177,
+    262,
+    109,
+    236,
+    251,
+    185,
+    202,
+    844,
+    274,
+    160,
+    264,
+    845
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "5",
+  "name": "Kampung Melayu - Ancol",
+  "direction": "Toward Kampung Melayu",
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "5-R02"
+  },
+  "headway_s": 360,
+  "stops": [
+    {
+      "id": "G00241",
+      "station_id": "H00003P",
+      "name": "Ancol",
+      "doors": "A-B-C",
+      "lat": -6.127563,
+      "lon": 106.83039,
+      "toward": "Kampung Melayu",
+      "board_per_min": 0.89,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00240",
+      "station_id": "H00134P",
+      "name": "Pademangan",
+      "doors": "D-E-F",
+      "lat": -6.13369,
+      "lon": 106.831688,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.01,
+      "alight_share": 0.06
+    },
+    {
+      "id": "G00238",
+      "station_id": "H00072P",
+      "name": "Gunung Sahari",
+      "doors": "D-E-F",
+      "lat": -6.136805,
+      "lon": 106.832428,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.18,
+      "alight_share": 0.06
+    },
+    {
+      "id": "G00236",
+      "station_id": "H00088P",
+      "name": "Jembatan Merah",
+      "doors": "D-E-F",
+      "lat": -6.146731,
+      "lon": 106.834332,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.62,
+      "alight_share": 0.07
+    },
+    {
+      "id": "G00234",
+      "station_id": "H00142P",
+      "name": "Pasar Baru Timur",
+      "doors": "D-E-F",
+      "lat": -6.162262,
+      "lon": 106.838163,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.89,
+      "alight_share": 0.07
+    },
+    {
+      "id": "G00232",
+      "station_id": "H00018P",
+      "name": "Lapangan Banteng",
+      "doors": "A-B-C",
+      "lat": -6.166049,
+      "lon": 106.839112,
+      "toward": "Kampung Melayu",
+      "board_per_min": 0.7,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00227",
+      "station_id": "H00213P",
+      "name": "Jaga Jakarta",
+      "doors": "A-B-C",
+      "lat": -6.178167,
+      "lon": 106.842064,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.01,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00225",
+      "station_id": "H00136P",
+      "name": "Pal Putih",
+      "doors": "D-E-F",
+      "lat": -6.184598,
+      "lon": 106.844069,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.11,
+      "alight_share": 0.09
+    },
+    {
+      "id": "G00222",
+      "station_id": "H00112P",
+      "name": "Kramat Sentiong",
+      "doors": "A-B-C",
+      "lat": -6.187953,
+      "lon": 106.846011,
+      "toward": "Kampung Melayu",
+      "board_per_min": 0.86,
+      "alight_share": 0.1
+    },
+    {
+      "id": "G00220",
+      "station_id": "H00206P",
+      "name": "Salemba",
+      "doors": "A-B-C",
+      "lat": -6.193345,
+      "lon": 106.848961,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.15,
+      "alight_share": 0.11
+    },
+    {
+      "id": "G00218",
+      "station_id": "H00205P",
+      "name": "Paseban",
+      "doors": "A-B-C",
+      "lat": -6.196736,
+      "lon": 106.851064,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.81,
+      "alight_share": 0.12
+    },
+    {
+      "id": "G00216",
+      "station_id": "H00128P",
+      "name": "Matraman",
+      "doors": "A-B-C",
+      "lat": -6.199931,
+      "lon": 106.854476,
+      "toward": "Kampung Melayu",
+      "board_per_min": 0.86,
+      "alight_share": 0.14
+    },
+    {
+      "id": "G00214",
+      "station_id": "H00245P",
+      "name": "Tegalan",
+      "doors": "A-B-C",
+      "lat": -6.203072,
+      "lon": 106.857212,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.43,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00212",
+      "station_id": "H00217P",
+      "name": "Kesatrian",
+      "doors": "A-B-C",
+      "lat": -6.208506,
+      "lon": 106.859373,
+      "toward": "Kampung Melayu",
+      "board_per_min": 0.66,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00210",
+      "station_id": "H00104P",
+      "name": "Matraman Baru",
+      "doors": "G-H-J",
+      "lat": -6.212847,
+      "lon": 106.861176,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.74,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00206",
+      "station_id": "H00148P",
+      "name": "Bali Mester",
+      "doors": "A-B-C",
+      "lat": -6.21578,
+      "lon": 106.866369,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.27,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00355",
+      "station_id": "H00082P",
+      "name": "Jatinegara",
+      "doors": "A-B-C",
+      "lat": -6.221451,
+      "lon": 106.868087,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.8,
+      "alight_share": 0.5
+    },
+    {
+      "id": "G00670",
+      "station_id": "H00095P",
+      "name": "Kampung Melayu",
+      "doors": "G-H-J",
+      "lat": -6.224589,
+      "lon": 106.867061,
+      "toward": "Kampung Melayu",
+      "board_per_min": 0.0,
+      "alight_share": 1.0
+    }
+  ],
+  "segment_travel_s": [
+    229,
+    98,
+    312,
+    492,
+    120,
+    387,
+    205,
+    119,
+    189,
+    122,
+    143,
+    129,
+    180,
+    144,
+    187,
+    185,
+    110
+  ]
+}

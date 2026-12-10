@@ -1,0 +1,147 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "3H",
+  "name": "Damai - Kota",
+  "direction": "Toward Damai",
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "3H-R09"
+  },
+  "headway_s": 1200,
+  "stops": [
+    {
+      "id": "G00061",
+      "station_id": "H00275P",
+      "name": "Kota",
+      "doors": "A-B-C-D",
+      "lat": -6.136827,
+      "lon": 106.814876,
+      "toward": "Damai",
+      "board_per_min": 0.93,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00059",
+      "station_id": "H00068P",
+      "name": "Glodok",
+      "doors": "K-L-M",
+      "lat": -6.144544,
+      "lon": 106.815514,
+      "toward": "Damai",
+      "board_per_min": 0.57,
+      "alight_share": 0.1
+    },
+    {
+      "id": "G00054",
+      "station_id": "H00133P",
+      "name": "Taman Sari",
+      "doors": "A-B-C",
+      "lat": -6.149291,
+      "lon": 106.816732,
+      "toward": "Damai",
+      "board_per_min": 0.69,
+      "alight_share": 0.11
+    },
+    {
+      "id": "G00052",
+      "station_id": "H00282P",
+      "name": "Mangga Besar Arah Selatan",
+      "doors": "A-B-C",
+      "lat": -6.153943,
+      "lon": 106.817952,
+      "toward": "Damai",
+      "board_per_min": 0.41,
+      "alight_share": 0.12
+    },
+    {
+      "id": "G00051",
+      "station_id": "H00280P",
+      "name": "Sawah Besar",
+      "doors": "A-B-C",
+      "lat": -6.157366,
+      "lon": 106.818702,
+      "toward": "Damai",
+      "board_per_min": 0.4,
+      "alight_share": 0.14
+    },
+    {
+      "id": "G00047",
+      "station_id": "H00278P",
+      "name": "Harmoni",
+      "doors": "N-P-R",
+      "lat": -6.162678,
+      "lon": 106.819945,
+      "toward": "Damai",
+      "board_per_min": 0.44,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00166",
+      "station_id": "H00170P",
+      "name": "Petojo",
+      "doors": "D-E-F",
+      "lat": -6.17001,
+      "lon": 106.81699,
+      "toward": "Damai",
+      "board_per_min": 0.57,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00128",
+      "station_id": "H00200P",
+      "name": "Roxy",
+      "doors": "A-B-C",
+      "lat": -6.166316,
+      "lon": 106.796808,
+      "toward": "Damai",
+      "board_per_min": 0.62,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00705",
+      "station_id": "H00070P",
+      "name": "Grogol",
+      "doors": "A-B-C",
+      "lat": -6.166842,
+      "lon": 106.78977,
+      "toward": "Damai",
+      "board_per_min": 0.79,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00132",
+      "station_id": "H00083P",
+      "name": "Jelambar",
+      "doors": "A-B-C",
+      "lat": -6.166614,
+      "lon": 106.78661,
+      "toward": "Damai",
+      "board_per_min": 0.44,
+      "alight_share": 0.5
+    },
+    {
+      "id": "G00144",
+      "station_id": "H00077P",
+      "name": "Damai",
+      "doors": "D-E-F",
+      "lat": -6.163361,
+      "lon": 106.775059,
+      "toward": "Damai",
+      "board_per_min": 0.0,
+      "alight_share": 1.0
+    }
+  ],
+  "segment_travel_s": [
+    273,
+    150,
+    148,
+    107,
+    168,
+    574,
+    773,
+    216,
+    97,
+    375
+  ]
+}

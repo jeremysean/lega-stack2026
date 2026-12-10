@@ -1,0 +1,111 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "14",
+  "name": "Jakarta International Stadium - Senen",
+  "direction": "Toward Senen",
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "14-R05"
+  },
+  "headway_s": 1200,
+  "stops": [
+    {
+      "id": "P00095",
+      "station_id": "H00273P",
+      "name": "Jakarta International Stadium",
+      "doors": "",
+      "lat": -6.126689,
+      "lon": 106.85587,
+      "toward": "Senen",
+      "board_per_min": 1.22,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00713",
+      "station_id": "H00287P",
+      "name": "Jembatan Item",
+      "doors": "A-B-C",
+      "lat": -6.130964,
+      "lon": 106.855237,
+      "toward": "Senen",
+      "board_per_min": 0.99,
+      "alight_share": 0.14
+    },
+    {
+      "id": "G00711",
+      "station_id": "H00286P",
+      "name": "Danau Sunter",
+      "doors": "A-B-C",
+      "lat": -6.141197,
+      "lon": 106.857098,
+      "toward": "Senen",
+      "board_per_min": 0.52,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00566",
+      "station_id": "H00042P",
+      "name": "Danau Agung",
+      "doors": "D-E-F",
+      "lat": -6.14686,
+      "lon": 106.858097,
+      "toward": "Senen",
+      "board_per_min": 0.5,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00568",
+      "station_id": "H00108P",
+      "name": "Landasan Pacu",
+      "doors": "D-E-F",
+      "lat": -6.152215,
+      "lon": 106.854248,
+      "toward": "Senen",
+      "board_per_min": 1.18,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00715",
+      "station_id": "H00288P",
+      "name": "Kemayoran",
+      "doors": "A-B-C",
+      "lat": -6.158869,
+      "lon": 106.851581,
+      "toward": "Senen",
+      "board_per_min": 1.17,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00709",
+      "station_id": "H00285P",
+      "name": "Tanah Tinggi",
+      "doors": "D-E-F",
+      "lat": -6.171371,
+      "lon": 106.852275,
+      "toward": "Senen",
+      "board_per_min": 0.47,
+      "alight_share": 0.5
+    },
+    {
+      "id": "G00107",
+      "station_id": "H00212P",
+      "name": "Senen TOYOTA Rangga",
+      "doors": "D-E-F",
+      "lat": -6.178209,
+      "lon": 106.842556,
+      "toward": "Senen",
+      "board_per_min": 0.0,
+      "alight_share": 1.0
+    }
+  ],
+  "segment_travel_s": [
+    165,
+    320,
+    177,
+    246,
+    296,
+    406,
+    441
+  ]
+}

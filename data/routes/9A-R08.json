@@ -1,0 +1,243 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "9A",
+  "name": "Cililitan - Grogol",
+  "direction": "Toward Grogol",
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "9A-R08"
+  },
+  "headway_s": 300,
+  "stops": [
+    {
+      "id": "G00322",
+      "station_id": "H00171P",
+      "name": "Cililitan",
+      "doors": "A-B-C",
+      "lat": -6.262461,
+      "lon": 106.866348,
+      "toward": "Grogol",
+      "board_per_min": 0.85,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00329",
+      "station_id": "H00013P",
+      "name": "Cawang Cililitan",
+      "doors": "A-B-C",
+      "lat": -6.257743,
+      "lon": 106.869949,
+      "toward": "Grogol",
+      "board_per_min": 0.84,
+      "alight_share": 0.06
+    },
+    {
+      "id": "G00344",
+      "station_id": "H00276P",
+      "name": "Cawang",
+      "doors": "A-B-C",
+      "lat": -6.245901,
+      "lon": 106.871194,
+      "toward": "Grogol",
+      "board_per_min": 1.21,
+      "alight_share": 0.06
+    },
+    {
+      "id": "G00408",
+      "station_id": "H00062S",
+      "name": "Ciliwung Arah Barat",
+      "doors": "A-B-C",
+      "lat": -6.243292,
+      "lon": 106.86356,
+      "toward": "Grogol",
+      "board_per_min": 1.92,
+      "alight_share": 0.06
+    },
+    {
+      "id": "G00412",
+      "station_id": "H00064S",
+      "name": "Cikoko Arah Barat",
+      "doors": "A-B-C",
+      "lat": -6.243376,
+      "lon": 106.858187,
+      "toward": "Grogol",
+      "board_per_min": 0.83,
+      "alight_share": 0.07
+    },
+    {
+      "id": "G00415",
+      "station_id": "H00242S",
+      "name": "Tebet Eco Park Arah Barat",
+      "doors": "A-B-C",
+      "lat": -6.243338,
+      "lon": 106.85212,
+      "toward": "Grogol",
+      "board_per_min": 1.99,
+      "alight_share": 0.07
+    },
+    {
+      "id": "G00417",
+      "station_id": "H00139P",
+      "name": "Pancoran Tugu",
+      "doors": "A-B-C",
+      "lat": -6.2433,
+      "lon": 106.84388,
+      "toward": "Grogol",
+      "board_per_min": 0.88,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00738",
+      "station_id": "H00203S",
+      "name": "Pancoran Arah Barat",
+      "doors": "D-E-F",
+      "lat": -6.241691,
+      "lon": 106.83737592,
+      "toward": "Grogol",
+      "board_per_min": 1.12,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00419",
+      "station_id": "H00244S",
+      "name": "Tegal Parang Arah Barat",
+      "doors": "A-B-C",
+      "lat": -6.238863,
+      "lon": 106.83022,
+      "toward": "Grogol",
+      "board_per_min": 0.81,
+      "alight_share": 0.09
+    },
+    {
+      "id": "G00421",
+      "station_id": "H00113P",
+      "name": "Simpang Kuningan",
+      "doors": "D-E-F",
+      "lat": -6.237267,
+      "lon": 106.827929,
+      "toward": "Grogol",
+      "board_per_min": 1.52,
+      "alight_share": 0.1
+    },
+    {
+      "id": "G00425",
+      "station_id": "H00119S",
+      "name": "Denpasar Arah Barat",
+      "doors": "A-B-C",
+      "lat": -6.233406,
+      "lon": 106.821958,
+      "toward": "Grogol",
+      "board_per_min": 1.53,
+      "alight_share": 0.11
+    },
+    {
+      "id": "G00665",
+      "station_id": "H00137S",
+      "name": "Widya Chandra Telkomsel Arah Barat",
+      "doors": "D-E-F",
+      "lat": -6.227374,
+      "lon": 106.817584,
+      "toward": "Grogol",
+      "board_per_min": 2.2,
+      "alight_share": 0.12
+    },
+    {
+      "id": "G00429",
+      "station_id": "H00027C",
+      "name": "Semanggi",
+      "doors": "D-E-F",
+      "lat": -6.220511,
+      "lon": 106.812943,
+      "toward": "Grogol",
+      "board_per_min": 1.83,
+      "alight_share": 0.14
+    },
+    {
+      "id": "G00077",
+      "station_id": "H00218S",
+      "name": "Gerbang Pemuda Arah Barat",
+      "doors": "A-B-C",
+      "lat": -6.213962,
+      "lon": 106.808428,
+      "toward": "Grogol",
+      "board_per_min": 2.0,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00726",
+      "station_id": "H00036C",
+      "name": "Petamburan",
+      "doors": "K-L-M",
+      "lat": -6.201963,
+      "lon": 106.799812,
+      "toward": "Grogol",
+      "board_per_min": 1.31,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00433",
+      "station_id": "H00220S",
+      "name": "Kemanggisan Arah Utara",
+      "doors": "A-B-C",
+      "lat": -6.18991,
+      "lon": 106.796939,
+      "toward": "Grogol",
+      "board_per_min": 1.44,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00436",
+      "station_id": "H00204S",
+      "name": "Kota Bambu Arah Utara",
+      "doors": "A-B-C",
+      "lat": -6.184506,
+      "lon": 106.796739,
+      "toward": "Grogol",
+      "board_per_min": 0.77,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00403",
+      "station_id": "H00210S",
+      "name": "Tanjung Duren Arah Barat",
+      "doors": "A-B-C",
+      "lat": -6.175635,
+      "lon": 106.792248,
+      "toward": "Grogol",
+      "board_per_min": 2.12,
+      "alight_share": 0.5
+    },
+    {
+      "id": "G00741",
+      "station_id": "H00071P",
+      "name": "Grogol Reformasi",
+      "doors": "G-H",
+      "lat": -6.16729698,
+      "lon": 106.78779602,
+      "toward": "Grogol",
+      "board_per_min": 0.0,
+      "alight_share": 1.0
+    }
+  ],
+  "segment_travel_s": [
+    182,
+    464,
+    249,
+    165,
+    185,
+    255,
+    207,
+    239,
+    86,
+    218,
+    229,
+    255,
+    244,
+    458,
+    388,
+    168,
+    318,
+    311
+  ]
+}
