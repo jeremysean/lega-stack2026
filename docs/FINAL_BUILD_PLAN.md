@@ -2,7 +2,7 @@
 
 Team InfokanPiaoLiang. Written 8 Dec 2026, updated 10 Dec 2026 after the Final Day Pocket Book. Semifinal score 90.1 / 100.
 
-**Status: agreed plan, tracked on GitHub (section 0). Takeshi's issues follow his review in #20, where the drafts are posted.**
+**Status: agreed plan, tracked on GitHub (section 0). Every work item has an issue, and the team discusses it there.**
 
 This file answers eight questions:
 
@@ -492,11 +492,11 @@ Deploy early: a skeleton deploy on 12 Dec finds hosting problems while there is 
 | Date | Jeremy (AI) | Takeshi (full-stack) | Stevan (PM) |
 |---|---|---|---|
 | Thu 10 Dec | Repo, release, guidelines (done). Plan update after the pocket book. | Accept invite, review PR #1 | Review this plan. Send TJ follow-up. Download the slide logos. |
-| Fri 11 Dec | Item 1 with Takeshi (morning). Item 2. Items 22 and 26. | Item 1 with Jeremy. Item 5. | Recruit test participants (4 or more women). Senen photos and item 29. |
+| Fri 11 Dec | Item 1: contract PR #12 ready for review. Item 2. Items 22 and 26. | Review #12 (item 1). Item 5. | Recruit test participants (4 or more women). Senen photos and item 29. |
 | Sat 12 Dec | Item 3: engine in the live flow | Item 4. Item 14 skeleton deploy. Item 10 starts. | Passenger test script, display copy, icon test cards |
 | Sun 13 Dec | Item 20. Item 31 simulator side. Item 30 footage search. | Item 10, item 7 | Update the deck outline in #26 for the pocket book rules |
 | Mon 14 Dec | Item 24 ONNX export and load test. Item 12 test set and labels. | Item 8 sized by section 8.3, item 18 | Test sessions start on the passenger view and the bus stop screen |
-| Tue 15 Dec | Item 12 results. Item 9 with Takeshi. | Item 9, item 25 | Test sessions, change log, deck draft |
+| Tue 15 Dec | Item 12 results. Item 9 engine side. | Item 9, item 25 | Test sessions, change log, deck draft |
 | Wed 16 Dec | Fixes from tests. Item 27 if every Must works. | Item 14 final deploy. Fixes from tests. Item 6 or 19 if every Must works. | README limits, progress section and contributions. Deck v2. |
 | Thu 17 Dec | Full rehearsals, tag `demo-rc1`. Item 23. Freeze in the evening. | Full rehearsals, deploy check on a phone hotspot | Deck PDF, 1080p backup video |
 | Fri 18 Dec | Fixes from rehearsal only. Tag `final-submitted`. | Same | Submit the three links by 21:00 WIB. Open each one in a private browser window. |
@@ -669,7 +669,7 @@ Everything lives in `jeremysean/lega-stack2026`: code, CI, working rules, this p
 
 ## 14. GitHub workflow and setup
 
-Set up on 10 Dec (item 22). The 10 issues of the private repo moved here on 11 Dec as #20 to #29. Takeshi's issues follow his review in #20.
+Set up on 10 Dec (item 22). The 10 issues of the private repo moved here on 11 Dec as #20 to #29. Takeshi's 12 issues were created on 11 Dec as #31 to #42.
 
 ### 14.1 What we use
 
@@ -713,12 +713,23 @@ Created on 10 Dec (#11 added the same day for item 31):
 | #27 | Full demo rehearsals and demo-rc tags | All | section 5.2 | 17 Dec |
 | #28 | Make lega-stack2026 public | Jeremy | 23 | 17 Dec |
 | #29 | Watch for the submission page and pitching order | Stevan | section 11 | 18 Dec |
+| #31 | Persist readings in SQLite | Takeshi | 4 | 12 Dec |
+| #32 | API v1 with typed models and tests | Takeshi | 5 | 12 Dec |
+| #33 | Design tokens and shared components | Takeshi | 10 | 13 Dec |
+| #34 | Passenger view | Takeshi | 7 | 13 Dec |
+| #35 | Bus stop screen sized for viewing distance | Takeshi | 8 | 14 Dec |
+| #36 | Pinned route page | Takeshi | 18 | 14 Dec |
+| #37 | Operator monitor | Takeshi, Jeremy | 9 | 15 Dec |
+| #38 | Security and launch baseline | Takeshi | 25 | 15 Dec |
+| #39 | Public demo deployment and local fallback | Takeshi | 14 | 16 Dec |
+| #40 | GTFS-Realtime feed (Should) | Takeshi | 6 | 16 Dec |
+| #41 | Web push for a pinned route (Should) | Takeshi | 19 | 16 Dec |
+| #42 | Uncalibrated bus tier end to end (Should) | Jeremy, Takeshi | 28 | 16 Dec |
 
-After Takeshi's review: the 12 draft issues posted in #20 (items 4, 5, 6, 7, 8, 9, 10, 14, 18, 19, 25, 28).
+### 14.3 Working rhythm (async)
 
-### 14.3 Daily rhythm
-
-- 15-minute call: what merged, what is blocked, who reviews what.
+- No fixed meetings. Questions, decisions and blockers go in issue and pull request comments, so they stay traceable.
+- Move your card on the board when you start, open a pull request, or finish.
 - Each developer merges to `main` at least once a day through a reviewed pull request.
 - Stevan pulls `main` daily, tests the flow on a phone and files issues for what breaks.
 - Changes to `lega/models.py` need both developers' approval.
