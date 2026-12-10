@@ -9,7 +9,8 @@
 <body class="dash">
   <div class="sim-banner">SIMULATED DATA · not real Transjakarta data</div>
   <header class="dash-head">
-    <h1>Route 1 · Blok M → Kota</h1>
+    <h1 id="title">Loading route</h1>
+    <select id="route-pick" aria-label="Route"></select>
     <div class="sub">Each dot is a bus, coloured by load. A red ring marks a bunching alert: two buses within one stop, the leader at least two levels fuller.</div>
   </header>
   <div id="corridor" class="corridor"></div>
@@ -22,8 +23,20 @@
 <script>
 const CLS = { SEATS_AVAILABLE: "l1", STANDING: "l2", CROWDED: "l3", FULL: "l4" };
 
+const trip = new URLSearchParams(location.search).get("trip") || "1-R07";
+
+async function pickRoute() {
+  const routes = (await (await fetch("/api/routes")).json())
+    .sort((a, b) => a.trip.localeCompare(b.trip, undefined, { numeric: true }));
+  const pick = document.getElementById("route-pick");
+  pick.innerHTML = routes.map(r =>
+    `<option value="${r.trip}" ${r.trip === trip ? "selected" : ""}>${r.route} · ${r.direction}</option>`).join("");
+  pick.onchange = () => { location.search = "?trip=" + pick.value; };
+}
+
 async function refresh() {
-  const data = await (await fetch("/api/fleet")).json();
+  const data = await (await fetch("/api/fleet?trip=" + encodeURIComponent(trip))).json();
+  document.getElementById("title").textContent = `Route ${data.route} · ${data.name} · ${data.direction}`;
   const n = data.stops.length - 1;
   const pct = p => (100 * p / n).toFixed(2) + "%";
   const stops = data.stops.map((s, i) =>
@@ -38,6 +51,7 @@ async function refresh() {
     ? `<b>Bunching alert:</b> ${alerts.map(b => b.bus_id).join(", ")}`
     : "No bunching alert.";
 }
+pickRoute();
 refresh();
 setInterval(refresh, 2000);
 </script>
