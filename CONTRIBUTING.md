@@ -5,7 +5,7 @@ How the team works in this repository. The engine has its own rule for replacing
 ## Setup
 
 ```
-pip install -r requirements.txt -r requirements-dev.txt
+pip install -r requirements.txt
 pip install -e "./engine[dev]"
 pre-commit install
 ```
@@ -17,14 +17,24 @@ pre-commit install
 - `main` always runs the demo.
 - One branch per task, named `<name>/<task>`, for example `jeremy/engine-capture` or `takeshi/pinned-page`.
 - Open a pull request into `main` when the task works. Keep it small enough to review in 15 minutes.
-- The other developer reviews and merges. Merge with a merge commit (no squash), so each author's commits stay in the history.
+- Every change reaches `main` through a pull request, and CI must pass. GitHub requires no approval, so you merge your own pull request once CI passes.
+- Ask the other developer to review, and wait for an approval, when the pull request changes code they own, changes the demo flow, or changes `lega/models.py`. Docs, fixes and work inside your own area need no review.
+- Merge with a merge commit (no squash), so each author's commits stay in the history.
 - Merge into `main` at least once a day. Pull `main` into your branch before you open the pull request.
 - Changes to `lega/models.py` (the shared data contract) need approval from both developers.
 
 ## Commits
 
-- Subject line in the imperative mood, capitalised, 50 characters or less, no full stop: `Add levels endpoint`, `Fix stale reading on reconnect`.
-- An optional area prefix helps when reading the log: `engine:`, `api:`, `web:`, `sim:`, `docs:`, `ci:`.
+Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). Pull request titles use the same format.
+
+```
+<type>(<scope>): <description>
+```
+
+- Type: `feat` (new feature), `fix` (bug fix), `docs`, `test`, `refactor`, `perf`, `build` (dependencies, packaging), `ci`, `chore`.
+- Scope is optional and names the area: `engine`, `api`, `sim`, `web`, `data`.
+- Description in the imperative mood, lower case, no full stop, 72 characters or less for the whole line: `feat(api): add levels endpoint`, `fix(web): stop stale reading on reconnect`.
+- Add `!` after the type or scope for a breaking change, for example a change to the data contract: `feat(api)!: rename area_id to area`.
 - Leave the second line blank. Use a body only to explain why, or what changed from before. Wrap it at 72 characters.
 - One logical change per commit. Two fixes are two commits.
 - Commit work that runs and passes the tests. Use `git stash` to park unfinished work.
