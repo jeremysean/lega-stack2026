@@ -5,6 +5,7 @@ Edit the cells HERE, never the .ipynb, then run: python training/make_bus_notebo
 Local smoke test (CPU, 1 epoch, 8 images per split), from the repo root:
   LEGA_SMOKE=1 LEGA_DATA=data/xiamenbus_yolo LEGA_WEIGHTS=models python training/run_notebook_local.py training/bus_finetune.ipynb
 """
+
 import argparse
 import json
 from pathlib import Path
@@ -17,8 +18,15 @@ def md(text):
 
 
 def code(text):
-    cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
-                  "source": text.strip("\n")})
+    cells.append(
+        {
+            "cell_type": "code",
+            "metadata": {},
+            "execution_count": None,
+            "outputs": [],
+            "source": text.strip("\n"),
+        }
+    )
 
 
 md(r"""
@@ -235,9 +243,16 @@ md(r"""
 3. Save `metrics.json` + `results.png` to `benchmarks/results/<date>_<name>/` and add a row to `benchmarks/LEADERBOARD.md`. Caveat for the proposal: XiamenBus train and test come from the same buses/cameras, so the gain will be smaller on Transjakarta cameras; the hand-labelled TJ-like set is still the final test.
 """)
 
-nb = {"cells": cells, "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
-      "language_info": {"name": "python"}, "kaggle": {"accelerator": "gpu", "isInternetEnabled": True}},
-      "nbformat": 4, "nbformat_minor": 5}
+nb = {
+    "cells": cells,
+    "metadata": {
+        "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
+        "language_info": {"name": "python"},
+        "kaggle": {"accelerator": "gpu", "isInternetEnabled": True},
+    },
+    "nbformat": 4,
+    "nbformat_minor": 5,
+}
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default=str(Path(__file__).with_name("bus_finetune.ipynb")))
 out = Path(ap.parse_args().out)

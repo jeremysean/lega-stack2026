@@ -7,6 +7,7 @@ Weights are NOT in git (5 MB each, third-party licences). Resolution order for t
 
 Change CHAMPION only through a PR that adds a better benchmark result (see CONTRIBUTING.md).
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -24,8 +25,8 @@ class ModelInfo:
     file: str
     sha256: str
     what: str
-    get: str                      # how to obtain it (shown when missing)
-    hf: tuple[str, str] | None = None   # (repo_id, filename) if downloadable from Hugging Face
+    get: str  # how to obtain it (shown when missing)
+    hf: tuple[str, str] | None = None  # (repo_id, filename) if downloadable from Hugging Face
 
 
 MODELS: dict[str, ModelInfo] = {
@@ -73,8 +74,11 @@ def resolve(weights: str | Path | None = None) -> Path:
         if p.exists():
             return p
         fb = path_of(FALLBACK)
-        print(f"WARNING: champion weights '{CHAMPION}' not found at {p}; using '{FALLBACK}' ({fb}), "
-              f"which is much weaker on bus CCTV. Get it: {MODELS[CHAMPION].get}", file=sys.stderr)
+        print(
+            f"WARNING: champion weights '{CHAMPION}' not found at {p}; using '{FALLBACK}' ({fb}), "
+            f"which is much weaker on bus CCTV. Get it: {MODELS[CHAMPION].get}",
+            file=sys.stderr,
+        )
         weights = fb
     elif str(weights) in MODELS:
         weights = path_of(str(weights))
@@ -101,7 +105,13 @@ def status() -> list[dict]:
         state = "missing"
         if p.exists():
             state = "ok" if sha256(p) == m.sha256 else "DIFFERENT FILE (hash mismatch)"
-        rows.append({"name": name + (" (champion)" if name == CHAMPION else ""), "file": str(p), "state": state})
+        rows.append(
+            {
+                "name": name + (" (champion)" if name == CHAMPION else ""),
+                "file": str(p),
+                "state": state,
+            }
+        )
     return rows
 
 
@@ -115,5 +125,8 @@ def fetch(name: str) -> Path:
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(hf_hub_download(*m.hf), dst)
     if sha256(dst) != m.sha256:
-        print(f"WARNING: {dst} downloaded but its hash differs from the registry (upstream changed?)", file=sys.stderr)
+        print(
+            f"WARNING: {dst} downloaded but its hash differs from the registry (upstream changed?)",
+            file=sys.stderr,
+        )
     return dst

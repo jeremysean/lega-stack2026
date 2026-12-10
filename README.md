@@ -63,6 +63,8 @@ lega-engine weights
 lega-engine count <folder of images> --out runs/count
 ```
 
+Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md) for branches, commits, checks and code rules.
+
 ## Demo access
 
 - Public URL: to be added before Final Day.
