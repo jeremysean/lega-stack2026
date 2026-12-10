@@ -658,7 +658,7 @@ Everything lives in `jeremysean/lega-stack2026`: code, CI, working rules, this p
 
 | Work | How |
 |---|---|
-| Code, tests, CI | Issue, then branch `<name>/<task>` off `main`, then a pull request with `Closes #n`. CI passes and the other developer reviews. |
+| Code, tests, CI | Issue, then branch `<name>/<task>` off `main`, then a pull request with `Closes #n`. CI passes, then the author merges. The other developer reviews contract, demo flow and cross-area changes (CONTRIBUTING.md). |
 | Docs: README, CHANGELOG, THIRD_PARTY, this plan, benchmark results | Same pull request flow as code |
 | Non-code tasks (photos, tests with passengers, deck) | An issue each, closed with a comment that records the result |
 
@@ -730,7 +730,7 @@ Created on 10 Dec (#11 added the same day for item 31):
 
 - No fixed meetings. Questions, decisions and blockers go in issue and pull request comments, so they stay traceable.
 - Move your card on the board when you start, open a pull request, or finish.
-- Each developer merges to `main` at least once a day through a reviewed pull request.
+- Each developer merges to `main` at least once a day through a pull request with CI passing.
 - Stevan pulls `main` daily, tests the flow on a phone and files issues for what breaks.
 - Changes to `lega/models.py` need both developers' approval.
 
