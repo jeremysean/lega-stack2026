@@ -5,7 +5,7 @@ Changes here need approval from both developers (CONTRIBUTING.md).
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
@@ -124,9 +124,13 @@ class ArrivalBoard(_Contract):
 
     generated_at is on the same clock as Reading.measured_at, which runs ahead of real time
     in the simulator. Clients work out "1 min ago" from these two, never from their own clock.
+    stop_name and doors are for the screen header. doors comes from GTFS platform_code
+    ("A-B-C" becomes ("A", "B", "C")) and is empty for the platforms that have no code.
     """
 
     stop_id: str = Field(min_length=1)
+    stop_name: str = Field(min_length=1)
+    doors: tuple[Annotated[str, Field(min_length=1)], ...]
     generated_at: AwareDatetime
     arrivals: tuple[Arrival, ...]
     simulated: bool
