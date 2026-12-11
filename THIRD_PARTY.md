@@ -25,7 +25,7 @@ The repository contains no dataset files. Full list with links and roles: [engin
 |---|---|---|
 | CrowdHuman | Inside the base model | CC BY-NC 4.0 |
 | SCUT-HEAD | Fine-tuning stage 1 | See its release page |
-| XiamenBus (github.com/AIOTGzg/PA-CAE) | Fine-tuning stage 2 and frozen test set | No imagery licence stated |
+| XiamenBus (github.com/AIOTGzg/PA-CAE) | Fine-tuning stage 2 and frozen test set. Test split frames also stand in for cabin cameras in the simulated demo (`data/frame_bank.json` lists names and counts only). | No imagery licence stated |
 
 ## Transjakarta information
 

@@ -1,3 +1,6 @@
+import pytest
+
+from lega.api import TICK_REAL_S
 from lega.sim import LEVELS, Corridor, load_config
 
 # GTFS platform IDs toward Kota (trip 1-R07).
@@ -46,3 +49,12 @@ def test_every_bus_has_a_type_and_a_tier():
         assert row["tier"] in {"T2", "T3"}
     for a in c.arrivals(BUNDARAN_HI):
         assert a["tier"] in {"T2", "T3"}
+
+
+@pytest.mark.parametrize("speed", [1, 5])
+def test_simulated_time_follows_lega_speed(speed):
+    # 20 real seconds of API ticks run 20 x speed simulated seconds.
+    c = Corridor(load_config(), seed=3)
+    for _ in range(round(20 / TICK_REAL_S)):
+        c.run(speed * TICK_REAL_S)
+    assert c.time_s == 20 * speed
