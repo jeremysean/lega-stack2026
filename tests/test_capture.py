@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from lega.capture import CaptureWorker, FrameBankSource
+from lega.capture import CaptureWorker, ClipSource, FrameBankSource
 from lega.framebank import BANK, FrameBank
 from lega.registry import default_registry
 from lega.sim import CORRIDOR_1, Corridor, StopEvent, load_config
@@ -173,3 +173,44 @@ def test_real_engine_on_the_frame_bank():
     r = worker.capture(departure("zhongtong_lck6180gc", 20, 60))
     assert r.model_version.startswith("lega_bus_best.pt@")
     assert 50 <= r.passengers <= 110
+
+
+def write_clip(path, seconds: int, fps: int = 10):
+    """Each second of the clip is one flat grey level: 20 x the second, so a frame tells its time."""
+    import cv2
+    import numpy as np
+
+    video = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"MJPG"), fps, (64, 48))
+    for i in range(seconds * fps):
+        video.write(np.full((48, 64, 3), 20 * (i // fps), np.uint8))
+    video.release()
+
+
+def second_of(jpeg: bytes) -> int:
+    import cv2
+    import numpy as np
+
+    image = cv2.imdecode(np.frombuffer(jpeg, np.uint8), cv2.IMREAD_GRAYSCALE)
+    return round(float(image.mean()) / 20)
+
+
+def test_clip_source_grabs_after_the_settle_time(tmp_path):
+    clip = tmp_path / "bus.avi"
+    write_clip(clip, 12)
+    source = ClipSource(clip, [0.5, 2.5])
+    assert [second_of(source.grab(0)) for _ in range(3)] == [8, 10, 8]
+
+
+def test_clip_source_rejects_a_door_close_too_late(tmp_path):
+    clip = tmp_path / "bus.avi"
+    write_clip(clip, 12)
+    with pytest.raises(ValueError, match="past the clip end"):
+        ClipSource(clip, [5])
+
+
+def test_departure_from_a_clip_gives_a_reading(tmp_path):
+    clip = tmp_path / "bus.avi"
+    write_clip(clip, 12)
+    worker = CaptureWorker(ClipSource(clip, [1]), second_of, "fake@0", START)
+    r = worker.capture(departure("skywell_njl6126bev", 20, 20))
+    assert r.phase == "departure" and r.passengers > 0

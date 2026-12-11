@@ -1,6 +1,7 @@
 """Capture worker: a stop event (doors open or doors closed) in, camera frames through the engine, a Reading out.
 
 Run:  python -m lega.capture --minutes 60      (corridor 1 with the real engine, needs engine/data)
+      python -m lega.capture --clip bus.mp4 --door-close 12 47.5   (grab from a video clip instead)
 
 Frames stay in memory and are never written to disk. In the simulator a FrameBankSource stands in
 for the cabin cameras: it picks a frame showing about as many heads as the camera would see.
@@ -22,6 +23,7 @@ from .registry import SimVehicle
 from .sim import CORRIDOR_1, Corridor, StopEvent, load_config
 
 CONFIDENCE = {"T3": "high", "T2": "medium"}
+SETTLE_S = 8.0  # plan item 3: doors close, then wait 8 s so passengers settle before the grab
 
 
 class FrameSource(Protocol):
@@ -36,6 +38,37 @@ class FrameBankSource:
 
     def grab(self, expected_heads: int) -> bytes:
         return self.bank.read(self.bank.pick(expected_heads, self.rng))
+
+
+class ClipSource:
+    """One camera played from a video clip. Each grab takes the frame SETTLE_S after the next door close."""
+
+    def __init__(self, path: Path, door_close_s: list[float]):
+        import cv2
+
+        video = cv2.VideoCapture(str(path))
+        if not video.isOpened():
+            raise FileNotFoundError(f"cannot open video {path}")
+        length_s = video.get(cv2.CAP_PROP_FRAME_COUNT) / video.get(cv2.CAP_PROP_FPS)
+        self.frames: list[bytes] = []
+        for t in door_close_s:
+            at = t + SETTLE_S
+            if at > length_s:
+                raise ValueError(
+                    f"door close at {t} s + {SETTLE_S} s settle is past the clip end ({length_s:.1f} s)"
+                )
+            video.set(cv2.CAP_PROP_POS_MSEC, at * 1000)
+            ok, image = video.read()
+            if not ok:
+                raise ValueError(f"cannot read {path} at {at} s")
+            self.frames.append(cv2.imencode(".jpg", image)[1].tobytes())
+        video.release()
+        self.next = 0
+
+    def grab(self, expected_heads: int) -> bytes:
+        frame = self.frames[self.next % len(self.frames)]
+        self.next += 1
+        return frame
 
 
 class CaptureWorker:
@@ -122,13 +155,26 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--minutes", type=float, default=60, help="simulated minutes to run")
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument(
+        "--clip", type=Path, help="video clip to grab from instead of the frame bank"
+    )
+    parser.add_argument(
+        "--door-close",
+        type=float,
+        nargs="+",
+        default=[0.0],
+        help="seconds into the clip where doors close",
+    )
     args = parser.parse_args()
 
     count, version = engine_counter()
     rng = random.Random(args.seed)
-    worker = CaptureWorker(
-        FrameBankSource(FrameBank.load(), rng), count, version, datetime.now(timezone.utc)
+    frames = (
+        ClipSource(args.clip, args.door_close)
+        if args.clip
+        else FrameBankSource(FrameBank.load(), rng)
     )
+    worker = CaptureWorker(frames, count, version, datetime.now(timezone.utc))
     pairs: Counter[tuple[str, str, str]] = Counter()
 
     def on_stop(d: StopEvent) -> None:
