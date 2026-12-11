@@ -88,7 +88,7 @@ Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md) for branches, commits, chec
 
 ## History of this repository
 
-This repository is a copy of the team's private development repositories with internal documents removed (proposal sources, correspondence, survey files, planning notes). Commit dates and authors are unchanged.
+This repository started as a copy of the team's private development repositories, with internal documents removed (proposal sources, correspondence, survey files). Commit dates and authors are unchanged. Since 10 Dec 2026 the team works in this repository directly, and the Final build plan, ADRs and research notes live in `docs/`.
 
 - App history comes from the private `lega` repository, from its first commit on 24 Nov 2026.
 - The engine was developed 22 to 24 Nov 2026 outside git and first committed on 8 Dec 2026. Evidence of the earlier work: benchmark results dated 23 and 24 Nov in `engine/benchmarks/results/`, and the 1.32 result reported in our semifinal proposal (submitted 30 Nov 2026).
