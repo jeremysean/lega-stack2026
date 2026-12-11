@@ -263,15 +263,18 @@ class SeatsFirst:
     def estimate(self, heads_xy: np.ndarray | list) -> dict[str, ZoneEstimate]:
         """Heads as (n, 2) floor points in metres, x from the front, y across. Points outside the area are dropped."""
         pts = np.asarray(heads_xy, float).reshape(-1, 2)
-        heads = dict.fromkeys(self.layout.zones, 0)
-        near = dict.fromkeys(self.layout.zones, 0)
+        by_zone: dict[str, list] = {z: [] for z in self.layout.zones}
         for x, y in pts:
             zone = self._zone_of(x)
-            if zone is None or not 0 <= y < self.layout.width_m:
-                continue
-            heads[zone] += 1
-            near[zone] += self._is_near(x, y)
-        return {z: self._zone(z, heads[z], near[z]) for z in self.layout.zones}
+            if zone is not None and 0 <= y < self.layout.width_m:
+                by_zone[zone].append((x, y))
+        return {z: self.zone_estimate(z, p) for z, p in by_zone.items()}
+
+    def zone_estimate(self, zone: str, heads_xy: np.ndarray | list) -> ZoneEstimate:
+        """Estimate for heads already assigned to `zone`, as (n, 2) floor points in metres."""
+        pts = np.asarray(heads_xy, float).reshape(-1, 2)
+        near = sum(self._is_near(x, y) for x, y in pts)
+        return self._zone(zone, len(pts), near)
 
     def _zone(self, zone: str, heads: int, near_heads: int) -> ZoneEstimate:
         g = self.zones[zone]
@@ -286,6 +289,7 @@ class SeatsFirst:
             )
         people = heads / g.coverage if g.coverage else 0.0
         seated = min(people, g.seats)
+        full = g.seats > 0 and people >= g.seats
         return ZoneEstimate(
-            zone, heads, near_heads, people, seated, people - seated, False, "visibility"
+            zone, heads, near_heads, people, seated, people - seated, full, "visibility"
         )
