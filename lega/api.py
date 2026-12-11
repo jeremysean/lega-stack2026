@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -32,12 +33,22 @@ WARMUP_S = 5 * 3600
 TICK_REAL_S = 0.5
 
 network = load_network(seed=SEED)
+log = logging.getLogger(__name__)
 
 
 async def _run_sim() -> None:
+    last_error = None
     while True:
         await asyncio.sleep(TICK_REAL_S)
-        network.run(SPEED * TICK_REAL_S)
+        # One failed tick must not stop the simulator: the screens would freeze but look live.
+        # Log each new error once, so a repeating one does not fill the log every tick.
+        try:
+            network.run(SPEED * TICK_REAL_S)
+            last_error = None
+        except Exception as e:
+            if repr(e) != last_error:
+                log.exception("simulator tick failed")
+            last_error = repr(e)
 
 
 @asynccontextmanager

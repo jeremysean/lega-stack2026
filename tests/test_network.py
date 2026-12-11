@@ -1,5 +1,6 @@
 import json
 
+import pytest
 from fastapi.testclient import TestClient
 
 from lega.api import app
@@ -95,3 +96,26 @@ def test_route_list_matches_the_fleet_view():
     assert len(listed) == len(json.loads(TRIPS.read_text(encoding="utf-8"))["trips"])
     assert listed["9-R01"]["name"] == fleet["name"]
     assert fleet["route"] == "9"
+
+
+def test_a_failed_simulator_tick_is_logged_and_the_loop_goes_on(monkeypatch, caplog):
+    import asyncio
+
+    from lega import api
+
+    calls = []
+
+    def run(seconds):
+        calls.append(seconds)
+        if len(calls) in (1, 2):
+            raise KeyError("bad stop")
+        if len(calls) == 4:
+            raise asyncio.CancelledError
+
+    monkeypatch.setattr(api, "TICK_REAL_S", 0)
+    monkeypatch.setattr(api.network, "run", run)
+    with pytest.raises(asyncio.CancelledError):
+        asyncio.run(api._run_sim())
+    assert len(calls) == 4
+    # The same error twice in a row is logged once.
+    assert caplog.text.count("simulator tick failed") == 1

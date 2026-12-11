@@ -69,3 +69,55 @@ def test_recall_above_counts_only_far_points():
     pts = np.array([[5, 5], [5, 20], [5, 55]], dtype=float)
     assert recall_above(boxes, confs, pts, 25) == (1, 2)
     assert recall_above(boxes, confs, pts, 1) == (0, 0)
+
+
+def _fake_download(monkeypatch, tmp_path, data: bytes):
+    import huggingface_hub
+
+    src = tmp_path / "hub" / "best.pt"
+    src.parent.mkdir()
+    src.write_bytes(data)
+    monkeypatch.setattr(huggingface_hub, "hf_hub_download", lambda *_: str(src))
+    monkeypatch.setenv("LEGA_MODELS_DIR", str(tmp_path / "models"))
+
+
+def test_fetch_refuses_a_file_whose_hash_differs(monkeypatch, tmp_path):
+    _fake_download(monkeypatch, tmp_path, b"changed upstream")
+    with pytest.raises(SystemExit, match="sha256"):
+        W.fetch("base")
+    assert not any((tmp_path / "models").iterdir())
+
+
+def test_fetch_keeps_a_file_with_the_registry_hash(monkeypatch, tmp_path):
+    data = b"weights"
+    _fake_download(monkeypatch, tmp_path, data)
+    import dataclasses
+    import hashlib
+
+    entry = dataclasses.replace(W.MODELS["base"], sha256=hashlib.sha256(data).hexdigest())
+    monkeypatch.setitem(W.MODELS, "base", entry)
+    assert W.fetch("base").read_bytes() == data
+
+
+@pytest.mark.parametrize(
+    ("frame", "message"),
+    [("front.jpg", "camera=path"), ("side=front.jpg", "not in the profile")],
+)
+def test_estimate_rejects_bad_frame_specs(monkeypatch, frame, message):
+    from lega_engine import cli
+
+    monkeypatch.setattr(cli, "HeadDetector", lambda *a, **k: None)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "lega-engine",
+            "estimate",
+            "--profile",
+            str(ROOT / "profiles" / "example_new_single.json"),
+            "--frame",
+            frame,
+        ],
+    )
+    with pytest.raises(SystemExit, match=message):
+        cli.main()

@@ -71,7 +71,7 @@ class RecallCurve:
 
     @classmethod
     def load(cls, path: str | Path) -> RecallCurve:
-        return cls(json.loads(Path(path).read_text())["by_input_px"])
+        return cls(json.loads(Path(path).read_text(encoding="utf-8"))["by_input_px"])
 
     def __call__(self, head_px: np.ndarray) -> np.ndarray:
         return np.interp(head_px, self.x, self.y, left=0.0, right=self.y[-1])
@@ -91,7 +91,7 @@ class Layout:
 
     @classmethod
     def load(cls, path: str | Path, **mount) -> Layout:
-        d = json.loads(Path(path).read_text())
+        d = json.loads(Path(path).read_text(encoding="utf-8"))
         m = {**d["mount"], **mount}
         cams = [
             Camera(
