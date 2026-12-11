@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "2A",
   "name": "Pulo Gadung - Rawa Buaya via Balai Kota",
   "direction": "Toward Rawa Buaya dan Pulo Gadung",
@@ -10,6 +10,7 @@
     "trip_id": "2A-L02"
   },
   "headway_s": 540,
+  "trips_per_day": 113.3,
   "stops": [
     {
       "id": "G00127",
@@ -19,7 +20,7 @@
       "lat": -6.183228,
       "lon": 106.909118,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.48,
+      "board_per_min": 1.01,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.178218,
       "lon": 106.898465,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.22,
+      "board_per_min": 0.47,
       "alight_share": 0.02
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.174765,
       "lon": 106.892757,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.18,
+      "board_per_min": 0.38,
       "alight_share": 0.02
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.171755,
       "lon": 106.88869,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.36,
+      "board_per_min": 0.77,
       "alight_share": 0.02
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.167996,
       "lon": 106.88244,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.43,
+      "board_per_min": 0.9,
       "alight_share": 0.02
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.166614,
       "lon": 106.875923,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.48,
+      "board_per_min": 1.01,
       "alight_share": 0.02
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.168716,
       "lon": 106.87029,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.42,
+      "board_per_min": 0.89,
       "alight_share": 0.02
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.170428,
       "lon": 106.86661,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.34,
+      "board_per_min": 0.73,
       "alight_share": 0.02
     },
     {
@@ -107,8 +108,8 @@
       "lat": -6.172374,
       "lon": 106.862485,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.26,
-      "alight_share": 0.02
+      "board_per_min": 0.54,
+      "alight_share": 0.03
     },
     {
       "id": "G00102",
@@ -118,7 +119,7 @@
       "lat": -6.173958,
       "lon": 106.858102,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.42,
+      "board_per_min": 0.89,
       "alight_share": 0.03
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.174422,
       "lon": 106.854857,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.31,
+      "board_per_min": 0.65,
       "alight_share": 0.03
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.178209,
       "lon": 106.842556,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.35,
+      "board_per_min": 0.75,
       "alight_share": 0.03
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.181164,
       "lon": 106.838704,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.28,
+      "board_per_min": 0.59,
       "alight_share": 0.03
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.180524,
       "lon": 106.826441,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.24,
+      "board_per_min": 0.5,
       "alight_share": 0.03
     },
     {
@@ -173,7 +174,7 @@
       "lat": -6.17001,
       "lon": 106.81699,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.29,
+      "board_per_min": 0.61,
       "alight_share": 0.03
     },
     {
@@ -184,7 +185,7 @@
       "lat": -6.166316,
       "lon": 106.796808,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.31,
+      "board_per_min": 0.65,
       "alight_share": 0.03
     },
     {
@@ -195,7 +196,7 @@
       "lat": -6.166842,
       "lon": 106.78977,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.39,
+      "board_per_min": 0.83,
       "alight_share": 0.03
     },
     {
@@ -206,7 +207,7 @@
       "lat": -6.166614,
       "lon": 106.78661,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.22,
+      "board_per_min": 0.46,
       "alight_share": 0.03
     },
     {
@@ -217,7 +218,7 @@
       "lat": -6.163413,
       "lon": 106.77522,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.18,
+      "board_per_min": 0.38,
       "alight_share": 0.03
     },
     {
@@ -228,7 +229,7 @@
       "lat": -6.157211,
       "lon": 106.757884,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.46,
+      "board_per_min": 0.97,
       "alight_share": 0.03
     },
     {
@@ -239,8 +240,8 @@
       "lat": -6.155563,
       "lon": 106.749457,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.17,
-      "alight_share": 0.03
+      "board_per_min": 0.36,
+      "alight_share": 0.04
     },
     {
       "id": "G00153",
@@ -250,7 +251,7 @@
       "lat": -6.154657,
       "lon": 106.738095,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.31,
+      "board_per_min": 0.66,
       "alight_share": 0.04
     },
     {
@@ -261,7 +262,7 @@
       "lat": -6.154881,
       "lon": 106.730433,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.4,
+      "board_per_min": 0.85,
       "alight_share": 0.04
     },
     {
@@ -272,7 +273,7 @@
       "lat": -6.153942,
       "lon": 106.726191,
       "toward": "Rawa Buaya",
-      "board_per_min": 0.21,
+      "board_per_min": 0.44,
       "alight_share": 0.04
     },
     {
@@ -283,7 +284,7 @@
       "lat": -6.153867,
       "lon": 106.726202,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.19,
+      "board_per_min": 0.4,
       "alight_share": 0.04
     },
     {
@@ -294,7 +295,7 @@
       "lat": -6.154784,
       "lon": 106.730445,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.4,
+      "board_per_min": 0.84,
       "alight_share": 0.04
     },
     {
@@ -305,8 +306,8 @@
       "lat": -6.154555,
       "lon": 106.7381,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.35,
-      "alight_share": 0.04
+      "board_per_min": 0.75,
+      "alight_share": 0.05
     },
     {
       "id": "G00150",
@@ -316,7 +317,7 @@
       "lat": -6.155473,
       "lon": 106.749473,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.45,
+      "board_per_min": 0.96,
       "alight_share": 0.05
     },
     {
@@ -327,7 +328,7 @@
       "lat": -6.157142,
       "lon": 106.757905,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.25,
+      "board_per_min": 0.53,
       "alight_share": 0.05
     },
     {
@@ -338,7 +339,7 @@
       "lat": -6.163287,
       "lon": 106.775086,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.22,
+      "board_per_min": 0.46,
       "alight_share": 0.05
     },
     {
@@ -349,8 +350,8 @@
       "lat": -6.166481,
       "lon": 106.786459,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.39,
-      "alight_share": 0.05
+      "board_per_min": 0.83,
+      "alight_share": 0.06
     },
     {
       "id": "G00707",
@@ -360,7 +361,7 @@
       "lat": -6.166777,
       "lon": 106.789663,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.22,
+      "board_per_min": 0.47,
       "alight_share": 0.06
     },
     {
@@ -371,7 +372,7 @@
       "lat": -6.166252,
       "lon": 106.796803,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.39,
+      "board_per_min": 0.82,
       "alight_share": 0.06
     },
     {
@@ -382,8 +383,8 @@
       "lat": -6.169948,
       "lon": 106.816978,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.29,
-      "alight_share": 0.06
+      "board_per_min": 0.61,
+      "alight_share": 0.07
     },
     {
       "id": "G00067",
@@ -393,7 +394,7 @@
       "lat": -6.180428,
       "lon": 106.826431,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.29,
+      "board_per_min": 0.61,
       "alight_share": 0.07
     },
     {
@@ -404,8 +405,8 @@
       "lat": -6.178929,
       "lon": 106.83106,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.41,
-      "alight_share": 0.07
+      "board_per_min": 0.87,
+      "alight_share": 0.08
     },
     {
       "id": "G00125",
@@ -415,7 +416,7 @@
       "lat": -6.181014,
       "lon": 106.838645,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.46,
+      "board_per_min": 0.98,
       "alight_share": 0.08
     },
     {
@@ -426,8 +427,8 @@
       "lat": -6.178204,
       "lon": 106.842454,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.23,
-      "alight_share": 0.08
+      "board_per_min": 0.48,
+      "alight_share": 0.09
     },
     {
       "id": "G00105",
@@ -437,8 +438,8 @@
       "lat": -6.174342,
       "lon": 106.854846,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.45,
-      "alight_share": 0.09
+      "board_per_min": 0.96,
+      "alight_share": 0.1
     },
     {
       "id": "G00103",
@@ -448,8 +449,8 @@
       "lat": -6.173878,
       "lon": 106.858086,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.47,
-      "alight_share": 0.1
+      "board_per_min": 0.99,
+      "alight_share": 0.11
     },
     {
       "id": "G00100",
@@ -459,8 +460,8 @@
       "lat": -6.172284,
       "lon": 106.862437,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.42,
-      "alight_share": 0.11
+      "board_per_min": 0.88,
+      "alight_share": 0.12
     },
     {
       "id": "G00099",
@@ -470,8 +471,8 @@
       "lat": -6.170369,
       "lon": 106.866578,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.16,
-      "alight_share": 0.12
+      "board_per_min": 0.34,
+      "alight_share": 0.14
     },
     {
       "id": "G00095",
@@ -481,8 +482,8 @@
       "lat": -6.168625,
       "lon": 106.870252,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.37,
-      "alight_share": 0.14
+      "board_per_min": 0.79,
+      "alight_share": 0.17
     },
     {
       "id": "G00097",
@@ -492,8 +493,8 @@
       "lat": -6.166534,
       "lon": 106.875901,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.18,
-      "alight_share": 0.17
+      "board_per_min": 0.38,
+      "alight_share": 0.2
     },
     {
       "id": "G00093",
@@ -503,8 +504,8 @@
       "lat": -6.16791,
       "lon": 106.882494,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.34,
-      "alight_share": 0.2
+      "board_per_min": 0.72,
+      "alight_share": 0.25
     },
     {
       "id": "G00629",
@@ -514,8 +515,8 @@
       "lat": -6.171704,
       "lon": 106.888712,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.34,
-      "alight_share": 0.25
+      "board_per_min": 0.72,
+      "alight_share": 0.33
     },
     {
       "id": "G00698",
@@ -525,8 +526,8 @@
       "lat": -6.174703,
       "lon": 106.892807,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.17,
-      "alight_share": 0.33
+      "board_per_min": 0.35,
+      "alight_share": 0.5
     },
     {
       "id": "G00625",
@@ -536,8 +537,8 @@
       "lat": -6.178151,
       "lon": 106.89847,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.2,
-      "alight_share": 0.5
+      "board_per_min": 0.0,
+      "alight_share": 1.0
     }
   ],
   "segment_travel_s": [

@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "9",
   "name": "Pinang Ranti - Pluit",
   "direction": "Toward Pinang Ranti",
@@ -10,6 +10,7 @@
     "trip_id": "9-R02"
   },
   "headway_s": 400,
+  "trips_per_day": 216.0,
   "stops": [
     {
       "id": "G00677",
@@ -19,7 +20,7 @@
       "lat": -6.115788,
       "lon": 106.79125,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.56,
+      "board_per_min": 0.55,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.126303,
       "lon": 106.792088,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.82,
+      "board_per_min": 0.81,
       "alight_share": 0.04
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.133377,
       "lon": 106.79273,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.69,
+      "board_per_min": 0.68,
       "alight_share": 0.04
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.14328,
       "lon": 106.793546,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.82,
+      "board_per_min": 0.81,
       "alight_share": 0.04
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.151997,
       "lon": 106.794912,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.89,
+      "board_per_min": 0.87,
       "alight_share": 0.05
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.159755,
       "lon": 106.791453,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.73,
+      "board_per_min": 0.71,
       "alight_share": 0.05
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.16747298,
       "lon": 106.78850949,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.65,
+      "board_per_min": 0.64,
       "alight_share": 0.05
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.175783,
       "lon": 106.793104,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.88,
+      "board_per_min": 0.87,
       "alight_share": 0.05
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.185194,
       "lon": 106.79709,
       "toward": "Pinang Ranti",
-      "board_per_min": 1.1,
+      "board_per_min": 1.08,
       "alight_share": 0.06
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.189783,
       "lon": 106.797265,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.65,
+      "board_per_min": 0.64,
       "alight_share": 0.06
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.201973,
       "lon": 106.800059,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.78,
+      "board_per_min": 0.77,
       "alight_share": 0.06
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.214159,
       "lon": 106.809044,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.74,
+      "board_per_min": 0.73,
       "alight_share": 0.07
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.220483,
       "lon": 106.813247,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.73,
+      "board_per_min": 0.71,
       "alight_share": 0.07
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.226556,
       "lon": 106.817451,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.71,
+      "board_per_min": 0.7,
       "alight_share": 0.08
     },
     {
@@ -173,7 +174,7 @@
       "lat": -6.232616,
       "lon": 106.821632,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.49,
+      "board_per_min": 0.48,
       "alight_share": 0.08
     },
     {
@@ -184,7 +185,7 @@
       "lat": -6.237215,
       "lon": 106.827953,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.94,
+      "board_per_min": 0.92,
       "alight_share": 0.09
     },
     {
@@ -195,7 +196,7 @@
       "lat": -6.239005,
       "lon": 106.83106,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.8,
+      "board_per_min": 0.79,
       "alight_share": 0.1
     },
     {
@@ -206,7 +207,7 @@
       "lat": -6.241525,
       "lon": 106.837825,
       "toward": "Pinang Ranti",
-      "board_per_min": 1.18,
+      "board_per_min": 1.16,
       "alight_share": 0.11
     },
     {
@@ -217,7 +218,7 @@
       "lat": -6.243082,
       "lon": 106.84392,
       "toward": "Pinang Ranti",
-      "board_per_min": 1.13,
+      "board_per_min": 1.11,
       "alight_share": 0.12
     },
     {
@@ -228,7 +229,7 @@
       "lat": -6.243056,
       "lon": 106.85208,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.66,
+      "board_per_min": 0.65,
       "alight_share": 0.14
     },
     {
@@ -239,7 +240,7 @@
       "lat": -6.242996,
       "lon": 106.858144,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.47,
+      "board_per_min": 0.46,
       "alight_share": 0.17
     },
     {
@@ -250,7 +251,7 @@
       "lat": -6.243005,
       "lon": 106.863512,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.99,
+      "board_per_min": 0.98,
       "alight_share": 0.2
     },
     {
@@ -261,7 +262,7 @@
       "lat": -6.245836,
       "lon": 106.871212,
       "toward": "Pinang Ranti",
-      "board_per_min": 1.2,
+      "board_per_min": 1.18,
       "alight_share": 0.25
     },
     {
@@ -272,7 +273,7 @@
       "lat": -6.250198,
       "lon": 106.873696,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.71,
+      "board_per_min": 0.7,
       "alight_share": 0.33
     },
     {
@@ -283,7 +284,7 @@
       "lat": -6.290144,
       "lon": 106.88119,
       "toward": "Pinang Ranti",
-      "board_per_min": 0.91,
+      "board_per_min": 0.9,
       "alight_share": 0.5
     },
     {

@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "5C",
   "name": "Cililitan - Juanda",
   "direction": "Toward Juanda",
@@ -10,6 +10,7 @@
     "trip_id": "5C-R09"
   },
   "headway_s": 240,
+  "trips_per_day": 255.0,
   "stops": [
     {
       "id": "G00322",
@@ -19,7 +20,7 @@
       "lat": -6.262461,
       "lon": 106.866348,
       "toward": "Juanda",
-      "board_per_min": 0.97,
+      "board_per_min": 0.83,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.257672,
       "lon": 106.86999,
       "toward": "Juanda",
-      "board_per_min": 1.87,
+      "board_per_min": 1.6,
       "alight_share": 0.05
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.250475,
       "lon": 106.873493,
       "toward": "Juanda",
-      "board_per_min": 1.23,
+      "board_per_min": 1.06,
       "alight_share": 0.05
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.245883,
       "lon": 106.871094,
       "toward": "Juanda",
-      "board_per_min": 1.13,
+      "board_per_min": 0.97,
       "alight_share": 0.06
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.243613,
       "lon": 106.868748,
       "toward": "Juanda",
-      "board_per_min": 1.08,
+      "board_per_min": 0.93,
       "alight_share": 0.06
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.235459,
       "lon": 106.86793,
       "toward": "Juanda",
-      "board_per_min": 2.37,
+      "board_per_min": 2.03,
       "alight_share": 0.06
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.229726,
       "lon": 106.867204,
       "toward": "Juanda",
-      "board_per_min": 2.13,
+      "board_per_min": 1.83,
       "alight_share": 0.07
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.224647,
       "lon": 106.866581,
       "toward": "Juanda",
-      "board_per_min": 1.43,
+      "board_per_min": 1.23,
       "alight_share": 0.07
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.212949,
       "lon": 106.861149,
       "toward": "Juanda",
-      "board_per_min": 1.0,
+      "board_per_min": 0.86,
       "alight_share": 0.08
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.20856,
       "lon": 106.859218,
       "toward": "Juanda",
-      "board_per_min": 1.97,
+      "board_per_min": 1.68,
       "alight_share": 0.08
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.20312,
       "lon": 106.857094,
       "toward": "Juanda",
-      "board_per_min": 2.37,
+      "board_per_min": 2.03,
       "alight_share": 0.09
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.200022,
       "lon": 106.854395,
       "toward": "Juanda",
-      "board_per_min": 1.38,
+      "board_per_min": 1.18,
       "alight_share": 0.1
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.196822,
       "lon": 106.850967,
       "toward": "Juanda",
-      "board_per_min": 1.82,
+      "board_per_min": 1.56,
       "alight_share": 0.11
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.193393,
       "lon": 106.848859,
       "toward": "Juanda",
-      "board_per_min": 2.12,
+      "board_per_min": 1.81,
       "alight_share": 0.12
     },
     {
@@ -173,7 +174,7 @@
       "lat": -6.188017,
       "lon": 106.845898,
       "toward": "Juanda",
-      "board_per_min": 2.25,
+      "board_per_min": 1.93,
       "alight_share": 0.14
     },
     {
@@ -184,7 +185,7 @@
       "lat": -6.184657,
       "lon": 106.843967,
       "toward": "Juanda",
-      "board_per_min": 1.5,
+      "board_per_min": 1.28,
       "alight_share": 0.17
     },
     {
@@ -195,7 +196,7 @@
       "lat": -6.181164,
       "lon": 106.838704,
       "toward": "Juanda",
-      "board_per_min": 1.47,
+      "board_per_min": 1.26,
       "alight_share": 0.2
     },
     {
@@ -206,7 +207,7 @@
       "lat": -6.180524,
       "lon": 106.826441,
       "toward": "Juanda",
-      "board_per_min": 1.25,
+      "board_per_min": 1.07,
       "alight_share": 0.25
     },
     {
@@ -217,7 +218,7 @@
       "lat": -6.176246,
       "lon": 106.822804,
       "toward": "Juanda",
-      "board_per_min": 1.53,
+      "board_per_min": 1.31,
       "alight_share": 0.33
     },
     {
@@ -228,7 +229,7 @@
       "lat": -6.16759,
       "lon": 106.828212,
       "toward": "Juanda",
-      "board_per_min": 1.45,
+      "board_per_min": 1.24,
       "alight_share": 0.5
     },
     {

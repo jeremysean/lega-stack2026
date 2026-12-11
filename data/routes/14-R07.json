@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "14",
   "name": "Jakarta International Stadium - Senen",
   "direction": "Toward Jakarta International Stadium",
@@ -10,6 +10,7 @@
     "trip_id": "14-R07"
   },
   "headway_s": 1200,
+  "trips_per_day": 72.0,
   "stops": [
     {
       "id": "G00107",
@@ -19,7 +20,7 @@
       "lat": -6.178209,
       "lon": 106.842556,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.78,
+      "board_per_min": 0.27,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.176251,
       "lon": 106.84023,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.55,
+      "board_per_min": 0.19,
       "alight_share": 0.11
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.171363,
       "lon": 106.852096,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.48,
+      "board_per_min": 0.16,
       "alight_share": 0.12
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.158896,
       "lon": 106.85145,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.53,
+      "board_per_min": 0.18,
       "alight_share": 0.14
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.144872,
       "lon": 106.848674,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 1.0,
+      "board_per_min": 0.35,
       "alight_share": 0.17
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.152119,
       "lon": 106.85423,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.93,
+      "board_per_min": 0.32,
       "alight_share": 0.2
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.146869,
       "lon": 106.858043,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.71,
+      "board_per_min": 0.25,
       "alight_share": 0.25
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.14122,
       "lon": 106.856896,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.98,
+      "board_per_min": 0.34,
       "alight_share": 0.33
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.130986,
       "lon": 106.855139,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 1.05,
+      "board_per_min": 0.36,
       "alight_share": 0.5
     },
     {

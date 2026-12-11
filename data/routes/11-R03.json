@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "11",
   "name": "Pulo Gebang - Kampung Melayu",
   "direction": "Toward Kampung Melayu",
@@ -10,6 +10,7 @@
     "trip_id": "11-R03"
   },
   "headway_s": 450,
+  "trips_per_day": 192.0,
   "stops": [
     {
       "id": "G00513",
@@ -19,7 +20,7 @@
       "lat": -6.213309,
       "lon": 106.95327,
       "toward": "Kampung Melayu",
-      "board_per_min": 1.1,
+      "board_per_min": 0.42,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.212554,
       "lon": 106.945349,
       "toward": "Kampung Melayu",
-      "board_per_min": 1.69,
+      "board_per_min": 0.65,
       "alight_share": 0.07
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.214137,
       "lon": 106.939655,
       "toward": "Kampung Melayu",
-      "board_per_min": 1.18,
+      "board_per_min": 0.45,
       "alight_share": 0.07
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.216689,
       "lon": 106.93054,
       "toward": "Kampung Melayu",
-      "board_per_min": 0.78,
+      "board_per_min": 0.3,
       "alight_share": 0.08
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.215999,
       "lon": 106.924415,
       "toward": "Kampung Melayu",
-      "board_per_min": 1.14,
+      "board_per_min": 0.44,
       "alight_share": 0.08
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.215137,
       "lon": 106.917681,
       "toward": "Kampung Melayu",
-      "board_per_min": 1.12,
+      "board_per_min": 0.43,
       "alight_share": 0.09
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.214408,
       "lon": 106.911875,
       "toward": "Kampung Melayu",
-      "board_per_min": 1.21,
+      "board_per_min": 0.46,
       "alight_share": 0.1
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.213605,
       "lon": 106.903085,
       "toward": "Kampung Melayu",
-      "board_per_min": 0.73,
+      "board_per_min": 0.28,
       "alight_share": 0.11
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.21353,
       "lon": 106.898645,
       "toward": "Kampung Melayu",
-      "board_per_min": 1.42,
+      "board_per_min": 0.54,
       "alight_share": 0.12
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.21366,
       "lon": 106.889888,
       "toward": "Kampung Melayu",
-      "board_per_min": 0.97,
+      "board_per_min": 0.37,
       "alight_share": 0.14
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.214657,
       "lon": 106.882297,
       "toward": "Kampung Melayu",
-      "board_per_min": 1.69,
+      "board_per_min": 0.65,
       "alight_share": 0.17
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.214892,
       "lon": 106.878184,
       "toward": "Kampung Melayu",
-      "board_per_min": 1.18,
+      "board_per_min": 0.45,
       "alight_share": 0.2
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.215171,
       "lon": 106.873553,
       "toward": "Kampung Melayu",
-      "board_per_min": 0.62,
+      "board_per_min": 0.24,
       "alight_share": 0.25
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.215615,
       "lon": 106.868032,
       "toward": "Kampung Melayu",
-      "board_per_min": 1.01,
+      "board_per_min": 0.39,
       "alight_share": 0.33
     },
     {
@@ -173,7 +174,7 @@
       "lat": -6.221451,
       "lon": 106.868087,
       "toward": "Kampung Melayu",
-      "board_per_min": 1.62,
+      "board_per_min": 0.62,
       "alight_share": 0.5
     },
     {

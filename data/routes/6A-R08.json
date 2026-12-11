@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "6A",
   "name": "Ragunan - Balai Kota via Kuningan",
   "direction": "Toward Balai Kota via Kuningan",
@@ -10,6 +10,7 @@
     "trip_id": "6A-R08"
   },
   "headway_s": 411,
+  "trips_per_day": 148.9,
   "stops": [
     {
       "id": "G00304",
@@ -19,7 +20,7 @@
       "lat": -6.305707,
       "lon": 106.818712,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 0.54,
+      "board_per_min": 0.29,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.294596,
       "lon": 106.822111,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 1.39,
+      "board_per_min": 0.75,
       "alight_share": 0.05
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.290953,
       "lon": 106.82362,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 0.93,
+      "board_per_min": 0.51,
       "alight_share": 0.05
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.285343,
       "lon": 106.826286,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 0.6,
+      "board_per_min": 0.33,
       "alight_share": 0.06
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.278385,
       "lon": 106.829687,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 1.12,
+      "board_per_min": 0.61,
       "alight_share": 0.06
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.274343,
       "lon": 106.830266,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 1.42,
+      "board_per_min": 0.77,
       "alight_share": 0.06
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.262377,
       "lon": 106.829762,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 1.37,
+      "board_per_min": 0.74,
       "alight_share": 0.07
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.25697,
       "lon": 106.828067,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 1.13,
+      "board_per_min": 0.61,
       "alight_share": 0.07
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.252331,
       "lon": 106.826951,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 0.9,
+      "board_per_min": 0.49,
       "alight_share": 0.08
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.242663,
       "lon": 106.825685,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 0.96,
+      "board_per_min": 0.52,
       "alight_share": 0.08
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.234738,
       "lon": 106.828995,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 0.61,
+      "board_per_min": 0.33,
       "alight_share": 0.09
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.232627,
       "lon": 106.832079,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 0.5,
+      "board_per_min": 0.27,
       "alight_share": 0.1
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.228755,
       "lon": 106.833168,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 0.96,
+      "board_per_min": 0.52,
       "alight_share": 0.11
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.221593,
       "lon": 106.832224,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 1.03,
+      "board_per_min": 0.56,
       "alight_share": 0.12
     },
     {
@@ -173,7 +174,7 @@
       "lat": -6.216644,
       "lon": 106.830727,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 0.72,
+      "board_per_min": 0.39,
       "alight_share": 0.14
     },
     {
@@ -184,7 +185,7 @@
       "lat": -6.213407,
       "lon": 106.830459,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 1.24,
+      "board_per_min": 0.67,
       "alight_share": 0.17
     },
     {
@@ -195,7 +196,7 @@
       "lat": -6.209157,
       "lon": 106.830202,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 0.91,
+      "board_per_min": 0.5,
       "alight_share": 0.2
     },
     {
@@ -206,7 +207,7 @@
       "lat": -6.193838,
       "lon": 106.822995,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 0.66,
+      "board_per_min": 0.36,
       "alight_share": 0.25
     },
     {
@@ -217,7 +218,7 @@
       "lat": -6.188262,
       "lon": 106.822938,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 1.27,
+      "board_per_min": 0.69,
       "alight_share": 0.33
     },
     {
@@ -228,7 +229,7 @@
       "lat": -6.182776,
       "lon": 106.8228,
       "toward": "Balai Kota via Kuningan",
-      "board_per_min": 1.39,
+      "board_per_min": 0.75,
       "alight_share": 0.5
     },
     {

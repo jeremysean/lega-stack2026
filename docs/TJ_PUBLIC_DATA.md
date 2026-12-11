@@ -170,6 +170,18 @@ What we gain: real stop IDs, stop order, trip IDs and route IDs for every route.
 
 No dataset gives passengers per bus stop. The daily totals dataset is restricted.
 
+**TJ passengers per BRT corridor (grade A, TJ PPID "Data Jumlah Pelanggan Transjakarta", Sept and Oct 2026).** Monthly totals for corridors 1 to 14, copied into `data/corridor_passengers.json`. October: corridor 1 has 2.47 million, corridor 4 has 0.60 million, corridor 8 has 1.43 million, corridor 14 has 0.08 million.
+
+How the simulator uses them (#48), in `lega/gtfs.py`:
+
+1. Average passengers per day per corridor over September and October (61 days, weekends included).
+2. Trips per day for each simulated trip, from the headways and hours in `frequencies.txt`.
+3. A corridor's passengers per trip is its daily average over the trips of its simulated routes. Variants (9, 9A, 9C, ...) share the corridor equally per trip.
+4. The simulator runs peak headways all day, so a daily average would show peak buses nearly empty. The ratios between corridors are kept and the network average is set to the earlier peak placeholder (140 boardings per trip). Corridor 8 then gets 183 boardings per trip and corridor 4 gets 112.
+5. Route 1-R07, the scripted demo path, keeps its hand-set demand: 140 boardings per trip after its demand scale of 0.4. The generated 1-R08, the other direction of corridor 1, gets 416. The other 47 routes are generated too.
+
+Stop-level and hour-level demand stay invented. TJ publishes totals per corridor only.
+
 **OpenStreetMap (grade B, data under ODbL, attribution needed).** Volunteers map Transjakarta with route masters, one route per direction, and bus stops tagged `network=Transjakarta` with refs such as `1-5`. Corridor 1: route master 16739342, routes 16738414 and 16739341, routing and stops each rated 3 of 4, last checked 24 June 2024. Use it for bus stop positions and a map background on the operator monitor.
 
 ## 4. The women's area
@@ -223,8 +235,7 @@ Crowding information from other operators (KRL, LRT, MRT) is in `CROWDING_ELSEWH
 ## 6. Still open
 
 1. Count seats from the driver to the middle door in photos for the three demo layouts (older single, new single, older articulated).
-2. Download the 2021 per-route passenger dataset and use it to weight placeholder demand across the 31 BRT routes.
-3. Confirm the meaning of the five bus type codes if TJ ever replies.
+2. Confirm the meaning of the five bus type codes if TJ ever replies.
 
 ## Sources
 

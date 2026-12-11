@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "13E",
   "name": "Puri Beta - Flyover Kuningan",
   "direction": "Toward Flyover Kuningan",
@@ -10,6 +10,7 @@
     "trip_id": "13E-R03"
   },
   "headway_s": 1200,
+  "trips_per_day": 51.0,
   "stops": [
     {
       "id": "G00610",
@@ -118,7 +119,7 @@
       "lat": -6.241883,
       "lon": 106.790748,
       "toward": "Flyover Kuningan",
-      "board_per_min": 0.48,
+      "board_per_min": 0.49,
       "alight_share": 0.08
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.237267,
       "lon": 106.827929,
       "toward": "Flyover Kuningan",
-      "board_per_min": 0.34,
+      "board_per_min": 0.35,
       "alight_share": 0.12
     },
     {
@@ -184,7 +185,7 @@
       "lat": -6.228825,
       "lon": 106.833168,
       "toward": "Flyover Kuningan",
-      "board_per_min": 0.38,
+      "board_per_min": 0.39,
       "alight_share": 0.17
     },
     {
@@ -195,7 +196,7 @@
       "lat": -6.221647,
       "lon": 106.832235,
       "toward": "Flyover Kuningan",
-      "board_per_min": 0.2,
+      "board_per_min": 0.21,
       "alight_share": 0.2
     },
     {

@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "7F",
   "name": "Kampung Rambutan - Juanda via Cempaka Putih",
   "direction": "Toward Pecenongan dan Kampung Rambutan",
@@ -10,6 +10,7 @@
     "trip_id": "7F-L03"
   },
   "headway_s": 1200,
+  "trips_per_day": 19.5,
   "stops": [
     {
       "id": "G00311",
@@ -19,7 +20,7 @@
       "lat": -6.309801,
       "lon": 106.882101,
       "toward": "Pecenongan",
-      "board_per_min": 0.1,
+      "board_per_min": 0.13,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.308216,
       "lon": 106.87393,
       "toward": "Pecenongan",
-      "board_per_min": 0.18,
+      "board_per_min": 0.22,
       "alight_share": 0.03
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.306618,
       "lon": 106.86565,
       "toward": "Pecenongan",
-      "board_per_min": 0.13,
+      "board_per_min": 0.16,
       "alight_share": 0.03
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.301945,
       "lon": 106.868002,
       "toward": "Pecenongan",
-      "board_per_min": 0.21,
+      "board_per_min": 0.25,
       "alight_share": 0.03
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.294219,
       "lon": 106.872017,
       "toward": "Pecenongan",
-      "board_per_min": 0.16,
+      "board_per_min": 0.19,
       "alight_share": 0.03
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.197544,
       "lon": 106.874008,
       "toward": "Pecenongan",
-      "board_per_min": 0.21,
+      "board_per_min": 0.25,
       "alight_share": 0.03
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.192821,
       "lon": 106.874931,
       "toward": "Pecenongan",
-      "board_per_min": 0.21,
+      "board_per_min": 0.26,
       "alight_share": 0.03
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.187474,
       "lon": 106.875382,
       "toward": "Pecenongan",
-      "board_per_min": 0.26,
+      "board_per_min": 0.32,
       "alight_share": 0.03
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.176988,
       "lon": 106.875987,
       "toward": "Pecenongan",
-      "board_per_min": 0.09,
+      "board_per_min": 0.11,
       "alight_share": 0.03
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.174225,
       "lon": 106.876412,
       "toward": "Pecenongan",
-      "board_per_min": 0.22,
+      "board_per_min": 0.27,
       "alight_share": 0.03
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.166614,
       "lon": 106.875923,
       "toward": "Pecenongan",
-      "board_per_min": 0.28,
+      "board_per_min": 0.34,
       "alight_share": 0.04
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.168716,
       "lon": 106.87029,
       "toward": "Pecenongan",
-      "board_per_min": 0.24,
+      "board_per_min": 0.3,
       "alight_share": 0.04
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.170428,
       "lon": 106.86661,
       "toward": "Pecenongan",
-      "board_per_min": 0.2,
+      "board_per_min": 0.24,
       "alight_share": 0.04
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.172374,
       "lon": 106.862485,
       "toward": "Pecenongan",
-      "board_per_min": 0.15,
+      "board_per_min": 0.18,
       "alight_share": 0.04
     },
     {
@@ -173,7 +174,7 @@
       "lat": -6.173958,
       "lon": 106.858102,
       "toward": "Pecenongan",
-      "board_per_min": 0.24,
+      "board_per_min": 0.3,
       "alight_share": 0.04
     },
     {
@@ -184,7 +185,7 @@
       "lat": -6.174422,
       "lon": 106.854857,
       "toward": "Pecenongan",
-      "board_per_min": 0.18,
+      "board_per_min": 0.22,
       "alight_share": 0.04
     },
     {
@@ -195,7 +196,7 @@
       "lat": -6.178257,
       "lon": 106.842492,
       "toward": "Pecenongan",
-      "board_per_min": 0.23,
+      "board_per_min": 0.28,
       "alight_share": 0.05
     },
     {
@@ -206,7 +207,7 @@
       "lat": -6.181164,
       "lon": 106.838704,
       "toward": "Pecenongan",
-      "board_per_min": 0.16,
+      "board_per_min": 0.2,
       "alight_share": 0.05
     },
     {
@@ -217,7 +218,7 @@
       "lat": -6.174612,
       "lon": 106.8304,
       "toward": "Pecenongan",
-      "board_per_min": 0.16,
+      "board_per_min": 0.2,
       "alight_share": 0.05
     },
     {
@@ -228,7 +229,7 @@
       "lat": -6.172252,
       "lon": 106.83093,
       "toward": "Pecenongan",
-      "board_per_min": 0.21,
+      "board_per_min": 0.25,
       "alight_share": 0.05
     },
     {
@@ -239,7 +240,7 @@
       "lat": -6.168086,
       "lon": 106.830792,
       "toward": "Pecenongan",
-      "board_per_min": 0.15,
+      "board_per_min": 0.18,
       "alight_share": 0.06
     },
     {
@@ -250,7 +251,7 @@
       "lat": -6.16759,
       "lon": 106.828212,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.16,
+      "board_per_min": 0.19,
       "alight_share": 0.06
     },
     {
@@ -261,7 +262,7 @@
       "lat": -6.168012,
       "lon": 106.83091,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.15,
+      "board_per_min": 0.18,
       "alight_share": 0.06
     },
     {
@@ -272,7 +273,7 @@
       "lat": -6.166129,
       "lon": 106.83483,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.13,
+      "board_per_min": 0.16,
       "alight_share": 0.07
     },
     {
@@ -283,7 +284,7 @@
       "lat": -6.181014,
       "lon": 106.838645,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.27,
+      "board_per_min": 0.33,
       "alight_share": 0.07
     },
     {
@@ -294,7 +295,7 @@
       "lat": -6.178161,
       "lon": 106.842518,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.13,
+      "board_per_min": 0.15,
       "alight_share": 0.08
     },
     {
@@ -305,7 +306,7 @@
       "lat": -6.174342,
       "lon": 106.854846,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.26,
+      "board_per_min": 0.32,
       "alight_share": 0.08
     },
     {
@@ -316,7 +317,7 @@
       "lat": -6.173878,
       "lon": 106.858086,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.27,
+      "board_per_min": 0.33,
       "alight_share": 0.09
     },
     {
@@ -327,7 +328,7 @@
       "lat": -6.172284,
       "lon": 106.862437,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.24,
+      "board_per_min": 0.29,
       "alight_share": 0.1
     },
     {
@@ -338,7 +339,7 @@
       "lat": -6.170369,
       "lon": 106.866578,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.09,
+      "board_per_min": 0.11,
       "alight_share": 0.11
     },
     {
@@ -349,7 +350,7 @@
       "lat": -6.168625,
       "lon": 106.870252,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.22,
+      "board_per_min": 0.26,
       "alight_share": 0.12
     },
     {
@@ -360,7 +361,7 @@
       "lat": -6.176998,
       "lon": 106.87603,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.17,
+      "board_per_min": 0.2,
       "alight_share": 0.14
     },
     {
@@ -371,7 +372,7 @@
       "lat": -6.187473,
       "lon": 106.875451,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.2,
+      "board_per_min": 0.24,
       "alight_share": 0.17
     },
     {
@@ -382,7 +383,7 @@
       "lat": -6.192822,
       "lon": 106.875006,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.12,
+      "board_per_min": 0.14,
       "alight_share": 0.2
     },
     {
@@ -393,7 +394,7 @@
       "lat": -6.197554,
       "lon": 106.874051,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.16,
+      "board_per_min": 0.19,
       "alight_share": 0.25
     },
     {
@@ -404,7 +405,7 @@
       "lat": -6.294223,
       "lon": 106.8721,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.21,
+      "board_per_min": 0.25,
       "alight_share": 0.33
     },
     {
@@ -415,7 +416,7 @@
       "lat": -6.3065,
       "lon": 106.8657,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.12,
+      "board_per_min": 0.15,
       "alight_share": 0.5
     },
     {

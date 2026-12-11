@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "9ST",
   "name": "Grogol Reformasi - Roxy",
   "direction": "Toward Roxy dan Grogol Reformasi",
@@ -10,6 +10,7 @@
     "trip_id": "9ST-L01"
   },
   "headway_s": 900,
+  "trips_per_day": 68.0,
   "stops": [
     {
       "id": "G00740",
@@ -19,7 +20,7 @@
       "lat": -6.16747298,
       "lon": 106.78850949,
       "toward": "Tanjung Duren Arah Timur",
-      "board_per_min": 1.08,
+      "board_per_min": 1.4,
       "alight_share": 0.0
     },
     {
@@ -30,8 +31,8 @@
       "lat": -6.175783,
       "lon": 106.793104,
       "toward": "Grogol Reformasi",
-      "board_per_min": 1.45,
-      "alight_share": 0.17
+      "board_per_min": 1.88,
+      "alight_share": 0.2
     },
     {
       "id": "G00403",
@@ -41,8 +42,8 @@
       "lat": -6.175635,
       "lon": 106.792248,
       "toward": "Grogol Reformasi",
-      "board_per_min": 1.92,
-      "alight_share": 0.2
+      "board_per_min": 2.49,
+      "alight_share": 0.25
     },
     {
       "id": "G00741",
@@ -52,8 +53,8 @@
       "lat": -6.16729698,
       "lon": 106.78779602,
       "toward": "Grogol Reformasi",
-      "board_per_min": 1.17,
-      "alight_share": 0.25
+      "board_per_min": 1.52,
+      "alight_share": 0.33
     },
     {
       "id": "G00708",
@@ -63,8 +64,8 @@
       "lat": -6.166769,
       "lon": 106.78976,
       "toward": "Grogol Reformasi",
-      "board_per_min": 1.2,
-      "alight_share": 0.33
+      "board_per_min": 1.56,
+      "alight_share": 0.5
     },
     {
       "id": "G00131",
@@ -74,8 +75,8 @@
       "lat": -6.166252,
       "lon": 106.796803,
       "toward": "Grogol Reformasi",
-      "board_per_min": 1.63,
-      "alight_share": 0.5
+      "board_per_min": 0.0,
+      "alight_share": 1.0
     }
   ],
   "segment_travel_s": [

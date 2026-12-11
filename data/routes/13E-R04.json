@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "13E",
   "name": "Puri Beta - Flyover Kuningan",
   "direction": "Toward Puri Beta",
@@ -10,6 +10,7 @@
     "trip_id": "13E-R04"
   },
   "headway_s": 1200,
+  "trips_per_day": 51.0,
   "stops": [
     {
       "id": "G00303",
@@ -19,7 +20,7 @@
       "lat": -6.202779,
       "lon": 106.827655,
       "toward": "Puri Beta",
-      "board_per_min": 0.22,
+      "board_per_min": 0.25,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.209141,
       "lon": 106.830255,
       "toward": "Puri Beta",
-      "board_per_min": 0.23,
+      "board_per_min": 0.25,
       "alight_share": 0.05
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.213407,
       "lon": 106.830497,
       "toward": "Puri Beta",
-      "board_per_min": 0.17,
+      "board_per_min": 0.19,
       "alight_share": 0.05
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.216644,
       "lon": 106.830765,
       "toward": "Puri Beta",
-      "board_per_min": 0.17,
+      "board_per_min": 0.18,
       "alight_share": 0.06
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.221588,
       "lon": 106.832272,
       "toward": "Puri Beta",
-      "board_per_min": 0.4,
+      "board_per_min": 0.44,
       "alight_share": 0.06
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.228745,
       "lon": 106.833227,
       "toward": "Puri Beta",
-      "board_per_min": 0.47,
+      "board_per_min": 0.52,
       "alight_share": 0.06
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.232648,
       "lon": 106.832106,
       "toward": "Puri Beta",
-      "board_per_min": 0.36,
+      "board_per_min": 0.39,
       "alight_share": 0.07
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.234744,
       "lon": 106.82907,
       "toward": "Puri Beta",
-      "board_per_min": 0.33,
+      "board_per_min": 0.36,
       "alight_share": 0.07
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.240215,
       "lon": 106.830883,
       "toward": "Puri Beta",
-      "board_per_min": 0.34,
+      "board_per_min": 0.37,
       "alight_share": 0.08
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.238945,
       "lon": 106.81627,
       "toward": "Puri Beta",
-      "board_per_min": 0.35,
+      "board_per_min": 0.38,
       "alight_share": 0.08
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.239238,
       "lon": 106.807773,
       "toward": "Puri Beta",
-      "board_per_min": 0.42,
+      "board_per_min": 0.47,
       "alight_share": 0.09
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.239927,
       "lon": 106.798428,
       "toward": "Puri Beta",
-      "board_per_min": 0.27,
+      "board_per_min": 0.3,
       "alight_share": 0.1
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.241938,
       "lon": 106.790765,
       "toward": "Puri Beta",
-      "board_per_min": 0.49,
+      "board_per_min": 0.54,
       "alight_share": 0.11
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.239452,
       "lon": 106.785586,
       "toward": "Puri Beta",
-      "board_per_min": 0.17,
+      "board_per_min": 0.18,
       "alight_share": 0.12
     },
     {
@@ -173,7 +174,7 @@
       "lat": -6.238344,
       "lon": 106.777524,
       "toward": "Puri Beta",
-      "board_per_min": 0.32,
+      "board_per_min": 0.35,
       "alight_share": 0.14
     },
     {
@@ -184,7 +185,7 @@
       "lat": -6.238071,
       "lon": 106.771215,
       "toward": "Puri Beta",
-      "board_per_min": 0.3,
+      "board_per_min": 0.33,
       "alight_share": 0.17
     },
     {
@@ -195,7 +196,7 @@
       "lat": -6.237854,
       "lon": 106.76541,
       "toward": "Puri Beta",
-      "board_per_min": 0.42,
+      "board_per_min": 0.46,
       "alight_share": 0.2
     },
     {
@@ -206,7 +207,7 @@
       "lat": -6.237569,
       "lon": 106.760657,
       "toward": "Puri Beta",
-      "board_per_min": 0.35,
+      "board_per_min": 0.39,
       "alight_share": 0.25
     },
     {
@@ -217,7 +218,7 @@
       "lat": -6.236174,
       "lon": 106.754926,
       "toward": "Puri Beta",
-      "board_per_min": 0.32,
+      "board_per_min": 0.35,
       "alight_share": 0.33
     },
     {
@@ -228,7 +229,7 @@
       "lat": -6.23644,
       "lon": 106.747589,
       "toward": "Puri Beta",
-      "board_per_min": 0.19,
+      "board_per_min": 0.21,
       "alight_share": 0.5
     },
     {

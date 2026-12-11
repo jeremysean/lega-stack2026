@@ -3,7 +3,8 @@
 Run:  python -m lega.gtfs path/to/file_gtfs.zip
 
 Stops, doors, travel times and headway come from the feed. Demand per stop is hand-set in an
-existing route file and kept, or filled with placeholder values for a new route.
+existing route file and kept. Otherwise it is generated: each route carries its share of its
+corridor's daily passengers (data/corridor_passengers.json), spread over stops by placeholder weights.
 """
 
 from __future__ import annotations
@@ -12,18 +13,27 @@ import argparse
 import csv
 import io
 import json
+import re
 import zipfile
 import zlib
 from datetime import date
 from itertools import pairwise
 from pathlib import Path
 
-from .sim import ROUTES, TRIPS
+from .sim import DATA, ROUTES, TRIPS
 
 FEED_URL = "https://gtfs.transjakarta.co.id/files/file_gtfs.zip"
 DEMAND_KEYS = ("board_per_min", "alight_share")
+CORRIDOR_PASSENGERS = DATA / "corridor_passengers.json"
 # Placeholder demand for routes nobody has tuned: passengers on board at the busiest point.
 PEAK_LOAD = 35
+# Note of a route file whose demand this module generated, so a rebuild may replace it.
+GENERATED_NOTE = (
+    "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the "
+    "corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder."
+)
+# Every generated note starts like this, older wordings included.
+GENERATED_PREFIX = "Generated from the TJ GTFS feed"
 
 
 def _table(feed: zipfile.ZipFile, name: str) -> list[dict]:
@@ -47,9 +57,13 @@ def routes_from_feed(path: Path, trip_ids: list[str]) -> list[dict]:
             if c["trip_id"] in calls:
                 calls[c["trip_id"]].append(c)
         headways: dict[str, list[int]] = {t: [] for t in trip_ids}
+        trips_per_day = dict.fromkeys(trip_ids, 0.0)
         for f in _table(feed, "frequencies"):
             if f["trip_id"] in headways:
-                headways[f["trip_id"]].append(int(f["headway_secs"]))
+                headway = int(f["headway_secs"])
+                headways[f["trip_id"]].append(headway)
+                span = _seconds(f["end_time"]) - _seconds(f["start_time"])
+                trips_per_day[f["trip_id"]] += span / headway
         feed_date = date(*feed.infolist()[0].date_time[:3]).isoformat()
 
     out = []
@@ -79,6 +93,7 @@ def routes_from_feed(path: Path, trip_ids: list[str]) -> list[dict]:
                 "loop": loop,
                 "source": {"feed": FEED_URL, "feed_date": feed_date, "trip_id": trip_id},
                 "headway_s": min(headways[trip_id]),
+                "trips_per_day": round(trips_per_day[trip_id], 1),
                 "stops": trip_stops,
                 "segment_travel_s": [
                     _seconds(b["arrival_time"]) - _seconds(a["departure_time"])
@@ -115,33 +130,91 @@ def _toward(stops: list[dict], headsign: str, loop: bool) -> list[str]:
     return [stops[far]["name"] if i < far else o["name"] for i in range(len(stops))]
 
 
-def placeholder_demand(route: dict) -> list[dict]:
-    """Peak load near PEAK_LOAD at any headway and trip length, trip ends spread evenly."""
-    n = len(route["stops"])
-    # With trip ends spread evenly, the load peaks mid-route at about n / 4 stops of boardings.
-    per_bus = PEAK_LOAD * 4 / n
+def corridor_of(route: str) -> int:
+    """TJ corridor ('Group Rute') of a BRT route: the number in its name, so 9A -> 9, L13E -> 13."""
+    m = re.search(r"\d+", route)
+    if m is None:
+        raise ValueError(f"route '{route}' has no corridor number")
+    return int(m.group())
+
+
+def daily_passengers(table: dict) -> dict[int, float]:
+    """Average passengers per day per corridor over the months in data/corridor_passengers.json."""
+    days = sum(m["days"] for m in table["months"].values())
+    total: dict[int, float] = {}
+    for month in table["months"].values():
+        for corridor, n in month["corridors"].items():
+            total[int(corridor)] = total.get(int(corridor), 0) + n
+    return {c: n / days for c, n in total.items()}
+
+
+def boardings_per_trip(routes: list[dict], per_day: dict[int, float]) -> dict[str, float]:
+    """Each route's boardings per trip, from its corridor's TJ passengers per trip.
+
+    TJ's daily totals set the ratio between corridors: corridor 8 gets about 2.3 times the
+    boardings per trip of corridor 4. The simulator runs peak headways all day, so a daily average
+    would show peak buses as nearly empty. The network's trip-weighted average is therefore set
+    to the PEAK_LOAD placeholder (PEAK_LOAD * 4 boardings per trip). A corridor's variants
+    (9, 9A, 9C, ...) share its total in proportion to their trips. TJ counts passengers per
+    corridor only, so the split across variants, stops and hours is our assumption.
+    """
+    trips: dict[int, float] = {}
+    for r in routes:
+        c = corridor_of(r["route"])
+        trips[c] = trips.get(c, 0.0) + r["trips_per_day"]
+    counted = {c: t for c, t in trips.items() if c in per_day and t > 0}
+    if not counted:
+        return {}
+    mean = sum(per_day[c] for c in counted) / sum(counted.values())
+    scale = PEAK_LOAD * 4 / mean
+    out = {}
+    for r in routes:
+        c = corridor_of(r["route"])
+        if c in counted:
+            out[r["source"]["trip_id"]] = per_day[c] / counted[c] * scale
+    return out
+
+
+def placeholder_demand(route: dict, boardings: float = PEAK_LOAD * 4) -> list[dict]:
+    """`boardings` passengers board each bus over its trip, trip ends spread evenly.
+
+    The default puts the peak load near PEAK_LOAD at any headway and trip length: with trip ends
+    spread evenly, the load peaks mid-route at about a quarter of the trip's boardings.
+    """
+    stops = route["stops"]
+    n = len(stops)
+    # Busier and quieter stops, fixed per stop so the demo repeats. Nobody boards at the last stop.
+    weights = [0.5 + (zlib.crc32(s["id"].encode()) % 101) / 100 for s in stops[:-1]]
+    total = sum(weights) or 1.0
     out = []
-    for i, stop in enumerate(route["stops"]):
-        # Busier and quieter stops, fixed per stop so the demo repeats.
-        weight = 0.5 + (zlib.crc32(stop["id"].encode()) % 101) / 100
-        board = per_bus * weight * 60 / route["headway_s"]
+    for i in range(n):
+        board = boardings * weights[i] / total * 60 / route["headway_s"] if i < n - 1 else 0.0
         out.append(
             {
-                "board_per_min": round(board, 2) if i < n - 1 else 0.0,
+                "board_per_min": round(board, 2),
                 "alight_share": round(1 / (n - i), 2) if i > 0 else 0.0,
             }
         )
     return out
 
 
-def merge(generated: dict, current: dict | None) -> dict:
-    """Keep the hand-set fields of the current route file, by stop ID."""
-    if current is None:
+def merge(generated: dict, current: dict | None, boardings: float | None = None) -> dict:
+    """Keep the hand-set fields of the current route file, by stop ID.
+
+    A new route, or one whose demand this module generated, gets generated demand: `boardings`
+    passengers per trip, or the PEAK_LOAD placeholder when no corridor count is given.
+    """
+    if current is None or current.get("_note", "").startswith(GENERATED_PREFIX):
+        per_trip = PEAK_LOAD * 4 if boardings is None else boardings
         demand = dict(
-            zip((s["id"] for s in generated["stops"]), placeholder_demand(generated), strict=False)
+            zip(
+                (s["id"] for s in generated["stops"]),
+                placeholder_demand(generated, per_trip),
+                strict=False,
+            )
         )
         kept = {}
-        note = "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder."
+        note = GENERATED_NOTE
     else:
         demand = {s["id"]: {k: s[k] for k in DEMAND_KEYS} for s in current["stops"]}
         missing = [s["name"] for s in generated["stops"] if s["id"] not in demand]
@@ -158,11 +231,15 @@ def main() -> None:
     parser.add_argument("feed", type=Path, help="GTFS zip, for example file_gtfs.zip")
     args = parser.parse_args()
     trip_ids = json.loads(TRIPS.read_text(encoding="utf-8"))["trips"]
+    per_day = daily_passengers(json.loads(CORRIDOR_PASSENGERS.read_text(encoding="utf-8")))
     ROUTES.mkdir(exist_ok=True)
-    for generated in routes_from_feed(args.feed, trip_ids):
-        path = ROUTES / f"{generated['source']['trip_id']}.json"
+    generated_routes = routes_from_feed(args.feed, trip_ids)
+    boardings = boardings_per_trip(generated_routes, per_day)
+    for generated in generated_routes:
+        trip_id = generated["source"]["trip_id"]
+        path = ROUTES / f"{trip_id}.json"
         current = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-        route = merge(generated, current)
+        route = merge(generated, current, boardings.get(trip_id))
         path.write_text(
             json.dumps(route, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
         )

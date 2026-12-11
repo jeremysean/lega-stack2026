@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "5C",
   "name": "Cililitan - Juanda",
   "direction": "Toward PGC",
@@ -10,6 +10,7 @@
     "trip_id": "5C-R10"
   },
   "headway_s": 240,
+  "trips_per_day": 15.0,
   "stops": [
     {
       "id": "G00116",
@@ -19,7 +20,7 @@
       "lat": -6.168017,
       "lon": 106.830829,
       "toward": "PGC",
-      "board_per_min": 2.36,
+      "board_per_min": 2.11,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.166049,
       "lon": 106.839112,
       "toward": "PGC",
-      "board_per_min": 0.95,
+      "board_per_min": 0.84,
       "alight_share": 0.05
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.184598,
       "lon": 106.844069,
       "toward": "PGC",
-      "board_per_min": 1.5,
+      "board_per_min": 1.34,
       "alight_share": 0.06
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.187953,
       "lon": 106.846011,
       "toward": "PGC",
-      "board_per_min": 1.16,
+      "board_per_min": 1.03,
       "alight_share": 0.06
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.193345,
       "lon": 106.848961,
       "toward": "PGC",
-      "board_per_min": 1.56,
+      "board_per_min": 1.39,
       "alight_share": 0.06
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.196736,
       "lon": 106.851064,
       "toward": "PGC",
-      "board_per_min": 2.45,
+      "board_per_min": 2.18,
       "alight_share": 0.07
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.199931,
       "lon": 106.854476,
       "toward": "PGC",
-      "board_per_min": 1.16,
+      "board_per_min": 1.03,
       "alight_share": 0.07
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.203072,
       "lon": 106.857212,
       "toward": "PGC",
-      "board_per_min": 1.93,
+      "board_per_min": 1.72,
       "alight_share": 0.08
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.208506,
       "lon": 106.859373,
       "toward": "PGC",
-      "board_per_min": 0.89,
+      "board_per_min": 0.8,
       "alight_share": 0.08
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.212847,
       "lon": 106.861176,
       "toward": "PGC",
-      "board_per_min": 2.34,
+      "board_per_min": 2.09,
       "alight_share": 0.09
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.21578,
       "lon": 106.866369,
       "toward": "PGC",
-      "board_per_min": 1.71,
+      "board_per_min": 1.53,
       "alight_share": 0.1
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.221451,
       "lon": 106.868087,
       "toward": "PGC",
-      "board_per_min": 2.43,
+      "board_per_min": 2.17,
       "alight_share": 0.11
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.224641,
       "lon": 106.867178,
       "toward": "PGC",
-      "board_per_min": 1.08,
+      "board_per_min": 0.97,
       "alight_share": 0.12
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.229726,
       "lon": 106.867262,
       "toward": "PGC",
-      "board_per_min": 1.22,
+      "board_per_min": 1.09,
       "alight_share": 0.14
     },
     {
@@ -173,7 +174,7 @@
       "lat": -6.235433,
       "lon": 106.867994,
       "toward": "PGC",
-      "board_per_min": 1.28,
+      "board_per_min": 1.14,
       "alight_share": 0.17
     },
     {
@@ -184,7 +185,7 @@
       "lat": -6.243619,
       "lon": 106.868804,
       "toward": "PGC",
-      "board_per_min": 2.45,
+      "board_per_min": 2.18,
       "alight_share": 0.2
     },
     {
@@ -195,7 +196,7 @@
       "lat": -6.245815,
       "lon": 106.871099,
       "toward": "PGC",
-      "board_per_min": 1.21,
+      "board_per_min": 1.08,
       "alight_share": 0.25
     },
     {
@@ -206,7 +207,7 @@
       "lat": -6.250384,
       "lon": 106.873616,
       "toward": "PGC",
-      "board_per_min": 1.16,
+      "board_per_min": 1.03,
       "alight_share": 0.33
     },
     {
@@ -217,7 +218,7 @@
       "lat": -6.257707,
       "lon": 106.870045,
       "toward": "PGC",
-      "board_per_min": 2.21,
+      "board_per_min": 1.97,
       "alight_share": 0.5
     },
     {

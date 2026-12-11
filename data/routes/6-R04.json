@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "6",
   "name": "Ragunan - Galunggung",
   "direction": "Toward Ragunan",
@@ -10,6 +10,7 @@
     "trip_id": "6-R04"
   },
   "headway_s": 180,
+  "trips_per_day": 480.0,
   "stops": [
     {
       "id": "G00204",
@@ -19,7 +20,7 @@
       "lat": -6.204453,
       "lon": 106.82341,
       "toward": "Ragunan",
-      "board_per_min": 2.1,
+      "board_per_min": 1.13,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.209205,
       "lon": 106.830271,
       "toward": "Ragunan",
-      "board_per_min": 2.05,
+      "board_per_min": 1.1,
       "alight_share": 0.06
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.213471,
       "lon": 106.830497,
       "toward": "Ragunan",
-      "board_per_min": 2.0,
+      "board_per_min": 1.07,
       "alight_share": 0.06
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.216708,
       "lon": 106.830765,
       "toward": "Ragunan",
-      "board_per_min": 1.97,
+      "board_per_min": 1.06,
       "alight_share": 0.07
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.221641,
       "lon": 106.832283,
       "toward": "Ragunan",
-      "board_per_min": 2.67,
+      "board_per_min": 1.44,
       "alight_share": 0.07
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.228825,
       "lon": 106.833233,
       "toward": "Ragunan",
-      "board_per_min": 2.44,
+      "board_per_min": 1.31,
       "alight_share": 0.08
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.232696,
       "lon": 106.832085,
       "toward": "Ragunan",
-      "board_per_min": 3.29,
+      "board_per_min": 1.77,
       "alight_share": 0.08
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.23477,
       "lon": 106.829027,
       "toward": "Ragunan",
-      "board_per_min": 1.48,
+      "board_per_min": 0.8,
       "alight_share": 0.09
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.242737,
       "lon": 106.825744,
       "toward": "Ragunan",
-      "board_per_min": 1.71,
+      "board_per_min": 0.92,
       "alight_share": 0.1
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.252325,
       "lon": 106.826983,
       "toward": "Ragunan",
-      "board_per_min": 3.55,
+      "board_per_min": 1.91,
       "alight_share": 0.11
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.256965,
       "lon": 106.828104,
       "toward": "Ragunan",
-      "board_per_min": 3.14,
+      "board_per_min": 1.69,
       "alight_share": 0.12
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.262356,
       "lon": 106.829783,
       "toward": "Ragunan",
-      "board_per_min": 3.24,
+      "board_per_min": 1.74,
       "alight_share": 0.14
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.274348,
       "lon": 106.830336,
       "toward": "Ragunan",
-      "board_per_min": 3.21,
+      "board_per_min": 1.73,
       "alight_share": 0.17
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.278422,
       "lon": 106.829762,
       "toward": "Ragunan",
-      "board_per_min": 2.93,
+      "board_per_min": 1.58,
       "alight_share": 0.2
     },
     {
@@ -173,7 +174,7 @@
       "lat": -6.285349,
       "lon": 106.826329,
       "toward": "Ragunan",
-      "board_per_min": 2.54,
+      "board_per_min": 1.37,
       "alight_share": 0.25
     },
     {
@@ -184,7 +185,7 @@
       "lat": -6.290979,
       "lon": 106.823689,
       "toward": "Ragunan",
-      "board_per_min": 3.47,
+      "board_per_min": 1.87,
       "alight_share": 0.33
     },
     {
@@ -195,7 +196,7 @@
       "lat": -6.294671,
       "lon": 106.822135,
       "toward": "Ragunan",
-      "board_per_min": 3.42,
+      "board_per_min": 1.84,
       "alight_share": 0.5
     },
     {

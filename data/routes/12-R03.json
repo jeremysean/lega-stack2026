@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "12",
   "name": "Tanjung Priok - Pluit",
   "direction": "Toward Pluit",
@@ -10,6 +10,7 @@
     "trip_id": "12-R03"
   },
   "headway_s": 1800,
+  "trips_per_day": 48.0,
   "stops": [
     {
       "id": "G00755",
@@ -19,7 +20,7 @@
       "lat": -6.10957465,
       "lon": 106.88203909,
       "toward": "Pluit",
-      "board_per_min": 0.12,
+      "board_per_min": 0.24,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.110094,
       "lon": 106.89239,
       "toward": "Pluit",
-      "board_per_min": 0.14,
+      "board_per_min": 0.29,
       "alight_share": 0.05
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.114384,
       "lon": 106.893157,
       "toward": "Pluit",
-      "board_per_min": 0.16,
+      "board_per_min": 0.33,
       "alight_share": 0.06
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.118867,
       "lon": 106.89344,
       "toward": "Pluit",
-      "board_per_min": 0.34,
+      "board_per_min": 0.69,
       "alight_share": 0.06
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.128473,
       "lon": 106.893784,
       "toward": "Pluit",
-      "board_per_min": 0.32,
+      "board_per_min": 0.64,
       "alight_share": 0.06
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.149644,
       "lon": 106.888982,
       "toward": "Pluit",
-      "board_per_min": 0.29,
+      "board_per_min": 0.58,
       "alight_share": 0.07
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.14293,
       "lon": 106.890714,
       "toward": "Pluit",
-      "board_per_min": 0.35,
+      "board_per_min": 0.7,
       "alight_share": 0.07
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.137656,
       "lon": 106.87082,
       "toward": "Pluit",
-      "board_per_min": 0.3,
+      "board_per_min": 0.6,
       "alight_share": 0.08
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.13982,
       "lon": 106.859215,
       "toward": "Pluit",
-      "board_per_min": 0.23,
+      "board_per_min": 0.46,
       "alight_share": 0.08
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.141197,
       "lon": 106.857098,
       "toward": "Pluit",
-      "board_per_min": 0.14,
+      "board_per_min": 0.28,
       "alight_share": 0.09
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.14686,
       "lon": 106.858097,
       "toward": "Pluit",
-      "board_per_min": 0.13,
+      "board_per_min": 0.27,
       "alight_share": 0.1
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.152215,
       "lon": 106.854248,
       "toward": "Pluit",
-      "board_per_min": 0.32,
+      "board_per_min": 0.64,
       "alight_share": 0.11
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.146731,
       "lon": 106.83422,
       "toward": "Pluit",
-      "board_per_min": 0.12,
+      "board_per_min": 0.24,
       "alight_share": 0.12
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.136821,
       "lon": 106.832315,
       "toward": "Pluit",
-      "board_per_min": 0.19,
+      "board_per_min": 0.39,
       "alight_share": 0.14
     },
     {
@@ -173,7 +174,7 @@
       "lat": -6.136185,
       "lon": 106.825987,
       "toward": "Pluit",
-      "board_per_min": 0.17,
+      "board_per_min": 0.35,
       "alight_share": 0.17
     },
     {
@@ -184,7 +185,7 @@
       "lat": -6.137617,
       "lon": 106.817938,
       "toward": "Pluit",
-      "board_per_min": 0.15,
+      "board_per_min": 0.31,
       "alight_share": 0.2
     },
     {
@@ -195,7 +196,7 @@
       "lat": -6.135355,
       "lon": 106.81143,
       "toward": "Pluit",
-      "board_per_min": 0.27,
+      "board_per_min": 0.55,
       "alight_share": 0.25
     },
     {
@@ -206,7 +207,7 @@
       "lat": -6.136318,
       "lon": 106.80347,
       "toward": "Pluit",
-      "board_per_min": 0.14,
+      "board_per_min": 0.29,
       "alight_share": 0.33
     },
     {
@@ -217,7 +218,7 @@
       "lat": -6.126314,
       "lon": 106.791937,
       "toward": "Pluit",
-      "board_per_min": 0.24,
+      "board_per_min": 0.48,
       "alight_share": 0.5
     },
     {

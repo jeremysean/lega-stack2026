@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "14",
   "name": "Jakarta International Stadium - Senen",
   "direction": "Toward Senen",
@@ -10,6 +10,7 @@
     "trip_id": "14-R05"
   },
   "headway_s": 1200,
+  "trips_per_day": 72.0,
   "stops": [
     {
       "id": "P00095",
@@ -19,7 +20,7 @@
       "lat": -6.126689,
       "lon": 106.85587,
       "toward": "Senen",
-      "board_per_min": 1.22,
+      "board_per_min": 0.49,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.130964,
       "lon": 106.855237,
       "toward": "Senen",
-      "board_per_min": 0.99,
+      "board_per_min": 0.4,
       "alight_share": 0.14
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.141197,
       "lon": 106.857098,
       "toward": "Senen",
-      "board_per_min": 0.52,
+      "board_per_min": 0.21,
       "alight_share": 0.17
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.14686,
       "lon": 106.858097,
       "toward": "Senen",
-      "board_per_min": 0.5,
+      "board_per_min": 0.2,
       "alight_share": 0.2
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.152215,
       "lon": 106.854248,
       "toward": "Senen",
-      "board_per_min": 1.18,
+      "board_per_min": 0.47,
       "alight_share": 0.25
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.158869,
       "lon": 106.851581,
       "toward": "Senen",
-      "board_per_min": 1.17,
+      "board_per_min": 0.47,
       "alight_share": 0.33
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.171371,
       "lon": 106.852275,
       "toward": "Senen",
-      "board_per_min": 0.47,
+      "board_per_min": 0.19,
       "alight_share": 0.5
     },
     {

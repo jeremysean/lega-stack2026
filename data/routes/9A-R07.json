@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "9A",
   "name": "Cililitan - Grogol",
   "direction": "Toward Cililitan",
@@ -10,6 +10,7 @@
     "trip_id": "9A-R07"
   },
   "headway_s": 277,
+  "trips_per_day": 220.9,
   "stops": [
     {
       "id": "G00740",
@@ -19,7 +20,7 @@
       "lat": -6.16747298,
       "lon": 106.78850949,
       "toward": "Cililitan",
-      "board_per_min": 1.29,
+      "board_per_min": 1.27,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.175783,
       "lon": 106.793104,
       "toward": "Cililitan",
-      "board_per_min": 1.74,
+      "board_per_min": 1.71,
       "alight_share": 0.06
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.185194,
       "lon": 106.79709,
       "toward": "Cililitan",
-      "board_per_min": 2.17,
+      "board_per_min": 2.14,
       "alight_share": 0.06
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.189783,
       "lon": 106.797265,
       "toward": "Cililitan",
-      "board_per_min": 1.29,
+      "board_per_min": 1.27,
       "alight_share": 0.06
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.201973,
       "lon": 106.800059,
       "toward": "Cililitan",
-      "board_per_min": 1.55,
+      "board_per_min": 1.53,
       "alight_share": 0.07
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.214159,
       "lon": 106.809044,
       "toward": "Cililitan",
-      "board_per_min": 1.47,
+      "board_per_min": 1.45,
       "alight_share": 0.07
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.220483,
       "lon": 106.813247,
       "toward": "Cililitan",
-      "board_per_min": 1.44,
+      "board_per_min": 1.42,
       "alight_share": 0.08
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.226556,
       "lon": 106.817451,
       "toward": "Cililitan",
-      "board_per_min": 1.4,
+      "board_per_min": 1.38,
       "alight_share": 0.08
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.232616,
       "lon": 106.821632,
       "toward": "Cililitan",
-      "board_per_min": 0.97,
+      "board_per_min": 0.96,
       "alight_share": 0.09
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.237215,
       "lon": 106.827953,
       "toward": "Cililitan",
-      "board_per_min": 1.85,
+      "board_per_min": 1.82,
       "alight_share": 0.1
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.239005,
       "lon": 106.83106,
       "toward": "Cililitan",
-      "board_per_min": 1.58,
+      "board_per_min": 1.56,
       "alight_share": 0.11
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.241525,
       "lon": 106.837825,
       "toward": "Cililitan",
-      "board_per_min": 2.33,
+      "board_per_min": 2.3,
       "alight_share": 0.12
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.243082,
       "lon": 106.84392,
       "toward": "Cililitan",
-      "board_per_min": 2.23,
+      "board_per_min": 2.2,
       "alight_share": 0.14
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.243056,
       "lon": 106.85208,
       "toward": "Cililitan",
-      "board_per_min": 1.31,
+      "board_per_min": 1.29,
       "alight_share": 0.17
     },
     {
@@ -173,7 +174,7 @@
       "lat": -6.242993,
       "lon": 106.858082,
       "toward": "Cililitan",
-      "board_per_min": 1.69,
+      "board_per_min": 1.67,
       "alight_share": 0.2
     },
     {
@@ -184,7 +185,7 @@
       "lat": -6.243005,
       "lon": 106.863512,
       "toward": "Cililitan",
-      "board_per_min": 1.96,
+      "board_per_min": 1.93,
       "alight_share": 0.25
     },
     {
@@ -195,7 +196,7 @@
       "lat": -6.245815,
       "lon": 106.871099,
       "toward": "Cililitan",
-      "board_per_min": 1.1,
+      "board_per_min": 1.09,
       "alight_share": 0.33
     },
     {
@@ -206,7 +207,7 @@
       "lat": -6.257707,
       "lon": 106.870045,
       "toward": "Cililitan",
-      "board_per_min": 1.79,
+      "board_per_min": 1.76,
       "alight_share": 0.5
     },
     {

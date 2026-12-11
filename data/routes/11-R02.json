@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "11",
   "name": "Pulo Gebang - Kampung Melayu",
   "direction": "Toward Pulo Gebang",
@@ -10,6 +10,7 @@
     "trip_id": "11-R02"
   },
   "headway_s": 300,
+  "trips_per_day": 288.0,
   "stops": [
     {
       "id": "G00669",
@@ -19,7 +20,7 @@
       "lat": -6.224591,
       "lon": 106.86688,
       "toward": "Pulo Gebang",
-      "board_per_min": 1.61,
+      "board_per_min": 0.6,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.215562,
       "lon": 106.868058,
       "toward": "Pulo Gebang",
-      "board_per_min": 1.61,
+      "board_per_min": 0.6,
       "alight_share": 0.07
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.215123,
       "lon": 106.873591,
       "toward": "Pulo Gebang",
-      "board_per_min": 1.83,
+      "board_per_min": 0.68,
       "alight_share": 0.08
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.214854,
       "lon": 106.878174,
       "toward": "Pulo Gebang",
-      "board_per_min": 2.02,
+      "board_per_min": 0.75,
       "alight_share": 0.08
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.21462,
       "lon": 106.88224,
       "toward": "Pulo Gebang",
-      "board_per_min": 2.18,
+      "board_per_min": 0.81,
       "alight_share": 0.09
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.213631,
       "lon": 106.889877,
       "toward": "Pulo Gebang",
-      "board_per_min": 2.17,
+      "board_per_min": 0.81,
       "alight_share": 0.1
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.213498,
       "lon": 106.898648,
       "toward": "Pulo Gebang",
-      "board_per_min": 1.72,
+      "board_per_min": 0.64,
       "alight_share": 0.11
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.213567,
       "lon": 106.903081,
       "toward": "Pulo Gebang",
-      "board_per_min": 1.9,
+      "board_per_min": 0.71,
       "alight_share": 0.12
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.214381,
       "lon": 106.911898,
       "toward": "Pulo Gebang",
-      "board_per_min": 1.68,
+      "board_per_min": 0.62,
       "alight_share": 0.14
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.215092,
       "lon": 106.91771,
       "toward": "Pulo Gebang",
-      "board_per_min": 2.02,
+      "board_per_min": 0.75,
       "alight_share": 0.17
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.21593,
       "lon": 106.924384,
       "toward": "Pulo Gebang",
-      "board_per_min": 2.11,
+      "board_per_min": 0.78,
       "alight_share": 0.2
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.216653,
       "lon": 106.930552,
       "toward": "Pulo Gebang",
-      "board_per_min": 2.74,
+      "board_per_min": 1.02,
       "alight_share": 0.25
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.214133,
       "lon": 106.939575,
       "toward": "Pulo Gebang",
-      "board_per_min": 1.53,
+      "board_per_min": 0.57,
       "alight_share": 0.33
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.212499,
       "lon": 106.94537,
       "toward": "Pulo Gebang",
-      "board_per_min": 1.89,
+      "board_per_min": 0.7,
       "alight_share": 0.5
     },
     {
