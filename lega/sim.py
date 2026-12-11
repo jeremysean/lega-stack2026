@@ -60,6 +60,7 @@ class Departure:
     stop_sequence: int
     women: int
     mixed: int
+    trip_started_s: float
     time_s: float
 
 
@@ -67,6 +68,7 @@ class Departure:
 class Bus:
     bus_id: str
     vehicle: SimVehicle
+    started_s: float
     women: int = 0
     mixed: int = 0
     stop_index: int = 0  # current halte (dwelling) or last halte left (travelling)
@@ -120,7 +122,9 @@ class Corridor:
     def _dispatch(self) -> None:
         self.dispatched += 1
         bus_id = f"{self.cfg['source']['trip_id']}-{self.dispatched:03d}"
-        bus = Bus(bus_id, self.registry.new_vehicle(bus_id, self.cfg["route"], self.rng))
+        bus = Bus(
+            bus_id, self.registry.new_vehicle(bus_id, self.cfg["route"], self.rng), self.time_s
+        )
         self.buses.append(bus)
         self._arrive(bus)
         jitter = self.rng.uniform(-0.25, 0.25)
@@ -160,6 +164,7 @@ class Corridor:
             stop_sequence=bus.stop_index,
             women=bus.women,
             mixed=bus.mixed,
+            trip_started_s=bus.started_s,
             time_s=self.time_s,
         )
         for handler in self.on_departure:

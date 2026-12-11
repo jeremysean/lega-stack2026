@@ -36,6 +36,7 @@ def departure(model_id: str, women: int, mixed: int) -> Departure:
         stop_sequence=3,
         women=women,
         mixed=mixed,
+        trip_started_s=0,
         time_s=600,
     )
 

@@ -85,6 +85,7 @@ class CaptureWorker:
         return Reading(
             vehicle_id=v.vehicle_id,
             trip_id=d.trip_id,
+            trip_started_at=self.start + timedelta(seconds=d.trip_started_s),
             stop_id=d.stop_id,
             stop_sequence=d.stop_sequence,
             phase="departure",
