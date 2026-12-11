@@ -67,7 +67,7 @@ Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md) for branches, commits, chec
 
 ## Demo access
 
-- Public URL: to be added before Final Day.
+- Public URL: to be added before Final Day. Host setup, deploy steps and teardown: [docs/deploy-aws.md](docs/deploy-aws.md).
 - Local fallback: the setup above, no internet needed after install.
 
 ## Known limitations
