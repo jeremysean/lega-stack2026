@@ -19,10 +19,14 @@ Phase = Literal["departure", "arrival"]
 
 
 class _Contract(BaseModel):
+    """Base for every contract model: unknown fields are rejected and instances are immutable."""
+
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
 class AreaCount(_Contract):
+    """Passenger count and level for one area of a bus (women or mixed), part of a T3 Reading."""
+
     area: Area
     passengers: int = Field(ge=0)
     load_factor: float = Field(ge=0)
@@ -73,6 +77,8 @@ class Reading(_Contract):
 
 
 class Vehicle(_Contract):
+    """One bus in the fleet: its type, camera layout and how well the engine can measure it (tier)."""
+
     vehicle_id: str = Field(min_length=1)
     bus_type: BusType
     layout_id: str | None = None
@@ -127,19 +133,26 @@ class ArrivalBoard(_Contract):
 
 
 class LevelInfo(_Contract):
+    """How a screen shows one level: its bar count and the matching GTFS-Realtime OccupancyStatus."""
+
     id: Level
     bars: int = Field(ge=1, le=4)
     gtfs_rt: str
 
 
 class BusTypeCapacity(_Contract):
+    """Seats, hand grips and capacity of one bus type (TJ PPID answer) and its level cutoffs."""
+
     seats: int = Field(gt=0)
     hand_grips: int = Field(ge=0)
     capacity: int = Field(gt=0)
+
     upper_bounds: dict[Literal["SEATS_AVAILABLE", "STANDING", "CROWDED"], float]
 
 
 class Levels(_Contract):
+    """The level scale and per-bus-type capacities, loaded from data/levels.json and served at /api/levels."""
+
     source: str
     rule: str
     levels: tuple[LevelInfo, ...]
