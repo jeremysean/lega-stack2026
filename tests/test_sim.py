@@ -1,3 +1,6 @@
+import pytest
+
+from lega.api import TICK_REAL_S
 from lega.sim import LEVELS, Corridor, load_config
 
 # GTFS platform IDs toward Kota (trip 1-R07).
@@ -43,3 +46,12 @@ def test_level_thresholds():
     assert c.level(0.5) == "STANDING"
     assert c.level(0.8) == "CROWDED"
     assert c.level(1.0) == "FULL"
+
+
+@pytest.mark.parametrize("speed", [1, 5])
+def test_simulated_time_follows_lega_speed(speed):
+    # 20 real seconds of API ticks run 20 x speed simulated seconds.
+    c = Corridor(load_config(), seed=3)
+    for _ in range(round(20 / TICK_REAL_S)):
+        c.run(speed * TICK_REAL_S)
+    assert c.time_s == 20 * speed
