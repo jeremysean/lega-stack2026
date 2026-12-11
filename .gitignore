@@ -16,3 +16,5 @@ runs/
 
 # Word drafts
 *.docx
+.coverage
+.mypy_cache/
