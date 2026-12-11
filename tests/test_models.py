@@ -1,3 +1,4 @@
+import math
 from datetime import datetime, timezone
 
 import pytest
@@ -159,14 +160,20 @@ def test_levels_match_tj_capacity_table():
 
 
 @pytest.mark.parametrize("code", ["SB", "MB", "AB", "MAXI", "LE"])
-def test_upper_bounds_follow_the_rule(code):
+def test_level_changes_at_exact_passenger_counts(code):
     t = LEVELS.bus_types[code]
     assert t.seats + t.hand_grips == t.capacity
-    assert t.upper_bounds == {
-        "SEATS_AVAILABLE": round(t.seats / t.capacity, 2),
-        "STANDING": round((t.seats + t.hand_grips / 2) / t.capacity, 2),
-        "CROWDED": 1.0,
-    }
+
+    def level(passengers):
+        return t.level(passengers / t.capacity)
+
+    standing_limit = t.seats + t.hand_grips / 2
+    assert level(t.seats - 1) == "SEATS_AVAILABLE"
+    assert level(t.seats) == "STANDING"
+    assert level(math.ceil(standing_limit) - 1) == "STANDING"
+    assert level(math.ceil(standing_limit)) == "CROWDED"
+    assert level(t.capacity - 1) == "CROWDED"
+    assert level(t.capacity) == "FULL"
 
 
 def test_get_levels():

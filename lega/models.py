@@ -141,13 +141,27 @@ class LevelInfo(_Contract):
 
 
 class BusTypeCapacity(_Contract):
-    """Seats, hand grips and capacity of one bus type (TJ PPID answer) and its level cutoffs."""
+    """Seats, hand grips and capacity of one bus type (TJ PPID answer). Level cutoffs follow from them."""
 
     seats: int = Field(gt=0)
     hand_grips: int = Field(ge=0)
     capacity: int = Field(gt=0)
 
-    upper_bounds: dict[Literal["SEATS_AVAILABLE", "STANDING", "CROWDED"], float]
+    @property
+    def upper_bounds(self) -> dict[Level, float]:
+        # Exclusive load-factor cutoffs, kept unrounded: a rounded 0.45 for 29 / 65 showed a bus with
+        # every seat taken as SEATS_AVAILABLE. The STANDING cutoff at half the hand grips is our choice.
+        return {
+            "SEATS_AVAILABLE": self.seats / self.capacity,
+            "STANDING": (self.seats + self.hand_grips / 2) / self.capacity,
+            "CROWDED": 1.0,
+        }
+
+    def level(self, load_factor: float) -> Level:
+        for name, bound in self.upper_bounds.items():
+            if load_factor < bound:
+                return name
+        return "FULL"
 
 
 class Levels(_Contract):

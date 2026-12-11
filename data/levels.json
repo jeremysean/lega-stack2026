@@ -1,6 +1,6 @@
 {
   "source": "Seats, hand grips and capacity per bus type: Transjakarta written answer (PPID), point 5, received 1 Dec 2026.",
-  "rule": "Load factor = passengers / capacity. upper_bounds are exclusive. SEATS_AVAILABLE below seats / capacity, STANDING below (seats + half the hand grips) / capacity, CROWDED below 1.0, FULL from 1.0. Rounded to 2 decimals. The STANDING cutoff at half the hand grips is our own choice. TJ gave no figure for it.",
+  "rule": "Load factor = passengers / capacity. Cutoffs are exclusive. SEATS_AVAILABLE below seats / capacity, STANDING below (seats + half the hand grips) / capacity, CROWDED below 1.0, FULL from 1.0. The API computes the cutoffs from these counts without rounding. The STANDING cutoff at half the hand grips is our own choice. TJ gave no figure for it.",
   "levels": [
     {"id": "SEATS_AVAILABLE", "bars": 1, "gtfs_rt": "FEW_SEATS_AVAILABLE"},
     {"id": "STANDING", "bars": 2, "gtfs_rt": "STANDING_ROOM_ONLY"},
@@ -8,10 +8,10 @@
     {"id": "FULL", "bars": 4, "gtfs_rt": "FULL"}
   ],
   "bus_types": {
-    "SB": {"seats": 29, "hand_grips": 36, "capacity": 65, "upper_bounds": {"SEATS_AVAILABLE": 0.45, "STANDING": 0.72, "CROWDED": 1.0}},
-    "MB": {"seats": 17, "hand_grips": 13, "capacity": 30, "upper_bounds": {"SEATS_AVAILABLE": 0.57, "STANDING": 0.78, "CROWDED": 1.0}},
-    "AB": {"seats": 40, "hand_grips": 75, "capacity": 115, "upper_bounds": {"SEATS_AVAILABLE": 0.35, "STANDING": 0.67, "CROWDED": 1.0}},
-    "MAXI": {"seats": 41, "hand_grips": 38, "capacity": 79, "upper_bounds": {"SEATS_AVAILABLE": 0.52, "STANDING": 0.76, "CROWDED": 1.0}},
-    "LE": {"seats": 38, "hand_grips": 26, "capacity": 64, "upper_bounds": {"SEATS_AVAILABLE": 0.59, "STANDING": 0.8, "CROWDED": 1.0}}
+    "SB": {"seats": 29, "hand_grips": 36, "capacity": 65},
+    "MB": {"seats": 17, "hand_grips": 13, "capacity": 30},
+    "AB": {"seats": 40, "hand_grips": 75, "capacity": 115},
+    "MAXI": {"seats": 41, "hand_grips": 38, "capacity": 79},
+    "LE": {"seats": 38, "hand_grips": 26, "capacity": 64}
   }
 }
