@@ -6,7 +6,7 @@ Written 10 Dec 2026 by Jeremy. Purpose: the facts we can use for the contract, t
 
 | Grade | Meaning | Sources in this note |
 |---|---|---|
-| A | Published by Transjakarta or the Jakarta government | TJ written answer (PPID, 1 Dec 2026), TJ GTFS feed, TJ passenger figures |
+| A | Published by Transjakarta or the Jakarta government | TJ written answer (PPID, 1 Dec 2026), TJ GTFS feed, TJ passenger figures, Pergub DKI Jakarta 2/2024 (SPM) |
 | B | Open reference that cites its sources and can be checked | Wikipedia (Indonesian and English), OpenStreetMap, Mendeley Data with a DOI |
 | C | A single news report, or a figure we could not read at the source | Used only where marked, and never as the only source for a number in the deck |
 | Excluded | Synthetic, unclear origin, or built on synthetic data | Kaggle "Transjakarta transaction" dataset, the UIB Telcomatics paper that uses it, Wikipedia mirror sites |
@@ -24,6 +24,18 @@ Where a grade B or C figure conflicts with grade A, grade A wins.
 | AB | 40 | 75 | 115 |
 | MAXI | 41 | 38 | 79 |
 | LE | 38 | 26 | 64 |
+
+**Crowding limit in the minimum service standard (grade A).** Pergub DKI Jakarta No. 2 Tahun 2024 sets the minimum service standard (SPM) for Transjakarta. It was signed on 2 Jan 2024 and replaces Pergub 33/2017 and its 2019 amendment. Its annex, under Kenyamanan (comfort), item b "Kepadatan" (density), says that passengers in a bus may not exceed the maximum carrying capacity for the bus type (single, maxi, articulated), with the limit "Maksimal 100%". It gives no limit in persons per m² inside the bus.
+
+What this settles for Lega:
+- FULL starts at 100% of TJ's capacity for the bus type. This matches the SPM limit.
+- The STANDING to CROWDED cutoff at half the hand grips stays our own choice. Neither TJ nor the SPM gives a figure for it.
+
+Other SPM points that support the proposal:
+- Every bus stop needs at least 2 TV displays with accurate bus arrival times, and the same information in a mobile or web app. Lega adds a crowding level to this information.
+- Buses must carry CCTV as a security standard (Pasal 12). Lega counts passengers from these cameras.
+- Inside a bus stop, the waiting area may hold at most 4 persons per m² at peak hours and 2 persons per m² off-peak. This limit covers the bus stop, so it does not change the bus levels.
+- The SPM evaluates load factor per route but gives no target value for it.
 
 **What the codes most likely mean (our reading, TJ has not confirmed).** No public source defines the codes. The Indonesian Wikipedia fleet page splits the fleet into these categories, which line up with the five codes:
 
@@ -215,6 +227,7 @@ The two areas add up to TJ's capacity. The README and deck say that area capacit
 ## Sources
 
 - TJ written answer to our PPID information request, received 1 Dec 2026. The letter stays private (plan section 12). The figures used here are quoted in section 1.
+- Pergub DKI Jakarta No. 2 Tahun 2024, SPM Layanan Angkutan Umum Transjakarta (JDIH Jakarta): https://jdih.jakarta.go.id/link/download-fulltext/13915
 - MobilityDatabase, Transjakarta GTFS: https://mobilitydatabase.org/feeds/gtfs/mdb-1909
 - Wikipedia, Transjakarta Koridor 1: https://id.wikipedia.org/wiki/Transjakarta_Koridor_1
 - Wikipedia, Armada Transjakarta: https://id.wikipedia.org/wiki/Armada_Transjakarta
