@@ -117,4 +117,6 @@ Copyright 2026 Stevan Pohan, Jeremy Sean and Takeshi Henderson.
 
 The code in this repository is licensed under the GNU Affero General Public License v3.0. See [LICENSE](LICENSE). Anyone who runs a changed version as a network service must publish its source under the same licence. For other terms, contact the team.
 
+Route data in `data/routes/` comes from "GTFS Static Transjakarta" © 2026 PT Transportasi Jakarta, under CC BY 4.0, with our changes. See [THIRD_PARTY.md](THIRD_PARTY.md).
+
 The model weights are not covered by this licence. They inherit AGPL-3.0 and CC BY-NC 4.0 and are for research and non-commercial use only. See [THIRD_PARTY.md](THIRD_PARTY.md).
