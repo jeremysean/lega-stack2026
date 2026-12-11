@@ -95,7 +95,7 @@ How to present the TJ app in the pitch: show the existing static mockups from th
 
 ### 2.1 Pinned route at a long bus stop
 
-User story (Jeremy's own observation at Senen Toyota Rangga): the bus stop is long, and it has one screen at each end. The east end shows buses heading east and the west end shows buses heading west. A passenger waiting at the far end for a westbound bus sees only the eastbound list. Take photos of both ends before 13 Dec. They become pitch evidence. On the same trip, measure the screen geometry for section 8.3 and time the short runs between bus stops for section 3.8.1 (item 29).
+User story (Jeremy's own observation at Senen Toyota Rangga): the bus stop is long, and it has one screen at each end. The east end shows buses heading east and the west end shows buses heading west. A passenger waiting at the far end for a westbound bus sees only the eastbound list. Take photos of both ends before 13 Dec. They become pitch evidence. Item 29 (screen geometry and short runs on the same trip) was cut on 11 Dec.
 
 Flow:
 1. The passenger opens Lega. The phone's location suggests the nearest bus stop. The passenger confirms it.
@@ -311,7 +311,7 @@ The bus stop screen and the operator monitor get each reading by SSE, so their b
 
 Some runs between bus stops take about a minute in clear traffic: Tosari to Bundaran HI, Kwitang to Senen, Grogol to Roxy. The risk is a bus reaching the next bus stop before the reading from the previous one is on screen.
 
-Service level objective (SLO): p95 time from doors closing to the bus stop screen stays below the shortest run between two bus stops on the corridor. Stevan times the three pairs above with a stopwatch on a ride (item 29, expected 45 to 90 s). Item 24 measures the p95 at fleet rate.
+Service level objective (SLO): p95 time from doors closing to the bus stop screen stays below the shortest run between two bus stops on the corridor. Item 29 was cut on 11 Dec, so the three runs come from GTFS scheduled times (expected 45 to 90 s). Item 24 measures the p95 at fleet rate.
 
 Rules for when the bus is faster anyway:
 - Readings are ordered by `stop_sequence` within a trip, never by arrival time. A late reading from Tosari never replaces a reading from a later bus stop.
@@ -491,8 +491,8 @@ Deploy early: a skeleton deploy on 12 Dec finds hosting problems while there is 
 
 | Date | Jeremy (AI) | Takeshi (full-stack) | Stevan (PM) |
 |---|---|---|---|
-| Thu 10 Dec | Repo, release, guidelines (done). Plan update after the pocket book. | Accept invite, review PR #1 | Review this plan. Send TJ follow-up. Download the slide logos. |
-| Fri 11 Dec | Item 1: contract PR #12 ready for review. Item 2. Items 22 and 26. | Review #12 (item 1). Item 5. | Recruit test participants (4 or more women). Senen photos and item 29. |
+| Thu 10 Dec | Repo, release, guidelines (done). Plan update after the pocket book. TJ follow-up sent in the PPID thread. | Accept invite, review PR #1 | Review this plan. Download the slide logos. |
+| Fri 11 Dec | Item 1: contract PR #12 ready for review. Item 2. Items 22 and 26. | Review #12 (item 1). Item 5. | Recruit test participants (4 or more women). Senen photos. |
 | Sat 12 Dec | Item 3: engine in the live flow | Item 4. Item 14 skeleton deploy. Item 10 starts. | Passenger test script, display copy, icon test cards |
 | Sun 13 Dec | Item 20. Item 31 simulator side. Item 30 footage search. | Item 10, item 7 | Update the deck outline in #26 for the pocket book rules |
 | Mon 14 Dec | Item 24 ONNX export and load test. Item 12 test set and labels. | Item 8 sized by section 8.3, item 18 | Test sessions start on the passenger view and the bus stop screen |
@@ -589,7 +589,7 @@ A 43" 16:9 panel is 535 mm tall, so one pixel at 1080p is 0.50 mm. A 55" panel i
 The semifinal mockup `halte_screen_lega.png` uses about 18 px for the area badges and about 27 px for the level word at 1080p. On a 43" screen those read from 1 to 2 m only.
 
 Rules:
-- Size every critical element from the distance measured in item 29. Until then, design for 6 m on a 43" screen: level words and area labels at 100 px or more.
+- Item 29 was cut on 11 Dec, so there is no measured distance. Design for 6 m on a 43" screen: level words and area labels at 100 px or more.
 - Show 3 buses, not 5. The level per area is the largest element in each row. Last bus stop and bus number get smaller or move to a second line.
 - Use cues that survive distance: the filled-bar count (1 to 4), large words, and the pink block for the women's area. The window details of the bus glyph and the single and paired pictograms disappear at distance, so they never carry meaning alone.
 - Text contrast 7:1 or higher.
@@ -706,7 +706,7 @@ Created on 10 Dec (#11 added the same day for item 31):
 | #20 | Review Final build plan and SWE issues | Takeshi, Stevan | 22 | 11 Dec |
 | #21 | Send TJ follow-up on sample frames | Jeremy | section 4 | 11 Dec |
 | #22 | Senen Toyota Rangga photos for the pitch | Jeremy | section 2.1 | 12 Dec |
-| #23 | Measure bus stop screen geometry and time short runs | Stevan | 29 | 12 Dec |
+| #23 | Measure bus stop screen geometry and time short runs | Stevan | 29 | Cut 11 Dec |
 | #24 | Collect public TJ cabin footage for the test set | Jeremy | 30 | 13 Dec (done 10 Dec) |
 | #25 | Passenger test with at least 4 women | Stevan | 13 | 15 Dec |
 | #26 | Deck PDF and 1080p backup video | Stevan | 17 | 17 Dec |
