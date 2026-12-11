@@ -16,7 +16,7 @@ Updated as the Final build progresses. Last update: 8 Dec 2026.
 
 | Part | Status |
 |---|---|
-| Corridor simulator, route 1 Blok M to Kota (`lega/sim.py`) | Works, simulated |
+| Simulator for all 31 BRT routes from TJ's GTFS feed (`lega/sim.py`, `lega/gtfs.py`) | Works, simulated |
 | Crowding API with live push (`lega/api.py`) | Works |
 | Bus stop screen (`web/halte.html`) | Works on simulated data |
 | Operator dashboard (`web/dashboard.html`) | Works on simulated data |
@@ -30,7 +30,7 @@ Updated as the Final build progresses. Last update: 8 Dec 2026.
 ```
 lega/        app package: API (FastAPI + Server-Sent Events) and corridor simulator
 web/         bus stop screen, operator dashboard, shared stylesheet
-data/        route 1 simulation input
+data/        BRT routes from GTFS (routes/), trip list, shared simulator settings
 tests/       app tests
 engine/      occupancy engine package (lega-engine): detector, floor mapping, benchmarks, training scripts
              weights go in engine/models/ (see engine/models/README.md)
@@ -72,7 +72,7 @@ Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md) for branches, commits, chec
 
 ## Known limitations
 
-- Buses, positions and passenger flows are simulated. Corridor 1 stops, travel times and headway come from the Transjakarta GTFS feed (trip `1-R07`). Boarding rates per stop and bus capacity in `data/route1.json` are placeholders.
+- Buses, positions and passenger flows are simulated. Stops, door groups, travel times and headways of the 31 BRT routes come from the Transjakarta GTFS feed. Boarding rates per stop (hand-set on corridor 1, generated elsewhere) and bus capacity in `data/sim.json` are placeholders.
 - The detector was trained and tested on XiamenBus (Chinese city-bus ceiling CCTV, 352 x 288 fisheye). On its 222 held-out test frames the count error is 1.32 heads per frame. Train and test frames share buses and cameras, and we expect a larger error on Transjakarta cameras. We have no Transjakarta cabin frames yet.
 - The detector reports some false heads on empty buses and misses small heads at the far end of the aisle.
 - Floor mapping uses an example camera profile. No real Transjakarta camera is calibrated.
@@ -116,5 +116,7 @@ Claude (Anthropic) was used to help structure the proposal, improve the wording,
 Copyright 2026 Stevan Pohan, Jeremy Sean and Takeshi Henderson.
 
 The code in this repository is licensed under the GNU Affero General Public License v3.0. See [LICENSE](LICENSE). Anyone who runs a changed version as a network service must publish its source under the same licence. For other terms, contact the team.
+
+Route data in `data/routes/` comes from "GTFS Static Transjakarta" © 2026 PT Transportasi Jakarta, under CC BY 4.0, with our changes. See [THIRD_PARTY.md](THIRD_PARTY.md).
 
 The model weights are not covered by this licence. They inherit AGPL-3.0 and CC BY-NC 4.0 and are for research and non-commercial use only. See [THIRD_PARTY.md](THIRD_PARTY.md).

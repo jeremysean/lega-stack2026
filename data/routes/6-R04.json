@@ -1,0 +1,232 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "6",
+  "name": "Ragunan - Galunggung",
+  "direction": "Toward Ragunan",
+  "loop": false,
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "6-R04"
+  },
+  "headway_s": 180,
+  "stops": [
+    {
+      "id": "G00204",
+      "station_id": "H00283P",
+      "name": "Galunggung",
+      "doors": "G-H-J",
+      "lat": -6.204453,
+      "lon": 106.82341,
+      "toward": "Ragunan",
+      "board_per_min": 2.1,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00299",
+      "station_id": "H00215P",
+      "name": "Setiabudi Integritas",
+      "doors": "D-E-F",
+      "lat": -6.209205,
+      "lon": 106.830271,
+      "toward": "Ragunan",
+      "board_per_min": 2.05,
+      "alight_share": 0.06
+    },
+    {
+      "id": "G00297",
+      "station_id": "H00114P",
+      "name": "Kuningan Madya",
+      "doors": "G-H",
+      "lat": -6.213471,
+      "lon": 106.830497,
+      "toward": "Ragunan",
+      "board_per_min": 2.0,
+      "alight_share": 0.06
+    },
+    {
+      "id": "G00293",
+      "station_id": "H00098P",
+      "name": "Karet Kuningan",
+      "doors": "G-H",
+      "lat": -6.216708,
+      "lon": 106.830765,
+      "toward": "Ragunan",
+      "board_per_min": 1.97,
+      "alight_share": 0.07
+    },
+    {
+      "id": "G00287",
+      "station_id": "H00069P",
+      "name": "Rasuna Said",
+      "doors": "D-E-F",
+      "lat": -6.221641,
+      "lon": 106.832283,
+      "toward": "Ragunan",
+      "board_per_min": 2.67,
+      "alight_share": 0.07
+    },
+    {
+      "id": "G00283",
+      "station_id": "H00043P",
+      "name": "Kuningan",
+      "doors": "D-E-F",
+      "lat": -6.228825,
+      "lon": 106.833233,
+      "toward": "Ragunan",
+      "board_per_min": 2.44,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00281",
+      "station_id": "H00154P",
+      "name": "Patra Kuningan",
+      "doors": "G-H",
+      "lat": -6.232696,
+      "lon": 106.832085,
+      "toward": "Ragunan",
+      "board_per_min": 3.29,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00277",
+      "station_id": "H00115P",
+      "name": "Underpass Kuningan",
+      "doors": "J-K-L",
+      "lat": -6.23477,
+      "lon": 106.829027,
+      "toward": "Ragunan",
+      "board_per_min": 1.48,
+      "alight_share": 0.09
+    },
+    {
+      "id": "G00271",
+      "station_id": "H00123P",
+      "name": "Mampang Prapatan",
+      "doors": "D-E-F",
+      "lat": -6.242737,
+      "lon": 106.825744,
+      "toward": "Ragunan",
+      "board_per_min": 1.71,
+      "alight_share": 0.1
+    },
+    {
+      "id": "G00266",
+      "station_id": "H00049P",
+      "name": "Duren Tiga",
+      "doors": "A-B",
+      "lat": -6.252325,
+      "lon": 106.826983,
+      "toward": "Ragunan",
+      "board_per_min": 3.55,
+      "alight_share": 0.11
+    },
+    {
+      "id": "G00264",
+      "station_id": "H00075P",
+      "name": "Warung Buncit",
+      "doors": "A-B",
+      "lat": -6.256965,
+      "lon": 106.828104,
+      "toward": "Ragunan",
+      "board_per_min": 3.14,
+      "alight_share": 0.12
+    },
+    {
+      "id": "G00263",
+      "station_id": "H00262P",
+      "name": "Warung Jati",
+      "doors": "C-D",
+      "lat": -6.262356,
+      "lon": 106.829783,
+      "toward": "Ragunan",
+      "board_per_min": 3.24,
+      "alight_share": 0.14
+    },
+    {
+      "id": "G00260",
+      "station_id": "H00021P",
+      "name": "Buncit Indah",
+      "doors": "A-B",
+      "lat": -6.274348,
+      "lon": 106.830336,
+      "toward": "Ragunan",
+      "board_per_min": 3.21,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00258",
+      "station_id": "H00158P",
+      "name": "Pejaten",
+      "doors": "A-B",
+      "lat": -6.278422,
+      "lon": 106.829762,
+      "toward": "Ragunan",
+      "board_per_min": 2.93,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00255",
+      "station_id": "H00081P",
+      "name": "Jati Padang",
+      "doors": "D-E-F",
+      "lat": -6.285349,
+      "lon": 106.826329,
+      "toward": "Ragunan",
+      "board_per_min": 2.54,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00250",
+      "station_id": "H00221P",
+      "name": "Jati Barat",
+      "doors": "D-E-F",
+      "lat": -6.290979,
+      "lon": 106.823689,
+      "toward": "Ragunan",
+      "board_per_min": 3.47,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00243",
+      "station_id": "H00044P",
+      "name": "Simpang Ragunan Ar-Raudhah",
+      "doors": "C-D",
+      "lat": -6.294671,
+      "lon": 106.822135,
+      "toward": "Ragunan",
+      "board_per_min": 3.42,
+      "alight_share": 0.5
+    },
+    {
+      "id": "G00307",
+      "station_id": "H00191P",
+      "name": "Ragunan",
+      "doors": "F-G-H-J-K",
+      "lat": -6.30573,
+      "lon": 106.81895,
+      "toward": "Ragunan",
+      "board_per_min": 0.0,
+      "alight_share": 1.0
+    }
+  ],
+  "segment_travel_s": [
+    389,
+    132,
+    99,
+    159,
+    224,
+    128,
+    115,
+    276,
+    297,
+    147,
+    174,
+    386,
+    129,
+    238,
+    191,
+    123,
+    401
+  ]
+}

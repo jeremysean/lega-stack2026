@@ -1,0 +1,88 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "9ST",
+  "name": "Grogol Reformasi - Roxy",
+  "direction": "Toward Roxy dan Grogol Reformasi",
+  "loop": true,
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "9ST-L01"
+  },
+  "headway_s": 900,
+  "stops": [
+    {
+      "id": "G00740",
+      "station_id": "H00071P",
+      "name": "Grogol Reformasi",
+      "doors": "D-E-F",
+      "lat": -6.16747298,
+      "lon": 106.78850949,
+      "toward": "Tanjung Duren Arah Timur",
+      "board_per_min": 1.08,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00405",
+      "station_id": "H00211S",
+      "name": "Tanjung Duren Arah Timur",
+      "doors": "A-B-C",
+      "lat": -6.175783,
+      "lon": 106.793104,
+      "toward": "Grogol Reformasi",
+      "board_per_min": 1.45,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00403",
+      "station_id": "H00210S",
+      "name": "Tanjung Duren Arah Barat",
+      "doors": "A-B-C",
+      "lat": -6.175635,
+      "lon": 106.792248,
+      "toward": "Grogol Reformasi",
+      "board_per_min": 1.92,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00741",
+      "station_id": "H00071P",
+      "name": "Grogol Reformasi",
+      "doors": "G-H",
+      "lat": -6.16729698,
+      "lon": 106.78779602,
+      "toward": "Grogol Reformasi",
+      "board_per_min": 1.17,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00708",
+      "station_id": "H00070P",
+      "name": "Grogol",
+      "doors": "K-L-M",
+      "lat": -6.166769,
+      "lon": 106.78976,
+      "toward": "Grogol Reformasi",
+      "board_per_min": 1.2,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00131",
+      "station_id": "H00200P",
+      "name": "Roxy",
+      "doors": "K-L-M",
+      "lat": -6.166252,
+      "lon": 106.796803,
+      "toward": "Grogol Reformasi",
+      "board_per_min": 1.63,
+      "alight_share": 0.5
+    }
+  ],
+  "segment_travel_s": [
+    312,
+    291,
+    308,
+    79,
+    216
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "L13E",
+  "name": "Puri Beta - Flyover Kuningan (Express)",
+  "direction": "Toward Puri Beta (Express)",
+  "loop": false,
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "L13E-R11"
+  },
+  "headway_s": 277,
+  "stops": [
+    {
+      "id": "G00303",
+      "station_id": "H00118P",
+      "name": "Flyover Kuningan",
+      "doors": "A-B",
+      "lat": -6.202779,
+      "lon": 106.827655,
+      "toward": "Puri Beta (Express)",
+      "board_per_min": 1.56,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00298",
+      "station_id": "H00215P",
+      "name": "Setiabudi Integritas",
+      "doors": "A-B-C",
+      "lat": -6.209141,
+      "lon": 106.830255,
+      "toward": "Puri Beta (Express)",
+      "board_per_min": 1.61,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00296",
+      "station_id": "H00114P",
+      "name": "Kuningan Madya",
+      "doors": "E-F",
+      "lat": -6.213407,
+      "lon": 106.830497,
+      "toward": "Puri Beta (Express)",
+      "board_per_min": 1.21,
+      "alight_share": 0.09
+    },
+    {
+      "id": "G00292",
+      "station_id": "H00098P",
+      "name": "Karet Kuningan",
+      "doors": "E-F",
+      "lat": -6.216644,
+      "lon": 106.830765,
+      "toward": "Puri Beta (Express)",
+      "board_per_min": 1.17,
+      "alight_share": 0.1
+    },
+    {
+      "id": "G00286",
+      "station_id": "H00069P",
+      "name": "Rasuna Said",
+      "doors": "A-B-C",
+      "lat": -6.221588,
+      "lon": 106.832272,
+      "toward": "Puri Beta (Express)",
+      "board_per_min": 2.8,
+      "alight_share": 0.11
+    },
+    {
+      "id": "G00282",
+      "station_id": "H00043P",
+      "name": "Kuningan",
+      "doors": "A-B-C",
+      "lat": -6.228745,
+      "lon": 106.833227,
+      "toward": "Puri Beta (Express)",
+      "board_per_min": 3.31,
+      "alight_share": 0.12
+    },
+    {
+      "id": "G00280",
+      "station_id": "H00154P",
+      "name": "Patra Kuningan",
+      "doors": "E-F",
+      "lat": -6.232648,
+      "lon": 106.832106,
+      "toward": "Puri Beta (Express)",
+      "board_per_min": 2.5,
+      "alight_share": 0.14
+    },
+    {
+      "id": "G00276",
+      "station_id": "H00115P",
+      "name": "Underpass Kuningan",
+      "doors": "G-H-I",
+      "lat": -6.234744,
+      "lon": 106.82907,
+      "toward": "Puri Beta (Express)",
+      "board_per_min": 2.29,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00008",
+      "station_id": "H00246P",
+      "name": "Tegal Mampang",
+      "doors": "D-E-F",
+      "lat": -6.240215,
+      "lon": 106.830883,
+      "toward": "Puri Beta (Express)",
+      "board_per_min": 2.36,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00762",
+      "station_id": "H00041P",
+      "name": "CSW 1",
+      "doors": "1N-1P",
+      "lat": -6.239927,
+      "lon": 106.798428,
+      "toward": "Puri Beta (Express)",
+      "board_per_min": 1.89,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00754",
+      "station_id": "H00257P",
+      "name": "Velbak",
+      "doors": "H-I",
+      "lat": -6.239452,
+      "lon": 106.785586,
+      "toward": "Puri Beta (Express)",
+      "board_per_min": 1.17,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00603",
+      "station_id": "H00001P",
+      "name": "Petukangan D'MASIV",
+      "doors": "A-B",
+      "lat": -6.23644,
+      "lon": 106.747589,
+      "toward": "Puri Beta (Express)",
+      "board_per_min": 1.31,
+      "alight_share": 0.5
+    },
+    {
+      "id": "G00608",
+      "station_id": "H00190P",
+      "name": "Puri Beta 2",
+      "doors": "A-B",
+      "lat": -6.23055,
+      "lon": 106.723717,
+      "toward": "Puri Beta (Express)",
+      "board_per_min": 0.0,
+      "alight_share": 1.0
+    }
+  ],
+  "segment_travel_s": [
+    547,
+    132,
+    99,
+    159,
+    223,
+    129,
+    116,
+    388,
+    1015,
+    449,
+    1221,
+    788
+  ]
+}

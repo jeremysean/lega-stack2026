@@ -1,0 +1,172 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "3H",
+  "name": "Damai - Kota",
+  "direction": "Toward Kota",
+  "loop": false,
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "3H-R06"
+  },
+  "headway_s": 1800,
+  "stops": [
+    {
+      "id": "G00147",
+      "station_id": "H00077P",
+      "name": "Damai",
+      "doors": "K-L-M",
+      "lat": -6.163347,
+      "lon": 106.77525,
+      "toward": "Kota",
+      "board_per_min": 0.43,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00138",
+      "station_id": "H00083P",
+      "name": "Jelambar",
+      "doors": "G-H-I",
+      "lat": -6.166481,
+      "lon": 106.786459,
+      "toward": "Kota",
+      "board_per_min": 0.45,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00707",
+      "station_id": "H00070P",
+      "name": "Grogol",
+      "doors": "G-H-J",
+      "lat": -6.166777,
+      "lon": 106.789663,
+      "toward": "Kota",
+      "board_per_min": 0.25,
+      "alight_share": 0.09
+    },
+    {
+      "id": "G00130",
+      "station_id": "H00200P",
+      "name": "Roxy",
+      "doors": "G-H-J",
+      "lat": -6.166262,
+      "lon": 106.796706,
+      "toward": "Kota",
+      "board_per_min": 0.38,
+      "alight_share": 0.1
+    },
+    {
+      "id": "G00163",
+      "station_id": "H00170P",
+      "name": "Petojo",
+      "doors": "A-B-C",
+      "lat": -6.169948,
+      "lon": 106.816978,
+      "toward": "Kota",
+      "board_per_min": 0.32,
+      "alight_share": 0.11
+    },
+    {
+      "id": "G00049",
+      "station_id": "H00277P",
+      "name": "Harmoni Arah Utara",
+      "doors": "A-B-C",
+      "lat": -6.162684,
+      "lon": 106.819639,
+      "toward": "Kota",
+      "board_per_min": 0.21,
+      "alight_share": 0.12
+    },
+    {
+      "id": "G00050",
+      "station_id": "H00279P",
+      "name": "Sawah Besar Arah Utara",
+      "doors": "A-B-C",
+      "lat": -6.157418,
+      "lon": 106.81846,
+      "toward": "Kota",
+      "board_per_min": 0.34,
+      "alight_share": 0.14
+    },
+    {
+      "id": "G00053",
+      "station_id": "H00281P",
+      "name": "Mangga Besar",
+      "doors": "A-B-C",
+      "lat": -6.153266,
+      "lon": 106.817481,
+      "toward": "Kota",
+      "board_per_min": 0.52,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00055",
+      "station_id": "H00133P",
+      "name": "Taman Sari",
+      "doors": "D-E-F",
+      "lat": -6.149307,
+      "lon": 106.816641,
+      "toward": "Kota",
+      "board_per_min": 0.36,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00057",
+      "station_id": "H00068P",
+      "name": "Glodok",
+      "doors": "D-E-F",
+      "lat": -6.144448,
+      "lon": 106.815417,
+      "toward": "Kota",
+      "board_per_min": 0.25,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00060",
+      "station_id": "H00093P",
+      "name": "Kali Besar",
+      "doors": "A-B-C",
+      "lat": -6.135355,
+      "lon": 106.81143,
+      "toward": "Kota",
+      "board_per_min": 0.42,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00064",
+      "station_id": "H00132P",
+      "name": "Museum Sejarah Jakarta",
+      "doors": "A-B-C",
+      "lat": -6.133882,
+      "lon": 106.81214,
+      "toward": "Kota",
+      "board_per_min": 0.48,
+      "alight_share": 0.5
+    },
+    {
+      "id": "G00061",
+      "station_id": "H00275P",
+      "name": "Kota",
+      "doors": "A-B-C-D",
+      "lat": -6.136827,
+      "lon": 106.814876,
+      "toward": "Kota",
+      "board_per_min": 0.0,
+      "alight_share": 1.0
+    }
+  ],
+  "segment_travel_s": [
+    362,
+    98,
+    216,
+    775,
+    643,
+    124,
+    16,
+    124,
+    156,
+    345,
+    69,
+    208
+  ]
+}

@@ -144,9 +144,9 @@ Deck line: Transjakarta carried 41.4 million passengers in October 2026, about 1
 - Includes route colours, shapes, headsigns, transfers and fares.
 - Service dates 15 Jan 2004 to 31 Dec 2027. Latest copy 21 Nov 2026, 2.38 MB zipped.
 - MobilityDatabase validation found no errors.
-- Licence: not stated. TJ's PPID site has a page for the feed. The page shows no terms.
+- Licence: CC BY 4.0. TJ's PPID page lists the feed as "GTFS Static Transjakarta © 2026 oleh PT Transportasi Jakarta dilisensikan di bawah CC BY 4.0" (https://ppid.transjakarta.co.id/informasi/berkala, checked 11 Dec 2026). Our extracts in `data/routes/` carry the attribution in `THIRD_PARTY.md`.
 
-**What the downloaded feed holds (grade A, downloaded 10 Dec 2026, files dated 20 Nov 2026).** Kept outside git in `STACK/resource/tj_gtfs/`, since the feed states no licence.
+**What the downloaded feed holds (grade A, downloaded 10 Dec 2026, files dated 20 Nov 2026).** Kept outside git in `STACK/resource/tj_gtfs/`. The repository keeps only the BRT extracts, and `python -m lega.gtfs` rebuilds them.
 
 - 241 routes: 98 Mikrotrans, 64 Angkutan Umum Integrasi, 31 BRT, 18 Transjabodetabek, 14 Rusun, 13 Royaltrans, 3 Bus Wisata.
 - 274 stations and 7,805 stops or platforms.

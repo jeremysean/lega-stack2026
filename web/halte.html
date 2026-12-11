@@ -62,6 +62,7 @@ function row(a) {
       <div class="badge">${a.route}</div>
       <div class="eta">
         <div class="mins">${a.eta_min} min</div>
+        <div class="sub">${a.direction}</div>
         <div class="sub">${stops}</div>
         <div class="fresh">as of ${a.measured_at_stop}</div>
       </div>
@@ -75,7 +76,8 @@ function row(a) {
 
 function render(board) {
   document.getElementById("stop-name").textContent = board.stop.name;
-  document.getElementById("direction").textContent = `Route ${board.route} · ${board.direction}`;
+  const doors = board.stop.doors.filter(Boolean);
+  document.getElementById("direction").textContent = doors.length ? `Doors ${doors.join(" · ")}` : "";
   document.getElementById("rows").innerHTML = board.arrivals.length
     ? board.arrivals.map(row).join("")
     : `<p class="empty">No bus with a reading yet.</p>`;
@@ -84,8 +86,8 @@ function render(board) {
 async function init() {
   const stops = await (await fetch("/api/stops")).json();
   const sel = document.getElementById("stop-select");
-  sel.innerHTML = stops.slice(1).map(s =>
-    `<option value="${s.id}" ${s.id === stopId ? "selected" : ""}>${s.name}</option>`).join("");
+  sel.innerHTML = stops.map(s =>
+    `<option value="${s.id}" ${s.id === stopId ? "selected" : ""}>${s.name} · ${s.doors || "-"} · ${s.routes.join(", ")}</option>`).join("");
   sel.onchange = () => { location.search = `?stop=${sel.value}`; };
 
   const es = new EventSource(`/api/stops/${stopId}/stream`);

@@ -1,0 +1,100 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "9N",
+  "name": "Pinang Ranti - Simpang Cawang",
+  "direction": "Toward Simpang Cawang dan Pinang Ranti",
+  "loop": true,
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "9N-L02"
+  },
+  "headway_s": 1020,
+  "stops": [
+    {
+      "id": "G00401",
+      "station_id": "H00173P",
+      "name": "Pinang Ranti",
+      "doors": "A-B-C",
+      "lat": -6.291045,
+      "lon": 106.886311,
+      "toward": "Simpang Cawang",
+      "board_per_min": 0.67,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00001",
+      "station_id": "H00060P",
+      "name": "Makasar",
+      "doors": "A-B-C",
+      "lat": -6.290173,
+      "lon": 106.881172,
+      "toward": "Simpang Cawang",
+      "board_per_min": 1.29,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00720",
+      "station_id": "H00030P",
+      "name": "Cawang Sentral",
+      "doors": "K-L-M",
+      "lat": -6.250475,
+      "lon": 106.873493,
+      "toward": "Simpang Cawang",
+      "board_per_min": 0.87,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00448",
+      "station_id": "H00029P",
+      "name": "Simpang Cawang",
+      "doors": "A-B-C",
+      "lat": -6.244773,
+      "lon": 106.875959,
+      "toward": "Pinang Ranti",
+      "board_per_min": 1.64,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00451",
+      "station_id": "H00029P",
+      "name": "Simpang Cawang",
+      "doors": "D-E-F",
+      "lat": -6.244803,
+      "lon": 106.876004,
+      "toward": "Pinang Ranti",
+      "board_per_min": 1.69,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00717",
+      "station_id": "H00030P",
+      "name": "Cawang Sentral",
+      "doors": "A-B-C",
+      "lat": -6.250198,
+      "lon": 106.873696,
+      "toward": "Pinang Ranti",
+      "board_per_min": 1.04,
+      "alight_share": 0.5
+    },
+    {
+      "id": "G00002",
+      "station_id": "H00060P",
+      "name": "Makasar",
+      "doors": "D-E-F",
+      "lat": -6.290144,
+      "lon": 106.88119,
+      "toward": "Pinang Ranti",
+      "board_per_min": 0.0,
+      "alight_share": 1.0
+    }
+  ],
+  "segment_travel_s": [
+    162,
+    1508,
+    191,
+    288,
+    180,
+    1323
+  ]
+}

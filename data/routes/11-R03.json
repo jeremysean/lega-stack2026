@@ -1,0 +1,208 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "11",
+  "name": "Pulo Gebang - Kampung Melayu",
+  "direction": "Toward Kampung Melayu",
+  "loop": false,
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "11-R03"
+  },
+  "headway_s": 450,
+  "stops": [
+    {
+      "id": "G00513",
+      "station_id": "H00186P",
+      "name": "Pulo Gebang",
+      "doors": "A-B-C",
+      "lat": -6.213309,
+      "lon": 106.95327,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.1,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00517",
+      "station_id": "H00259P",
+      "name": "Walikota Jakarta Timur",
+      "doors": "D-E-F",
+      "lat": -6.212554,
+      "lon": 106.945349,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.69,
+      "alight_share": 0.07
+    },
+    {
+      "id": "G00519",
+      "station_id": "H00163P",
+      "name": "Penggilingan",
+      "doors": "D-E-F",
+      "lat": -6.214137,
+      "lon": 106.939655,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.18,
+      "alight_share": 0.07
+    },
+    {
+      "id": "G00521",
+      "station_id": "H00168P",
+      "name": "Flyover Pondok Kopi",
+      "doors": "A-B-C",
+      "lat": -6.216689,
+      "lon": 106.93054,
+      "toward": "Kampung Melayu",
+      "board_per_min": 0.78,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00523",
+      "station_id": "H00055P",
+      "name": "Simpang Buaran",
+      "doors": "D-E-F",
+      "lat": -6.215999,
+      "lon": 106.924415,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.14,
+      "alight_share": 0.08
+    },
+    {
+      "id": "G00527",
+      "station_id": "H00017P",
+      "name": "Buaran",
+      "doors": "D-E-F",
+      "lat": -6.215137,
+      "lon": 106.917681,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.12,
+      "alight_share": 0.09
+    },
+    {
+      "id": "G00529",
+      "station_id": "H00097P",
+      "name": "Kampung Sumur",
+      "doors": "D-E-F",
+      "lat": -6.214408,
+      "lon": 106.911875,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.21,
+      "alight_share": 0.1
+    },
+    {
+      "id": "G00534",
+      "station_id": "H00054P",
+      "name": "Klender",
+      "doors": "D-E-F",
+      "lat": -6.213605,
+      "lon": 106.903085,
+      "toward": "Kampung Melayu",
+      "board_per_min": 0.73,
+      "alight_share": 0.11
+    },
+    {
+      "id": "G00538",
+      "station_id": "H00226P",
+      "name": "Stasiun Klender",
+      "doors": "D-E-F",
+      "lat": -6.21353,
+      "lon": 106.898645,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.42,
+      "alight_share": 0.12
+    },
+    {
+      "id": "G00541",
+      "station_id": "H00038P",
+      "name": "Cipinang",
+      "doors": "D-E-F",
+      "lat": -6.21366,
+      "lon": 106.889888,
+      "toward": "Kampung Melayu",
+      "board_per_min": 0.97,
+      "alight_share": 0.14
+    },
+    {
+      "id": "G00545",
+      "station_id": "H00076P",
+      "name": "Flyover Cipinang",
+      "doors": "D-E-F",
+      "lat": -6.214657,
+      "lon": 106.882297,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.69,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00549",
+      "station_id": "H00145P",
+      "name": "Pasar Enjo",
+      "doors": "D-E-F",
+      "lat": -6.214892,
+      "lon": 106.878184,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.18,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00553",
+      "station_id": "H00037C",
+      "name": "Flyover Jatinegara",
+      "doors": "K-L-M",
+      "lat": -6.215171,
+      "lon": 106.873553,
+      "toward": "Kampung Melayu",
+      "board_per_min": 0.62,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00556",
+      "station_id": "H00225P",
+      "name": "Stasiun Jatinegara",
+      "doors": "D-E-F",
+      "lat": -6.215615,
+      "lon": 106.868032,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.01,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00355",
+      "station_id": "H00082P",
+      "name": "Jatinegara",
+      "doors": "A-B-C",
+      "lat": -6.221451,
+      "lon": 106.868087,
+      "toward": "Kampung Melayu",
+      "board_per_min": 1.62,
+      "alight_share": 0.5
+    },
+    {
+      "id": "G00670",
+      "station_id": "H00095P",
+      "name": "Kampung Melayu",
+      "doors": "G-H-J",
+      "lat": -6.224589,
+      "lon": 106.867061,
+      "toward": "Kampung Melayu",
+      "board_per_min": 0.0,
+      "alight_share": 1.0
+    }
+  ],
+  "segment_travel_s": [
+    893,
+    213,
+    368,
+    188,
+    210,
+    180,
+    270,
+    136,
+    268,
+    236,
+    126,
+    142,
+    169,
+    238,
+    110
+  ]
+}

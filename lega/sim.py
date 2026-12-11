@@ -14,7 +14,11 @@ from dataclasses import dataclass, field
 from itertools import pairwise
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "data" / "route1.json"
+DATA = Path(__file__).resolve().parent.parent / "data"
+ROUTES = DATA / "routes"
+TRIPS = DATA / "brt_trips.json"
+SETTINGS = DATA / "sim.json"
+CORRIDOR_1 = ROUTES / "1-R07.json"
 
 LEVELS = ["SEATS_AVAILABLE", "STANDING", "CROWDED", "FULL"]
 # GTFS-Realtime OccupancyStatus each level maps to.
@@ -61,7 +65,7 @@ class Bus:
 @dataclass
 class Corridor:
     cfg: dict
-    seed: int | None = None
+    seed: int | str | None = None
     time_s: float = 0.0
     buses: list[Bus] = field(default_factory=list)
     waiting: list[float] = field(default_factory=list)
@@ -107,7 +111,7 @@ class Corridor:
     # ---------- dynamics ----------
     def _dispatch(self) -> None:
         self.dispatched += 1
-        bus = Bus(bus_id=f"SIM-{self.dispatched:03d}")
+        bus = Bus(bus_id=f"{self.cfg['source']['trip_id']}-{self.dispatched:03d}")
         self.buses.append(bus)
         self._arrive(bus)
         jitter = self.rng.uniform(-0.25, 0.25)
@@ -193,6 +197,10 @@ class Corridor:
 
     def arrivals(self, stop_id: str, limit: int = 3) -> list[dict]:
         target = self.stop_index(stop_id)
+        # A regular trip ends at its last stop, so nobody can board there. A loop trip's last
+        # stop is a real call on the way back to where it started.
+        if target == len(self.stops) - 1 and not self.cfg.get("loop", False):
+            return []
         out = []
         for bus in self.buses:
             # Only buses that have already left a halte before the target have a reading.
@@ -202,6 +210,7 @@ class Corridor:
             out.append(
                 {
                     "route": self.cfg["route"],
+                    "direction": f"Toward {self.stops[target]['toward']}",
                     "bus_id": bus.bus_id,
                     "eta_min": max(1, round(self.eta_s(bus, target) / 60)),
                     "stops_away": target - bus.stop_index,
@@ -247,5 +256,64 @@ class Corridor:
         return rows
 
 
-def load_config(path: Path = DATA) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+@dataclass
+class Network:
+    """Every simulated corridor. A bus stop platform can be served by several of them."""
+
+    corridors: list[Corridor]
+
+    def __post_init__(self) -> None:
+        self.serving: dict[str, list[Corridor]] = {}
+        for c in self.corridors:
+            for stop in c.stops:
+                self.serving.setdefault(stop["id"], []).append(c)
+
+    @property
+    def time_s(self) -> float:
+        return self.corridors[0].time_s
+
+    def run(self, seconds: float) -> None:
+        for c in self.corridors:
+            c.run(seconds)
+
+    def stop(self, stop_id: str) -> dict:
+        c = self.serving[stop_id][0]
+        return c.stops[c.stop_index(stop_id)]
+
+    def stops(self) -> list[dict]:
+        out = []
+        for stop_id, corridors in self.serving.items():
+            s = self.stop(stop_id)
+            routes = sorted({c.cfg["route"] for c in corridors})
+            out.append({"id": stop_id, "name": s["name"], "doors": s["doors"], "routes": routes})
+        return sorted(out, key=lambda s: (s["name"], s["doors"]))
+
+    def arrivals(self, stop_ids: list[str], limit: int = 5) -> list[dict]:
+        out = [
+            a
+            for stop_id in stop_ids
+            for c in self.serving[stop_id]
+            for a in c.arrivals(stop_id, limit)
+        ]
+        # A loop bus can call at two of the platforms one screen covers. Show its first call.
+        first = {}
+        for a in sorted(out, key=lambda a: a["eta_min"]):
+            first.setdefault(a["bus_id"], a)
+        return list(first.values())[:limit]
+
+    def corridor(self, trip_id: str) -> Corridor:
+        for c in self.corridors:
+            if c.cfg["source"]["trip_id"] == trip_id:
+                return c
+        raise KeyError(trip_id)
+
+
+def load_config(path: Path = CORRIDOR_1) -> dict:
+    """Shared simulator settings, overridden by the route file."""
+    settings = json.loads(SETTINGS.read_text(encoding="utf-8"))
+    return settings | json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_network(seed: int | None = None) -> Network:
+    paths = sorted(ROUTES.glob("*.json"))
+    return Network([Corridor(load_config(p), seed=f"{seed}-{p.stem}") for p in paths])

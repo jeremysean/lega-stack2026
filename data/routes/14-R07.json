@@ -1,0 +1,136 @@
+{
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "route": "14",
+  "name": "Jakarta International Stadium - Senen",
+  "direction": "Toward Jakarta International Stadium",
+  "loop": false,
+  "source": {
+    "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+    "feed_date": "2026-11-20",
+    "trip_id": "14-R07"
+  },
+  "headway_s": 1200,
+  "stops": [
+    {
+      "id": "G00107",
+      "station_id": "H00212P",
+      "name": "Senen TOYOTA Rangga",
+      "doors": "D-E-F",
+      "lat": -6.178209,
+      "lon": 106.842556,
+      "toward": "Jakarta International Stadium",
+      "board_per_min": 0.78,
+      "alight_share": 0.0
+    },
+    {
+      "id": "G00110",
+      "station_id": "H00005P",
+      "name": "Senen Raya",
+      "doors": "A-B-C",
+      "lat": -6.176251,
+      "lon": 106.84023,
+      "toward": "Jakarta International Stadium",
+      "board_per_min": 0.55,
+      "alight_share": 0.11
+    },
+    {
+      "id": "G00710",
+      "station_id": "H00285P",
+      "name": "Tanah Tinggi",
+      "doors": "A-B-C",
+      "lat": -6.171363,
+      "lon": 106.852096,
+      "toward": "Jakarta International Stadium",
+      "board_per_min": 0.48,
+      "alight_share": 0.12
+    },
+    {
+      "id": "G00716",
+      "station_id": "H00288P",
+      "name": "Kemayoran",
+      "doors": "D-E-F",
+      "lat": -6.158896,
+      "lon": 106.85145,
+      "toward": "Jakarta International Stadium",
+      "board_per_min": 0.53,
+      "alight_share": 0.14
+    },
+    {
+      "id": "G00569",
+      "station_id": "H00090P",
+      "name": "JIEXPO Kemayoran",
+      "doors": "A-B-C",
+      "lat": -6.144872,
+      "lon": 106.848674,
+      "toward": "Jakarta International Stadium",
+      "board_per_min": 1.0,
+      "alight_share": 0.17
+    },
+    {
+      "id": "G00567",
+      "station_id": "H00108P",
+      "name": "Landasan Pacu",
+      "doors": "A-B-C",
+      "lat": -6.152119,
+      "lon": 106.85423,
+      "toward": "Jakarta International Stadium",
+      "board_per_min": 0.93,
+      "alight_share": 0.2
+    },
+    {
+      "id": "G00565",
+      "station_id": "H00042P",
+      "name": "Danau Agung",
+      "doors": "A-B-C",
+      "lat": -6.146869,
+      "lon": 106.858043,
+      "toward": "Jakarta International Stadium",
+      "board_per_min": 0.71,
+      "alight_share": 0.25
+    },
+    {
+      "id": "G00712",
+      "station_id": "H00286P",
+      "name": "Danau Sunter",
+      "doors": "D-E-F",
+      "lat": -6.14122,
+      "lon": 106.856896,
+      "toward": "Jakarta International Stadium",
+      "board_per_min": 0.98,
+      "alight_share": 0.33
+    },
+    {
+      "id": "G00714",
+      "station_id": "H00287P",
+      "name": "Jembatan Item",
+      "doors": "D-E-F",
+      "lat": -6.130986,
+      "lon": 106.855139,
+      "toward": "Jakarta International Stadium",
+      "board_per_min": 1.05,
+      "alight_share": 0.5
+    },
+    {
+      "id": "P00095",
+      "station_id": "H00273P",
+      "name": "Jakarta International Stadium",
+      "doors": "",
+      "lat": -6.126689,
+      "lon": 106.85587,
+      "toward": "Jakarta International Stadium",
+      "board_per_min": 0.0,
+      "alight_share": 1.0
+    }
+  ],
+  "segment_travel_s": [
+    108,
+    1008,
+    400,
+    443,
+    1032,
+    237,
+    177,
+    320,
+    150
+  ]
+}
