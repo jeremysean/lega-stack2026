@@ -3,6 +3,7 @@
   "route": "13B",
   "name": "Puri Beta - Pancoran",
   "direction": "Toward Pancoran dan Puri Beta",
+  "loop": true,
   "source": {
     "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
     "feed_date": "2026-11-20",

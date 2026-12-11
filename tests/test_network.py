@@ -72,6 +72,22 @@ def test_loop_bus_shows_where_it_heads_from_each_platform():
     assert east == {"Toward Pulo Gadung"}
 
 
+def test_regular_trip_shows_no_arrivals_at_its_last_stop():
+    # 5C-R09 ends at Juanda G00116. Its buses there finish the trip.
+    c = Corridor(load_config(ROUTES / "5C-R09.json"), seed=1)
+    c.run(3 * 3600)
+    assert c.stops[-1]["id"] == "G00116"
+    assert c.arrivals("G00116") == []
+    assert c.arrivals(c.stops[-2]["id"])
+
+
+def test_loop_trip_still_shows_arrivals_at_its_last_stop():
+    c = Corridor(load_config(ROUTES / "2-L02.json"), seed=1)
+    c.run(5 * 3600)
+    assert c.cfg["loop"]
+    assert c.arrivals(c.stops[-1]["id"])
+
+
 def test_route_list_matches_the_fleet_view():
     client = TestClient(app)
     listed = {r["trip"]: r for r in client.get("/api/routes").json()}

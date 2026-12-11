@@ -3,6 +3,7 @@
   "route": "3",
   "name": "Kalideres - Monumen Nasional via Veteran",
   "direction": "Toward Monas dan Kalideres",
+  "loop": true,
   "source": {
     "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
     "feed_date": "2026-11-20",
