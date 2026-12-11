@@ -3,6 +3,7 @@
   "route": "3H",
   "name": "Damai - Kota",
   "direction": "Toward Kota",
+  "loop": false,
   "source": {
     "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
     "feed_date": "2026-11-20",

@@ -26,8 +26,9 @@ LEVELS = Levels.model_validate_json(
 )
 SPEED = float(os.getenv("LEGA_SPEED", "5"))
 SEED = int(os.getenv("LEGA_SEED", "7"))
-# Fill every route with buses before the first request. The longest BRT trip takes about 2.5 h.
-WARMUP_S = 3 * 3600
+# Fill every route with buses before the first request. The longest BRT trip, 7F-L03, takes
+# about 4.6 h in the simulator.
+WARMUP_S = 5 * 3600
 TICK_REAL_S = 0.5
 
 network = load_network(seed=SEED)

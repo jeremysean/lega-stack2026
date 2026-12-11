@@ -3,6 +3,7 @@
   "route": "7F",
   "name": "Kampung Rambutan - Juanda via Cempaka Putih",
   "direction": "Toward Pecenongan dan Kampung Rambutan",
+  "loop": true,
   "source": {
     "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
     "feed_date": "2026-11-20",

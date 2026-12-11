@@ -3,6 +3,7 @@
   "route": "6V",
   "name": "Ragunan - Senayan Bank Jakarta",
   "direction": "Toward Senayan BANK Jakarta dan Ragunan",
+  "loop": true,
   "source": {
     "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
     "feed_date": "2026-11-20",

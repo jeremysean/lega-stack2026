@@ -74,6 +74,8 @@ def test_travel_time_runs_from_departure_to_next_arrival_past_midnight(feed):
 
 def test_loop_drops_its_return_to_the_first_stop(feed):
     loop = routes_from_feed(feed, ["1-L01"])[0]
+    assert loop["loop"]
+    assert not r07(feed)["loop"]
     assert [s["id"] for s in loop["stops"]] == ["G1", "G2"]
     assert loop["segment_travel_s"] == [120]
     # Out to the farthest stop, then back toward the start.
