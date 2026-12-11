@@ -36,6 +36,14 @@ def match(boxes: np.ndarray, confs: np.ndarray, pts: np.ndarray) -> tuple[int, i
     return tp, len(boxes) - tp, len(pts) - tp
 
 
+def recall_above(
+    boxes: np.ndarray, confs: np.ndarray, pts: np.ndarray, y_max: float
+) -> tuple[int, int]:
+    """(found, total) for head points above y_max: the far end of the cabin under a ceiling camera."""
+    far = pts[pts[:, 1] < y_max]
+    return match(boxes, confs, far)[0], len(far)
+
+
 def score(preds: dict, points: dict, conf: float) -> dict:
     """preds: name -> (boxes xyxy, confs); points: name -> (N, 2). Count error + point-matching P/R."""
     err, rel, TP, FP, FN = [], [], 0, 0, 0
