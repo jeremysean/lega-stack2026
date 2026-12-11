@@ -1,6 +1,6 @@
 {
   "source": "Seats, hand grips and capacity per bus type: Transjakarta written answer (PPID), point 5, received 1 Dec 2026.",
-  "rule": "Load factor = passengers / capacity. Cutoffs are exclusive. SEATS_AVAILABLE below seats / capacity, STANDING below (seats + half the hand grips) / capacity, CROWDED below 1.0, FULL from 1.0. The API computes the cutoffs from these counts without rounding. The STANDING cutoff at half the hand grips is our own choice. TJ gave no figure for it.",
+  "rule": "Load factor = passengers / capacity. Cutoffs are exclusive. SEATS_AVAILABLE below seats / capacity, STANDING below (seats + half the hand grips) / capacity, CROWDED below 1.0, FULL from 1.0. FULL follows the minimum service standard (SPM): passengers in a bus may not exceed 100% of the carrying capacity for its bus type (Pergub DKI Jakarta 2/2024, Lampiran, Kenyamanan, Kepadatan). The API computes the cutoffs from these counts without rounding. The STANDING cutoff at half the hand grips is our own choice. Neither TJ nor the SPM gives a figure for it.",
   "levels": [
     {"id": "SEATS_AVAILABLE", "bars": 1, "gtfs_rt": "FEW_SEATS_AVAILABLE"},
     {"id": "STANDING", "bars": 2, "gtfs_rt": "STANDING_ROOM_ONLY"},
