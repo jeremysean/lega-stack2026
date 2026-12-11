@@ -67,6 +67,8 @@ class Corridor:
     waiting: list[float] = field(default_factory=list)
     next_dispatch_s: float = 0.0
     dispatched: int = 0
+    # Time asked for but not yet stepped, because it was less than one step.
+    carry_s: float = 0.0
 
     def __post_init__(self) -> None:
         self.rng = random.Random(self.seed)
@@ -164,8 +166,11 @@ class Corridor:
         self.buses = [b for b in self.buses if b.state != "done"]
 
     def run(self, seconds: float, dt: float = 1.0) -> None:
-        for _ in range(int(seconds / dt)):
+        # The API asks for LEGA_SPEED x 0.5 s per tick. Keep the remainder so short ticks add up.
+        self.carry_s += seconds
+        while self.carry_s >= dt:
             self.step(dt)
+            self.carry_s -= dt
 
     # ---------- queries ----------
     def stop_index(self, stop_id: str) -> int:
