@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-11",
+  "machine": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD, 12 logical CPUs, Windows",
+  "frames": "data/xiamenbus_yolo/images/test",
+  "latency": {
+    "pytorch": {
+      "mean_ms": 70.0,
+      "p50_ms": 67.4,
+      "p95_ms": 90.4
+    },
+    "onnx": {
+      "mean_ms": 50.0,
+      "p50_ms": 49.3,
+      "p95_ms": 56.1
+    },
+    "frames": 222,
+    "same_count": 222
+  },
+  "load": [
+    {
+      "workers": 1,
+      "threads_per_worker": 12,
+      "offered_fps": 100,
+      "throughput_fps": 17.0,
+      "p50_s": 53.87,
+      "p95_s": 93.62,
+      "max_s": 97.9,
+      "p95_door_close_to_screen_s": 101.62
+    },
+    {
+      "workers": 2,
+      "threads_per_worker": 6,
+      "offered_fps": 100,
+      "throughput_fps": 23.1,
+      "p50_s": 33.18,
+      "p95_s": 63.57,
+      "max_s": 66.73,
+      "p95_door_close_to_screen_s": 71.57
+    },
+    {
+      "workers": 4,
+      "threads_per_worker": 3,
+      "offered_fps": 100,
+      "throughput_fps": 24.6,
+      "p50_s": 30.65,
+      "p95_s": 58.0,
+      "max_s": 61.28,
+      "p95_door_close_to_screen_s": 66.0
+    }
+  ],
+  "settle_s": 8.0,
+  "stop_to_stop_gtfs": {
+    "segments": 998,
+    "min_s": 4,
+    "p5_s": 100.8,
+    "median_s": 219.0
+  }
+}

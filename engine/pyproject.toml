@@ -17,6 +17,8 @@ dependencies = [
 [project.optional-dependencies]
 # benchmarks and dataset preparation (point-annotated .mat files, plots, Hugging Face downloads)
 eval = ["scipy>=1.10", "matplotlib>=3.7", "huggingface_hub>=0.23", "pillow>=10"]
+# ONNX export (onnx, onnxslim) and the ONNX Runtime detector in lega_engine.onnx_detect
+onnx = ["onnxruntime>=1.18", "onnx>=1.15", "onnxslim>=0.1.50"]
 dev = ["pytest>=8", "lega-engine[eval]"]
 
 [project.scripts]
