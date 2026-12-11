@@ -8,6 +8,7 @@
 </head>
 <body class="dash">
   <div class="sim-banner">SIMULATED DATA · not real Transjakarta data</div>
+  <div class="stall-banner" id="stall" role="alert" hidden>Simulator stalled · bus positions are not updating</div>
   <header class="dash-head">
     <h1 id="title">Loading route</h1>
     <select id="route-pick" aria-label="Route"></select>
@@ -36,6 +37,7 @@ async function pickRoute() {
 
 async function refresh() {
   const data = await (await fetch("/api/fleet?trip=" + encodeURIComponent(trip))).json();
+  document.getElementById("stall").hidden = data.sim_ok !== false;
   document.getElementById("title").textContent = `Route ${data.route} · ${data.name} · ${data.direction}`;
   const n = data.stops.length - 1;
   const pct = p => (100 * p / n).toFixed(2) + "%";
