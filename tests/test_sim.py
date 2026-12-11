@@ -1,5 +1,9 @@
 from lega.sim import LEVELS, Corridor, load_config
 
+# GTFS platform IDs toward Kota (trip 1-R07).
+BUNDARAN_HI = "G00034"
+TOSARI = "G00027"
+
 
 def make(seed: int = 3) -> Corridor:
     c = Corridor(load_config(), seed=seed)
@@ -18,8 +22,8 @@ def test_capacity_never_exceeded():
 
 def test_arrivals_sorted_and_upstream_only():
     c = make()
-    target = c.stop_index("bundaran-hi")
-    arr = c.arrivals("bundaran-hi")
+    target = c.stop_index(BUNDARAN_HI)
+    arr = c.arrivals(BUNDARAN_HI)
     assert arr, "expected buses approaching Bundaran HI after warm-up"
     assert [a["eta_min"] for a in arr] == sorted(a["eta_min"] for a in arr)
     for a in arr:
@@ -30,7 +34,7 @@ def test_arrivals_sorted_and_upstream_only():
 
 
 def test_same_seed_is_repeatable():
-    assert make(5).arrivals("tosari") == make(5).arrivals("tosari")
+    assert make(5).arrivals(TOSARI) == make(5).arrivals(TOSARI)
 
 
 def test_level_thresholds():

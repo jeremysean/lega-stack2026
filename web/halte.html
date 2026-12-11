@@ -31,7 +31,7 @@ const LEVEL = {
   FULL:            { en: "Full", id: "Penuh", bars: 4, cls: "l4" },
 };
 const params = new URLSearchParams(location.search);
-const stopId = params.get("stop") || "bundaran-hi";
+const stopId = params.get("stop") || "G00034";
 
 function meter(level) {
   const L = LEVEL[level];
