@@ -8,7 +8,7 @@ import pytest
 from lega.capture import CaptureWorker, FrameBankSource
 from lega.framebank import BANK, FrameBank
 from lega.registry import default_registry
-from lega.sim import CORRIDOR_1, Corridor, Departure, load_config
+from lega.sim import CORRIDOR_1, Corridor, StopEvent, load_config
 
 START = datetime(2026, 12, 11, 7, 0, tzinfo=timezone.utc)
 
@@ -28,8 +28,9 @@ def exact_worker(source=None) -> CaptureWorker:
     return CaptureWorker(source or CountingSource(), lambda b: int(b), "fake@0", START)
 
 
-def departure(model_id: str, women: int, mixed: int) -> Departure:
-    return Departure(
+def departure(model_id: str, women: int, mixed: int, phase: str = "departure") -> StopEvent:
+    return StopEvent(
+        phase=phase,
         vehicle=default_registry().vehicle("1-R07-001", model_id),
         trip_id="1-R07",
         stop_id="G00027",
@@ -68,6 +69,49 @@ def test_departure_in_reading_out_no_file_written(no_file_writes):
         assert r.trip_id == "1-R07"
         assert r.phase == "departure"
         assert r.model_version == "fake@0"
+
+
+def test_each_stop_gives_an_arrival_and_a_departure_reading():
+    readings = []
+    worker = exact_worker()
+    handler = [lambda d: readings.append(worker.capture(d))]
+    corridor = Corridor(load_config(CORRIDOR_1), seed=2, on_arrival=handler, on_departure=handler)
+    corridor.run(3600)
+    visits: dict[tuple[str, int], list[str]] = {}
+    for r in readings:
+        visits.setdefault((r.vehicle_id, r.stop_sequence), []).append(r.phase)
+    # A bus still dwelling when the run ends has its arrival but not yet its departure.
+    complete = [phases for phases in visits.values() if len(phases) == 2]
+    assert len(complete) > 50
+    assert all(phases == ["arrival", "departure"] for phases in complete)
+    assert all(phases == ["arrival"] for phases in visits.values() if len(phases) == 1)
+
+
+def test_arrival_counts_riders_before_anyone_alights():
+    events = []
+    corridor = Corridor(
+        load_config(CORRIDOR_1),
+        seed=2,
+        on_arrival=[events.append],
+        on_departure=[events.append],
+    )
+    corridor.run(3600)
+    last_departure = {}
+    for e in events:
+        key = (e.vehicle.vehicle_id, e.stop_sequence - 1)
+        if e.phase == "arrival" and key in last_departure:
+            prev = last_departure[key]
+            assert (e.women, e.mixed) == (prev.women, prev.mixed)
+            assert e.time_s > prev.time_s
+        if e.phase == "departure":
+            last_departure[(e.vehicle.vehicle_id, e.stop_sequence)] = e
+    assert last_departure
+
+
+def test_reading_keeps_the_event_phase():
+    assert (
+        exact_worker().capture(departure("zhongtong_lck6180gc", 3, 5, "arrival")).phase == "arrival"
+    )
 
 
 def test_t2_spreads_the_bus_over_its_cameras():

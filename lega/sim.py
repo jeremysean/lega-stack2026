@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from itertools import pairwise
 from pathlib import Path
 
+from .models import Phase
 from .registry import Registry, SimVehicle, default_registry
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -51,9 +52,13 @@ class Reading:
 
 
 @dataclass(frozen=True)
-class Departure:
-    """A bus leaving a stop: the event that triggers a capture. women and mixed are the simulated truth."""
+class StopEvent:
+    """A bus at a stop: the event that triggers a capture. women and mixed are the simulated truth.
 
+    phase "arrival": the doors open, before anyone alights. phase "departure": the doors have closed.
+    """
+
+    phase: Phase
     vehicle: SimVehicle
     trip_id: str
     stop_id: str
@@ -91,7 +96,8 @@ class Corridor:
     next_dispatch_s: float = 0.0
     dispatched: int = 0
     registry: Registry | None = None
-    on_departure: list[Callable[[Departure], None]] = field(default_factory=list)
+    on_arrival: list[Callable[[StopEvent], None]] = field(default_factory=list)
+    on_departure: list[Callable[[StopEvent], None]] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self.rng = random.Random(self.seed)
@@ -130,9 +136,25 @@ class Corridor:
         jitter = self.rng.uniform(-0.25, 0.25)
         self.next_dispatch_s = self.time_s + self.cfg["headway_s"] * (1 + jitter)
 
+    def _event(self, bus: Bus, phase: Phase) -> StopEvent:
+        return StopEvent(
+            phase=phase,
+            vehicle=bus.vehicle,
+            trip_id=self.cfg["source"]["trip_id"],
+            stop_id=self.stops[bus.stop_index]["id"],
+            stop_sequence=bus.stop_index,
+            women=bus.women,
+            mixed=bus.mixed,
+            trip_started_s=bus.started_s,
+            time_s=self.time_s,
+        )
+
     def _arrive(self, bus: Bus) -> None:
         i = bus.stop_index
         stop = self.stops[i]
+        event = self._event(bus, "arrival")
+        for handler in self.on_arrival:
+            handler(event)
         alight_w = round(bus.women * stop["alight_share"])
         alight_m = round(bus.mixed * stop["alight_share"])
         bus.women -= alight_w
@@ -157,16 +179,7 @@ class Corridor:
 
     def _depart(self, bus: Bus) -> None:
         bus.reading = self.make_reading(bus)
-        event = Departure(
-            vehicle=bus.vehicle,
-            trip_id=self.cfg["source"]["trip_id"],
-            stop_id=self.stops[bus.stop_index]["id"],
-            stop_sequence=bus.stop_index,
-            women=bus.women,
-            mixed=bus.mixed,
-            trip_started_s=bus.started_s,
-            time_s=self.time_s,
-        )
+        event = self._event(bus, "departure")
         for handler in self.on_departure:
             handler(event)
         if bus.stop_index >= len(self.stops) - 1:
