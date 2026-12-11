@@ -72,12 +72,14 @@ def test_recall_above_counts_only_far_points():
 
 
 def _fake_download(monkeypatch, tmp_path, data: bytes):
-    import huggingface_hub
+    # A stand-in for huggingface_hub, which CI does not install.
+    import types
 
     src = tmp_path / "hub" / "best.pt"
     src.parent.mkdir()
     src.write_bytes(data)
-    monkeypatch.setattr(huggingface_hub, "hf_hub_download", lambda *_: str(src))
+    hub = types.SimpleNamespace(hf_hub_download=lambda *_: str(src))
+    monkeypatch.setitem(sys.modules, "huggingface_hub", hub)
     monkeypatch.setenv("LEGA_MODELS_DIR", str(tmp_path / "models"))
 
 
