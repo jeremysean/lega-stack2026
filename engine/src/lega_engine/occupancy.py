@@ -16,7 +16,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from .coverage import Layout, RecallCurve, SeatsFirst
+from .coverage import Layout, RecallCurve, SeatsFirst, tj_level
 from .detect import Head
 
 LEVELS = ["SEATS_AVAILABLE", "STANDING", "CROWDED", "FULL"]
@@ -108,42 +108,67 @@ def _zone_rows(profile: Profile, heads_by_camera: dict[str, list[Head]]) -> tupl
     return rows, per_camera, unowned
 
 
-def _level(profile: Profile, density: float, seats_full: bool) -> str:
-    level = profile.level(density)
-    # Every seat taken means passengers are standing, whatever the density says.
-    return "STANDING" if seats_full and level == "SEATS_AVAILABLE" else level
-
-
 def _finish(profile: Profile, rows: dict) -> tuple[dict, dict]:
+    if profile.seats_first:
+        return _finish_tj(profile, rows)
     zones = {}
     for z, cfg in profile.zones.items():
-        row, area = rows[z], cfg["standing_area_m2"]
-        count = row.get("passengers", row["heads"])
-        out = {"group": cfg["group"], "heads": row["heads"], "area_m2": area}
-        if "passengers" in row:
-            out |= {k: round(row[k], 1) for k in ("passengers", "seated", "standing")}
-            out["seats_full"] = row["seats_full"]
-        out["persons_per_m2"] = round(count / area, 2)
-        out["level"] = _level(profile, count / area, row.get("seats_full", False))
-        zones[z] = out
+        heads, area = rows[z]["heads"], cfg["standing_area_m2"]
+        zones[z] = {
+            "group": cfg["group"],
+            "heads": heads,
+            "area_m2": area,
+            "persons_per_m2": round(heads / area, 2),
+            "level": profile.level(heads / area),
+        }
     # Combine zones of the same group (e.g. two mixed zones seen by front and rear cameras).
     groups: dict[str, dict] = {}
-    for name, z in zones.items():
-        g = groups.setdefault(
-            z["group"], {"heads": 0, "count": 0.0, "area_m2": 0.0, "seats_full": True}
-        )
+    for z in zones.values():
+        g = groups.setdefault(z["group"], {"heads": 0, "area_m2": 0.0})
         g["heads"] += z["heads"]
-        g["count"] += rows[name].get("passengers", z["heads"])
         g["area_m2"] += z["area_m2"]
-        g["seats_full"] &= z.get("seats_full", False)
     for g in groups.values():
-        density = g.pop("count") / g["area_m2"]
-        if profile.seats_first:
-            g["passengers"] = round(density * g["area_m2"], 1)
-        g["persons_per_m2"] = round(density, 2)
-        g["level"] = _level(profile, density, g["seats_full"])
-        if not profile.seats_first:
-            del g["seats_full"]
+        g["persons_per_m2"] = round(g["heads"] / g["area_m2"], 2)
+        g["level"] = profile.level(g["persons_per_m2"])
+    return zones, groups
+
+
+def _finish_tj(profile: Profile, rows: dict) -> tuple[dict, dict]:
+    """Levels from each zone's share of the TJ seats, hand grips and capacity of its bus type."""
+    geo = profile.seats_first.zones
+    totals: dict[str, dict] = {}
+    for z, cfg in profile.zones.items():
+        g = totals.setdefault(
+            cfg["group"],
+            {"heads": 0, "passengers": 0.0, "seats": 0.0, "hand_grips": 0.0, "capacity": 0.0},
+        )
+        g["heads"] += rows[z]["heads"]
+        g["passengers"] += rows[z]["passengers"]
+        for k in ("seats", "hand_grips", "capacity"):
+            g[k] += getattr(geo[z], k)
+        g["seats_full"] = g.get("seats_full", True) and rows[z]["seats_full"]
+
+    def out(r: dict, seats: float, grips: float, cap: float, full: bool) -> dict:
+        return {
+            "heads": r["heads"],
+            "passengers": round(r["passengers"], 1),
+            "capacity": round(cap, 1),
+            "load_factor": round(r["passengers"] / cap, 2),
+            "seats_full": full,
+            "level": tj_level(r["passengers"], seats, grips, cap, full),
+        }
+
+    zones = {}
+    for z, cfg in profile.zones.items():
+        r, g = rows[z], geo[z]
+        zones[z] = {"group": cfg["group"]} | out(
+            r, g.seats, g.hand_grips, g.capacity, r["seats_full"]
+        )
+        zones[z] |= {"seated": round(r["seated"], 1), "standing": round(r["standing"], 1)}
+    groups = {
+        name: out(g, g["seats"], g["hand_grips"], g["capacity"], g["seats_full"])
+        for name, g in totals.items()
+    }
     return zones, groups
 
 

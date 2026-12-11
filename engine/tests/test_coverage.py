@@ -70,6 +70,7 @@ def test_layout_files_load_and_zones_cover_the_passenger_area(path):
     owned = {z for c in layout.cameras for z in c.owns}
     assert owned == set(layout.zones)
     assert "source" in json.loads(path.read_text())
+    assert {"type", "seats", "hand_grips", "capacity", "source"} <= set(layout.tj)
 
 
 def test_far_cells_are_counted_less_than_near_ones():

@@ -48,7 +48,7 @@ levels = estimate(Profile.load("profiles/example_new_single.json"), {"front": he
 
 `estimate` projects each head onto the floor plan through a per-camera homography at head height. It counts the head in a zone that camera **owns**, so overlapping cameras count each person once. It then converts persons per m² into a level: `SEATS_AVAILABLE`, `STANDING`, `CROWDED` or `FULL`, matching GTFS-Realtime occupancy. We invented the profile in `profiles/` as an example, and the level thresholds stay placeholders until we cite a standard.
 
-A profile with a `coverage` block links to a layout in `layouts/` and a recall curve. Each zone then also reports passengers, seated, standing and whether its seats are full, corrected for heads the cameras miss (see [docs/coverage.md](docs/coverage.md)). Repeat `--frame` for a camera to give a burst of frames from one stop. `estimate_burst` takes the median per zone and marks seats full only when most frames agree.
+A profile with a `coverage` block links to a layout in `layouts/` and a recall curve. Each zone then also reports passengers, seated, standing, capacity, load factor and whether its seats are full, corrected for heads the cameras miss. Its level follows the TJ capacity of its bus type (see [docs/coverage.md](docs/coverage.md)). Repeat `--frame` for a camera to give a burst of frames from one stop. `estimate_burst` takes the median per zone and marks seats full only when most frames agree.
 
 ## Repository layout
 

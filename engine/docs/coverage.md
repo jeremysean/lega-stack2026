@@ -63,28 +63,40 @@ Dividing the head count by coverage works while a zone is quiet. In a crowd the 
 
 Each zone is decided alone. Standing in a mixed zone never marks the women's area full, and the reverse holds too.
 
-In the engine, a camera profile turns the rule on with a `coverage` block: the layout file, the recall curve and `x_offset_m`, the distance from the bus front to the start of the profile's floor. `estimate` then reports passengers, seated, standing and `seats_full` per zone and per group. The level uses passengers per m² instead of raw heads. A zone with every seat taken is at least `STANDING`. A group's seats are full only when every zone in it is full. The plain estimate also marks seats full once it reaches the seat count.
+In the engine, a camera profile turns the rule on with a `coverage` block: the layout file, the recall curve and `x_offset_m`, the distance from the bus front to the start of the profile's floor. `estimate` then reports passengers, seated, standing, capacity, load factor and `seats_full` per zone and per group. A group's seats are full only when every zone in it is full. The plain estimate also marks seats full once it reaches the seat count.
+
+**Seats and capacity.** Each layout names its TJ bus type with the seats, hand grips and capacity from the TJ written answer (PPID, point 5). A zone gets the share of seats that matches its share of the seat strips, and the share of hand grips and standing places that matches its share of the standing floor. The zone shares add up to the TJ numbers for the whole bus.
+
+**Levels.** A zone or group uses the same rule as `data/levels.json`, applied to its share of the bus:
+
+| Level | Passengers |
+|---|---|
+| `SEATS_AVAILABLE` | below the seats, and the seats are not marked full |
+| `STANDING` | below the seats plus half the hand grips |
+| `CROWDED` | below the capacity |
+| `FULL` | at the capacity or above |
+
+The cutoff at half the hand grips is our own choice. TJ gave no figure for it. Profiles without a `coverage` block keep the placeholder thresholds in persons per m².
 
 **Smoothing.** `estimate_burst` takes several frame sets from the same stop, a second or so apart. It reports the median per zone and marks seats full only when more than half of the frames say so. One or two heads drifting in and out of the near cells then cannot flip a zone. Smoothing across stops would blur real boarding and alighting, so the engine does not do it.
 
-| Layout | Zone | Seats | Near seats | Near standing floor |
-|---|---|---|---|---|
-| Older single | Women | 9 | 3.6 | 1.0 m² |
-| | Mixed | 33 | 0 | 0 |
-| New single | Women | 8 | 3.6 | 1.0 m² |
-| | Mixed front | 11 | 0 | 0 |
-| | Mixed rear | 20 | 3.6 | 1.0 m² |
-| Older articulated | Women | 26 | 3.5 | 1.0 m² |
-| | Mixed front | 5 | 0 | 0 |
-| | Mixed rear | 30 | 3.5 | 1.3 m² |
-
-Seat counts take the seat strips along both walls, minus the doors, at 0.45 m per passenger (`SEAT_WIDTH_M`, an assumption until TJ seat plans).
+| Layout (TJ type) | Zone | Seats | Hand grips | Capacity | Near seats | Near standing floor |
+|---|---|---|---|---|---|---|
+| Older single (SB) | Women | 6.5 | 8.4 | 14.8 | 2.4 | 1.0 m² |
+| | Mixed | 22.5 | 27.6 | 50.2 | 0 | 0 |
+| New single (SB) | Women | 6.3 | 8.5 | 14.8 | 2.7 | 1.0 m² |
+| | Mixed front | 8.0 | 9.7 | 17.7 | 0 | 0 |
+| | Mixed rear | 14.7 | 17.7 | 32.4 | 2.7 | 1.0 m² |
+| Older articulated (AB) | Women | 16.7 | 30.8 | 47.5 | 2.3 | 1.0 m² |
+| | Mixed front | 3.4 | 7.4 | 10.8 | 0 | 0 |
+| | Mixed rear | 19.9 | 36.8 | 56.6 | 2.3 | 1.3 m² |
 
 Limits of the rule:
 
-- **The near area is small.** About 3.5 seats and 1 m² of floor per camera, so one or two heads move the result. A burst of 3 to 5 frames per stop is the guard.
+- **The near area is small.** About 2.5 seats and 1 m² of floor per camera, so one or two heads move the result. A burst of 3 to 5 frames per stop is the guard.
 - **Zones with no near cells cannot use it.** The mixed zone of the older single bus and the mixed front zones of the other two layouts sit too far from any camera. They stay on the plain estimate and its wide error band.
 - **Passengers do not always sit first.** Short trips, bags on seats and passengers waiting by the door break the assumption. The passenger test (#25) and real TJ frames can check how often.
+- **Seats are spread evenly along the strips.** The real seat plan per bus type would place them exactly.
 - **Head positions come from the head-plane mapping.** A seated head and a standing head at the same image point land on different floor cells, so calibration error moves heads between seat and standing cells.
 
 ## Limits and next steps

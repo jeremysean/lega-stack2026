@@ -3,7 +3,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from lega_engine.coverage import NEAR_P, RecallCurve, cell_chance
+from lega_engine.coverage import NEAR_P, RecallCurve, cell_chance, tj_level
 from lega_engine.detect import Head
 from lega_engine.occupancy import Profile, estimate, estimate_burst, fit_homography, to_floor
 
@@ -76,7 +76,7 @@ def test_full_seats_near_the_camera_lift_the_level_to_standing():
     r = estimate(p, {"front": heads_on_floor(p, "front", near_floor(p, "women", n))})
     women = r["zones"]["women"]
     assert women["heads"] == n
-    assert women["seats_full"] and women["seated"] == g.seats
+    assert women["seats_full"] and women["seated"] == pytest.approx(g.seats, abs=0.05)
     assert women["level"] != "SEATS_AVAILABLE"
     assert not r["zones"]["mixed_front"]["seats_full"]
     assert r["groups"]["mixed"]["level"] == "SEATS_AVAILABLE"
@@ -105,3 +105,25 @@ def test_profile_zones_must_exist_in_the_layout(tmp_path):
     path.write_text(json.dumps(raw), encoding="utf-8")
     with pytest.raises(ValueError, match="galley"):
         Profile.load(path)
+
+
+def test_tj_levels_follow_seats_grips_and_capacity():
+    assert tj_level(5, 6, 8, 15, False) == "SEATS_AVAILABLE"
+    assert tj_level(5, 6, 8, 15, True) == "STANDING"
+    assert tj_level(9.9, 6, 8, 15, False) == "STANDING"
+    assert tj_level(10, 6, 8, 15, False) == "CROWDED"
+    assert tj_level(15, 6, 8, 15, False) == "FULL"
+
+
+def test_zone_shares_add_up_to_the_tj_bus_type():
+    p = Profile.load(PROFILE)
+    geo = p.seats_first.zones.values()
+    tj = p.seats_first.layout.tj
+    assert sum(g.seats for g in geo) == pytest.approx(tj["seats"])
+    assert sum(g.hand_grips for g in geo) == pytest.approx(tj["hand_grips"])
+    assert sum(g.capacity for g in geo) == pytest.approx(tj["capacity"])
+    r = estimate(p, {})
+    assert r["groups"]["mixed"]["capacity"] == pytest.approx(
+        r["zones"]["mixed_front"]["capacity"] + r["zones"]["mixed_rear"]["capacity"], abs=0.2
+    )
+    assert all(z["level"] == "SEATS_AVAILABLE" for z in r["zones"].values())

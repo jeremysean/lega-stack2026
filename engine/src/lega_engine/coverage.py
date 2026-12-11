@@ -86,6 +86,7 @@ class Layout:
     zones: dict[str, tuple[float, float]]
     doors: list[tuple[float, float, str]]
     cameras: list[Camera]
+    tj: dict  # TJ bus type with its seats, hand grips and capacity
     source: str
 
     @classmethod
@@ -115,6 +116,7 @@ class Layout:
             zones={k: tuple(v) for k, v in d["zones"].items()},
             doors=[(a, b, s) for a, b, s in d["doors"]],
             cameras=cams,
+            tj=d["tj"],
             source=d["source"],
         )
 
@@ -199,7 +201,6 @@ def draw_map(layout: Layout, curve: RecallCurve, path: str | Path, px_per_m: int
 # rest are standing. The near standing density then stands in for the floor the
 # camera sees poorly or not at all. Each zone is decided alone, so standing in
 # a mixed zone never marks the women's area full.
-SEAT_WIDTH_M = 0.45  # ASSUMED bench width per passenger, until TJ seat plans
 NEAR_P = 0.85  # a cell is "near" when the detector finds at least 85% of heads there
 MIN_NEAR_SEATS = 2.0  # fewer near seats than this and the rule has nothing to stand on
 
@@ -207,6 +208,8 @@ MIN_NEAR_SEATS = 2.0  # fewer near seats than this and the rule has nothing to s
 @dataclass(frozen=True)
 class ZoneGeometry:
     seats: float
+    hand_grips: float
+    capacity: float
     standing_m2: float
     near_seats: float
     near_standing_m2: float
@@ -236,15 +239,24 @@ class SeatsFirst:
         self._nx = len(np.arange(layout.area_x[0] + step / 2, layout.area_x[1], step))
         self._ny = len(np.arange(step / 2, layout.width_m, step))
         cell_m2 = step * step
+        # TJ gives seats, hand grips and capacity per bus. Each zone gets the share
+        # that matches its share of the seat strips and of the standing floor.
+        tj = layout.tj
+        is_seat, is_stand = c["kind"] == "seat", c["kind"] == "standing"
+        seats_per_cell = tj["seats"] / is_seat.sum()
+        stand_per_cell = (tj["capacity"] - tj["seats"]) / is_stand.sum()
+        grips_per_cell = tj["hand_grips"] / is_stand.sum()
         self.zones: dict[str, ZoneGeometry] = {}
         for zone in layout.zones:
             sel = c["zone"] == zone
-            seat, stand = sel & (c["kind"] == "seat"), sel & (c["kind"] == "standing")
+            seat, stand = sel & is_seat, sel & is_stand
             near = sel & self._near
             self.zones[zone] = ZoneGeometry(
-                seats=float(round(seat.sum() * cell_m2 / (SEAT_DEPTH_M * SEAT_WIDTH_M))),
+                seats=float(seat.sum() * seats_per_cell),
+                hand_grips=float(stand.sum() * grips_per_cell),
+                capacity=float(seat.sum() * seats_per_cell + stand.sum() * stand_per_cell),
                 standing_m2=stand.sum() * cell_m2,
-                near_seats=(near & seat).sum() * cell_m2 / (SEAT_DEPTH_M * SEAT_WIDTH_M),
+                near_seats=float((near & seat).sum() * seats_per_cell),
                 near_standing_m2=(near & stand).sum() * cell_m2,
                 near_p=float(c["p"][near].mean()) if near.any() else 0.0,
                 coverage=float(c["p"][sel].mean()),
@@ -293,3 +305,15 @@ class SeatsFirst:
         return ZoneEstimate(
             zone, heads, near_heads, people, seated, people - seated, full, "visibility"
         )
+
+
+def tj_level(
+    passengers: float, seats: float, hand_grips: float, capacity: float, seats_full: bool
+) -> str:
+    """Level by the TJ capacity rule of data/levels.json, for a zone's or group's share of the bus."""
+    if passengers < seats and not seats_full:
+        return "SEATS_AVAILABLE"
+    # Half the hand grips taken is our own cutoff. TJ gave no figure for it.
+    if passengers < seats + hand_grips / 2:
+        return "STANDING"
+    return "CROWDED" if passengers < capacity else "FULL"
