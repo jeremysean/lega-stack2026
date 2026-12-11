@@ -1,0 +1,95 @@
+# Public demo on AWS
+
+The public demo runs on one EC2 instance in the AWS Jakarta region (`ap-southeast-3`), in an AWS account used only for Lega. It serves the app and the simulator with simulated data. The engine and its stand-in frames stay off the public host (see "Known limitations" in the README). Proposed on #20, host handed over on #39.
+
+This is the demo host. For a Transjakarta deployment the same Docker images run on TJ's own servers (plan section 3.9).
+
+## What runs where
+
+Every resource carries the tag `Project=lega`.
+
+| Resource | Name | Region | Notes |
+|---|---|---|---|
+| EC2 instance | `lega-demo` | ap-southeast-3 | `t3.small`, Amazon Linux 2023, 20 GB encrypted gp3, standard CPU credits, IMDSv2 only |
+| Elastic IP | `lega-demo` | ap-southeast-3 | Fixed address behind https://15-233-30-0.sslip.io |
+| Security group | `lega-demo-web` | ap-southeast-3 | Inbound 80 and 443 only. No SSH. |
+| IAM role and instance profile | `lega-demo-ec2` | global | `AmazonSSMManagedInstanceCore` only, for shell access through Systems Manager |
+| Route 53 health check | `lega-demo` | global | HTTPS on `/` every 30 s, down after 3 failures |
+| CloudWatch alarm | `lega-demo-down` | us-east-1 | Fires after 2 minutes down. Route 53 metrics live in us-east-1. |
+| SNS topic | `lega-demo-alerts` | us-east-1 | Email for the alarm |
+| Budget | `lega-monthly` | global | USD 15 a month |
+
+Cost: about USD 0.035 an hour, about USD 6 for 12 to 19 Dec 2026.
+
+## On the server
+
+Everything lives in `/opt/lega`:
+
+- `compose.yml`: the services. Today only `caddy`.
+- `Caddyfile`: HTTPS with an automatic certificate for the `sslip.io` hostname, HTTP redirected to HTTPS, HSTS and `nosniff` headers.
+- `site/`: the placeholder page until the app is deployed.
+
+Shell access, with an AWS login for the Lega account:
+
+```
+aws ssm start-session --target <instance-id> --region ap-southeast-3
+```
+
+This needs the Session Manager plugin for the AWS CLI. There is no SSH key and port 22 is closed.
+
+## Deploy the app
+
+1. Add the app as a second service in `compose.yml`, listening on port 8000 inside the Compose network. Give it no `ports:` mapping, so only Caddy is reachable.
+2. In `Caddyfile`, replace `root * /srv` and `file_server` with `reverse_proxy app:8000`. Caddy passes Server-Sent Events through without buffering.
+3. Run `docker compose up -d` in `/opt/lega`.
+4. If the app answers health checks on `/healthz`, point the Route 53 health check at that path.
+
+## Teardown after the Final
+
+Delete everything once judging ends, so nothing keeps billing. Run these with an AWS login for the Lega account. The order matters: the security group and the Elastic IP can only go once the instance is gone.
+
+```bash
+export AWS_REGION=ap-southeast-3
+
+# 1. Instance (its disk is deleted with it)
+ID=$(aws ec2 describe-instances --filters Name=tag:Name,Values=lega-demo \
+  Name=instance-state-name,Values=pending,running,stopping,stopped \
+  --query 'Reservations[].Instances[].InstanceId' --output text)
+aws ec2 terminate-instances --instance-ids $ID
+aws ec2 wait instance-terminated --instance-ids $ID
+
+# 2. Elastic IP
+ALLOC=$(aws ec2 describe-addresses --filters Name=tag:Name,Values=lega-demo \
+  --query 'Addresses[].AllocationId' --output text)
+aws ec2 release-address --allocation-id $ALLOC
+
+# 3. Security group
+SG=$(aws ec2 describe-security-groups --filters Name=group-name,Values=lega-demo-web \
+  --query 'SecurityGroups[].GroupId' --output text)
+aws ec2 delete-security-group --group-id $SG
+
+# 4. IAM role and instance profile
+aws iam remove-role-from-instance-profile --instance-profile-name lega-demo-ec2 --role-name lega-demo-ec2
+aws iam delete-instance-profile --instance-profile-name lega-demo-ec2
+aws iam detach-role-policy --role-name lega-demo-ec2 \
+  --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+aws iam delete-role --role-name lega-demo-ec2
+
+# 5. Uptime check, alarm and alert topic
+HC=$(aws route53 list-health-checks \
+  --query "HealthChecks[?HealthCheckConfig.FullyQualifiedDomainName=='15-233-30-0.sslip.io'].Id" --output text)
+aws route53 delete-health-check --health-check-id $HC
+aws cloudwatch delete-alarms --alarm-names lega-demo-down --region us-east-1
+TOPIC=$(aws sns list-topics --region us-east-1 \
+  --query "Topics[?ends_with(TopicArn, ':lega-demo-alerts')].TopicArn" --output text)
+aws sns delete-topic --topic-arn $TOPIC --region us-east-1
+```
+
+Then check that nothing is left:
+
+```bash
+aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=lega --region ap-southeast-3
+aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=lega --region us-east-1
+```
+
+Both should return an empty list. IAM roles do not show in that list, so also check that `aws iam get-role --role-name lega-demo-ec2` fails with `NoSuchEntity`. The budget costs nothing and can stay until the account is closed. Closing the account itself is done from the organization's management account.
