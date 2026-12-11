@@ -189,6 +189,10 @@ class Corridor:
 
     def arrivals(self, stop_id: str, limit: int = 3) -> list[dict]:
         target = self.stop_index(stop_id)
+        # A regular trip ends at its last stop, so nobody can board there. A loop trip's last
+        # stop is a real call on the way back to where it started.
+        if target == len(self.stops) - 1 and not self.cfg.get("loop", False):
+            return []
         out = []
         for bus in self.buses:
             # Only buses that have already left a halte before the target have a reading.

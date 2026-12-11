@@ -3,6 +3,7 @@
   "route": "9N",
   "name": "Pinang Ranti - Simpang Cawang",
   "direction": "Toward Simpang Cawang dan Pinang Ranti",
+  "loop": true,
   "source": {
     "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
     "feed_date": "2026-11-20",

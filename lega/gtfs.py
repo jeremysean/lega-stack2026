@@ -76,6 +76,7 @@ def routes_from_feed(path: Path, trip_ids: list[str]) -> list[dict]:
                 "route": route["route_short_name"],
                 "name": route["route_long_name"],
                 "direction": f"Toward {trip['trip_headsign']}",
+                "loop": loop,
                 "source": {"feed": FEED_URL, "feed_date": feed_date, "trip_id": trip_id},
                 "headway_s": min(headways[trip_id]),
                 "stops": trip_stops,

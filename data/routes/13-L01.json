@@ -3,6 +3,7 @@
   "route": "13",
   "name": "Ciledug - Tegal Mampang",
   "direction": "Toward Tegal Mampang dan Ciledug",
+  "loop": true,
   "source": {
     "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
     "feed_date": "2026-11-20",

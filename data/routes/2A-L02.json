@@ -3,6 +3,7 @@
   "route": "2A",
   "name": "Pulo Gadung - Rawa Buaya via Balai Kota",
   "direction": "Toward Rawa Buaya dan Pulo Gadung",
+  "loop": true,
   "source": {
     "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
     "feed_date": "2026-11-20",

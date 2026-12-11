@@ -3,6 +3,7 @@
   "route": "4D",
   "name": "Pulo Gadung - Kuningan",
   "direction": "Toward Kuningan dan Pulo Gadung",
+  "loop": true,
   "source": {
     "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
     "feed_date": "2026-11-20",

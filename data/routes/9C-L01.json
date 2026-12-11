@@ -3,6 +3,7 @@
   "route": "9C",
   "name": "Pinang Ranti - Bundaran Senayan",
   "direction": "Toward Bundaran Senayan dan Pinang Ranti",
+  "loop": true,
   "source": {
     "feed": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
     "feed_date": "2026-11-20",
