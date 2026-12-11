@@ -62,18 +62,15 @@ class SimVehicle:
     tier: Tier
     capacity: int
     women_cap: int
-    upper_bounds: dict[str, float]
+    type_capacity: BusTypeCapacity
 
     @property
     def mixed_cap(self) -> int:
         return self.capacity - self.women_cap
 
     def level(self, load_factor: float) -> Level:
-        # levels.json: upper bounds are exclusive. Areas use the whole-bus cutoffs for now.
-        for name in ("SEATS_AVAILABLE", "STANDING", "CROWDED"):
-            if load_factor < self.upper_bounds[name]:
-                return name
-        return "FULL"
+        # Areas use the whole-bus cutoffs for now.
+        return self.type_capacity.level(load_factor)
 
     def contract(self) -> Vehicle:
         return Vehicle(
@@ -132,7 +129,7 @@ class Registry:
             tier=self.tier(model_id),
             capacity=capacity.capacity,
             women_cap=round(capacity.capacity * share),
-            upper_bounds=dict(capacity.upper_bounds),
+            type_capacity=capacity,
         )
 
     def new_vehicle(self, vehicle_id: str, route: str, rng: random.Random) -> SimVehicle:

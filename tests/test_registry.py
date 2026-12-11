@@ -46,11 +46,12 @@ def test_vehicle_takes_capacity_and_cutoffs_from_tj_table():
 
 
 def test_level_cutoffs_are_exclusive():
-    v = default_registry().vehicle("x", "mb_oh1626")  # SB: 0.45, 0.72, 1.0
+    v = default_registry().vehicle("x", "mb_oh1626")  # SB: 29 seats, 36 hand grips, capacity 65
     assert v.level(0.0) == "SEATS_AVAILABLE"
-    assert v.level(0.45) == "STANDING"
-    assert v.level(0.71) == "STANDING"
-    assert v.level(0.72) == "CROWDED"
+    assert v.level(28 / 65) == "SEATS_AVAILABLE"
+    assert v.level(29 / 65) == "STANDING"
+    assert v.level(46 / 65) == "STANDING"
+    assert v.level(47 / 65) == "CROWDED"
     assert v.level(1.0) == "FULL"
 
 
