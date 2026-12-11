@@ -679,7 +679,7 @@ Set up on 10 Dec (item 22). The 10 issues of the private repo moved here on 10 D
 | Project board | [Lega Final build](https://github.com/users/jeremysean/projects/2), private, linked to this repo | One view of who does what. Status: Todo, In progress, In review, Done. Field: Due. The issue assignees are the owners. |
 | Labels | `engine`, `api`, `web`, `validation`, `docs`, `judge-feedback`, `must`, `should`, `bug`. Other GitHub defaults removed. | `judge-feedback` marks the items that answer the semifinal judges. `must` and `should` follow section 5.1.1. |
 | Releases | `engine-vX.Y.Z` for each model the demo uses | `engine-v0.1.0` exists (semifinal champion). A retrained model gets the next version. |
-| Tags | `semifinal-baseline` on the last semifinal commit, `demo-rcN` after each full rehearsal, `final-submitted` at submission | The demo laptop runs the last `demo-rc` tag. The tags make progress traceable for Development Progress. |
+| Tags | `semifinal-baseline` on the last semifinal commit, `demo-rcN` after each full rehearsal, `final-submitted` at submission | The demo laptop runs the last `demo-rc` tag. The tags make progress traceable for Development Progress. Before each rehearsal and before tagging, `python -m lega.demo_check` must print ALL PASS against the running app. |
 | Actions | CI on every pull request | Added in PR #1 |
 | Branch protection on `main` | On since 10 Dec (ruleset "Protect main"): no deletion, no force push, changes only through a pull request, CI check `check` must pass. Approvals required: 1 since 10 Dec. | Each PR needs the other developer's review. Nobody bypasses the ruleset, the repo owner included. |
 
