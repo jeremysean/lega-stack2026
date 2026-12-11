@@ -7,14 +7,14 @@ Written 12 Dec 2026 by Jeremy. Purpose: what passengers in Jakarta and elsewhere
 | Service | What passengers see | How it is measured | Status we could confirm | Grade |
 |---|---|---|---|---|
 | KRL Commuter Line (KAI Commuter), C-Access app | Crowding per carriage, crowding per station, train positions | Not stated in the reports | App launched Dec 2023 as the rebrand of KRL Access. Reports from Nov 2023 say carriage crowding is in the app. A Sept 2024 report says carriage crowding in C-Access and Google Maps was still planned for 2025. Station crowding and train positions are described in 2026 guides. Carriage crowding in Dec 2026 is unconfirmed. | C |
-| LRT Jabodebek (KAI) | Crowding of stations, platforms and each train, in three colours (green quiet, yellow normal, red busy) | CCTV cameras with image processing that counts people per area, in stations and trainsets | Trial from Aug 2024, then in full operation. About six monitors per station: two at the entrance for station crowding, two inside for platform crowding, two on each platform for train crowding. In 2024 it was not in an app. Monitors inside the train cars are not described in any source we found (see section 1.1). | C |
+| LRT Jabodebek (KAI) | Crowding of stations, platforms and each train, in three colours (green quiet, yellow normal, red busy) | CCTV cameras with image processing that counts people per area, in stations and trainsets | Trial from Aug 2024, then in full operation. About six monitors per station: two at the entrance for station crowding, two inside for platform crowding, two on each platform for train crowding. In 2024 it was not in an app. | C |
 | MRT Jakarta | No official crowding information found | | Nothing found in our searches. A third-party schedule app lets passengers share station crowding by hand. | C |
 | Transjakarta, TJ app and Google Maps | Bus positions and arrival estimates | GPS | TJ app live. TJ data in Google Maps since July 2024. No crowding information found. | A (Google and TJ announcement) |
 | Third-party TJ apps and sites (live maps, trip planners) | Bus positions or routes | TJ data | None show crowding | B (public code) |
 
 ### 1.1 LRT Jabodebek details
 
-- **Where it shows:** the reports describe monitors in stations. A team member remembers crowding on the monitors inside the cars. No source we found confirms this, so the deck does not claim it until someone takes a photo.
+- **Where it shows:** monitors in stations. No source describes crowding on monitors inside the train cars.
 - **Accuracy in practice:** a railway enthusiast site tested the trial in Aug 2024. It saw a train shown as empty while it was full, and screens that did not show the latest data. This shows why Lega reports a confidence with each reading and why it tests on unseen camera views (#6).
 
 ## 2. Elsewhere
@@ -36,7 +36,6 @@ Written 12 Dec 2026 by Jeremy. Purpose: what passengers in Jakarta and elsewhere
 
 1. Someone with C-Access checks whether carriage crowding shows today, and screenshots it for the deck.
 2. Check whether LRT Jabodebek crowding is online now (lrtjabodebek.kai.id or its app).
-3. Photograph an LRT Jabodebek in-car monitor and confirm whether it shows crowding.
 
 ## Sources
 
