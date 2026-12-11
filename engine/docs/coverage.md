@@ -52,6 +52,39 @@ Full numbers: `benchmarks/results/2026-12-11_coverage.json`. Top-view maps: `doc
 - **The articulated joint is barely counted.** Only the front camera owns it, and it sits about 8 m away.
 - **Coverage becomes the visibility factor per zone.** The engine divides the head count by it. The sensitivity range is the error band to report with each level.
 
+## Seats fill first
+
+Dividing the head count by coverage works while a zone is quiet. In a crowd the far floor is where most heads are missed, and that is also where the count matters most. Passengers sit before they stand, which gives a second estimate from the floor the camera sees well.
+
+1. **Near cells.** A cell is near when the detector finds at least 85% of heads there (`NEAR_P`). Each zone gets its near seats, its near standing floor and the mean detection chance over those cells.
+2. **Seats full.** Heads detected in the near cells are divided by that mean chance. If the result is more than the near seats, every seat in the zone is taken.
+3. **Standing.** The heads left over after the near seats, divided by the near standing floor, give a standing density. That density times the zone's whole standing floor gives the standing passengers, blind cells included.
+4. **Otherwise** the zone keeps the plain estimate: heads divided by coverage, seated first up to the seat count.
+
+Each zone is decided alone. Standing in a mixed zone never marks the women's area full, and the reverse holds too.
+
+`SeatsFirst(layout, curve).estimate(heads_xy)` takes head positions on the floor in metres and returns, per zone, the passengers, seated and standing estimates, whether the seats are full, and which method was used.
+
+| Layout | Zone | Seats | Near seats | Near standing floor |
+|---|---|---|---|---|
+| Older single | Women | 9 | 3.6 | 1.0 m² |
+| | Mixed | 33 | 0 | 0 |
+| New single | Women | 8 | 3.6 | 1.0 m² |
+| | Mixed front | 11 | 0 | 0 |
+| | Mixed rear | 20 | 3.6 | 1.0 m² |
+| Older articulated | Women | 26 | 3.5 | 1.0 m² |
+| | Mixed front | 5 | 0 | 0 |
+| | Mixed rear | 30 | 3.5 | 1.3 m² |
+
+Seat counts take the seat strips along both walls, minus the doors, at 0.45 m per passenger (`SEAT_WIDTH_M`, an assumption until TJ seat plans).
+
+Limits of the rule:
+
+- **The near area is small.** About 3.5 seats and 1 m² of floor per camera, so one or two heads move the result. The engine should smooth over several frames before it trusts a "seats full".
+- **Zones with no near cells cannot use it.** The mixed zone of the older single bus and the mixed front zones of the other two layouts sit too far from any camera. They stay on the plain estimate and its wide error band.
+- **Passengers do not always sit first.** Short trips, bags on seats and passengers waiting by the door break the assumption. The passenger test (#25) and real TJ frames can check how often.
+- **Head positions come from the head-plane mapping.** A seated head and a standing head at the same image point land on different floor cells, so calibration error moves heads between seat and standing cells.
+
 ## Limits and next steps
 
 - Mount height, tilt and lens are assumed. One real empty-bus frame per layout fixes them, and the same frame calibrates the engine's head-plane points.

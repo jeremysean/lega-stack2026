@@ -192,3 +192,100 @@ def draw_map(layout: Layout, curve: RecallCurve, path: str | Path, px_per_m: int
     legend = "dark blue = counted almost always, pale = rarely, red = no camera sees it. Front on the left."
     cv2.putText(img, legend, (pad, pad + h + 30), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (40, 40, 40), 1)
     cv2.imwrite(str(path), img)
+
+
+# Seats fill first. Passengers sit before they stand, so once the heads near a
+# camera outnumber the seats near it, every seat in that zone is taken and the
+# rest are standing. The near standing density then stands in for the floor the
+# camera sees poorly or not at all. Each zone is decided alone, so standing in
+# a mixed zone never marks the women's area full.
+SEAT_WIDTH_M = 0.45  # ASSUMED bench width per passenger, until TJ seat plans
+NEAR_P = 0.85  # a cell is "near" when the detector finds at least 85% of heads there
+MIN_NEAR_SEATS = 2.0  # fewer near seats than this and the rule has nothing to stand on
+
+
+@dataclass(frozen=True)
+class ZoneGeometry:
+    seats: float
+    standing_m2: float
+    near_seats: float
+    near_standing_m2: float
+    near_p: float  # mean detection chance over the near cells
+    coverage: float  # mean detection chance over the whole zone
+
+
+@dataclass(frozen=True)
+class ZoneEstimate:
+    zone: str
+    heads: int
+    near_heads: int
+    passengers: float
+    seated: float
+    standing: float
+    seats_full: bool
+    method: str  # "seats_full" or "visibility"
+
+
+class SeatsFirst:
+    """Per-zone passenger estimate from head positions on the floor, with the seats-fill-first rule."""
+
+    def __init__(self, layout: Layout, curve: RecallCurve, step: float = 0.1):
+        self.layout, self.step = layout, step
+        c = cell_chance(layout, curve, step)
+        self._near = c["p"] >= NEAR_P
+        self._nx = len(np.arange(layout.area_x[0] + step / 2, layout.area_x[1], step))
+        self._ny = len(np.arange(step / 2, layout.width_m, step))
+        cell_m2 = step * step
+        self.zones: dict[str, ZoneGeometry] = {}
+        for zone in layout.zones:
+            sel = c["zone"] == zone
+            seat, stand = sel & (c["kind"] == "seat"), sel & (c["kind"] == "standing")
+            near = sel & self._near
+            self.zones[zone] = ZoneGeometry(
+                seats=float(round(seat.sum() * cell_m2 / (SEAT_DEPTH_M * SEAT_WIDTH_M))),
+                standing_m2=stand.sum() * cell_m2,
+                near_seats=(near & seat).sum() * cell_m2 / (SEAT_DEPTH_M * SEAT_WIDTH_M),
+                near_standing_m2=(near & stand).sum() * cell_m2,
+                near_p=float(c["p"][near].mean()) if near.any() else 0.0,
+                coverage=float(c["p"][sel].mean()),
+            )
+
+    def _zone_of(self, x: float) -> str | None:
+        return next((z for z, (a, b) in self.layout.zones.items() if a <= x < b), None)
+
+    def _is_near(self, x: float, y: float) -> bool:
+        ix = int((x - self.layout.area_x[0]) // self.step)
+        iy = int(y // self.step)
+        if not (0 <= ix < self._nx and 0 <= iy < self._ny):
+            return False
+        return bool(self._near[iy * self._nx + ix])
+
+    def estimate(self, heads_xy: np.ndarray | list) -> dict[str, ZoneEstimate]:
+        """Heads as (n, 2) floor points in metres, x from the front, y across. Points outside the area are dropped."""
+        pts = np.asarray(heads_xy, float).reshape(-1, 2)
+        heads = dict.fromkeys(self.layout.zones, 0)
+        near = dict.fromkeys(self.layout.zones, 0)
+        for x, y in pts:
+            zone = self._zone_of(x)
+            if zone is None or not 0 <= y < self.layout.width_m:
+                continue
+            heads[zone] += 1
+            near[zone] += self._is_near(x, y)
+        return {z: self._zone(z, heads[z], near[z]) for z in self.layout.zones}
+
+    def _zone(self, zone: str, heads: int, near_heads: int) -> ZoneEstimate:
+        g = self.zones[zone]
+        near_people = near_heads / g.near_p if g.near_p else 0.0
+        if g.near_seats >= MIN_NEAR_SEATS and near_people > g.near_seats:
+            density = (
+                (near_people - g.near_seats) / g.near_standing_m2 if g.near_standing_m2 else 0.0
+            )
+            standing = density * g.standing_m2
+            return ZoneEstimate(
+                zone, heads, near_heads, g.seats + standing, g.seats, standing, True, "seats_full"
+            )
+        people = heads / g.coverage if g.coverage else 0.0
+        seated = min(people, g.seats)
+        return ZoneEstimate(
+            zone, heads, near_heads, people, seated, people - seated, False, "visibility"
+        )

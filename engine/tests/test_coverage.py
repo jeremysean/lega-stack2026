@@ -3,7 +3,15 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from lega_engine.coverage import Camera, Layout, RecallCurve, cell_chance, zone_coverage
+from lega_engine.coverage import (
+    NEAR_P,
+    Camera,
+    Layout,
+    RecallCurve,
+    SeatsFirst,
+    cell_chance,
+    zone_coverage,
+)
 
 LAYOUTS = Path(__file__).resolve().parents[1] / "layouts"
 BINS = [
@@ -81,3 +89,62 @@ def test_zone_coverage_is_a_share_and_mount_overrides_apply():
     for row in base.values():
         assert 0 <= row["all"] <= 1 and 0 <= row["blind_share"] <= 1
     assert big["mixed_rear"]["all"] > base["mixed_rear"]["all"]
+
+
+def seats_first(name: str = "new_single") -> SeatsFirst:
+    return SeatsFirst(Layout.load(LAYOUTS / f"{name}.json"), RecallCurve(BINS))
+
+
+def near_points(sf: SeatsFirst, zone: str, n: int, kind: str | None = None) -> np.ndarray:
+    c = cell_chance(sf.layout, RecallCurve(BINS), sf.step)
+    sel = (c["zone"] == zone) & (c["p"] >= NEAR_P)
+    if kind:
+        sel &= c["kind"] == kind
+    idx = np.flatnonzero(sel)[np.linspace(0, sel.sum() - 1, n).astype(int)]
+    return np.stack([c["x"][idx], c["y"][idx]], 1)
+
+
+def test_few_near_heads_use_the_visibility_factor():
+    sf = seats_first()
+    g = sf.zones["women"]
+    est = sf.estimate(near_points(sf, "women", 2))["women"]
+    assert est.method == "visibility" and not est.seats_full
+    assert est.passengers == pytest.approx(2 / g.coverage)
+    assert est.standing == 0
+
+
+def test_near_heads_beyond_near_seats_fill_every_seat_and_extrapolate_standing():
+    sf = seats_first()
+    g = sf.zones["women"]
+    n = int(g.near_seats * g.near_p) + 4
+    est = sf.estimate(near_points(sf, "women", n))["women"]
+    assert est.seats_full and est.method == "seats_full"
+    assert est.seated == g.seats
+    density = (n / g.near_p - g.near_seats) / g.near_standing_m2
+    assert est.standing == pytest.approx(density * g.standing_m2)
+    assert est.passengers == pytest.approx(g.seats + est.standing)
+
+
+def test_crowded_mixed_zone_never_marks_the_womens_area_full():
+    sf = seats_first()
+    mixed = near_points(sf, "mixed_rear", 30)
+    women = near_points(sf, "women", 1)
+    out = sf.estimate(np.vstack([mixed, women]))
+    assert out["mixed_rear"].seats_full
+    assert not out["women"].seats_full
+    assert out["women"].heads == 1
+
+
+def test_zone_without_a_near_view_falls_back_to_visibility():
+    sf = seats_first()
+    assert sf.zones["mixed_front"].near_seats == 0
+    x = sum(sf.layout.zones["mixed_front"]) / 2
+    est = sf.estimate([[x, 1.25]] * 20)["mixed_front"]
+    assert est.method == "visibility"
+    assert est.seated == sf.zones["mixed_front"].seats
+
+
+def test_heads_outside_the_passenger_area_are_dropped():
+    sf = seats_first()
+    out = sf.estimate([[0.1, 1.0], [5.0, -0.2], [20.0, 1.0]])
+    assert all(e.heads == 0 for e in out.values())
