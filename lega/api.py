@@ -17,9 +17,13 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
+from .models import Levels
 from .sim import Corridor, load_config
 
 WEB = Path(__file__).resolve().parent.parent / "web"
+LEVELS = Levels.model_validate_json(
+    (Path(__file__).resolve().parent.parent / "data" / "levels.json").read_text(encoding="utf-8")
+)
 SPEED = float(os.getenv("LEGA_SPEED", "5"))
 SEED = int(os.getenv("LEGA_SEED", "7"))
 WARMUP_S = 1800  # fill the corridor with buses before the first request
@@ -72,6 +76,11 @@ async def stops() -> list[dict]:
 @app.get("/api/stops/{stop_id}/arrivals")
 async def arrivals(stop_id: str) -> dict:
     return _board(stop_id)
+
+
+@app.get("/api/levels")
+async def levels() -> Levels:
+    return LEVELS
 
 
 @app.get("/api/fleet")
