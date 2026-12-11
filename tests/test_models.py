@@ -145,12 +145,35 @@ def test_measured_at_stop_goes_with_reading(changes):
 def test_arrival_board_round_trips_through_json():
     board = ArrivalBoard(
         stop_id="G00034",
+        stop_name="Karet",
+        doors=("A", "B", "C"),
         generated_at=MEASURED,
         arrivals=[arrival(reading=t3_reading(), measured_at_stop="Karet")],
         simulated=True,
     )
     assert ArrivalBoard.model_validate_json(board.model_dump_json()) == board
     assert board.arrivals[0].measured_at_stop == "Karet"
+
+
+def board(doors) -> ArrivalBoard:
+    return ArrivalBoard(
+        stop_id="P00017",
+        stop_name="Blok M",
+        doors=doors,
+        generated_at=MEASURED,
+        arrivals=(),
+        simulated=True,
+    )
+
+
+@pytest.mark.parametrize("doors", [(), ("3D", "3E")])
+def test_doors_are_a_list_of_labels(doors):
+    assert board(doors).doors == doors
+
+
+def test_a_platform_without_code_has_no_empty_door_label():
+    with pytest.raises(ValidationError):
+        board(("",))
 
 
 def test_levels_match_tj_capacity_table():

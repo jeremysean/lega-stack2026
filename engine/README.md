@@ -82,6 +82,6 @@ pytest -q
 
 ## Licences and credits
 
-The team has not picked a licence for this code (all rights reserved), so keep the repo **private**. Third-party parts carry their own terms. The base head model by [wesjos](https://huggingface.co/wesjos/YOLO26n-Crowdhuman-Head-Detection) is AGPL-3.0 + CC-BY-NC-4.0 (trained on CrowdHuman), [Ultralytics](https://github.com/ultralytics/ultralytics) is AGPL-3.0, and XiamenBus states no licence for its images. You may use the models for research and the competition. A Transjakarta deployment needs a retrain on licensed data.
+The code is licensed under AGPL-3.0, the same licence as Ultralytics. See [LICENSE](../LICENSE). Third-party parts carry their own terms. The base head model by [wesjos](https://huggingface.co/wesjos/YOLO26n-Crowdhuman-Head-Detection) is AGPL-3.0 + CC-BY-NC-4.0 (trained on CrowdHuman), [Ultralytics](https://github.com/ultralytics/ultralytics) is AGPL-3.0, and XiamenBus states no licence for its images. You may use the models for research and the competition. A Transjakarta deployment needs a retrain on licensed data.
 
 Claude (Anthropic) helped write the code, notebooks and docs. The team reviews them and answers for them.
