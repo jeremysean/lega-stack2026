@@ -17,9 +17,13 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
+from .models import Levels
 from .sim import load_network
 
 WEB = Path(__file__).resolve().parent.parent / "web"
+LEVELS = Levels.model_validate_json(
+    (Path(__file__).resolve().parent.parent / "data" / "levels.json").read_text(encoding="utf-8")
+)
 SPEED = float(os.getenv("LEGA_SPEED", "5"))
 SEED = int(os.getenv("LEGA_SEED", "7"))
 # Fill every route with buses before the first request. The longest BRT trip takes about 2.5 h.
@@ -89,6 +93,11 @@ async def routes() -> list[dict]:
         }
         for c in network.corridors
     ]
+
+
+@app.get("/api/levels")
+async def levels() -> Levels:
+    return LEVELS
 
 
 @app.get("/api/fleet")

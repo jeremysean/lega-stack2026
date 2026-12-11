@@ -1,0 +1,11 @@
+# Changelog
+
+Changes since the semifinal, one line per merged pull request. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+The starting point is the tag [`semifinal-baseline`](https://github.com/jeremysean/lega-stack2026/releases/tag/semifinal-baseline): the app as submitted for the semifinal on 30 Nov 2026, plus the semifinal engine under `engine/`. [Compare everything since then](https://github.com/jeremysean/lega-stack2026/compare/semifinal-baseline...main).
+
+## [Unreleased]
+
+### Added
+
+- `CHANGELOG.md` and the `semifinal-baseline` tag.
