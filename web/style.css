@@ -5,7 +5,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Arial, Helvetica, sans-serif; }
-.stall-banner { background: #e5484d; color: #fff; font-weight: bold; text-align: center; padding: 8px; font-size: 18px; }
+.stall-banner { background: var(--l4); color: #fff; font-weight: bold; text-align: center; padding: 8px; font-size: 18px; }
 .stall-banner[hidden] { display: none; }
 .sim-banner { background: #fff2a8; color: #5c4a00; font-weight: bold; text-align: center; padding: 6px; font-size: 14px; }
 
