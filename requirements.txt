@@ -4,5 +4,6 @@ uvicorn>=0.29
 pytest>=8
 ruff==0.12.10
 pre-commit>=3.7
+httpx2>=2.13
 # Occupancy engine (in this repository). Not needed for the simulated demo:
 # pip install -e "./engine[dev]"
