@@ -394,7 +394,7 @@ Final build: design only. Demo on one PassengerHead clip only if the core flow i
 
 Facts:
 - The PPID written answer (by 1 Dec) gave capacity per bus type and privacy rules. It gave no camera specifications and no frames.
-- The answer says live versus local recording depends on each fleet, and refers us to TJ's security and IT unit.
+- The answer says live versus local recording depends on each fleet.
 - We cannot count on frames arriving before 18 Dec.
 
 Plan without footage:
@@ -633,7 +633,7 @@ Applied to all new code in `lega-stack2026`. The day-to-day rules (branches, com
 2. Public demo host: this plan proposes a Hugging Face Space (Docker, free CPU tier). It holds the model in memory and gives HTTPS. It sleeps when idle, so we wake it before judging. Takeshi confirms by 12 Dec with the skeleton deploy.
 3. Committee: the pocket book answers how judges get the repo (links through the STACK website by 18 Dec 23:59 WIB). Still open: the submission page and the pitching order. Stevan watches the committee channel.
 
-Answered since 8 Dec: Jeremy sends TJ emails in the PPID thread. The 2 Dec PPID reply was sent and got no answer yet. The judges' repo will be public before submission (section 15).
+Answered since 8 Dec: Jeremy handles all correspondence with Transjakarta. The judges' repo will be public before submission (section 15).
 
 ---
 

@@ -1,6 +1,6 @@
 # What public data tells us about Transjakarta
 
-Written 10 Dec 2026 by Jeremy. Purpose: the facts we can use for the contract, the bus registry, the simulator and the deck, with where each came from. TJ has not replied to the Final follow-up email, so this note uses public sources only.
+Written 10 Dec 2026 by Jeremy. Purpose: the facts we can use for the contract, the bus registry, the simulator and the deck, with where each came from. It uses public sources and the facts cited from TJ's written answer.
 
 ## Trust rules
 
