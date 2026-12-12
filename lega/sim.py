@@ -75,7 +75,7 @@ class Corridor:
     waiting: list[float] = field(default_factory=list)
     next_dispatch_s: float = 0.0
     dispatched: int = 0
-    registry: Registry | None = None
+    registry: Registry = field(default_factory=default_registry)
     # Time asked for but not yet stepped, because it was less than one step.
     carry_s: float = 0.0
 
@@ -83,7 +83,6 @@ class Corridor:
         self.rng = random.Random(self.seed)
         self.stops = self.cfg["stops"]
         self.segments = self.cfg["segment_travel_s"]
-        self.registry = self.registry or default_registry()
         self.waiting = [0.0] * len(self.stops)
         if len(self.segments) != len(self.stops) - 1:
             raise ValueError("segment_travel_s must have one entry per pair of consecutive stops")
