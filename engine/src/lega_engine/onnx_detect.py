@@ -95,7 +95,10 @@ class OnnxHeadDetector:
         h, w = image.shape[:2]
         boxes = (boxes[idx] - [left, top, left, top]) / r
         boxes = boxes.clip(0, [w, h, w, h])
-        return [Head(*map(float, b), float(s)) for b, s in zip(boxes, scores[idx], strict=True)]
+        return [
+            Head(float(x1), float(y1), float(x2), float(y2), float(s))
+            for (x1, y1, x2, y2), s in zip(boxes, scores[idx], strict=True)
+        ]
 
 
 def _nms(boxes: np.ndarray, scores: np.ndarray, iou: float) -> np.ndarray:
