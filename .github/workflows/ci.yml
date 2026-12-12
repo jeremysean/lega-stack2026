@@ -27,3 +27,25 @@ jobs:
         run: python -m pytest -q tests
       - name: Engine tests
         run: python -m pytest -q engine/tests
+
+  image:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: docker build -t "$IMAGE:${{ github.sha }}" -t "$IMAGE:latest" .
+      - name: Smoke test
+        run: |
+          docker run -d --name app -p 8000:8000 "$IMAGE:${{ github.sha }}"
+          curl -fsS --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8000/api/stops || { docker logs app; exit 1; }
+      - name: Push
+        if: github.event_name == 'push'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push --all-tags "$IMAGE"
