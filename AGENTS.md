@@ -10,6 +10,7 @@ Run checks before you finish:
 
 ```
 ruff check . && ruff format --check .
+mypy
 python -m pytest -q tests
 python -m pytest -q engine/tests
 ```

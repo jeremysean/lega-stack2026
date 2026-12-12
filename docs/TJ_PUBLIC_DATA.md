@@ -218,6 +218,8 @@ The two areas add up to TJ's capacity. The README and deck say that area capacit
 | Zhong Tong capacity of 175 | A maker's figure. TJ's table governs. |
 | Body builder pages (Laksana Cityline3, Tentrem Avante, Velocity, Max) | No seat counts for TJ buses. Avante is an intercity coach. |
 
+Crowding information from other operators (KRL, LRT, MRT) is in `CROWDING_ELSEWHERE.md`.
+
 ## 6. Still open
 
 1. Count seats from the driver to the middle door in photos for the three demo layouts (older single, new single, older articulated).

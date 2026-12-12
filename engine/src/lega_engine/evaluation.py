@@ -54,13 +54,13 @@ def score(preds: dict, points: dict, conf: float) -> dict:
         rel.append(abs(len(b) - len(p)) / max(len(p), 1))
         tp, fp, fn = match(b, s, p)
         TP, FP, FN = TP + tp, FP + fp, FN + fn
-    err = np.array(err)
+    e = np.array(err)
     prec, rec = TP / max(TP + FP, 1), TP / max(TP + FN, 1)
     return {
         "conf": conf,
-        "count_MAE": round(float(np.abs(err).mean()), 2),
-        "count_RMSE": round(float(np.sqrt((err**2).mean())), 2),
-        "bias": round(float(err.mean()), 2),
+        "count_MAE": round(float(np.abs(e).mean()), 2),
+        "count_RMSE": round(float(np.sqrt((e**2).mean())), 2),
+        "bias": round(float(e.mean()), 2),
         "rel_err": round(float(np.mean(rel)), 3),
         "precision": round(prec, 3),
         "recall": round(rec, 3),
