@@ -510,12 +510,25 @@ Unseen layout test set, as Judge 1 asked:
 
 | Slice | Source | Count | Why |
 |---|---|---|---|
-| Different bus, different camera | PHD carriage CCTV (never used in training) | 100 frames | Unseen layout |
-| Door camera view | PassengerHead (CC BY 4.0, never used in training) | 50 frames | Unseen angle |
+| TJ-like door angle | [bus-head-detector](https://universe.roboflow.com/baiel-shakirov-s-workspace/bus-head-detector-20cf8) (Roboflow, CC BY 4.0): one camera near a door, head boxes | 129 frames (all) | Closest public angle to the new TJ single bus |
+| Bus aisle from the front | [Bus Head Detection](https://universe.roboflow.com/hihi159753/bus-head-detection-qlwge) (Roboflow, CC BY 4.0): ceiling camera down the aisle, low light, head boxes | 100 frames | Unseen layout |
+| Seat-facing cabin | [Bus Passenger Detection](https://universe.roboflow.com/268082s-workspace/bus-passenger-detection-tptn2) (Roboflow, CC BY 4.0): cabin cameras facing the seats, person boxes | 100 frames | Unseen layout. Count only, since the boxes cover the whole person |
 | Transjakarta-like | Public photos and CCTV clips of TJ cabins from news and social media, faces blurred | 30 to 50 frames | Closest to TJ |
-| Empty bus | Empty cabin photos, including the 2 TJ photos we have | 20 frames | False alarms |
+| Empty bus | Empty cabin photos, including the 2 TJ photos we have, and `Empty seat` frames from Bus Passenger Detection | 20 frames | False alarms |
 | Blocked aisle | Frames where front passengers hide the rear, picked from the slices above | 20 frames | Far-aisle misses |
 | TJ footage, if it arrives | Clips from PPID | any | Real target |
+
+PHD (carriage CCTV) was dropped on 12 Dec: its download needs a Baidu account, and a Baidu account needs a Chinese phone number. Pick frames spread across each source, since several sources are cut from one video and neighbouring frames are near-duplicates.
+
+Training candidates, used only if we retrain before the Final. Our bus fine-tune so far used 886 XiamenBus frames from one camera setup. These three are larger and come from other buses. All are CC BY 4.0 with head boxes, and none shares a frame with a test slice above:
+
+| Source | Images | View |
+|---|---|---|
+| [Bus Seat Detection Head Only](https://universe.roboflow.com/mono-0ijem/bus-seat-detection-head-only-ksk2u) | 1,380 | Ceiling camera down the aisle, several buses |
+| [PassengerHead](https://universe.roboflow.com/traffic-light-lhgbt/passengerhead) | 1,879 | Top-down at a door. Moved here from the test set |
+| [bus-counter](https://universe.roboflow.com/eskenders-workspace/bus-counter-bne6l) | 2,300 | Overhead inside a bus, front, middle and rear cameras |
+
+A retrained model replaces the champion only if it beats it on the test slices above and does not get worse on the XiamenBus test.
 
 Metrics: level accuracy (4 steps), within-one-level rate, count error, false heads per empty frame, recall in the top quarter of the frame. Labels by two team members with agreement (kappa), using `benchmarks/eval_levels.py`.
 
