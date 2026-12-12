@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, PositiveInt
 
 from .models import BusType, BusTypeCapacity, Level, Levels, Tier, Vehicle
 
@@ -41,8 +41,8 @@ class BusModel(_Entry):
 
 class FleetMix(_Entry):
     note: str
-    default: dict[str, int]
-    routes: dict[str, dict[str, int]]
+    default: dict[str, PositiveInt]
+    routes: dict[str, dict[str, PositiveInt]]
 
 
 class RegistryFile(_Entry):
@@ -83,12 +83,10 @@ class SimVehicle:
 
 
 class Registry:
-    def __init__(self, raw: RegistryFile, levels: Levels, root: Path = ROOT):
+    # Profile files are not checked here: the public image ships without engine/ (.dockerignore).
+    def __init__(self, raw: RegistryFile, levels: Levels):
         self.raw = raw
         self.bus_types: dict[BusType, BusTypeCapacity] = dict(levels.bus_types)
-        for layout_id, layout in raw.layouts.items():
-            if layout.profile is not None and not (root / layout.profile).exists():
-                raise FileNotFoundError(f"layout {layout_id}: profile {layout.profile} not found")
         for model_id, model in raw.bus_models.items():
             if model.layout is None:
                 continue
