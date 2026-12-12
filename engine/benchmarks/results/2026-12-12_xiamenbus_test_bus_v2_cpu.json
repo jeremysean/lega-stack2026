@@ -1,0 +1,32 @@
+{
+  "data": "data/xiamenbus/XiamenBus",
+  "split": "test",
+  "images": 222,
+  "heads": 3074,
+  "rows": [
+    {
+      "weights": "lega_bus_v2.pt",
+      "imgsz": 640,
+      "conf": 0.25,
+      "count_MAE": 1.43,
+      "count_RMSE": 2.11,
+      "bias": 0.39,
+      "rel_err": 0.109,
+      "precision": 0.883,
+      "recall": 0.908,
+      "F1": 0.895
+    },
+    {
+      "weights": "lega_bus_v2.pt",
+      "imgsz": 640,
+      "conf": 0.3,
+      "count_MAE": 1.32,
+      "count_RMSE": 1.97,
+      "bias": -0.15,
+      "rel_err": 0.1,
+      "precision": 0.904,
+      "recall": 0.894,
+      "F1": 0.899
+    }
+  ]
+}
