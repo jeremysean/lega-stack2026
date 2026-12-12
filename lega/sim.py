@@ -169,9 +169,12 @@ class Corridor:
             trip_started_s=bus.started_s,
             time_s=self.time_s,
         )
-        for handler in self.on_departure:
-            handler(event)
-        if bus.stop_index >= len(self.stops) - 1:
+        last = bus.stop_index >= len(self.stops) - 1
+        # Everyone leaves at a regular trip's last stop, so there is nothing to measure.
+        if not last or self.cfg.get("loop", False):
+            for handler in self.on_departure:
+                handler(event)
+        if last:
             bus.state = "done"
             return
         bus.state = "travel"
