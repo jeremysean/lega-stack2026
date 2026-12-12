@@ -1,0 +1,7 @@
+# Allowlist, so the engine, weights and cabin frames can never reach the public image.
+*
+!requirements.txt
+!lega
+!data
+!web
+**/__pycache__
