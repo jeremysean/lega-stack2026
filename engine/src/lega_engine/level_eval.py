@@ -33,7 +33,7 @@ def fit_cuts(counts, levels) -> tuple[int, int, int]:
         acc = float((pred == levels).mean())
         if acc > best_acc:
             best, best_acc = cuts, acc
-    return tuple(int(c) for c in best)
+    return int(best[0]), int(best[1]), int(best[2])
 
 
 def loo_predict(counts, levels) -> list[int]:
