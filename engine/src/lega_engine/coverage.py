@@ -155,7 +155,7 @@ def zone_coverage(layout: Layout, curve: RecallCurve, step: float = 0.1) -> dict
     out = {}
     for zone in layout.zones:
         sel = c["zone"] == zone
-        row = {"all": float(c["p"][sel].mean())}
+        row: dict[str, float | None] = {"all": float(c["p"][sel].mean())}
         for kind in ("seat", "standing"):
             k = sel & (c["kind"] == kind)
             row[kind] = float(c["p"][k].mean()) if k.any() else None

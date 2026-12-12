@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 import cv2
 import numpy as np
@@ -25,7 +26,7 @@ LEVELS = ["SEATS_AVAILABLE", "STANDING", "CROWDED", "FULL"]
 def fit_homography(image_pts: list, floor_pts: list) -> np.ndarray:
     if len(image_pts) < 4 or len(image_pts) != len(floor_pts):
         raise ValueError("need at least 4 matching image/floor points")
-    H, _ = cv2.findHomography(np.float32(image_pts), np.float32(floor_pts))
+    H, _ = cv2.findHomography(np.asarray(image_pts, np.float32), np.asarray(floor_pts, np.float32))
     if H is None:
         raise ValueError("points are degenerate (e.g. collinear); cannot fit homography")
     return H
@@ -34,11 +35,16 @@ def fit_homography(image_pts: list, floor_pts: list) -> np.ndarray:
 def to_floor(H: np.ndarray, pts: list[tuple[float, float]]) -> np.ndarray:
     if not pts:
         return np.empty((0, 2), np.float32)
-    return cv2.perspectiveTransform(np.float32(pts).reshape(-1, 1, 2), H).reshape(-1, 2)
+    return cv2.perspectiveTransform(np.asarray(pts, np.float32).reshape(-1, 1, 2), H).reshape(-1, 2)
 
 
 def inside(polygon: list, point) -> bool:
-    return cv2.pointPolygonTest(np.float32(polygon), (float(point[0]), float(point[1])), False) >= 0
+    return (
+        cv2.pointPolygonTest(
+            np.asarray(polygon, np.float32), (float(point[0]), float(point[1])), False
+        )
+        >= 0
+    )
 
 
 @dataclass
@@ -94,7 +100,7 @@ def _zone_rows(profile: Profile, heads_by_camera: dict[str, list[Head]]) -> tupl
 
     rows = {}
     for z, pts in points.items():
-        row = {"heads": len(pts)}
+        row: dict[str, Any] = {"heads": len(pts)}
         if profile.seats_first:
             xy = np.reshape(pts, (-1, 2)) + [profile.x_offset_m, 0.0]
             e = profile.seats_first.zone_estimate(z, xy)
@@ -135,6 +141,7 @@ def _finish(profile: Profile, rows: dict) -> tuple[dict, dict]:
 
 def _finish_tj(profile: Profile, rows: dict) -> tuple[dict, dict]:
     """Levels from each zone's share of the TJ seats, hand grips and capacity of its bus type."""
+    assert profile.seats_first is not None, "TJ levels need a coverage block"
     geo = profile.seats_first.zones
     totals: dict[str, dict] = {}
     for z, cfg in profile.zones.items():
@@ -160,9 +167,9 @@ def _finish_tj(profile: Profile, rows: dict) -> tuple[dict, dict]:
 
     zones = {}
     for z, cfg in profile.zones.items():
-        r, g = rows[z], geo[z]
+        r, zg = rows[z], geo[z]
         zones[z] = {"group": cfg["group"]} | out(
-            r, g.seats, g.hand_grips, g.capacity, r["seats_full"]
+            r, zg.seats, zg.hand_grips, zg.capacity, r["seats_full"]
         )
         zones[z] |= {"seated": round(r["seated"], 1), "standing": round(r["standing"], 1)}
     groups = {
