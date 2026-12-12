@@ -78,13 +78,19 @@ def main() -> None:
     (out / "images").mkdir(parents=True)
 
     rows, points = [], {}
-    for image in sorted(export.glob("*/images/*.jpg")):
+    images = sorted(
+        f for f in export.glob("*/images/*") if f.suffix.lower() in {".jpg", ".jpeg", ".png"}
+    )
+    for image in images:
         if not re.search(args.match, image.name) or image.name in skip:
             continue
         label = image.parent.parent / "labels" / f"{image.stem}.txt"
         if not label.exists():
             raise SystemExit(f"no label for {image}")
-        h, w = cv2.imread(str(image)).shape[:2]
+        frame = cv2.imread(str(image))
+        if frame is None:
+            raise SystemExit(f"cannot read {image}")
+        h, w = frame.shape[:2]
         found = heads(label, classes)
         shutil.copy2(image, out / "images" / image.name)
         points[image.name] = [

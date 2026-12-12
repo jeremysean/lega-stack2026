@@ -88,9 +88,13 @@ def test_unlevelled_frames_kept_for_count_only_slices(tmp_path):
         w = csv.writer(fh)
         w.writerow(["file", "level_a", "level_b", "level_final", "heads_hand"])
         w.writerow(["a.jpg", "", "", "", "4"])
+        w.writerow(["b.jpg", "L1", "L3", "", "9"])  # disagreement: kept for counts, still reported
     rows, skipped = _load_script().load_labels(p, keep_unlevelled=True)
-    assert [(r["file"], r["level"], r["heads_hand"]) for r in rows] == [("a.jpg", None, 4)]
-    assert skipped == {}
+    assert [(r["file"], r["level"], r["heads_hand"]) for r in rows] == [
+        ("a.jpg", None, 4),
+        ("b.jpg", None, 9),
+    ]
+    assert skipped == {"no agreed level": ["b.jpg"]}
 
 
 def test_slice_report_scores_counts_without_levels():

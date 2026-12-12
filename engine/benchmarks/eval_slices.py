@@ -135,6 +135,8 @@ def main() -> None:
         help="share of the bus one camera sees (0.5 is the older_single placeholder in registry.json)",
     )
     args = ap.parse_args()
+    if not 0 < args.visibility <= 1:
+        raise SystemExit("--visibility must be in (0, 1]")
 
     import cv2
     from lega_engine.detect import HeadDetector
