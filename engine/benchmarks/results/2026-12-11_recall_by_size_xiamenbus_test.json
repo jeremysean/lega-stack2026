@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-11",
+  "weights": "lega_bus_best.pt",
+  "weights_sha256": "6c3f4be9e2cd2bc9bea6a3798ac5fa99d66f7eb449262492e88e41dfc7a234b4",
+  "images": 222,
+  "true_heads": 3074,
+  "recall_overall": 0.895,
+  "conf": 0.25,
+  "imgsz": 640,
+  "match_iou": 0.3,
+  "by_height_share": [
+    {
+      "from": 0.0,
+      "to": 0.03,
+      "heads": 1,
+      "recall": 0.0
+    },
+    {
+      "from": 0.03,
+      "to": 0.045,
+      "heads": 1,
+      "recall": 0.0
+    },
+    {
+      "from": 0.045,
+      "to": 0.06,
+      "heads": 562,
+      "recall": 0.774
+    },
+    {
+      "from": 0.06,
+      "to": 0.08,
+      "heads": 1131,
+      "recall": 0.862
+    },
+    {
+      "from": 0.08,
+      "to": 0.1,
+      "heads": 563,
+      "recall": 0.957
+    },
+    {
+      "from": 0.1,
+      "to": 0.13,
+      "heads": 375,
+      "recall": 0.976
+    },
+    {
+      "from": 0.13,
+      "to": 0.17,
+      "heads": 424,
+      "recall": 0.993
+    },
+    {
+      "from": 0.17,
+      "to": 1.0,
+      "heads": 17,
+      "recall": 0.941
+    }
+  ],
+  "by_input_px": [
+    {
+      "from": 0,
+      "to": 16,
+      "heads": 1,
+      "recall": 0.0
+    },
+    {
+      "from": 16,
+      "to": 24,
+      "heads": 2,
+      "recall": 0.5
+    },
+    {
+      "from": 24,
+      "to": 28,
+      "heads": 158,
+      "recall": 0.69
+    },
+    {
+      "from": 28,
+      "to": 32,
+      "heads": 449,
+      "recall": 0.802
+    },
+    {
+      "from": 32,
+      "to": 40,
+      "heads": 910,
+      "recall": 0.855
+    },
+    {
+      "from": 40,
+      "to": 50,
+      "heads": 615,
+      "recall": 0.943
+    },
+    {
+      "from": 50,
+      "to": 60,
+      "heads": 404,
+      "recall": 0.98
+    },
+    {
+      "from": 60,
+      "to": 80,
+      "heads": 413,
+      "recall": 0.988
+    },
+    {
+      "from": 80,
+      "to": 200,
+      "heads": 122,
+      "recall": 0.984
+    }
+  ],
+  "by_image_row": [
+    {
+      "from": 0.0,
+      "to": 0.2,
+      "heads": 524,
+      "recall": 0.765
+    },
+    {
+      "from": 0.2,
+      "to": 0.35,
+      "heads": 838,
+      "recall": 0.841
+    },
+    {
+      "from": 0.35,
+      "to": 0.5,
+      "heads": 718,
+      "recall": 0.937
+    },
+    {
+      "from": 0.5,
+      "to": 0.65,
+      "heads": 457,
+      "recall": 0.969
+    },
+    {
+      "from": 0.65,
+      "to": 0.8,
+      "heads": 265,
+      "recall": 0.985
+    },
+    {
+      "from": 0.8,
+      "to": 1.0,
+      "heads": 272,
+      "recall": 0.989
+    }
+  ]
+}

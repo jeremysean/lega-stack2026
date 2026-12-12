@@ -23,7 +23,7 @@ import cv2
 
 from . import weights as W
 from .detect import DEFAULT_CONF, HeadDetector
-from .occupancy import Profile, estimate
+from .occupancy import Profile, estimate_burst
 
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 
@@ -74,15 +74,20 @@ def cmd_count(args) -> None:
 def cmd_estimate(args) -> None:
     profile = Profile.load(args.profile)
     det = HeadDetector(args.weights, conf=args.conf)
-    heads = {}
+    heads: dict[str, list] = {}
     for spec in args.frame:
         cam, _, path = spec.partition("=")
         img = cv2.imread(path)
         if img is None:
             raise SystemExit(f"cannot read {path}")
-        heads[cam] = det.detect(img)
+        heads.setdefault(cam, []).append(det.detect(img))
         del img  # frames are not kept
-    print(json.dumps(estimate(profile, heads), indent=2))
+    if len({len(v) for v in heads.values()}) > 1:
+        raise SystemExit("give every camera the same number of frames")
+    frames = [
+        {cam: v[i] for cam, v in heads.items()} for i in range(len(next(iter(heads.values()))))
+    ]
+    print(json.dumps(estimate_burst(profile, frames), indent=2))
 
 
 def cmd_weights(args) -> None:
@@ -109,7 +114,12 @@ def main() -> None:
     c.set_defaults(func=cmd_count)
     e = sub.add_parser("estimate", help="zone levels for one bus snapshot")
     e.add_argument("--profile", required=True)
-    e.add_argument("--frame", action="append", required=True, help="camera=path, repeatable")
+    e.add_argument(
+        "--frame",
+        action="append",
+        required=True,
+        help="camera=path, repeatable. Repeat a camera for a burst of frames from one stop",
+    )
     e.set_defaults(func=cmd_estimate)
     w = sub.add_parser("weights", help="list model files and whether they are present")
     w.add_argument(

@@ -45,6 +45,8 @@ Follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.
 
 - Python 3.10 or newer, type hints on public functions.
 - `ruff` formats and lints the code. CI fails on any finding.
+- `mypy` checks the type hints (`mypy.ini`). CI fails on any error.
+- CI reports test coverage and fails if it drops below the floor in `.github/workflows/ci.yml`.
 - Every change to behaviour comes with a test. The core flow (bus departure to arrival list) has an end-to-end test that must keep passing.
 - Delete dead code in the same pull request that makes it dead.
 
