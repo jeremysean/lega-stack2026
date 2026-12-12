@@ -1,4 +1,5 @@
 import builtins
+import dataclasses
 import io
 import random
 from datetime import datetime, timezone
@@ -127,6 +128,13 @@ def test_t2_spreads_the_bus_over_its_cameras():
         (),
     )
     assert r.measured_at == datetime(2026, 12, 11, 7, 10, tzinfo=timezone.utc)
+
+
+def test_tier_without_cameras_is_refused():
+    d = departure("zhongtong_lck6180gc", 20, 60)
+    d = dataclasses.replace(d, vehicle=dataclasses.replace(d.vehicle, tier="T1"))
+    with pytest.raises(ValueError, match="tier T1"):
+        exact_worker().capture(d)
 
 
 def test_t3_reads_each_area():

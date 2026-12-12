@@ -1,0 +1,83 @@
+{
+  "name": "older_articulated",
+  "length_m": 18.0,
+  "width_m": 2.5,
+  "area_x": [
+    1.24,
+    17.6
+  ],
+  "zones": {
+    "women": [
+      1.24,
+      8.0
+    ],
+    "mixed_front": [
+      8.0,
+      9.53
+    ],
+    "mixed_rear": [
+      9.53,
+      17.6
+    ]
+  },
+  "doors": [
+    [
+      3.19,
+      4.43,
+      "R"
+    ],
+    [
+      7.36,
+      8.6,
+      "R"
+    ],
+    [
+      11.35,
+      12.59,
+      "R"
+    ],
+    [
+      15.61,
+      16.85,
+      "R"
+    ]
+  ],
+  "cameras": [
+    {
+      "name": "front_carriage",
+      "x": 1.45,
+      "yaw_deg": 0,
+      "owns": [
+        "women",
+        "mixed_front"
+      ]
+    },
+    {
+      "name": "rear_carriage",
+      "x": 10.06,
+      "yaw_deg": 0,
+      "owns": [
+        "mixed_rear"
+      ]
+    }
+  ],
+  "_note": "Women's area runs from the driver to door 2 (site check). The joint is split between the two carriages at its middle.",
+  "mount": {
+    "z": 2.2,
+    "pitch_deg": 30,
+    "hfov_deg": 100,
+    "image": [
+      1280,
+      720
+    ],
+    "_note": "ASSUMED. Ceiling height, tilt and lens are not known. Asked from Transjakarta (PPID request, 26 Nov, item A.2). The sensitivity run varies all four."
+  },
+  "tj": {
+    "type": "AB",
+    "seats": 40,
+    "hand_grips": 75,
+    "capacity": 115,
+    "source": "Transjakarta written answer (PPID), point 5, received 1 Dec 2026. Same numbers as data/levels.json in PR #12."
+  },
+  "source": "Camera count and position from the team's on-site check, 26 Nov 2026 (semifinal Figure 2), positions approximate. Lengths 12 m and 18 m are the TJ bus types. Zone and door positions are scaled from the same figure."
+}

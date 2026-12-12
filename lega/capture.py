@@ -17,11 +17,11 @@ from pathlib import Path
 from typing import Protocol
 
 from .framebank import FrameBank
-from .models import AreaCount, Reading
+from .models import AreaCount, Confidence, Reading
 from .registry import SimVehicle
 from .sim import CORRIDOR_1, Corridor, StopEvent, load_config
 
-CONFIDENCE = {"T3": "high", "T2": "medium"}
+CONFIDENCE: dict[str, Confidence] = {"T3": "high", "T2": "medium"}
 
 
 class FrameSource(Protocol):
@@ -59,6 +59,8 @@ class CaptureWorker:
 
     def capture(self, d: StopEvent) -> Reading:
         v = d.vehicle
+        if v.tier != "T2" and v.tier != "T3":
+            raise ValueError(f"{v.vehicle_id}: tier {v.tier} has no camera reading")
         areas: tuple[AreaCount, ...] = ()
         if v.tier == "T3":
             # The layout profile assigns each camera to an area. Cameras split by floor share.
@@ -96,7 +98,7 @@ class CaptureWorker:
             tier=v.tier,
             confidence=CONFIDENCE[v.tier],
             model_version=self.model_version,
-            profile_version=Path(v.profile).stem if v.tier == "T3" else None,
+            profile_version=Path(v.profile).stem if v.tier == "T3" and v.profile else None,
             measured_at=self.start + timedelta(seconds=d.time_s),
             simulated=True,
         )
@@ -113,6 +115,8 @@ def engine_counter() -> tuple[Callable[[bytes], int], str]:
 
     def count(jpeg: bytes) -> int:
         image = cv2.imdecode(np.frombuffer(jpeg, np.uint8), cv2.IMREAD_COLOR)
+        if image is None:
+            raise ValueError("frame is not a decodable image")
         return len(detector.detect(image))
 
     return count, f"{detector.weights.name}@{sha256(detector.weights)[:8]}"

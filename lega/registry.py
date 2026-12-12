@@ -91,7 +91,7 @@ class SimVehicle:
 class Registry:
     def __init__(self, raw: RegistryFile, levels: Levels, root: Path = ROOT):
         self.raw = raw
-        self.bus_types: dict[str, BusTypeCapacity] = dict(levels.bus_types)
+        self.bus_types: dict[BusType, BusTypeCapacity] = dict(levels.bus_types)
         for layout_id, layout in raw.layouts.items():
             if layout.profile is not None and not (root / layout.profile).exists():
                 raise FileNotFoundError(f"layout {layout_id}: profile {layout.profile} not found")
