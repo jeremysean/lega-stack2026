@@ -32,11 +32,13 @@ def code(text):
 md(r"""
 # Lega: bus v2 run 2, retrain the head detector on public bus CCTV (Kaggle)
 
-**Why:** the champion (`lega_bus_best.pt`, XiamenBus only) finds 0.90 of heads on XiamenBus test but only 0.15 to 0.38 on bus cameras it never saw (#6). Run 1 (`lega_bus_v2.pt`, public mix at 640 px) raised that to 0.60 / 0.49 / 0.31, but still misses every head in the top quarter of door and standing-area frames. Run 2 starts from run 1, adds 1,000 real TJ bus stop CCTV frames full of far and hijab heads, and trains at 960 px so small heads keep more pixels.
+**Why:** the champion (`lega_bus_best.pt`, XiamenBus only) finds 0.90 of heads on XiamenBus test but only 0.15 to 0.38 on bus cameras it never saw (#6). Run 1 (`lega_bus_v2.pt`, public mix at 640 px) raised that to 0.60 / 0.49 / 0.31, but still misses every head in the top quarter of door and standing-area frames. Run 2 adds 1,000 real TJ bus stop CCTV frames full of far and hijab heads, trains at 960 px so small heads keep more pixels, and fixes run 1's validation leak (below).
+
+**Leakage:** run 1's val held copies of training frames (the uploaders split consecutive video frames at random), so its val numbers were too good. Its test numbers stand: no test frame is near a training frame. Run 2 splits by clip, joins near-identical frames, and the build stops if any val or test frame is a near-duplicate of a training frame. It starts from the champion, because run 1 (`lega_bus_v2.pt`) trained on frames that are now in val.
 
 **Data:** `lega_publicmix_yolo.zip`, made locally by `training/make_publicmix_yolo.py` (see `training/README.md`).
-- train: XiamenBus 786, Mono fisheye aisle 1,057, PassengerHead door 1,460, bus-counter door 2,069, synthetic renders 313, TJ bus stop CCTV 1,000
-- val: 632 from the bus sources, real frames only (conf is picked here)
+- train: XiamenBus 769, Mono fisheye aisle 968, PassengerHead door 1,447, bus-counter door 2,124, synthetic renders 313, TJ bus stop CCTV 1,000
+- val: XiamenBus 100 (the champion's held-out frames), Mono 206, PassengerHead 199, bus-counter 174, real frames only (conf is picked here)
 - tests, never trained on, scored against head points: XiamenBus test 222, aisle_fisheye 21, standing_area 36, door_view 82
 
 **TJ-style copies:** `tj_augment.py` (shipped in the zip) adds blurred faces, fisheye distortion, low resolution, JPEG artefacts, motion blur, dim light and timestamp overlays.
@@ -44,7 +46,7 @@ md(r"""
 **Before you run (right panel):**
 1. *Add Input*: your private Kaggle dataset made from `training/upload/lega_publicmix_yolo.zip` (468 MB). **Keep it Private**: XiamenBus states no licence.
 2. *Accelerator:* **GPU T4**. *Internet:* **On** (pip and the CrowdHuman base model).
-3. *Run All*. About 3 to 4 hours for 40 epochs at 960 px on a T4.
+3. *Run All*. About 4 to 6 hours for 60 epochs at 960 px on a T4.
 
 Outputs in `/kaggle/working/`: `lega_bus_v3.pt`, `metrics.json`, `results.png`.
 """)
@@ -52,11 +54,11 @@ Outputs in `/kaggle/working/`: `lega_bus_v3.pt`, `metrics.json`, `results.png`.
 code(r"""
 # 1. Settings + install
 import os
-EPOCHS = 40
+EPOCHS = 60
 IMGSZ = 960          # training size; the new model is also scored at 640 (cheaper on CPU)
 BATCH = 16
 AUG_COPIES = 1       # TJ-style degraded copies per training frame
-START = "v2"         # "v2" = run 1 (lega_bus_v2.pt), "champion" = lega_bus_best.pt, "base" = CrowdHuman model
+START = "champion"   # "champion" = lega_bus_best.pt, "base" = CrowdHuman model. Not run 1: it trained on today's val
 CONFS = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4]
 # Optional: the folder of YOUR dataset, e.g. "/kaggle/input/<your-dataset-slug>".
 DATA_DIR = None
@@ -198,22 +200,24 @@ def score(preds, points, conf):
             "bias": round(float((pr - gt).mean()), 2),
             "precision": round(TP / max(TP + FP, 1), 3), "recall": round(TP / max(TP + FN, 1), 3)}
 
-def evaluate(weights, name, imgsz):
+def evaluate(weights, name, imgsz, conf=None):
     m = YOLO(weights)
     preds = {s: predict(m, sorted(pts), imgsz) for s, pts in SETS.items()}
-    conf = min((score(preds["val"], SETS["val"], c) for c in CONFS), key=lambda r: r["count_MAE"])["conf"]
+    if conf is None:
+        conf = min((score(preds["val"], SETS["val"], c) for c in CONFS), key=lambda r: r["count_MAE"])["conf"]
     res = {s: score(preds[s], SETS[s], conf) for s in SETS}
     print(name)
     for s, r in res.items():
         print(f"  {s:14s} recall {r['recall']:.2f}  MAE {r['count_MAE']:.2f}  bias {r['bias']:+.2f}  (conf {conf}, {imgsz} px)")
     return res
 
-before = evaluate(V2, "BEFORE: run 1 lega_bus_v2.pt", 640)
+# Run 1 trained on frames that are now in val, so it keeps the conf it picked in run 1.
+before = evaluate(V2, "BEFORE: run 1 lega_bus_v2.pt (conf from run 1)", 640, conf=0.3)
 """)
 
 code(r"""
 # 5. Train on the public mix + TJ-style copies
-start = {"v2": V2, "champion": CHAMPION, "base": BASE}[START]
+start = {"champion": CHAMPION, "base": BASE}[START]
 print("start weights:", start)
 model = YOLO(start)
 model.train(data=str(DS / "data.yaml"), epochs=EPOCHS, imgsz=IMGSZ, batch=BATCH, device=DEVICE,

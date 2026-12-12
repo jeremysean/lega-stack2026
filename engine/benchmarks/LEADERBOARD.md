@@ -1,6 +1,6 @@
 # Leaderboard
 
-**Frozen benchmark:** the XiamenBus **test** split (222 bus-cabin CCTV frames, 3,074 head points), scored by `benchmarks/eval_points.py`. Lower count MAE wins; recall and precision break ties. Pick thresholds on a validation split.
+**Frozen benchmark:** the XiamenBus **test** split (222 bus-cabin CCTV frames, 3,074 head points), scored by `benchmarks/eval_points.py`. Lower count MAE wins; recall and precision break ties. Pick thresholds on a validation split. XiamenBus test shares cameras with XiamenBus train (the dataset's own split, one test frame is a near-copy of a train frame), so it measures seen cameras. The unseen slices under Other test sets measure new ones.
 
 Each new row needs the date, the weights (add the SHA-256 to `src/lega_engine/weights.py` if the model may become champion), the training recipe, the conf you would ship, and its result file in `benchmarks/results/`.
 
@@ -10,6 +10,8 @@ Each new row needs the date, the weights (add the SHA-256 to `src/lega_engine/we
 | 2026-11-24 | `lega_bus_best.pt` (`bus`) | base → SCUT → XiamenBus pseudo-boxes | 0.25 | **1.32** | 0.89 | 0.90 | `results/2026-11-24_bus_v1/metrics.json`, `results/2026-11-24_xiamenbus_test_bus_cpu.json` | **champion** |
 | 2026-11-24 | `lega_head_best.pt` (`scut`) | base → SCUT-HEAD A+B | 0.05 (val) | 5.58 (calibrated 3.07) | 0.86 | 0.51 | `results/2026-11-24_bus_v1/metrics.json` ("before") | superseded |
 | 2026-11-24 | `yolo26n_crowdhuman_head.pt` (`base`) | CrowdHuman | 0.05 (val) | 4.48 (calibrated 2.76) | 0.76 | 0.54 | same | fallback |
+
+`lega_bus_v2.pt` val numbers in its `metrics.json` (recall 0.935) are too good: that val held copies of training frames (13 Dec audit, fixed in `make_publicmix_yolo.py`). Its test numbers are unaffected.
 
 CPU sweep of base/scut at conf 0.1–0.4 and imgsz 640/960: `results/2026-11-24_xiamenbus_test_base_vs_scut_cpu.json` (best: base 6.23, scut 6.48 at conf 0.1; imgsz 960 is worse).
 
