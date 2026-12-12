@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-12",
+  "weights": "lega_bus_best.pt",
+  "conf": 0.25,
+  "level_from_count_assumes": {
+    "bus_type": "SB",
+    "seats": 29,
+    "hand_grips": 36,
+    "capacity": 65,
+    "visibility": 0.5
+  },
+  "slices": {
+    "aisle_fisheye": {
+      "n": 21,
+      "n_levelled": 0,
+      "kappa": null,
+      "level_accuracy": null,
+      "within_one_level": null,
+      "count": {
+        "n": 21,
+        "MAE": 6.76,
+        "bias": -6.76
+      },
+      "level_from_count": {
+        "agreement": 0.952,
+        "within_one": 1.0,
+        "true_levels": [
+          20,
+          1,
+          0,
+          0
+        ]
+      },
+      "recall": 0.153,
+      "recall_top_quarter": 0.075
+    },
+    "door_view": {
+      "n": 82,
+      "n_levelled": 0,
+      "kappa": null,
+      "level_accuracy": null,
+      "within_one_level": null,
+      "count": {
+        "n": 82,
+        "MAE": 1.49,
+        "bias": -1.41
+      },
+      "level_from_count": {
+        "agreement": 1.0,
+        "within_one": 1.0,
+        "true_levels": [
+          82,
+          0,
+          0,
+          0
+        ]
+      },
+      "false_heads_per_empty_frame": 0.11,
+      "recall": 0.286,
+      "recall_top_quarter": 0.0
+    },
+    "standing_area": {
+      "n": 36,
+      "n_levelled": 0,
+      "kappa": null,
+      "level_accuracy": null,
+      "within_one_level": null,
+      "count": {
+        "n": 36,
+        "MAE": 3.06,
+        "bias": -3.06
+      },
+      "level_from_count": {
+        "agreement": 1.0,
+        "within_one": 1.0,
+        "true_levels": [
+          36,
+          0,
+          0,
+          0
+        ]
+      },
+      "recall": 0.382,
+      "recall_top_quarter": 0.0
+    }
+  }
+}

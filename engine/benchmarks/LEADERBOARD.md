@@ -18,3 +18,4 @@ CPU sweep of base/scut at conf 0.1–0.4 and imgsz 640/960: `results/2026-11-24_
 |---|---|---|---|
 | 2026-11-23 | `scut` | SCUT-HEAD Part A test (500) | mAP50 0.949, count MAE 1.67 (base: 0.757, 15.04). `results/2026-11-23_scut_v1/` |
 | 2026-11-24 | `bus` | 2 empty Transjakarta photos (press collage, TikTok clip) | 3 and 1 false heads (`scut`: 1 and 0) |
+| 2026-12-12 | `bus` | Unseen cameras from public Roboflow sets (#6): aisle_fisheye 21, standing_area 36, door_view 82 | Recall 0.15, 0.38 and 0.29 (0.90 on XiamenBus). Count MAE 6.76, 3.06 and 1.49, all undercounts. `scut` and `base` at conf 0.25 do worse. `results/2026-12-12_unseen_roboflow*.json` |
