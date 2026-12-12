@@ -52,6 +52,7 @@ def test_score_perfect_and_threshold():
     [
         ("make_scut_notebook.py", "scut_head_finetune.ipynb"),
         ("make_bus_notebook.py", "bus_finetune.ipynb"),
+        ("make_bus_v2_notebook.py", "bus_v2_publicmix.ipynb"),
     ],
 )
 def test_committed_notebooks_match_their_generators(gen, nb, tmp_path):
