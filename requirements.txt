@@ -1,5 +1,5 @@
-fastapi>=0.110
-uvicorn>=0.29
+fastapi==0.166.0
+uvicorn==0.56.0
 # Development: tests, lint, git hooks
 pytest>=8
 ruff==0.12.10
