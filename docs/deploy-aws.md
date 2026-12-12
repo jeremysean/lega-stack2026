@@ -40,8 +40,16 @@ This needs the Session Manager plugin for the AWS CLI. There is no SSH key and p
 ## Deploy the app
 
 1. Add the app as a second service in `compose.yml`, listening on port 8000 inside the Compose network. Give it no `ports:` mapping, so only Caddy is reachable.
+
+   ```yaml
+   app:
+     image: ghcr.io/jeremysean/lega-stack2026:${TAG:-latest}
+     restart: unless-stopped
+   ```
+
+   CI pushes this image on every merge to `main`, tagged `latest` and with the commit SHA. While the repository is private, run `docker login ghcr.io` once on the server with a token that only has `read:packages`.
 2. In `Caddyfile`, replace `root * /srv` and `file_server` with `reverse_proxy app:8000`. Caddy passes Server-Sent Events through without buffering.
-3. Run `docker compose up -d` in `/opt/lega`.
+3. Run `docker compose pull app && docker compose up -d` in `/opt/lega`. After a `Caddyfile` change, also run `docker compose restart caddy`. To roll back, run `TAG=<full 40-character commit SHA> docker compose up -d`.
 4. If the app answers health checks on `/healthz`, point the Route 53 health check at that path.
 
 ## Teardown after the Final
