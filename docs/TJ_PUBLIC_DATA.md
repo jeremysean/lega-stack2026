@@ -1,6 +1,6 @@
 # What public data tells us about Transjakarta
 
-Written 10 Dec 2026 by Jeremy. Purpose: the facts we can use for the contract, the bus registry, the simulator and the deck, with where each came from. TJ has not replied to the Final follow-up email, so this note uses public sources only.
+Written 10 Dec 2026 by Jeremy. Purpose: the facts we can use for the contract, the bus registry, the simulator and the deck, with where each came from. It uses public sources and the facts cited from TJ's written answer.
 
 ## Trust rules
 
@@ -217,6 +217,8 @@ The two areas add up to TJ's capacity. The README and deck say that area capacit
 | Wikipedia mirror on p2k.stekom.ac.id | Copy of Wikipedia. We use Wikipedia itself. |
 | Zhong Tong capacity of 175 | A maker's figure. TJ's table governs. |
 | Body builder pages (Laksana Cityline3, Tentrem Avante, Velocity, Max) | No seat counts for TJ buses. Avante is an intercity coach. |
+
+Crowding information from other operators (KRL, LRT, MRT) is in `CROWDING_ELSEWHERE.md`.
 
 ## 6. Still open
 

@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 from lega_engine import weights as W
-from lega_engine.evaluation import match, score
+from lega_engine.evaluation import match, recall_above, score
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -61,3 +61,11 @@ def test_committed_notebooks_match_their_generators(gen, nb, tmp_path):
         [sys.executable, str(ROOT / "training" / gen), "--out", str(tmp_path / nb)], check=True
     )
     assert (tmp_path / nb).read_text(encoding="utf-8") == before, f"run: python training/{gen}"
+
+
+def test_recall_above_counts_only_far_points():
+    boxes = np.array([[0, 0, 10, 10], [0, 50, 10, 60]], dtype=float)
+    confs = np.array([0.9, 0.8])
+    pts = np.array([[5, 5], [5, 20], [5, 55]], dtype=float)
+    assert recall_above(boxes, confs, pts, 25) == (1, 2)
+    assert recall_above(boxes, confs, pts, 1) == (0, 0)

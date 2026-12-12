@@ -13,6 +13,7 @@ import random
 from dataclasses import dataclass, field
 from itertools import pairwise
 from pathlib import Path
+from typing import Any
 
 from .registry import Registry, SimVehicle, default_registry
 
@@ -229,7 +230,7 @@ class Corridor:
 
     def fleet(self) -> list[dict]:
         """Corridor view for the operator dashboard, with a simple bunching flag."""
-        rows = []
+        rows: list[dict[str, Any]] = []
         for bus in sorted(
             self.buses, key=lambda b: (b.stop_index, b.state == "travel"), reverse=True
         ):
@@ -300,7 +301,7 @@ class Network:
             for a in c.arrivals(stop_id, limit)
         ]
         # A loop bus can call at two of the platforms one screen covers. Show its first call.
-        first = {}
+        first: dict[str, dict] = {}
         for a in sorted(out, key=lambda a: a["eta_min"]):
             first.setdefault(a["bus_id"], a)
         return list(first.values())[:limit]

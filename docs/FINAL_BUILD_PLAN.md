@@ -394,7 +394,7 @@ Final build: design only. Demo on one PassengerHead clip only if the core flow i
 
 Facts:
 - The PPID written answer (by 1 Dec) gave capacity per bus type and privacy rules. It gave no camera specifications and no frames.
-- The answer says live versus local recording depends on each fleet, and refers us to TJ's security and IT unit.
+- The answer says live versus local recording depends on each fleet.
 - We cannot count on frames arriving before 18 Dec.
 
 Plan without footage:
@@ -633,7 +633,7 @@ Applied to all new code in `lega-stack2026`. The day-to-day rules (branches, com
 2. Public demo host: this plan proposes a Hugging Face Space (Docker, free CPU tier). It holds the model in memory and gives HTTPS. It sleeps when idle, so we wake it before judging. Takeshi confirms by 12 Dec with the skeleton deploy.
 3. Committee: the pocket book answers how judges get the repo (links through the STACK website by 18 Dec 23:59 WIB). Still open: the submission page and the pitching order. Stevan watches the committee channel.
 
-Answered since 8 Dec: Jeremy sends TJ emails in the PPID thread. The 2 Dec PPID reply was sent and got no answer yet. The judges' repo will be public before submission (section 15).
+Answered since 8 Dec: Jeremy handles all correspondence with Transjakarta. The judges' repo will be public before submission (section 15).
 
 ---
 
@@ -681,7 +681,7 @@ Set up on 10 Dec (item 22). The 10 issues of the private repo moved here on 10 D
 | Releases | `engine-vX.Y.Z` for each model the demo uses | `engine-v0.1.0` exists (semifinal champion). A retrained model gets the next version. |
 | Tags | `semifinal-baseline` on the last semifinal commit, `demo-rcN` after each full rehearsal, `final-submitted` at submission | The demo laptop runs the last `demo-rc` tag. The tags make progress traceable for Development Progress. |
 | Actions | CI on every pull request | Added in PR #1 |
-| Branch protection on `main` | On since 10 Dec (ruleset "Protect main"): no deletion, no force push, changes only through a pull request, CI check `check` must pass. Approvals required: 1 since 10 Dec. | Each PR needs the other developer's review. Nobody bypasses the ruleset, the repo owner included. |
+| Branch protection on `main` | Ruleset "Protect main", turned on when the repo goes public (a private repo on the free plan cannot enforce it): no deletion, no force push, changes only through a pull request, CI check `check` must pass. Approvals required: 0 (decided 12 Dec). | Authors merge their own PR once CI passes, as CONTRIBUTING.md says. Review is asked for when a PR touches the other developer's code, the demo flow or `lega/models.py`. Nobody bypasses the ruleset, the repo owner included. |
 
 Not used: milestones (the board shows progress), wiki (paid for private repos, and docs belong in the repo), Discussions, Pages, a staging branch.
 
@@ -749,7 +749,7 @@ Created on 10 Dec (#11 added the same day for item 31):
 | Images | No faces, no TJ logo, no screenshots with a member's name | Check every image file in the repo |
 | Issues and pull requests | They become public with the repo | Keep private material out (section 12) |
 | README | Says the private repos can be shown on request | Keep the line. It stays true. |
-| Branch protection | Public repos get more drive-by traffic | Protection on `main` is on with 1 required approval (section 14.1). |
+| Branch protection | Public repos get more drive-by traffic | Turn on the `main` ruleset right after the flip: pull requests only, CI must pass, no force push or deletion, 0 required approvals (section 14.1). |
 
 ---
 
