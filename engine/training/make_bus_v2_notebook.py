@@ -35,8 +35,8 @@ md(r"""
 **Why:** the champion (`lega_bus_best.pt`, XiamenBus only) finds 0.90 of heads on XiamenBus test but only 0.15 to 0.38 on bus cameras it never saw (#6). This run adds public bus footage with other views and degrades every training frame the way a TJ cabin camera would.
 
 **Data:** `lega_publicmix_yolo.zip`, made locally by `training/make_publicmix_yolo.py` (see `training/README.md`).
-- train: XiamenBus 786, Mono fisheye aisle 1,057, PassengerHead door 1,690, bus-counter door 2,069, synthetic renders 284
-- val: 664 from the same sources (conf is picked here)
+- train: XiamenBus 786, Mono fisheye aisle 1,057, PassengerHead door 1,690, bus-counter door 2,069, synthetic renders 313
+- val: 635 from the same sources, real frames only (conf is picked here)
 - tests, never trained on, scored against head points: XiamenBus test 222, aisle_fisheye 21, standing_area 36, door_view 82
 
 **TJ-style copies:** `tj_augment.py` (shipped in the zip) adds blurred faces, fisheye distortion, low resolution, JPEG artefacts, motion blur, dim light and timestamp overlays.
@@ -244,7 +244,7 @@ md(r"""
 1. Output panel → download `lega_bus_v2.pt`, `metrics.json`, `results.png` into `training/output/<run>/` (git-ignored).
 2. Weights → `models/`. Check on CPU: `python benchmarks/eval_slices.py --weights models/lega_bus_v2.pt --name <date>_unseen_v2` and `python benchmarks/eval_points.py --weights models/lega_bus_v2.pt --name <date>_xiamenbus_v2`.
 3. `metrics.json` + `results.png` → `benchmarks/results/<date>_bus_v2/`, and a row in `benchmarks/LEADERBOARD.md`.
-4. Promote to champion only if recall rises on the unseen slices and XiamenBus test holds (plan section 6). The hand-labelled TJ frames are the final check.
+4. Promote to champion only if recall rises on the unseen slices and XiamenBus test holds (plan section 6). Comparing runs on the unseen slices makes them a selection set, so the hand-labelled TJ frames stay untouched until one run is chosen, and are scored once as the final test.
 """)
 
 nb = {

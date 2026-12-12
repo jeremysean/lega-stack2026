@@ -40,6 +40,7 @@ ROBOFLOW = [
     ("synthetic", "test_bus-head-detection-hihi", r"^Screenshot_", "CC BY 4.0"),
 ]
 SPLIT = {"train": "train", "valid": "train", "test": "val"}
+TRAIN_ONLY = {"synthetic"}  # rendered heads would pull the conf picked on val away from real CCTV
 
 
 def yolo_boxes(label: Path) -> list[str]:
@@ -76,6 +77,8 @@ def main() -> None:
     args = ap.parse_args()
 
     out = ROOT / args.out
+    if out.exists() and not (out / "manifest.json").exists():
+        raise SystemExit(f"{out} exists and is not an earlier build, refusing to delete it")
     if out.exists():
         shutil.rmtree(out)
     for s in ("train", "val"):
@@ -95,7 +98,7 @@ def main() -> None:
         for image in sorted((RF / folder).glob("*/images/*")):
             if not re.search(pattern, image.name):
                 continue
-            split = SPLIT[image.parent.parent.name]
+            split = "train" if name in TRAIN_ONLY else SPLIT[image.parent.parent.name]
             label = image.parent.parent / "labels" / f"{image.stem}.txt"
             put(out, split, f"{name}__{image.name}", image, yolo_boxes(label))
             counts.setdefault(name, {}).setdefault(split, 0)

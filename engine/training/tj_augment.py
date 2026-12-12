@@ -23,8 +23,8 @@ def blur_faces(img: np.ndarray, boxes: np.ndarray, rng: random.Random) -> np.nda
     for x1, y1, x2, y2 in boxes:
         if rng.random() > 0.8:
             continue
-        a, b = int(x1 * w), int(y1 * h)
-        c, d = max(a + 1, int(x2 * w)), max(b + 1, int(y2 * h))
+        a, b = max(0, int(x1 * w)), max(0, int(y1 * h))
+        c, d = min(w, max(a + 1, int(x2 * w))), min(h, max(b + 1, int(y2 * h)))
         k = max(3, (min(c - a, d - b) // 3) | 1)
         out[b:d, a:c] = cv2.GaussianBlur(out[b:d, a:c], (k, k), 0)
     return out
