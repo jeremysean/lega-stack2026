@@ -2,6 +2,7 @@
   "_note": "EXAMPLE ONLY. Image points are invented for a 1280x720 frame. Calibrate from a real empty-bus frame per camera: pick >=4 points whose floor position you know (pole bases, door edges, seat-row ends), and use the point ~1.6 m above them (head height).",
   "bus_model": "new_single_brt (12 m, front + rear cabin cameras)",
   "floor": {"length_m": 12.0, "width_m": 2.5, "x_from": "front of passenger area"},
+  "coverage": {"layout": "../layouts/new_single.json", "x_offset_m": 0.95, "recall_curve": "../benchmarks/results/2026-12-11_recall_by_size_xiamenbus_test.json"},
   "zones": {
     "women":       {"group": "women", "polygon_m": [[0.0, 0.0], [3.0, 0.0], [3.0, 2.5], [0.0, 2.5]], "standing_area_m2": 2.5},
     "mixed_front": {"group": "mixed", "polygon_m": [[3.0, 0.0], [6.5, 0.0], [6.5, 2.5], [3.0, 2.5]], "standing_area_m2": 3.0},

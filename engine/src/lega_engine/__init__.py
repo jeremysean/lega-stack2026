@@ -10,7 +10,16 @@ Seat occupancy and door counts are planned, not built.
 """
 
 from .detect import DEFAULT_CONF, Head, HeadDetector
-from .occupancy import LEVELS, Profile, estimate
+from .occupancy import LEVELS, Profile, estimate, estimate_burst
 
 __version__ = "0.1.0"
-__all__ = ["Head", "HeadDetector", "DEFAULT_CONF", "Profile", "estimate", "LEVELS", "__version__"]
+__all__ = [
+    "Head",
+    "HeadDetector",
+    "DEFAULT_CONF",
+    "Profile",
+    "estimate",
+    "estimate_burst",
+    "LEVELS",
+    "__version__",
+]

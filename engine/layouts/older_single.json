@@ -1,0 +1,60 @@
+{
+  "name": "older_single",
+  "length_m": 12.0,
+  "width_m": 2.5,
+  "area_x": [
+    0.95,
+    11.6
+  ],
+  "zones": {
+    "women": [
+      0.95,
+      3.34
+    ],
+    "mixed": [
+      3.34,
+      11.6
+    ]
+  },
+  "doors": [
+    [
+      2.86,
+      3.82,
+      "R"
+    ],
+    [
+      8.32,
+      9.27,
+      "R"
+    ]
+  ],
+  "cameras": [
+    {
+      "name": "front",
+      "x": 1.12,
+      "yaw_deg": 0,
+      "owns": [
+        "women",
+        "mixed"
+      ]
+    }
+  ],
+  "mount": {
+    "z": 2.2,
+    "pitch_deg": 30,
+    "hfov_deg": 100,
+    "image": [
+      1280,
+      720
+    ],
+    "_note": "ASSUMED. Ceiling height, tilt and lens are not known. Asked from Transjakarta (PPID request, 26 Nov, item A.2). The sensitivity run varies all four."
+  },
+  "tj": {
+    "type": "SB",
+    "seats": 29,
+    "hand_grips": 36,
+    "capacity": 65,
+    "source": "Transjakarta written answer (PPID), point 5, received 1 Dec 2026. Same numbers as data/levels.json in PR #12."
+  },
+  "source": "Camera count and position from the team's on-site check, 26 Nov 2026 (semifinal Figure 2), positions approximate. Lengths 12 m and 18 m are the TJ bus types. Zone and door positions are scaled from the same figure."
+}

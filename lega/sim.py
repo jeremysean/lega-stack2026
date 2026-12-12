@@ -14,6 +14,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from itertools import pairwise
 from pathlib import Path
+from typing import Any
 
 from .registry import Registry, SimVehicle, default_registry
 
@@ -90,7 +91,7 @@ class Corridor:
     waiting: list[float] = field(default_factory=list)
     next_dispatch_s: float = 0.0
     dispatched: int = 0
-    registry: Registry | None = None
+    registry: Registry = field(default_factory=default_registry)
     on_departure: list[Callable[[Departure], None]] = field(default_factory=list)
     # Time asked for but not yet stepped, because it was less than one step.
     carry_s: float = 0.0
@@ -99,7 +100,6 @@ class Corridor:
         self.rng = random.Random(self.seed)
         self.stops = self.cfg["stops"]
         self.segments = self.cfg["segment_travel_s"]
-        self.registry = self.registry or default_registry()
         self.waiting = [0.0] * len(self.stops)
         if len(self.segments) != len(self.stops) - 1:
             raise ValueError("segment_travel_s must have one entry per pair of consecutive stops")
@@ -260,7 +260,7 @@ class Corridor:
 
     def fleet(self) -> list[dict]:
         """Corridor view for the operator dashboard, with a simple bunching flag."""
-        rows = []
+        rows: list[dict[str, Any]] = []
         for bus in sorted(
             self.buses, key=lambda b: (b.stop_index, b.state == "travel"), reverse=True
         ):
@@ -331,7 +331,7 @@ class Network:
             for a in c.arrivals(stop_id, limit)
         ]
         # A loop bus can call at two of the platforms one screen covers. Show its first call.
-        first = {}
+        first: dict[str, dict] = {}
         for a in sorted(out, key=lambda a: a["eta_min"]):
             first.setdefault(a["bus_id"], a)
         return list(first.values())[:limit]

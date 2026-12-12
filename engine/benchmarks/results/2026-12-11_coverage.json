@@ -1,0 +1,141 @@
+{
+  "curve": "2026-12-11_recall_by_size_xiamenbus_test.json",
+  "sweep": {
+    "z": [
+      2.0,
+      2.4
+    ],
+    "pitch_deg": [
+      20,
+      40
+    ],
+    "hfov_deg": [
+      85,
+      115
+    ],
+    "dx": [
+      -0.5,
+      0.5
+    ]
+  },
+  "layouts": {
+    "new_single": {
+      "coverage": {
+        "women": {
+          "all": 0.639,
+          "seat": 0.563,
+          "standing": 0.729,
+          "blind_share": 0.265
+        },
+        "mixed_front": {
+          "all": 0.391,
+          "seat": 0.319,
+          "standing": 0.484,
+          "blind_share": 0.0
+        },
+        "mixed_rear": {
+          "all": 0.516,
+          "seat": 0.479,
+          "standing": 0.565,
+          "blind_share": 0.038
+        }
+      },
+      "sensitivity_range": {
+        "women": [
+          0.484,
+          0.771
+        ],
+        "mixed_front": [
+          0.217,
+          0.574
+        ],
+        "mixed_rear": [
+          0.394,
+          0.628
+        ]
+      },
+      "options": {
+        "imgsz=1280": {
+          "women": 0.724,
+          "mixed_front": 0.82,
+          "mixed_rear": 0.831
+        }
+      }
+    },
+    "older_articulated": {
+      "coverage": {
+        "women": {
+          "all": 0.421,
+          "seat": 0.387,
+          "standing": 0.468,
+          "blind_share": 0.095
+        },
+        "mixed_front": {
+          "all": 0.033,
+          "seat": 0.021,
+          "standing": 0.046,
+          "blind_share": 0.091
+        },
+        "mixed_rear": {
+          "all": 0.36,
+          "seat": 0.323,
+          "standing": 0.408,
+          "blind_share": 0.117
+        }
+      },
+      "sensitivity_range": {
+        "women": [
+          0.309,
+          0.521
+        ],
+        "mixed_front": [
+          0.0,
+          0.146
+        ],
+        "mixed_rear": [
+          0.261,
+          0.458
+        ]
+      },
+      "options": {
+        "imgsz=1280": {
+          "women": 0.735,
+          "mixed_front": 0.41,
+          "mixed_rear": 0.671
+        }
+      }
+    },
+    "older_single": {
+      "coverage": {
+        "women": {
+          "all": 0.635,
+          "seat": 0.579,
+          "standing": 0.721,
+          "blind_share": 0.265
+        },
+        "mixed": {
+          "all": 0.164,
+          "seat": 0.149,
+          "standing": 0.19,
+          "blind_share": 0.288
+        }
+      },
+      "sensitivity_range": {
+        "women": [
+          0.481,
+          0.767
+        ],
+        "mixed": [
+          0.078,
+          0.289
+        ]
+      },
+      "options": {
+        "imgsz=1280": {
+          "women": 0.723,
+          "mixed": 0.542
+        }
+      }
+    }
+  }
+}
