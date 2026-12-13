@@ -1,6 +1,6 @@
 # Public TJ cabin footage for the test set (item 30, #24)
 
-Started 10 Dec 2026 by Jeremy. Rules from plan section 6: evaluation only, never train on it. Neutral scenes only, no incident or harassment clips. Blur faces before labelling. Frames live in `STACK/resource/tj_footage/` (outside every repo), never in `lega-stack2026`. Log the source URL and timestamp of each frame.
+Started 10 Dec 2026 by Jeremy. Rules from plan section 6: evaluation only, never train on it. Neutral scenes preferred. Never harassment clips. Theft and other incident clips give test numbers only, and their frames are never shown. Blur faces before labelling. Frames live in `STACK/resource/tj_footage/` (outside every repo), never in `lega-stack2026`. Log the source URL and timestamp of each frame.
 
 ## What the search found
 
