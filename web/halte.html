@@ -8,6 +8,7 @@
 </head>
 <body class="screen">
   <div class="sim-banner">SIMULATED DATA · not real Transjakarta data</div>
+  <div class="stall-banner" id="stall" role="alert" hidden>Simulator stalled · times and loads below are not updating</div>
   <header class="board-head">
     <div>
       <h1 id="stop-name">…</h1>
@@ -75,6 +76,7 @@ function row(a) {
 }
 
 function render(board) {
+  document.getElementById("stall").hidden = board.sim_ok !== false;
   document.getElementById("stop-name").textContent = board.stop.name;
   const doors = board.stop.doors.filter(Boolean);
   document.getElementById("direction").textContent = doors.length ? `Doors ${doors.join(" · ")}` : "";
