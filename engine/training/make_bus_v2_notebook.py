@@ -32,9 +32,9 @@ def code(text):
 md(r"""
 # Lega: bus run 3, train the head detector on public bus CCTV at 960 px (Kaggle, overnight)
 
-**Why:** the champion (`lega_bus_v3.pt`, run 2: public mix at 640 px) finds 0.71 / 0.52 / 0.46 of heads on three bus cameras it never saw (#6), but almost none in the top quarter of door and standing-area frames. Run 3 trains at 960 px so small far heads keep more pixels, and starts from the CrowdHuman base model so the earlier XiamenBus-only stages do not shape it. It trains for a fixed time budget, sized for one overnight Kaggle session.
+**Why:** the champion (`lega_bus_v3.pt`, run 2: public mix at 640 px) finds 0.71 / 0.52 / 0.46 of heads on three bus cameras it never saw (#6), but almost none in the top quarter of door and standing-area frames. Run 3 continues from the champion at 960 px, so small far heads keep more pixels. It trains for a fixed time budget inside one Kaggle session.
 
-**Leakage:** the data is split by clip, near-identical frames are joined, and the build stops if any val or test frame is a near-duplicate of a training frame (13 Dec 2026 audit). No starting weights have seen val.
+**Leakage:** the data is split by clip, near-identical frames are joined, and the build stops if any val or test frame is a near-duplicate of a training frame (13 Dec 2026 audit). The champion trained on this build's train split only, so it has not seen val or tests.
 
 **Data:** `lega_publicmix_yolo.zip`, made locally by `training/make_publicmix_yolo.py` (see `training/README.md`).
 - train: XiamenBus 769, Mono fisheye aisle 968, PassengerHead door 1,447, bus-counter door 2,124, synthetic renders 313, TJ bus stop CCTV 1,000
@@ -46,7 +46,7 @@ md(r"""
 **Before you run (right panel):**
 1. *Add Input*: your private Kaggle dataset made from `training/upload/lega_publicmix_yolo.zip` (467 MB, it now carries `lega_bus_v3.pt`). **Keep it Private**: XiamenBus states no licence.
 2. *Accelerator:* **GPU T4**. *Internet:* **On** (pip and the CrowdHuman base model).
-3. **Save Version → Save & Run All (Commit)**, not Run All in the editor: a commit keeps running with the browser closed. Training stops after `TRAIN_HOURS` (10 h), then scoring takes about 15 minutes, inside Kaggle's 12-hour limit. It uses about 10.5 h of the weekly GPU quota.
+3. **Save Version → Save & Run All (Commit)**, not Run All in the editor: a commit keeps running with the browser closed. Training stops after `TRAIN_HOURS` (6 h), then scoring takes about 15 minutes. It uses about 6.5 h of the weekly GPU quota.
 
 Outputs in the version's Output tab: `lega_bus_v4.pt`, `metrics.json`, `results.png`.
 """)
@@ -55,11 +55,11 @@ code(r"""
 # 1. Settings + install
 import os
 EPOCHS = 300        # upper bound; TRAIN_HOURS ends training first and sets the learning-rate schedule
-TRAIN_HOURS = 10
+TRAIN_HOURS = 6
 IMGSZ = 960          # training size; the new model is also scored at 640 (cheaper on CPU)
 BATCH = 16
 AUG_COPIES = 1       # TJ-style degraded copies per training frame
-START = "base"       # "base" = CrowdHuman model, "champion" = lega_bus_v3.pt
+START = "champion"   # "champion" = lega_bus_v3.pt, "base" = CrowdHuman model
 CONFS = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4]
 # Optional: the folder of YOUR dataset, e.g. "/kaggle/input/<your-dataset-slug>".
 DATA_DIR = None
