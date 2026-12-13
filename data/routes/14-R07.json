@@ -20,7 +20,7 @@
       "lat": -6.178209,
       "lon": 106.842556,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.27,
+      "board_per_min": 0.47,
       "alight_share": 0.0
     },
     {
@@ -31,7 +31,7 @@
       "lat": -6.176251,
       "lon": 106.84023,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.19,
+      "board_per_min": 0.33,
       "alight_share": 0.11
     },
     {
@@ -42,7 +42,7 @@
       "lat": -6.171363,
       "lon": 106.852096,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.16,
+      "board_per_min": 0.29,
       "alight_share": 0.12
     },
     {
@@ -53,7 +53,7 @@
       "lat": -6.158896,
       "lon": 106.85145,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.18,
+      "board_per_min": 0.32,
       "alight_share": 0.14
     },
     {
@@ -64,7 +64,7 @@
       "lat": -6.144872,
       "lon": 106.848674,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.35,
+      "board_per_min": 0.61,
       "alight_share": 0.17
     },
     {
@@ -75,7 +75,7 @@
       "lat": -6.152119,
       "lon": 106.85423,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.32,
+      "board_per_min": 0.57,
       "alight_share": 0.2
     },
     {
@@ -86,7 +86,7 @@
       "lat": -6.146869,
       "lon": 106.858043,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.25,
+      "board_per_min": 0.44,
       "alight_share": 0.25
     },
     {
@@ -97,7 +97,7 @@
       "lat": -6.14122,
       "lon": 106.856896,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.34,
+      "board_per_min": 0.6,
       "alight_share": 0.33
     },
     {
@@ -108,7 +108,7 @@
       "lat": -6.130986,
       "lon": 106.855139,
       "toward": "Jakarta International Stadium",
-      "board_per_min": 0.36,
+      "board_per_min": 0.64,
       "alight_share": 0.5
     },
     {

@@ -20,7 +20,7 @@
       "lat": -6.16747298,
       "lon": 106.78850949,
       "toward": "Tanjung Duren Arah Timur",
-      "board_per_min": 1.4,
+      "board_per_min": 1.49,
       "alight_share": 0.0
     },
     {
@@ -31,7 +31,7 @@
       "lat": -6.175783,
       "lon": 106.793104,
       "toward": "Grogol Reformasi",
-      "board_per_min": 1.88,
+      "board_per_min": 2.01,
       "alight_share": 0.2
     },
     {
@@ -42,7 +42,7 @@
       "lat": -6.175635,
       "lon": 106.792248,
       "toward": "Grogol Reformasi",
-      "board_per_min": 2.49,
+      "board_per_min": 2.65,
       "alight_share": 0.25
     },
     {
@@ -53,7 +53,7 @@
       "lat": -6.16729698,
       "lon": 106.78779602,
       "toward": "Grogol Reformasi",
-      "board_per_min": 1.52,
+      "board_per_min": 1.62,
       "alight_share": 0.33
     },
     {
@@ -64,7 +64,7 @@
       "lat": -6.166769,
       "lon": 106.78976,
       "toward": "Grogol Reformasi",
-      "board_per_min": 1.56,
+      "board_per_min": 1.66,
       "alight_share": 0.5
     },
     {

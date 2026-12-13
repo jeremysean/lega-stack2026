@@ -20,7 +20,7 @@
       "lat": -6.166129,
       "lon": 106.83483,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.0,
+      "board_per_min": 0.79,
       "alight_share": 0.0
     },
     {
@@ -31,7 +31,7 @@
       "lat": -6.168065,
       "lon": 106.830937,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.92,
+      "board_per_min": 1.51,
       "alight_share": 0.04
     },
     {
@@ -42,7 +42,7 @@
       "lat": -6.167825,
       "lon": 106.828169,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.23,
+      "board_per_min": 0.97,
       "alight_share": 0.05
     },
     {
@@ -53,7 +53,7 @@
       "lat": -6.17001,
       "lon": 106.81699,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.23,
+      "board_per_min": 0.97,
       "alight_share": 0.05
     },
     {
@@ -64,7 +64,7 @@
       "lat": -6.17118,
       "lon": 106.810133,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.03,
+      "board_per_min": 0.81,
       "alight_share": 0.05
     },
     {
@@ -75,7 +75,7 @@
       "lat": -6.176897,
       "lon": 106.800386,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.57,
+      "board_per_min": 1.24,
       "alight_share": 0.05
     },
     {
@@ -86,7 +86,7 @@
       "lat": -6.175635,
       "lon": 106.792248,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.97,
+      "board_per_min": 1.55,
       "alight_share": 0.06
     },
     {
@@ -97,7 +97,7 @@
       "lat": -6.166561,
       "lon": 106.786443,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.64,
+      "board_per_min": 1.29,
       "alight_share": 0.06
     },
     {
@@ -108,7 +108,7 @@
       "lat": -6.163361,
       "lon": 106.775059,
       "toward": "Lebak Bulus",
-      "board_per_min": 0.86,
+      "board_per_min": 0.68,
       "alight_share": 0.06
     },
     {
@@ -119,7 +119,7 @@
       "lat": -6.164433,
       "lon": 106.763061,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.93,
+      "board_per_min": 1.52,
       "alight_share": 0.07
     },
     {
@@ -130,7 +130,7 @@
       "lat": -6.174498,
       "lon": 106.765904,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.42,
+      "board_per_min": 1.12,
       "alight_share": 0.07
     },
     {
@@ -141,7 +141,7 @@
       "lat": -6.185256,
       "lon": 106.768467,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.3,
+      "board_per_min": 1.02,
       "alight_share": 0.08
     },
     {
@@ -152,7 +152,7 @@
       "lat": -6.19431,
       "lon": 106.768926,
       "toward": "Lebak Bulus",
-      "board_per_min": 0.73,
+      "board_per_min": 0.57,
       "alight_share": 0.08
     },
     {
@@ -163,7 +163,7 @@
       "lat": -6.205554,
       "lon": 106.769539,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.98,
+      "board_per_min": 1.56,
       "alight_share": 0.09
     },
     {
@@ -174,7 +174,7 @@
       "lat": -6.212933,
       "lon": 106.772289,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.0,
+      "board_per_min": 0.79,
       "alight_share": 0.1
     },
     {
@@ -185,7 +185,7 @@
       "lat": -6.218374,
       "lon": 106.77763,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.14,
+      "board_per_min": 0.89,
       "alight_share": 0.11
     },
     {
@@ -196,7 +196,7 @@
       "lat": -6.221417,
       "lon": 106.783267,
       "toward": "Lebak Bulus",
-      "board_per_min": 0.92,
+      "board_per_min": 0.72,
       "alight_share": 0.12
     },
     {
@@ -207,7 +207,7 @@
       "lat": -6.233964,
       "lon": 106.786495,
       "toward": "Lebak Bulus",
-      "board_per_min": 0.82,
+      "board_per_min": 0.65,
       "alight_share": 0.14
     },
     {
@@ -218,7 +218,7 @@
       "lat": -6.238436,
       "lon": 106.783263,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.78,
+      "board_per_min": 1.4,
       "alight_share": 0.17
     },
     {
@@ -229,7 +229,7 @@
       "lat": -6.252688,
       "lon": 106.781668,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.25,
+      "board_per_min": 0.98,
       "alight_share": 0.2
     },
     {
@@ -240,7 +240,7 @@
       "lat": -6.256997,
       "lon": 106.781727,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.08,
+      "board_per_min": 0.85,
       "alight_share": 0.25
     },
     {
@@ -251,7 +251,7 @@
       "lat": -6.267225,
       "lon": 106.783691,
       "toward": "Lebak Bulus",
-      "board_per_min": 1.94,
+      "board_per_min": 1.53,
       "alight_share": 0.33
     },
     {
@@ -262,7 +262,7 @@
       "lat": -6.286787,
       "lon": 106.780011,
       "toward": "Lebak Bulus",
-      "board_per_min": 0.82,
+      "board_per_min": 0.65,
       "alight_share": 0.5
     },
     {

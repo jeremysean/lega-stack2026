@@ -20,7 +20,7 @@
       "lat": -6.224588,
       "lon": 106.866655,
       "toward": "Ancol",
-      "board_per_min": 1.13,
+      "board_per_min": 1.32,
       "alight_share": 0.0
     },
     {
@@ -31,7 +31,7 @@
       "lat": -6.212879,
       "lon": 106.861112,
       "toward": "Ancol",
-      "board_per_min": 1.43,
+      "board_per_min": 1.67,
       "alight_share": 0.07
     },
     {
@@ -42,7 +42,7 @@
       "lat": -6.20856,
       "lon": 106.859218,
       "toward": "Ancol",
-      "board_per_min": 1.49,
+      "board_per_min": 1.74,
       "alight_share": 0.07
     },
     {
@@ -53,7 +53,7 @@
       "lat": -6.20312,
       "lon": 106.857094,
       "toward": "Ancol",
-      "board_per_min": 1.8,
+      "board_per_min": 2.1,
       "alight_share": 0.08
     },
     {
@@ -64,7 +64,7 @@
       "lat": -6.200022,
       "lon": 106.854395,
       "toward": "Ancol",
-      "board_per_min": 1.05,
+      "board_per_min": 1.23,
       "alight_share": 0.08
     },
     {
@@ -75,7 +75,7 @@
       "lat": -6.196822,
       "lon": 106.850967,
       "toward": "Ancol",
-      "board_per_min": 1.38,
+      "board_per_min": 1.61,
       "alight_share": 0.09
     },
     {
@@ -86,7 +86,7 @@
       "lat": -6.193393,
       "lon": 106.848859,
       "toward": "Ancol",
-      "board_per_min": 1.61,
+      "board_per_min": 1.88,
       "alight_share": 0.1
     },
     {
@@ -97,7 +97,7 @@
       "lat": -6.188017,
       "lon": 106.845898,
       "toward": "Ancol",
-      "board_per_min": 1.71,
+      "board_per_min": 2.0,
       "alight_share": 0.11
     },
     {
@@ -108,7 +108,7 @@
       "lat": -6.184657,
       "lon": 106.843967,
       "toward": "Ancol",
-      "board_per_min": 1.14,
+      "board_per_min": 1.33,
       "alight_share": 0.12
     },
     {
@@ -119,7 +119,7 @@
       "lat": -6.178152,
       "lon": 106.842002,
       "toward": "Ancol",
-      "board_per_min": 0.85,
+      "board_per_min": 0.99,
       "alight_share": 0.14
     },
     {
@@ -130,7 +130,7 @@
       "lat": -6.16607,
       "lon": 106.83901,
       "toward": "Ancol",
-      "board_per_min": 1.89,
+      "board_per_min": 2.2,
       "alight_share": 0.17
     },
     {
@@ -141,7 +141,7 @@
       "lat": -6.162278,
       "lon": 106.838066,
       "toward": "Ancol",
-      "board_per_min": 1.37,
+      "board_per_min": 1.6,
       "alight_share": 0.2
     },
     {
@@ -152,7 +152,7 @@
       "lat": -6.146731,
       "lon": 106.83422,
       "toward": "Ancol",
-      "board_per_min": 0.65,
+      "board_per_min": 0.75,
       "alight_share": 0.25
     },
     {
@@ -163,7 +163,7 @@
       "lat": -6.136821,
       "lon": 106.832315,
       "toward": "Ancol",
-      "board_per_min": 1.05,
+      "board_per_min": 1.23,
       "alight_share": 0.33
     },
     {
@@ -174,7 +174,7 @@
       "lat": -6.133712,
       "lon": 106.831591,
       "toward": "Ancol",
-      "board_per_min": 1.77,
+      "board_per_min": 2.07,
       "alight_share": 0.5
     },
     {

@@ -20,7 +20,7 @@
       "lat": -6.224591,
       "lon": 106.86688,
       "toward": "Pulo Gebang",
-      "board_per_min": 0.6,
+      "board_per_min": 1.04,
       "alight_share": 0.0
     },
     {
@@ -31,7 +31,7 @@
       "lat": -6.215562,
       "lon": 106.868058,
       "toward": "Pulo Gebang",
-      "board_per_min": 0.6,
+      "board_per_min": 1.04,
       "alight_share": 0.07
     },
     {
@@ -42,7 +42,7 @@
       "lat": -6.215123,
       "lon": 106.873591,
       "toward": "Pulo Gebang",
-      "board_per_min": 0.68,
+      "board_per_min": 1.18,
       "alight_share": 0.08
     },
     {
@@ -53,7 +53,7 @@
       "lat": -6.214854,
       "lon": 106.878174,
       "toward": "Pulo Gebang",
-      "board_per_min": 0.75,
+      "board_per_min": 1.3,
       "alight_share": 0.08
     },
     {
@@ -64,7 +64,7 @@
       "lat": -6.21462,
       "lon": 106.88224,
       "toward": "Pulo Gebang",
-      "board_per_min": 0.81,
+      "board_per_min": 1.41,
       "alight_share": 0.09
     },
     {
@@ -75,7 +75,7 @@
       "lat": -6.213631,
       "lon": 106.889877,
       "toward": "Pulo Gebang",
-      "board_per_min": 0.81,
+      "board_per_min": 1.4,
       "alight_share": 0.1
     },
     {
@@ -86,7 +86,7 @@
       "lat": -6.213498,
       "lon": 106.898648,
       "toward": "Pulo Gebang",
-      "board_per_min": 0.64,
+      "board_per_min": 1.11,
       "alight_share": 0.11
     },
     {
@@ -97,7 +97,7 @@
       "lat": -6.213567,
       "lon": 106.903081,
       "toward": "Pulo Gebang",
-      "board_per_min": 0.71,
+      "board_per_min": 1.23,
       "alight_share": 0.12
     },
     {
@@ -108,7 +108,7 @@
       "lat": -6.214381,
       "lon": 106.911898,
       "toward": "Pulo Gebang",
-      "board_per_min": 0.62,
+      "board_per_min": 1.08,
       "alight_share": 0.14
     },
     {
@@ -119,7 +119,7 @@
       "lat": -6.215092,
       "lon": 106.91771,
       "toward": "Pulo Gebang",
-      "board_per_min": 0.75,
+      "board_per_min": 1.3,
       "alight_share": 0.17
     },
     {
@@ -130,7 +130,7 @@
       "lat": -6.21593,
       "lon": 106.924384,
       "toward": "Pulo Gebang",
-      "board_per_min": 0.78,
+      "board_per_min": 1.36,
       "alight_share": 0.2
     },
     {
@@ -141,7 +141,7 @@
       "lat": -6.216653,
       "lon": 106.930552,
       "toward": "Pulo Gebang",
-      "board_per_min": 1.02,
+      "board_per_min": 1.77,
       "alight_share": 0.25
     },
     {
@@ -152,7 +152,7 @@
       "lat": -6.214133,
       "lon": 106.939575,
       "toward": "Pulo Gebang",
-      "board_per_min": 0.57,
+      "board_per_min": 0.99,
       "alight_share": 0.33
     },
     {
@@ -163,7 +163,7 @@
       "lat": -6.212499,
       "lon": 106.94537,
       "toward": "Pulo Gebang",
-      "board_per_min": 0.7,
+      "board_per_min": 1.22,
       "alight_share": 0.5
     },
     {

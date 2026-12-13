@@ -20,7 +20,7 @@
       "lat": -6.305712,
       "lon": 106.818835,
       "toward": "Senayan Bank Jakarta",
-      "board_per_min": 0.11,
+      "board_per_min": 0.16,
       "alight_share": 0.0
     },
     {
@@ -31,7 +31,7 @@
       "lat": -6.294596,
       "lon": 106.822111,
       "toward": "Senayan Bank Jakarta",
-      "board_per_min": 0.28,
+      "board_per_min": 0.4,
       "alight_share": 0.03
     },
     {
@@ -42,7 +42,7 @@
       "lat": -6.290953,
       "lon": 106.82362,
       "toward": "Senayan Bank Jakarta",
-      "board_per_min": 0.18,
+      "board_per_min": 0.27,
       "alight_share": 0.03
     },
     {
@@ -53,7 +53,7 @@
       "lat": -6.285343,
       "lon": 106.826286,
       "toward": "Senayan Bank Jakarta",
-      "board_per_min": 0.12,
+      "board_per_min": 0.17,
       "alight_share": 0.03
     },
     {
@@ -64,7 +64,7 @@
       "lat": -6.278385,
       "lon": 106.829687,
       "toward": "Senayan Bank Jakarta",
-      "board_per_min": 0.22,
+      "board_per_min": 0.32,
       "alight_share": 0.04
     },
     {
@@ -75,7 +75,7 @@
       "lat": -6.274343,
       "lon": 106.830266,
       "toward": "Senayan Bank Jakarta",
-      "board_per_min": 0.28,
+      "board_per_min": 0.4,
       "alight_share": 0.04
     },
     {
@@ -86,7 +86,7 @@
       "lat": -6.262377,
       "lon": 106.829762,
       "toward": "Senayan Bank Jakarta",
-      "board_per_min": 0.27,
+      "board_per_min": 0.39,
       "alight_share": 0.04
     },
     {
@@ -97,7 +97,7 @@
       "lat": -6.25697,
       "lon": 106.828067,
       "toward": "Senayan Bank Jakarta",
-      "board_per_min": 0.22,
+      "board_per_min": 0.32,
       "alight_share": 0.04
     },
     {
@@ -108,7 +108,7 @@
       "lat": -6.252395,
       "lon": 106.826956,
       "toward": "Senayan Bank Jakarta",
-      "board_per_min": 0.25,
+      "board_per_min": 0.37,
       "alight_share": 0.04
     },
     {
@@ -119,7 +119,7 @@
       "lat": -6.242748,
       "lon": 106.825685,
       "toward": "Senayan Bank Jakarta",
-      "board_per_min": 0.25,
+      "board_per_min": 0.36,
       "alight_share": 0.04
     },
     {
@@ -130,7 +130,7 @@
       "lat": -6.240215,
       "lon": 106.830883,
       "toward": "Senayan Bank Jakarta",
-      "board_per_min": 0.19,
+      "board_per_min": 0.28,
       "alight_share": 0.05
     },
     {
@@ -141,7 +141,7 @@
       "lat": -6.238945,
       "lon": 106.81627,
       "toward": "Senayan Bank Jakarta",
-      "board_per_min": 0.2,
+      "board_per_min": 0.29,
       "alight_share": 0.05
     },
     {
@@ -152,7 +152,7 @@
       "lat": -6.239238,
       "lon": 106.807773,
       "toward": "Senayan Bank Jakarta",
-      "board_per_min": 0.24,
+      "board_per_min": 0.35,
       "alight_share": 0.05
     },
     {
@@ -163,7 +163,7 @@
       "lat": -6.236472,
       "lon": 106.798412,
       "toward": "Senayan Bank Jakarta",
-      "board_per_min": 0.28,
+      "board_per_min": 0.4,
       "alight_share": 0.05
     },
     {
@@ -174,7 +174,7 @@
       "lat": -6.227847,
       "lon": 106.800843,
       "toward": "Senayan Bank Jakarta",
-      "board_per_min": 0.15,
+      "board_per_min": 0.22,
       "alight_share": 0.06
     },
     {
@@ -185,7 +185,7 @@
       "lat": -6.224212,
       "lon": 106.805729,
       "toward": "Ragunan",
-      "board_per_min": 0.19,
+      "board_per_min": 0.27,
       "alight_share": 0.06
     },
     {
@@ -196,7 +196,7 @@
       "lat": -6.224206,
       "lon": 106.80589,
       "toward": "Ragunan",
-      "board_per_min": 0.27,
+      "board_per_min": 0.39,
       "alight_share": 0.06
     },
     {
@@ -207,7 +207,7 @@
       "lat": -6.227855,
       "lon": 106.801046,
       "toward": "Ragunan",
-      "board_per_min": 0.12,
+      "board_per_min": 0.17,
       "alight_share": 0.07
     },
     {
@@ -218,7 +218,7 @@
       "lat": -6.236477,
       "lon": 106.798482,
       "toward": "Ragunan",
-      "board_per_min": 0.29,
+      "board_per_min": 0.41,
       "alight_share": 0.07
     },
     {
@@ -229,7 +229,7 @@
       "lat": -6.239863,
       "lon": 106.798965,
       "toward": "Ragunan",
-      "board_per_min": 0.16,
+      "board_per_min": 0.23,
       "alight_share": 0.08
     },
     {
@@ -240,7 +240,7 @@
       "lat": -6.239168,
       "lon": 106.807773,
       "toward": "Ragunan",
-      "board_per_min": 0.26,
+      "board_per_min": 0.37,
       "alight_share": 0.08
     },
     {
@@ -251,7 +251,7 @@
       "lat": -6.238912,
       "lon": 106.816194,
       "toward": "Ragunan",
-      "board_per_min": 0.18,
+      "board_per_min": 0.26,
       "alight_share": 0.09
     },
     {
@@ -262,7 +262,7 @@
       "lat": -6.24021,
       "lon": 106.830969,
       "toward": "Ragunan",
-      "board_per_min": 0.14,
+      "board_per_min": 0.2,
       "alight_share": 0.1
     },
     {
@@ -273,7 +273,7 @@
       "lat": -6.242737,
       "lon": 106.825744,
       "toward": "Ragunan",
-      "board_per_min": 0.13,
+      "board_per_min": 0.18,
       "alight_share": 0.11
     },
     {
@@ -284,7 +284,7 @@
       "lat": -6.252389,
       "lon": 106.826988,
       "toward": "Ragunan",
-      "board_per_min": 0.27,
+      "board_per_min": 0.39,
       "alight_share": 0.12
     },
     {
@@ -295,7 +295,7 @@
       "lat": -6.256965,
       "lon": 106.828104,
       "toward": "Ragunan",
-      "board_per_min": 0.23,
+      "board_per_min": 0.33,
       "alight_share": 0.14
     },
     {
@@ -306,7 +306,7 @@
       "lat": -6.262356,
       "lon": 106.829783,
       "toward": "Ragunan",
-      "board_per_min": 0.24,
+      "board_per_min": 0.35,
       "alight_share": 0.17
     },
     {
@@ -317,7 +317,7 @@
       "lat": -6.274348,
       "lon": 106.830336,
       "toward": "Ragunan",
-      "board_per_min": 0.24,
+      "board_per_min": 0.34,
       "alight_share": 0.2
     },
     {
@@ -328,7 +328,7 @@
       "lat": -6.278422,
       "lon": 106.829762,
       "toward": "Ragunan",
-      "board_per_min": 0.22,
+      "board_per_min": 0.31,
       "alight_share": 0.25
     },
     {
@@ -339,7 +339,7 @@
       "lat": -6.285349,
       "lon": 106.826329,
       "toward": "Ragunan",
-      "board_per_min": 0.19,
+      "board_per_min": 0.27,
       "alight_share": 0.33
     },
     {
@@ -350,7 +350,7 @@
       "lat": -6.290979,
       "lon": 106.823689,
       "toward": "Ragunan",
-      "board_per_min": 0.26,
+      "board_per_min": 0.37,
       "alight_share": 0.5
     },
     {

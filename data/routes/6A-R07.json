@@ -20,7 +20,7 @@
       "lat": -6.180524,
       "lon": 106.826441,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.27,
+      "board_per_min": 0.39,
       "alight_share": 0.0
     },
     {
@@ -31,7 +31,7 @@
       "lat": -6.184195,
       "lon": 106.8232317,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.49,
+      "board_per_min": 0.7,
       "alight_share": 0.05
     },
     {
@@ -42,7 +42,7 @@
       "lat": -6.188043,
       "lon": 106.823051,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.53,
+      "board_per_min": 0.76,
       "alight_share": 0.05
     },
     {
@@ -53,7 +53,7 @@
       "lat": -6.193842,
       "lon": 106.823077,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.38,
+      "board_per_min": 0.54,
       "alight_share": 0.06
     },
     {
@@ -64,7 +64,7 @@
       "lat": -6.209205,
       "lon": 106.830271,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.28,
+      "board_per_min": 0.41,
       "alight_share": 0.06
     },
     {
@@ -75,7 +75,7 @@
       "lat": -6.213471,
       "lon": 106.830497,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.28,
+      "board_per_min": 0.4,
       "alight_share": 0.06
     },
     {
@@ -86,7 +86,7 @@
       "lat": -6.216708,
       "lon": 106.830765,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.27,
+      "board_per_min": 0.39,
       "alight_share": 0.07
     },
     {
@@ -97,7 +97,7 @@
       "lat": -6.221641,
       "lon": 106.832283,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.37,
+      "board_per_min": 0.53,
       "alight_share": 0.07
     },
     {
@@ -108,7 +108,7 @@
       "lat": -6.228825,
       "lon": 106.833233,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.34,
+      "board_per_min": 0.49,
       "alight_share": 0.08
     },
     {
@@ -119,7 +119,7 @@
       "lat": -6.232696,
       "lon": 106.832085,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.46,
+      "board_per_min": 0.66,
       "alight_share": 0.08
     },
     {
@@ -130,7 +130,7 @@
       "lat": -6.23477,
       "lon": 106.829027,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.21,
+      "board_per_min": 0.3,
       "alight_share": 0.09
     },
     {
@@ -141,7 +141,7 @@
       "lat": -6.242737,
       "lon": 106.825744,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.24,
+      "board_per_min": 0.34,
       "alight_share": 0.1
     },
     {
@@ -152,7 +152,7 @@
       "lat": -6.252389,
       "lon": 106.826988,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.5,
+      "board_per_min": 0.72,
       "alight_share": 0.11
     },
     {
@@ -163,7 +163,7 @@
       "lat": -6.256965,
       "lon": 106.828104,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.44,
+      "board_per_min": 0.63,
       "alight_share": 0.12
     },
     {
@@ -174,7 +174,7 @@
       "lat": -6.262356,
       "lon": 106.829783,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.45,
+      "board_per_min": 0.65,
       "alight_share": 0.14
     },
     {
@@ -185,7 +185,7 @@
       "lat": -6.274348,
       "lon": 106.830336,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.45,
+      "board_per_min": 0.64,
       "alight_share": 0.17
     },
     {
@@ -196,7 +196,7 @@
       "lat": -6.278422,
       "lon": 106.829762,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.41,
+      "board_per_min": 0.58,
       "alight_share": 0.2
     },
     {
@@ -207,7 +207,7 @@
       "lat": -6.285349,
       "lon": 106.826329,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.35,
+      "board_per_min": 0.51,
       "alight_share": 0.25
     },
     {
@@ -218,7 +218,7 @@
       "lat": -6.290979,
       "lon": 106.823689,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.48,
+      "board_per_min": 0.69,
       "alight_share": 0.33
     },
     {
@@ -229,7 +229,7 @@
       "lat": -6.294671,
       "lon": 106.822135,
       "toward": "Ragunan via Kuningan",
-      "board_per_min": 0.48,
+      "board_per_min": 0.68,
       "alight_share": 0.5
     },
     {

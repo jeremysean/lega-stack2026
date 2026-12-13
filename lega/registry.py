@@ -136,6 +136,11 @@ class Registry:
             profile=layout.profile if layout else None,
         )
 
+    def mean_capacity(self, route: str) -> float:
+        mix = self.raw.fleet_mix.routes.get(route, self.raw.fleet_mix.default)
+        caps = [self.bus_types[self.raw.bus_models[m].bus_type].capacity for m in mix]
+        return sum(c * w for c, w in zip(caps, mix.values(), strict=True)) / sum(mix.values())
+
     def new_vehicle(self, vehicle_id: str, route: str, rng: random.Random) -> SimVehicle:
         """A simulated bus for `route`, its model drawn from the route's fleet mix."""
         mix = self.raw.fleet_mix.routes.get(route, self.raw.fleet_mix.default)

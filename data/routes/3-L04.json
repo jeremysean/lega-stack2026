@@ -20,7 +20,7 @@
       "lat": -6.154449,
       "lon": 106.7055,
       "toward": "Monumen Nasional",
-      "board_per_min": 0.69,
+      "board_per_min": 0.54,
       "alight_share": 0.0
     },
     {
@@ -31,7 +31,7 @@
       "lat": -6.154742,
       "lon": 106.715232,
       "toward": "Monumen Nasional",
-      "board_per_min": 0.96,
+      "board_per_min": 0.75,
       "alight_share": 0.04
     },
     {
@@ -42,7 +42,7 @@
       "lat": -6.152961,
       "lon": 106.719285,
       "toward": "Monumen Nasional",
-      "board_per_min": 1.02,
+      "board_per_min": 0.8,
       "alight_share": 0.04
     },
     {
@@ -53,7 +53,7 @@
       "lat": -6.153867,
       "lon": 106.726202,
       "toward": "Monumen Nasional",
-      "board_per_min": 0.58,
+      "board_per_min": 0.45,
       "alight_share": 0.04
     },
     {
@@ -64,7 +64,7 @@
       "lat": -6.154762,
       "lon": 106.730332,
       "toward": "Monumen Nasional",
-      "board_per_min": 0.82,
+      "board_per_min": 0.64,
       "alight_share": 0.05
     },
     {
@@ -75,7 +75,7 @@
       "lat": -6.154555,
       "lon": 106.7381,
       "toward": "Monumen Nasional",
-      "board_per_min": 1.09,
+      "board_per_min": 0.85,
       "alight_share": 0.05
     },
     {
@@ -86,7 +86,7 @@
       "lat": -6.155473,
       "lon": 106.749473,
       "toward": "Monumen Nasional",
-      "board_per_min": 1.4,
+      "board_per_min": 1.1,
       "alight_share": 0.05
     },
     {
@@ -97,7 +97,7 @@
       "lat": -6.157142,
       "lon": 106.757905,
       "toward": "Monumen Nasional",
-      "board_per_min": 0.78,
+      "board_per_min": 0.61,
       "alight_share": 0.05
     },
     {
@@ -108,7 +108,7 @@
       "lat": -6.163287,
       "lon": 106.775086,
       "toward": "Monumen Nasional",
-      "board_per_min": 0.67,
+      "board_per_min": 0.52,
       "alight_share": 0.06
     },
     {
@@ -119,7 +119,7 @@
       "lat": -6.166481,
       "lon": 106.786459,
       "toward": "Monumen Nasional",
-      "board_per_min": 1.22,
+      "board_per_min": 0.95,
       "alight_share": 0.06
     },
     {
@@ -130,7 +130,7 @@
       "lat": -6.166769,
       "lon": 106.78976,
       "toward": "Monumen Nasional",
-      "board_per_min": 0.88,
+      "board_per_min": 0.69,
       "alight_share": 0.06
     },
     {
@@ -141,7 +141,7 @@
       "lat": -6.166252,
       "lon": 106.796803,
       "toward": "Monumen Nasional",
-      "board_per_min": 1.2,
+      "board_per_min": 0.94,
       "alight_share": 0.07
     },
     {
@@ -152,7 +152,7 @@
       "lat": -6.169948,
       "lon": 106.816978,
       "toward": "Monumen Nasional",
-      "board_per_min": 0.88,
+      "board_per_min": 0.69,
       "alight_share": 0.07
     },
     {
@@ -163,7 +163,7 @@
       "lat": -6.176139,
       "lon": 106.822929,
       "toward": "Kalideres",
-      "board_per_min": 0.84,
+      "board_per_min": 0.65,
       "alight_share": 0.08
     },
     {
@@ -174,7 +174,7 @@
       "lat": -6.176353,
       "lon": 106.822806,
       "toward": "Kalideres",
-      "board_per_min": 0.57,
+      "board_per_min": 0.45,
       "alight_share": 0.08
     },
     {
@@ -185,7 +185,7 @@
       "lat": -6.17001,
       "lon": 106.81699,
       "toward": "Kalideres",
-      "board_per_min": 0.88,
+      "board_per_min": 0.69,
       "alight_share": 0.09
     },
     {
@@ -196,7 +196,7 @@
       "lat": -6.166316,
       "lon": 106.796808,
       "toward": "Kalideres",
-      "board_per_min": 0.95,
+      "board_per_min": 0.75,
       "alight_share": 0.1
     },
     {
@@ -207,7 +207,7 @@
       "lat": -6.166853,
       "lon": 106.789668,
       "toward": "Kalideres",
-      "board_per_min": 1.01,
+      "board_per_min": 0.79,
       "alight_share": 0.11
     },
     {
@@ -218,7 +218,7 @@
       "lat": -6.166614,
       "lon": 106.78661,
       "toward": "Kalideres",
-      "board_per_min": 0.68,
+      "board_per_min": 0.53,
       "alight_share": 0.12
     },
     {
@@ -229,7 +229,7 @@
       "lat": -6.163413,
       "lon": 106.77522,
       "toward": "Kalideres",
-      "board_per_min": 0.56,
+      "board_per_min": 0.44,
       "alight_share": 0.14
     },
     {
@@ -240,7 +240,7 @@
       "lat": -6.157211,
       "lon": 106.757884,
       "toward": "Kalideres",
-      "board_per_min": 1.41,
+      "board_per_min": 1.11,
       "alight_share": 0.17
     },
     {
@@ -251,7 +251,7 @@
       "lat": -6.155563,
       "lon": 106.749457,
       "toward": "Kalideres",
-      "board_per_min": 0.53,
+      "board_per_min": 0.42,
       "alight_share": 0.2
     },
     {
@@ -262,7 +262,7 @@
       "lat": -6.154657,
       "lon": 106.738095,
       "toward": "Kalideres",
-      "board_per_min": 0.96,
+      "board_per_min": 0.75,
       "alight_share": 0.25
     },
     {
@@ -273,7 +273,7 @@
       "lat": -6.154861,
       "lon": 106.730332,
       "toward": "Kalideres",
-      "board_per_min": 0.84,
+      "board_per_min": 0.66,
       "alight_share": 0.33
     },
     {
@@ -284,7 +284,7 @@
       "lat": -6.153942,
       "lon": 106.726191,
       "toward": "Kalideres",
-      "board_per_min": 0.65,
+      "board_per_min": 0.51,
       "alight_share": 0.5
     },
     {

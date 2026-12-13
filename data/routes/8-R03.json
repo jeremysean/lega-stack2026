@@ -20,7 +20,7 @@
       "lat": -6.28938,
       "lon": 106.774076,
       "toward": "Pasar Baru",
-      "board_per_min": 1.67,
+      "board_per_min": 1.31,
       "alight_share": 0.0
     },
     {
@@ -31,7 +31,7 @@
       "lat": -6.282128,
       "lon": 106.772028,
       "toward": "Pasar Baru",
-      "board_per_min": 1.45,
+      "board_per_min": 1.14,
       "alight_share": 0.04
     },
     {
@@ -42,7 +42,7 @@
       "lat": -6.286762,
       "lon": 106.779952,
       "toward": "Pasar Baru",
-      "board_per_min": 2.08,
+      "board_per_min": 1.63,
       "alight_share": 0.04
     },
     {
@@ -53,7 +53,7 @@
       "lat": -6.267224,
       "lon": 106.783614,
       "toward": "Pasar Baru",
-      "board_per_min": 2.06,
+      "board_per_min": 1.62,
       "alight_share": 0.04
     },
     {
@@ -64,7 +64,7 @@
       "lat": -6.256997,
       "lon": 106.781676,
       "toward": "Pasar Baru",
-      "board_per_min": 1.74,
+      "board_per_min": 1.37,
       "alight_share": 0.05
     },
     {
@@ -75,7 +75,7 @@
       "lat": -6.252688,
       "lon": 106.781616,
       "toward": "Pasar Baru",
-      "board_per_min": 1.22,
+      "board_per_min": 0.96,
       "alight_share": 0.05
     },
     {
@@ -86,7 +86,7 @@
       "lat": -6.238352,
       "lon": 106.783208,
       "toward": "Pasar Baru",
-      "board_per_min": 2.15,
+      "board_per_min": 1.69,
       "alight_share": 0.05
     },
     {
@@ -97,7 +97,7 @@
       "lat": -6.233916,
       "lon": 106.786458,
       "toward": "Pasar Baru",
-      "board_per_min": 2.52,
+      "board_per_min": 1.98,
       "alight_share": 0.05
     },
     {
@@ -108,7 +108,7 @@
       "lat": -6.221458,
       "lon": 106.783239,
       "toward": "Pasar Baru",
-      "board_per_min": 1.17,
+      "board_per_min": 0.92,
       "alight_share": 0.06
     },
     {
@@ -119,7 +119,7 @@
       "lat": -6.218424,
       "lon": 106.777588,
       "toward": "Pasar Baru",
-      "board_per_min": 1.33,
+      "board_per_min": 1.05,
       "alight_share": 0.06
     },
     {
@@ -130,7 +130,7 @@
       "lat": -6.212954,
       "lon": 106.772231,
       "toward": "Pasar Baru",
-      "board_per_min": 1.98,
+      "board_per_min": 1.56,
       "alight_share": 0.06
     },
     {
@@ -141,7 +141,7 @@
       "lat": -6.20556,
       "lon": 106.769487,
       "toward": "Pasar Baru",
-      "board_per_min": 1.21,
+      "board_per_min": 0.95,
       "alight_share": 0.07
     },
     {
@@ -152,7 +152,7 @@
       "lat": -6.194311,
       "lon": 106.76887,
       "toward": "Pasar Baru",
-      "board_per_min": 2.11,
+      "board_per_min": 1.66,
       "alight_share": 0.07
     },
     {
@@ -163,7 +163,7 @@
       "lat": -6.185266,
       "lon": 106.76842,
       "toward": "Pasar Baru",
-      "board_per_min": 2.78,
+      "board_per_min": 2.19,
       "alight_share": 0.08
     },
     {
@@ -174,7 +174,7 @@
       "lat": -6.174501,
       "lon": 106.765816,
       "toward": "Pasar Baru",
-      "board_per_min": 2.6,
+      "board_per_min": 2.04,
       "alight_share": 0.08
     },
     {
@@ -185,7 +185,7 @@
       "lat": -6.164433,
       "lon": 106.762974,
       "toward": "Pasar Baru",
-      "board_per_min": 2.78,
+      "board_per_min": 2.19,
       "alight_share": 0.09
     },
     {
@@ -196,7 +196,7 @@
       "lat": -6.163347,
       "lon": 106.77525,
       "toward": "Pasar Baru",
-      "board_per_min": 2.24,
+      "board_per_min": 1.76,
       "alight_share": 0.1
     },
     {
@@ -207,7 +207,7 @@
       "lat": -6.166481,
       "lon": 106.786459,
       "toward": "Pasar Baru",
-      "board_per_min": 2.3,
+      "board_per_min": 1.81,
       "alight_share": 0.11
     },
     {
@@ -218,7 +218,7 @@
       "lat": -6.16737698,
       "lon": 106.78852558,
       "toward": "Pasar Baru",
-      "board_per_min": 2.43,
+      "board_per_min": 1.91,
       "alight_share": 0.12
     },
     {
@@ -229,7 +229,7 @@
       "lat": -6.175783,
       "lon": 106.793104,
       "toward": "Pasar Baru",
-      "board_per_min": 2.02,
+      "board_per_min": 1.59,
       "alight_share": 0.14
     },
     {
@@ -240,7 +240,7 @@
       "lat": -6.176833,
       "lon": 106.800344,
       "toward": "Pasar Baru",
-      "board_per_min": 1.87,
+      "board_per_min": 1.47,
       "alight_share": 0.17
     },
     {
@@ -251,7 +251,7 @@
       "lat": -6.171114,
       "lon": 106.810112,
       "toward": "Pasar Baru",
-      "board_per_min": 2.39,
+      "board_per_min": 1.88,
       "alight_share": 0.2
     },
     {
@@ -262,7 +262,7 @@
       "lat": -6.169948,
       "lon": 106.816978,
       "toward": "Pasar Baru",
-      "board_per_min": 1.67,
+      "board_per_min": 1.31,
       "alight_share": 0.25
     },
     {
@@ -273,7 +273,7 @@
       "lat": -6.16759,
       "lon": 106.828212,
       "toward": "Pasar Baru",
-      "board_per_min": 1.61,
+      "board_per_min": 1.27,
       "alight_share": 0.33
     },
     {
@@ -284,7 +284,7 @@
       "lat": -6.168012,
       "lon": 106.83091,
       "toward": "Pasar Baru",
-      "board_per_min": 1.5,
+      "board_per_min": 1.18,
       "alight_share": 0.5
     },
     {

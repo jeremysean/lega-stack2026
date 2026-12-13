@@ -20,7 +20,7 @@
       "lat": -6.136827,
       "lon": 106.814876,
       "toward": "Damai",
-      "board_per_min": 1.46,
+      "board_per_min": 1.14,
       "alight_share": 0.0
     },
     {
@@ -31,7 +31,7 @@
       "lat": -6.144544,
       "lon": 106.815514,
       "toward": "Damai",
-      "board_per_min": 0.9,
+      "board_per_min": 0.7,
       "alight_share": 0.1
     },
     {
@@ -42,7 +42,7 @@
       "lat": -6.149291,
       "lon": 106.816732,
       "toward": "Damai",
-      "board_per_min": 1.09,
+      "board_per_min": 0.85,
       "alight_share": 0.11
     },
     {
@@ -53,7 +53,7 @@
       "lat": -6.153943,
       "lon": 106.817952,
       "toward": "Damai",
-      "board_per_min": 0.65,
+      "board_per_min": 0.51,
       "alight_share": 0.12
     },
     {
@@ -64,7 +64,7 @@
       "lat": -6.157366,
       "lon": 106.818702,
       "toward": "Damai",
-      "board_per_min": 0.63,
+      "board_per_min": 0.49,
       "alight_share": 0.14
     },
     {
@@ -75,7 +75,7 @@
       "lat": -6.162678,
       "lon": 106.819945,
       "toward": "Damai",
-      "board_per_min": 0.69,
+      "board_per_min": 0.54,
       "alight_share": 0.17
     },
     {
@@ -86,7 +86,7 @@
       "lat": -6.17001,
       "lon": 106.81699,
       "toward": "Damai",
-      "board_per_min": 0.9,
+      "board_per_min": 0.7,
       "alight_share": 0.2
     },
     {
@@ -97,7 +97,7 @@
       "lat": -6.166316,
       "lon": 106.796808,
       "toward": "Damai",
-      "board_per_min": 0.97,
+      "board_per_min": 0.76,
       "alight_share": 0.25
     },
     {
@@ -108,7 +108,7 @@
       "lat": -6.166842,
       "lon": 106.78977,
       "toward": "Damai",
-      "board_per_min": 1.24,
+      "board_per_min": 0.97,
       "alight_share": 0.33
     },
     {
@@ -119,7 +119,7 @@
       "lat": -6.166614,
       "lon": 106.78661,
       "toward": "Damai",
-      "board_per_min": 0.69,
+      "board_per_min": 0.54,
       "alight_share": 0.5
     },
     {

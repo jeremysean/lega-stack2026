@@ -20,7 +20,7 @@
       "lat": -6.305712,
       "lon": 106.818835,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.22,
+      "board_per_min": 0.32,
       "alight_share": 0.0
     },
     {
@@ -31,7 +31,7 @@
       "lat": -6.294596,
       "lon": 106.822111,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.56,
+      "board_per_min": 0.8,
       "alight_share": 0.05
     },
     {
@@ -42,7 +42,7 @@
       "lat": -6.290953,
       "lon": 106.82362,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.37,
+      "board_per_min": 0.54,
       "alight_share": 0.06
     },
     {
@@ -53,7 +53,7 @@
       "lat": -6.285343,
       "lon": 106.826286,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.24,
+      "board_per_min": 0.35,
       "alight_share": 0.06
     },
     {
@@ -64,7 +64,7 @@
       "lat": -6.278385,
       "lon": 106.829687,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.45,
+      "board_per_min": 0.64,
       "alight_share": 0.06
     },
     {
@@ -75,7 +75,7 @@
       "lat": -6.274343,
       "lon": 106.830266,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.57,
+      "board_per_min": 0.82,
       "alight_share": 0.07
     },
     {
@@ -86,7 +86,7 @@
       "lat": -6.262377,
       "lon": 106.829762,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.55,
+      "board_per_min": 0.79,
       "alight_share": 0.07
     },
     {
@@ -97,7 +97,7 @@
       "lat": -6.25697,
       "lon": 106.828067,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.45,
+      "board_per_min": 0.65,
       "alight_share": 0.08
     },
     {
@@ -108,7 +108,7 @@
       "lat": -6.252395,
       "lon": 106.826956,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.51,
+      "board_per_min": 0.74,
       "alight_share": 0.08
     },
     {
@@ -119,7 +119,7 @@
       "lat": -6.242748,
       "lon": 106.825685,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.51,
+      "board_per_min": 0.73,
       "alight_share": 0.09
     },
     {
@@ -130,7 +130,7 @@
       "lat": -6.233482,
       "lon": 106.822042,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.24,
+      "board_per_min": 0.34,
       "alight_share": 0.1
     },
     {
@@ -141,7 +141,7 @@
       "lat": -6.227453,
       "lon": 106.817652,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.38,
+      "board_per_min": 0.54,
       "alight_share": 0.11
     },
     {
@@ -152,7 +152,7 @@
       "lat": -6.220596,
       "lon": 106.813004,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.51,
+      "board_per_min": 0.73,
       "alight_share": 0.12
     },
     {
@@ -163,7 +163,7 @@
       "lat": -6.212352,
       "lon": 106.819981,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.5,
+      "board_per_min": 0.72,
       "alight_share": 0.14
     },
     {
@@ -174,7 +174,7 @@
       "lat": -6.205723,
       "lon": 106.822182,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.58,
+      "board_per_min": 0.83,
       "alight_share": 0.17
     },
     {
@@ -185,7 +185,7 @@
       "lat": -6.19696,
       "lon": 106.823062,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.2,
+      "board_per_min": 0.29,
       "alight_share": 0.2
     },
     {
@@ -196,7 +196,7 @@
       "lat": -6.193838,
       "lon": 106.822995,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.26,
+      "board_per_min": 0.38,
       "alight_share": 0.25
     },
     {
@@ -207,7 +207,7 @@
       "lat": -6.188262,
       "lon": 106.822938,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.51,
+      "board_per_min": 0.73,
       "alight_share": 0.33
     },
     {
@@ -218,7 +218,7 @@
       "lat": -6.182776,
       "lon": 106.8228,
       "toward": "Balai Kota via Semanggi",
-      "board_per_min": 0.56,
+      "board_per_min": 0.8,
       "alight_share": 0.5
     },
     {

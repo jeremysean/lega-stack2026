@@ -20,7 +20,7 @@
       "lat": -6.291098,
       "lon": 106.886348,
       "toward": "Pluit",
-      "board_per_min": 1.53,
+      "board_per_min": 1.63,
       "alight_share": 0.0
     },
     {
@@ -31,7 +31,7 @@
       "lat": -6.290173,
       "lon": 106.881172,
       "toward": "Pluit",
-      "board_per_min": 1.49,
+      "board_per_min": 1.59,
       "alight_share": 0.04
     },
     {
@@ -42,7 +42,7 @@
       "lat": -6.250352,
       "lon": 106.873536,
       "toward": "Pluit",
-      "board_per_min": 1.96,
+      "board_per_min": 2.09,
       "alight_share": 0.04
     },
     {
@@ -53,7 +53,7 @@
       "lat": -6.245901,
       "lon": 106.871194,
       "toward": "Pluit",
-      "board_per_min": 1.11,
+      "board_per_min": 1.18,
       "alight_share": 0.04
     },
     {
@@ -64,7 +64,7 @@
       "lat": -6.243292,
       "lon": 106.86356,
       "toward": "Pluit",
-      "board_per_min": 1.76,
+      "board_per_min": 1.88,
       "alight_share": 0.05
     },
     {
@@ -75,7 +75,7 @@
       "lat": -6.243376,
       "lon": 106.858187,
       "toward": "Pluit",
-      "board_per_min": 0.76,
+      "board_per_min": 0.81,
       "alight_share": 0.05
     },
     {
@@ -86,7 +86,7 @@
       "lat": -6.243338,
       "lon": 106.85212,
       "toward": "Pluit",
-      "board_per_min": 1.83,
+      "board_per_min": 1.95,
       "alight_share": 0.05
     },
     {
@@ -97,7 +97,7 @@
       "lat": -6.2433,
       "lon": 106.84388,
       "toward": "Pluit",
-      "board_per_min": 0.81,
+      "board_per_min": 0.87,
       "alight_share": 0.05
     },
     {
@@ -108,7 +108,7 @@
       "lat": -6.241691,
       "lon": 106.83737592,
       "toward": "Pluit",
-      "board_per_min": 1.03,
+      "board_per_min": 1.1,
       "alight_share": 0.06
     },
     {
@@ -119,7 +119,7 @@
       "lat": -6.238863,
       "lon": 106.83022,
       "toward": "Pluit",
-      "board_per_min": 0.74,
+      "board_per_min": 0.79,
       "alight_share": 0.06
     },
     {
@@ -130,7 +130,7 @@
       "lat": -6.237267,
       "lon": 106.827929,
       "toward": "Pluit",
-      "board_per_min": 1.39,
+      "board_per_min": 1.49,
       "alight_share": 0.06
     },
     {
@@ -141,7 +141,7 @@
       "lat": -6.233406,
       "lon": 106.821958,
       "toward": "Pluit",
-      "board_per_min": 1.41,
+      "board_per_min": 1.5,
       "alight_share": 0.07
     },
     {
@@ -152,7 +152,7 @@
       "lat": -6.227374,
       "lon": 106.817584,
       "toward": "Pluit",
-      "board_per_min": 2.02,
+      "board_per_min": 2.15,
       "alight_share": 0.07
     },
     {
@@ -163,7 +163,7 @@
       "lat": -6.220511,
       "lon": 106.812943,
       "toward": "Pluit",
-      "board_per_min": 1.68,
+      "board_per_min": 1.79,
       "alight_share": 0.08
     },
     {
@@ -174,7 +174,7 @@
       "lat": -6.213962,
       "lon": 106.808428,
       "toward": "Pluit",
-      "board_per_min": 1.84,
+      "board_per_min": 1.96,
       "alight_share": 0.08
     },
     {
@@ -185,7 +185,7 @@
       "lat": -6.201963,
       "lon": 106.799812,
       "toward": "Pluit",
-      "board_per_min": 1.2,
+      "board_per_min": 1.28,
       "alight_share": 0.09
     },
     {
@@ -196,7 +196,7 @@
       "lat": -6.18991,
       "lon": 106.796939,
       "toward": "Pluit",
-      "board_per_min": 1.33,
+      "board_per_min": 1.41,
       "alight_share": 0.1
     },
     {
@@ -207,7 +207,7 @@
       "lat": -6.184506,
       "lon": 106.796739,
       "toward": "Pluit",
-      "board_per_min": 0.7,
+      "board_per_min": 0.75,
       "alight_share": 0.11
     },
     {
@@ -218,7 +218,7 @@
       "lat": -6.175635,
       "lon": 106.792248,
       "toward": "Pluit",
-      "board_per_min": 1.95,
+      "board_per_min": 2.08,
       "alight_share": 0.12
     },
     {
@@ -229,7 +229,7 @@
       "lat": -6.16720631,
       "lon": 106.78781211,
       "toward": "Pluit",
-      "board_per_min": 1.24,
+      "board_per_min": 1.33,
       "alight_share": 0.14
     },
     {
@@ -240,7 +240,7 @@
       "lat": -6.160164,
       "lon": 106.790684,
       "toward": "Pluit",
-      "board_per_min": 1.31,
+      "board_per_min": 1.4,
       "alight_share": 0.17
     },
     {
@@ -251,7 +251,7 @@
       "lat": -6.152006,
       "lon": 106.794881,
       "toward": "Pluit",
-      "board_per_min": 1.5,
+      "board_per_min": 1.6,
       "alight_share": 0.2
     },
     {
@@ -262,7 +262,7 @@
       "lat": -6.14328,
       "lon": 106.793491,
       "toward": "Pluit",
-      "board_per_min": 1.57,
+      "board_per_min": 1.67,
       "alight_share": 0.25
     },
     {
@@ -273,7 +273,7 @@
       "lat": -6.133383,
       "lon": 106.79267,
       "toward": "Pluit",
-      "board_per_min": 1.87,
+      "board_per_min": 1.99,
       "alight_share": 0.33
     },
     {
@@ -284,7 +284,7 @@
       "lat": -6.126314,
       "lon": 106.791937,
       "toward": "Pluit",
-      "board_per_min": 1.37,
+      "board_per_min": 1.46,
       "alight_share": 0.5
     },
     {

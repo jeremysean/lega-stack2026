@@ -20,6 +20,7 @@ from datetime import date
 from itertools import pairwise
 from pathlib import Path
 
+from .registry import default_registry
 from .sim import DATA, ROUTES, TRIPS
 
 FEED_URL = "https://gtfs.transjakarta.co.id/files/file_gtfs.zip"
@@ -27,6 +28,9 @@ DEMAND_KEYS = ("board_per_min", "alight_share")
 CORRIDOR_PASSENGERS = DATA / "corridor_passengers.json"
 # Placeholder demand for routes nobody has tuned: passengers on board at the busiest point.
 PEAK_LOAD = 35
+# Highest peak load a generated route may plan for, as a share of its fleet's mean capacity.
+# Above it, waiting queues grow faster than buses clear them and every bus reads FULL.
+MAX_PEAK_SHARE = 0.5
 # Note of a route file whose demand this module generated, so a rebuild may replace it.
 GENERATED_NOTE = (
     "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the "
@@ -151,15 +155,11 @@ def daily_passengers(table: dict) -> dict[int, float]:
 
 
 def boardings_per_trip(routes: list[dict], per_day: dict[int, float]) -> dict[str, float]:
-    """Each route's boardings per trip, from its corridor's TJ passengers per trip.
-
-    TJ's daily totals set the ratio between corridors: corridor 8 gets about 2.3 times the
-    boardings per trip of corridor 4. The simulator runs peak headways all day, so a daily average
-    would show peak buses as nearly empty. The network's trip-weighted average is therefore set
-    to the PEAK_LOAD placeholder (PEAK_LOAD * 4 boardings per trip). A corridor's variants
-    (9, 9A, 9C, ...) share its total in proportion to their trips. TJ counts passengers per
-    corridor only, so the split across variants, stops and hours is our assumption.
-    """
+    """Each route's boardings per trip, from its corridor's TJ passengers per trip."""
+    # TJ's daily totals set the ratio between corridors. The simulator runs peak headways all
+    # day, so a daily average would show peak buses nearly empty: the trip-weighted network
+    # average is set to the PEAK_LOAD placeholder instead. Variants (9, 9A, ...) share their
+    # corridor per trip. TJ counts per corridor only, so the split below that is our assumption.
     trips: dict[int, float] = {}
     for r in routes:
         c = corridor_of(r["route"])
@@ -167,22 +167,22 @@ def boardings_per_trip(routes: list[dict], per_day: dict[int, float]) -> dict[st
     counted = {c: t for c, t in trips.items() if c in per_day and t > 0}
     if not counted:
         return {}
-    mean = sum(per_day[c] for c in counted) / sum(counted.values())
+    # Square root: corridor 1 carries 4.3 times corridor 4's passengers per trip, but buses
+    # on both run full at peak. Raw ratios push the busiest routes past what their buses carry.
+    per_trip = {c: (per_day[c] / t) ** 0.5 for c, t in counted.items()}
+    mean = sum(per_trip[c] * t for c, t in counted.items()) / sum(counted.values())
     scale = PEAK_LOAD * 4 / mean
     out = {}
     for r in routes:
         c = corridor_of(r["route"])
         if c in counted:
-            out[r["source"]["trip_id"]] = per_day[c] / counted[c] * scale
+            out[r["source"]["trip_id"]] = per_trip[c] * scale
     return out
 
 
 def placeholder_demand(route: dict, boardings: float = PEAK_LOAD * 4) -> list[dict]:
-    """`boardings` passengers board each bus over its trip, trip ends spread evenly.
-
-    The default puts the peak load near PEAK_LOAD at any headway and trip length: with trip ends
-    spread evenly, the load peaks mid-route at about a quarter of the trip's boardings.
-    """
+    """`boardings` passengers board each bus over its trip, trip ends spread evenly."""
+    # With trip ends spread evenly, the load peaks mid-route at about a quarter of the boardings.
     stops = route["stops"]
     n = len(stops)
     # Busier and quieter stops, fixed per stop so the demo repeats. Nobody boards at the last stop.
@@ -201,11 +201,8 @@ def placeholder_demand(route: dict, boardings: float = PEAK_LOAD * 4) -> list[di
 
 
 def merge(generated: dict, current: dict | None, boardings: float | None = None) -> dict:
-    """Keep the hand-set fields of the current route file, by stop ID.
-
-    A new route, or one whose demand this module generated, gets generated demand: `boardings`
-    passengers per trip, or the PEAK_LOAD placeholder when no corridor count is given.
-    """
+    """Keep the hand-set fields of the current route file, by stop ID."""
+    # A new route, or one whose demand this module generated (note prefix), gets generated demand.
     if current is None or current.get("_note", "").startswith(GENERATED_PREFIX):
         per_trip = PEAK_LOAD * 4 if boardings is None else boardings
         demand = dict(
@@ -228,6 +225,13 @@ def merge(generated: dict, current: dict | None, boardings: float | None = None)
     return {"_note": note, **generated, "stops": stops, **kept}
 
 
+def capped(route: dict, boardings: float | None) -> float | None:
+    """`boardings` limited to what the route's fleet carries at MAX_PEAK_SHARE of capacity."""
+    if boardings is None:
+        return None
+    return min(boardings, 4 * MAX_PEAK_SHARE * default_registry().mean_capacity(route["route"]))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("feed", type=Path, help="GTFS zip, for example file_gtfs.zip")
@@ -241,7 +245,7 @@ def main() -> None:
         trip_id = generated["source"]["trip_id"]
         path = ROUTES / f"{trip_id}.json"
         current = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-        route = merge(generated, current, boardings.get(trip_id))
+        route = merge(generated, current, capped(generated, boardings.get(trip_id)))
         path.write_text(
             json.dumps(route, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
         )

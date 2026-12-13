@@ -20,7 +20,7 @@
       "lat": -6.230557,
       "lon": 106.723678,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.49,
+      "board_per_min": 1.55,
       "alight_share": 0.0
     },
     {
@@ -31,7 +31,7 @@
       "lat": -6.230596,
       "lon": 106.72602,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.12,
+      "board_per_min": 1.16,
       "alight_share": 0.04
     },
     {
@@ -42,7 +42,7 @@
       "lat": -6.236393,
       "lon": 106.7476,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.04,
+      "board_per_min": 1.08,
       "alight_share": 0.04
     },
     {
@@ -53,7 +53,7 @@
       "lat": -6.236138,
       "lon": 106.754899,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 0.69,
+      "board_per_min": 0.71,
       "alight_share": 0.04
     },
     {
@@ -64,7 +64,7 @@
       "lat": -6.237505,
       "lon": 106.760657,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.38,
+      "board_per_min": 1.44,
       "alight_share": 0.04
     },
     {
@@ -75,7 +75,7 @@
       "lat": -6.237767,
       "lon": 106.765415,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 0.93,
+      "board_per_min": 0.96,
       "alight_share": 0.05
     },
     {
@@ -86,7 +86,7 @@
       "lat": -6.238018,
       "lon": 106.771219,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 0.51,
+      "board_per_min": 0.53,
       "alight_share": 0.05
     },
     {
@@ -97,7 +97,7 @@
       "lat": -6.238299,
       "lon": 106.777528,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 0.72,
+      "board_per_min": 0.74,
       "alight_share": 0.05
     },
     {
@@ -108,7 +108,7 @@
       "lat": -6.239378,
       "lon": 106.785583,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.42,
+      "board_per_min": 1.48,
       "alight_share": 0.05
     },
     {
@@ -119,7 +119,7 @@
       "lat": -6.241883,
       "lon": 106.790748,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.46,
+      "board_per_min": 1.52,
       "alight_share": 0.06
     },
     {
@@ -130,7 +130,7 @@
       "lat": -6.239869,
       "lon": 106.798482,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.27,
+      "board_per_min": 1.32,
       "alight_share": 0.06
     },
     {
@@ -141,7 +141,7 @@
       "lat": -6.239168,
       "lon": 106.807773,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.36,
+      "board_per_min": 1.42,
       "alight_share": 0.06
     },
     {
@@ -152,7 +152,7 @@
       "lat": -6.238909,
       "lon": 106.816264,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 0.53,
+      "board_per_min": 0.56,
       "alight_share": 0.07
     },
     {
@@ -163,7 +163,7 @@
       "lat": -6.241511,
       "lon": 106.837777,
       "toward": "Puri Beta 2",
-      "board_per_min": 0.69,
+      "board_per_min": 0.71,
       "alight_share": 0.07
     },
     {
@@ -174,7 +174,7 @@
       "lat": -6.24169906,
       "lon": 106.83743298,
       "toward": "Puri Beta 2",
-      "board_per_min": 1.38,
+      "board_per_min": 1.44,
       "alight_share": 0.08
     },
     {
@@ -185,7 +185,7 @@
       "lat": -6.24021,
       "lon": 106.830969,
       "toward": "Puri Beta 2",
-      "board_per_min": 0.72,
+      "board_per_min": 0.74,
       "alight_share": 0.08
     },
     {
@@ -196,7 +196,7 @@
       "lat": -6.238945,
       "lon": 106.81627,
       "toward": "Puri Beta 2",
-      "board_per_min": 1.05,
+      "board_per_min": 1.09,
       "alight_share": 0.09
     },
     {
@@ -207,7 +207,7 @@
       "lat": -6.239238,
       "lon": 106.807773,
       "toward": "Puri Beta 2",
-      "board_per_min": 1.28,
+      "board_per_min": 1.33,
       "alight_share": 0.1
     },
     {
@@ -218,7 +218,7 @@
       "lat": -6.239927,
       "lon": 106.798428,
       "toward": "Puri Beta 2",
-      "board_per_min": 1.27,
+      "board_per_min": 1.32,
       "alight_share": 0.11
     },
     {
@@ -229,7 +229,7 @@
       "lat": -6.241938,
       "lon": 106.790765,
       "toward": "Puri Beta 2",
-      "board_per_min": 1.49,
+      "board_per_min": 1.55,
       "alight_share": 0.12
     },
     {
@@ -240,7 +240,7 @@
       "lat": -6.239463,
       "lon": 106.785485,
       "toward": "Puri Beta 2",
-      "board_per_min": 0.75,
+      "board_per_min": 0.78,
       "alight_share": 0.14
     },
     {
@@ -251,7 +251,7 @@
       "lat": -6.238344,
       "lon": 106.777524,
       "toward": "Puri Beta 2",
-      "board_per_min": 0.96,
+      "board_per_min": 1.0,
       "alight_share": 0.17
     },
     {
@@ -262,7 +262,7 @@
       "lat": -6.238071,
       "lon": 106.771215,
       "toward": "Puri Beta 2",
-      "board_per_min": 0.92,
+      "board_per_min": 0.95,
       "alight_share": 0.2
     },
     {
@@ -273,7 +273,7 @@
       "lat": -6.237854,
       "lon": 106.76541,
       "toward": "Puri Beta 2",
-      "board_per_min": 1.27,
+      "board_per_min": 1.32,
       "alight_share": 0.25
     },
     {
@@ -284,7 +284,7 @@
       "lat": -6.237569,
       "lon": 106.760657,
       "toward": "Puri Beta 2",
-      "board_per_min": 1.07,
+      "board_per_min": 1.11,
       "alight_share": 0.33
     },
     {
@@ -295,7 +295,7 @@
       "lat": -6.236174,
       "lon": 106.754926,
       "toward": "Puri Beta 2",
-      "board_per_min": 0.97,
+      "board_per_min": 1.01,
       "alight_share": 0.5
     },
     {

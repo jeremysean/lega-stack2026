@@ -20,7 +20,7 @@
       "lat": -6.262461,
       "lon": 106.866348,
       "toward": "Grogol",
-      "board_per_min": 0.9,
+      "board_per_min": 0.96,
       "alight_share": 0.0
     },
     {
@@ -31,7 +31,7 @@
       "lat": -6.257743,
       "lon": 106.869949,
       "toward": "Grogol",
-      "board_per_min": 0.89,
+      "board_per_min": 0.94,
       "alight_share": 0.06
     },
     {
@@ -42,7 +42,7 @@
       "lat": -6.245901,
       "lon": 106.871194,
       "toward": "Grogol",
-      "board_per_min": 1.27,
+      "board_per_min": 1.36,
       "alight_share": 0.06
     },
     {
@@ -53,7 +53,7 @@
       "lat": -6.243292,
       "lon": 106.86356,
       "toward": "Grogol",
-      "board_per_min": 2.02,
+      "board_per_min": 2.15,
       "alight_share": 0.06
     },
     {
@@ -64,7 +64,7 @@
       "lat": -6.243376,
       "lon": 106.858187,
       "toward": "Grogol",
-      "board_per_min": 0.87,
+      "board_per_min": 0.93,
       "alight_share": 0.07
     },
     {
@@ -75,7 +75,7 @@
       "lat": -6.243338,
       "lon": 106.85212,
       "toward": "Grogol",
-      "board_per_min": 2.1,
+      "board_per_min": 2.24,
       "alight_share": 0.07
     },
     {
@@ -86,7 +86,7 @@
       "lat": -6.2433,
       "lon": 106.84388,
       "toward": "Grogol",
-      "board_per_min": 0.93,
+      "board_per_min": 0.99,
       "alight_share": 0.08
     },
     {
@@ -97,7 +97,7 @@
       "lat": -6.241691,
       "lon": 106.83737592,
       "toward": "Grogol",
-      "board_per_min": 1.18,
+      "board_per_min": 1.26,
       "alight_share": 0.08
     },
     {
@@ -108,7 +108,7 @@
       "lat": -6.238863,
       "lon": 106.83022,
       "toward": "Grogol",
-      "board_per_min": 0.85,
+      "board_per_min": 0.91,
       "alight_share": 0.09
     },
     {
@@ -119,7 +119,7 @@
       "lat": -6.237267,
       "lon": 106.827929,
       "toward": "Grogol",
-      "board_per_min": 1.6,
+      "board_per_min": 1.71,
       "alight_share": 0.1
     },
     {
@@ -130,7 +130,7 @@
       "lat": -6.233406,
       "lon": 106.821958,
       "toward": "Grogol",
-      "board_per_min": 1.62,
+      "board_per_min": 1.72,
       "alight_share": 0.11
     },
     {
@@ -141,7 +141,7 @@
       "lat": -6.227374,
       "lon": 106.817584,
       "toward": "Grogol",
-      "board_per_min": 2.32,
+      "board_per_min": 2.47,
       "alight_share": 0.12
     },
     {
@@ -152,7 +152,7 @@
       "lat": -6.220511,
       "lon": 106.812943,
       "toward": "Grogol",
-      "board_per_min": 1.93,
+      "board_per_min": 2.05,
       "alight_share": 0.14
     },
     {
@@ -163,7 +163,7 @@
       "lat": -6.213962,
       "lon": 106.808428,
       "toward": "Grogol",
-      "board_per_min": 2.11,
+      "board_per_min": 2.25,
       "alight_share": 0.17
     },
     {
@@ -174,7 +174,7 @@
       "lat": -6.201963,
       "lon": 106.799812,
       "toward": "Grogol",
-      "board_per_min": 1.38,
+      "board_per_min": 1.47,
       "alight_share": 0.2
     },
     {
@@ -185,7 +185,7 @@
       "lat": -6.18991,
       "lon": 106.796939,
       "toward": "Grogol",
-      "board_per_min": 1.52,
+      "board_per_min": 1.62,
       "alight_share": 0.25
     },
     {
@@ -196,7 +196,7 @@
       "lat": -6.184506,
       "lon": 106.796739,
       "toward": "Grogol",
-      "board_per_min": 0.81,
+      "board_per_min": 0.86,
       "alight_share": 0.33
     },
     {
@@ -207,7 +207,7 @@
       "lat": -6.175635,
       "lon": 106.792248,
       "toward": "Grogol",
-      "board_per_min": 2.24,
+      "board_per_min": 2.39,
       "alight_share": 0.5
     },
     {

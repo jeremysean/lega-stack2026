@@ -20,7 +20,7 @@
       "lat": -6.204373,
       "lon": 106.823432,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.82,
+      "board_per_min": 0.95,
       "alight_share": 0.0
     },
     {
@@ -31,7 +31,7 @@
       "lat": -6.20509323,
       "lon": 106.83339357,
       "toward": "Pulo Gadung",
-      "board_per_min": 1.37,
+      "board_per_min": 1.58,
       "alight_share": 0.06
     },
     {
@@ -42,7 +42,7 @@
       "lat": -6.207067,
       "lon": 106.841128,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.48,
+      "board_per_min": 0.55,
       "alight_share": 0.07
     },
     {
@@ -53,7 +53,7 @@
       "lat": -6.209127,
       "lon": 106.847159,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.47,
+      "board_per_min": 0.54,
       "alight_share": 0.07
     },
     {
@@ -64,7 +64,7 @@
       "lat": -6.198864,
       "lon": 106.854454,
       "toward": "Pulo Gadung",
-      "board_per_min": 1.0,
+      "board_per_min": 1.16,
       "alight_share": 0.08
     },
     {
@@ -75,7 +75,7 @@
       "lat": -6.19439,
       "lon": 106.860875,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.7,
+      "board_per_min": 0.81,
       "alight_share": 0.08
     },
     {
@@ -86,7 +86,7 @@
       "lat": -6.192651,
       "lon": 106.864555,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.75,
+      "board_per_min": 0.87,
       "alight_share": 0.09
     },
     {
@@ -97,7 +97,7 @@
       "lat": -6.192155,
       "lon": 106.868584,
       "toward": "Pulo Gadung",
-      "board_per_min": 1.23,
+      "board_per_min": 1.42,
       "alight_share": 0.1
     },
     {
@@ -108,7 +108,7 @@
       "lat": -6.191823,
       "lon": 106.873279,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.99,
+      "board_per_min": 1.15,
       "alight_share": 0.11
     },
     {
@@ -119,7 +119,7 @@
       "lat": -6.192881,
       "lon": 106.880338,
       "toward": "Pulo Gadung",
-      "board_per_min": 1.25,
+      "board_per_min": 1.45,
       "alight_share": 0.12
     },
     {
@@ -130,7 +130,7 @@
       "lat": -6.193211,
       "lon": 106.883674,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.81,
+      "board_per_min": 0.93,
       "alight_share": 0.14
     },
     {
@@ -141,7 +141,7 @@
       "lat": -6.193414,
       "lon": 106.888298,
       "toward": "Pulo Gadung",
-      "board_per_min": 1.19,
+      "board_per_min": 1.38,
       "alight_share": 0.17
     },
     {
@@ -152,7 +152,7 @@
       "lat": -6.193435,
       "lon": 106.891694,
       "toward": "Pulo Gadung",
-      "board_per_min": 1.1,
+      "board_per_min": 1.27,
       "alight_share": 0.2
     },
     {
@@ -163,7 +163,7 @@
       "lat": -6.193489,
       "lon": 106.899097,
       "toward": "Pulo Gadung",
-      "board_per_min": 1.13,
+      "board_per_min": 1.31,
       "alight_share": 0.25
     },
     {
@@ -174,7 +174,7 @@
       "lat": -6.192395,
       "lon": 106.904849,
       "toward": "Pulo Gadung",
-      "board_per_min": 0.67,
+      "board_per_min": 0.78,
       "alight_share": 0.33
     },
     {
@@ -185,7 +185,7 @@
       "lat": -6.187451,
       "lon": 106.905867,
       "toward": "Pulo Gadung",
-      "board_per_min": 1.02,
+      "board_per_min": 1.18,
       "alight_share": 0.5
     },
     {
