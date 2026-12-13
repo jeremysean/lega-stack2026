@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_models_dir_env_override(monkeypatch, tmp_path):
     monkeypatch.setenv("LEGA_MODELS_DIR", str(tmp_path))
     assert W.models_dir() == tmp_path
-    assert W.path_of("bus") == tmp_path / "lega_bus_best.pt"
+    assert W.path_of("bus") == tmp_path / "lega_bus_v3.pt"
 
 
 def test_resolve_falls_back_to_base_with_warning(monkeypatch, tmp_path, capsys):

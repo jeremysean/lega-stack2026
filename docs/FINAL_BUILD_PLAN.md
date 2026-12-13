@@ -215,7 +215,7 @@ Same engine container for both places (x86 for the control centre, ARM build for
 
 | Step | Model | Why it is enough |
 |---|---|---|
-| Count heads | YOLO26n head detector, 5.6 MB, already fine-tuned on bus CCTV (count error 1.32 on XiamenBus test) | Runs on CPU in 60 to 85 ms. A ceiling camera sees heads best. We report a level with 4 steps, so a count error of 1 to 2 passengers rarely changes the level. |
+| Count heads | YOLO26n head detector, 5.6 MB, fine-tuned on public bus CCTV (count error 1.18 on XiamenBus test, recall 0.46 to 0.71 on three bus cameras it never saw) | Runs on CPU in 60 to 85 ms. A ceiling camera sees heads best. We report a level with 4 steps, so a count error of 1 to 2 passengers rarely changes the level. |
 | Count to level | Plain arithmetic: load factor = estimated passengers / TJ capacity for that bus type | Transjakarta judges crowding by capacity per bus type (written answer, point 5). No model needed. |
 | Split by area | Homography from a per-layout camera profile | Geometry, no model. Only where a layout profile exists. |
 | Hidden passengers | Per-layout visibility factor (share of the cabin each camera sees), fitted from door counts or labelled frames | One number per layout, no model. |
@@ -519,7 +519,7 @@ Unseen layout test set, as Judge 1 asked:
 
 Metrics: level accuracy (4 steps), within-one-level rate, count error, false heads per empty frame, recall in the top quarter of the frame. Labels by two team members with agreement (kappa), using `benchmarks/eval_levels.py`.
 
-Report rule: show each slice as its own row. Never merge them into one flattering number. Present XiamenBus 1.32 only with its caveat.
+Report rule: show each slice as its own row. Never merge them into one flattering number. Present XiamenBus 1.18 only with its caveat.
 
 Rules for public TJ footage (item 30):
 - Evaluation only. Never train on it.

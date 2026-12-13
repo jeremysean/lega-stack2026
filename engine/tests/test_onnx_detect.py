@@ -3,9 +3,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 from lega_engine.onnx_detect import ONNX_DIR, OnnxHeadDetector, _nms
+from lega_engine.weights import CHAMPION, MODELS
 
 ROOT = Path(__file__).resolve().parents[1]
 FRAMES = sorted((ROOT / "data" / "xiamenbus_yolo" / "images" / "test").glob("*.jpg"))[:20]
+CHAMPION_ONNX = ONNX_DIR / Path(MODELS[CHAMPION].file).with_suffix(".onnx").name
 
 
 def test_nms_drops_overlaps_and_keeps_order():
@@ -25,7 +27,7 @@ def test_letterbox_pads_to_a_multiple_of_32():
 
 
 @pytest.mark.skipif(
-    not FRAMES or not (ONNX_DIR / "lega_bus_best.onnx").exists(),
+    not FRAMES or not CHAMPION_ONNX.exists(),
     reason="needs engine/data and an exported model (python -m lega_engine.onnx_detect --export)",
 )
 def test_onnx_counts_match_pytorch():

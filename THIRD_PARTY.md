@@ -15,7 +15,8 @@
 | Model | Use | Licence |
 |---|---|---|
 | YOLO26n CrowdHuman head detector by wesjos (Hugging Face) | Base model for fine-tuning | AGPL-3.0 and CC BY-NC 4.0 (trained on CrowdHuman) |
-| `lega_bus_best.pt` (ours) | Champion head detector, fine-tuned on SCUT-HEAD then XiamenBus | Inherits the terms above. Research and competition use only. |
+| `lega_bus_v3.pt` (ours) | Champion head detector, `lega_bus_best.pt` fine-tuned on public bus CCTV from Roboflow Universe (CC BY 4.0, listed in engine/docs/datasets.md) and XiamenBus | Inherits the terms above. Research and competition use only. |
+| `lega_bus_best.pt` (ours) | Earlier champion, fine-tuned on SCUT-HEAD then XiamenBus | Inherits the terms above. Research and competition use only. |
 
 ## Datasets
 

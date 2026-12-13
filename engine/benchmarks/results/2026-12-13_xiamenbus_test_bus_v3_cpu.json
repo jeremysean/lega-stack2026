@@ -1,0 +1,80 @@
+{
+  "data": "data/xiamenbus/XiamenBus",
+  "split": "test",
+  "images": 222,
+  "heads": 3074,
+  "rows": [
+    {
+      "weights": "lega_bus_v3.pt",
+      "imgsz": 640,
+      "conf": 0.1,
+      "count_MAE": 3.0,
+      "count_RMSE": 4.05,
+      "bias": 2.89,
+      "rel_err": 0.213,
+      "precision": 0.785,
+      "recall": 0.949,
+      "F1": 0.859
+    },
+    {
+      "weights": "lega_bus_v3.pt",
+      "imgsz": 640,
+      "conf": 0.15,
+      "count_MAE": 1.95,
+      "count_RMSE": 2.71,
+      "bias": 1.63,
+      "rel_err": 0.146,
+      "precision": 0.835,
+      "recall": 0.933,
+      "F1": 0.881
+    },
+    {
+      "weights": "lega_bus_v3.pt",
+      "imgsz": 640,
+      "conf": 0.2,
+      "count_MAE": 1.5,
+      "count_RMSE": 2.17,
+      "bias": 0.84,
+      "rel_err": 0.108,
+      "precision": 0.866,
+      "recall": 0.919,
+      "F1": 0.892
+    },
+    {
+      "weights": "lega_bus_v3.pt",
+      "imgsz": 640,
+      "conf": 0.25,
+      "count_MAE": 1.26,
+      "count_RMSE": 1.87,
+      "bias": 0.21,
+      "rel_err": 0.09,
+      "precision": 0.894,
+      "recall": 0.908,
+      "F1": 0.901
+    },
+    {
+      "weights": "lega_bus_v3.pt",
+      "imgsz": 640,
+      "conf": 0.3,
+      "count_MAE": 1.18,
+      "count_RMSE": 1.85,
+      "bias": -0.32,
+      "rel_err": 0.083,
+      "precision": 0.915,
+      "recall": 0.894,
+      "F1": 0.904
+    },
+    {
+      "weights": "lega_bus_v3.pt",
+      "imgsz": 640,
+      "conf": 0.4,
+      "count_MAE": 1.6,
+      "count_RMSE": 2.48,
+      "bias": -1.23,
+      "rel_err": 0.104,
+      "precision": 0.939,
+      "recall": 0.856,
+      "F1": 0.895
+    }
+  ]
+}

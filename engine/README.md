@@ -10,7 +10,8 @@ The rider-facing app (simulator, API, halte display, dashboard) lives in a separ
 
 | Model | Trained on | XiamenBus test (222 bus-cabin frames, 3,074 heads) |
 |---|---|---|
-| `lega_bus_best.pt` (`bus`) | CrowdHuman → SCUT-HEAD → XiamenBus pseudo-boxes | **count MAE 1.32 heads/frame** (10.7%), precision 0.89, recall 0.90 at conf 0.25 |
+| `lega_bus_v3.pt` (`bus`) | `bus_v1` → public bus CCTV mix + TJ bus stop CCTV + TJ-style copies | **count MAE 1.18 heads/frame**, precision 0.92, recall 0.89 at conf 0.3. Recall on 3 unseen bus cameras 0.46 to 0.71 |
+| `lega_bus_best.pt` (`bus_v1`) | CrowdHuman → SCUT-HEAD → XiamenBus pseudo-boxes | count MAE 1.32, precision 0.89, recall 0.90 at conf 0.25. Recall on the unseen cameras 0.15 to 0.38 |
 | `yolo26n_crowdhuman_head.pt` (`base`) | CrowdHuman | count MAE 4.48 (6.2 on CPU at conf ≥ 0.1), recall 0.54 |
 
 [benchmarks/LEADERBOARD.md](benchmarks/LEADERBOARD.md) holds every run; [docs/model_card.md](docs/model_card.md) covers training and caveats.
@@ -25,7 +26,7 @@ lega-engine weights              # lists the weight files and whether each is pr
 lega-engine weights --fetch base # downloads the base model from Hugging Face
 ```
 
-Hugging Face does not host the champion. Download `lega_bus_best.pt` from this repo's **GitHub Releases** into `models/`, or retrain it with [training/README.md](training/README.md). Without it, the engine loads `base` and prints a warning. To keep weights in another folder, set `LEGA_MODELS_DIR=/path/to/models`.
+Hugging Face does not host the champion. Download `lega_bus_v3.pt` from this repo's **GitHub Releases** into `models/`, or retrain it with [training/README.md](training/README.md). Without it, the engine loads `base` and prints a warning. To keep weights in another folder, set `LEGA_MODELS_DIR=/path/to/models`.
 
 To run without installing, use `python -m lega_engine ...` from the repo root with `PYTHONPATH=src`.
 

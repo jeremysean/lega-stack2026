@@ -1,7 +1,7 @@
 """Head detector wrapper. Runs on CPU; weights are small (~5 MB).
 
-Default weights = the champion in weights.py (currently 'bus': fine-tuned on bus-cabin CCTV,
-XiamenBus test count MAE 1.32, precision 0.89, recall 0.90 at conf 0.25). See docs/model_card.md.
+Default weights = the champion in weights.py (currently 'bus': fine-tuned on public bus CCTV,
+XiamenBus test count MAE 1.18, precision 0.92, recall 0.89 at conf 0.3). See docs/model_card.md.
 Licences: base model AGPL-3.0 + CC-BY-NC-4.0; XiamenBus imagery has no stated licence
 -> research/competition use only.
 """
@@ -16,7 +16,7 @@ import numpy as np
 
 from .weights import REPO_ROOT, resolve
 
-DEFAULT_CONF = 0.25  # chosen on XiamenBus val for the 'bus' model
+DEFAULT_CONF = 0.3  # chosen on the public-mix val for the 'bus' model
 DEFAULT_IMGSZ = 640
 
 

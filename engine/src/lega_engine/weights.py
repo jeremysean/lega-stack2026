@@ -31,15 +31,21 @@ class ModelInfo:
 
 MODELS: dict[str, ModelInfo] = {
     "bus": ModelInfo(
+        "lega_bus_v3.pt",
+        "f3e46d36b83814ceea35574474d1c1b045fb397d9d0c3a68300cf8f36de4aa5c",
+        "bus_v1 -> public bus CCTV mix + TJ bus stop CCTV + TJ-style copies (2026-12-13). See docs/model_card.md",
+        "GitHub Release of this repo (asset lega_bus_v3.pt), or retrain: training/bus_v2_publicmix.ipynb",
+    ),
+    "bus_v1": ModelInfo(
         "lega_bus_best.pt",
         "6c3f4be9e2cd2bc9bea6a3798ac5fa99d66f7eb449262492e88e41dfc7a234b4",
-        "base -> SCUT-HEAD A+B -> XiamenBus pseudo-boxes (2026-11-24). See docs/model_card.md",
-        "GitHub Release of this repo (asset lega_bus_best.pt), or retrain: training/bus_finetune.ipynb",
+        "base -> SCUT-HEAD A+B -> XiamenBus pseudo-boxes (2026-11-24). Champion until 2026-12-13",
+        "GitHub Release engine-v0.1.0 (asset lega_bus_best.pt), or retrain: training/bus_finetune.ipynb",
     ),
     "scut": ModelInfo(
         "lega_head_best.pt",
         "c00d34aa618202997549af68905b8b37887e59c0232f43e2e7621b5882d4155b",
-        "base -> SCUT-HEAD A+B (2026-11-23). Start weights for 'bus'",
+        "base -> SCUT-HEAD A+B (2026-11-23). Start weights for 'bus_v1'",
         "GitHub Release of this repo (asset lega_head_best.pt), or retrain: training/scut_head_finetune.ipynb",
     ),
     "base": ModelInfo(
