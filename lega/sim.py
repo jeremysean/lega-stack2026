@@ -151,12 +151,15 @@ class Corridor:
             time_s=self.time_s,
         )
 
+    def _terminus(self, i: int) -> bool:
+        return i >= len(self.stops) - 1 and not self.cfg.get("loop", False)
+
     def _arrive(self, bus: Bus) -> None:
         i = bus.stop_index
         stop = self.stops[i]
+        # Counted before anyone alights. Sent once the bus state is final, so a failing handler
+        # can't leave the bus between stops.
         event = self._event(bus, "arrival")
-        for handler in self.on_arrival:
-            handler(event)
         alight_w = round(bus.women * stop["alight_share"])
         alight_m = round(bus.mixed * stop["alight_share"])
         bus.women -= alight_w
@@ -178,20 +181,23 @@ class Corridor:
                 bus.women += 1
         bus.state = "dwell"
         bus.remaining_s = BASE_DWELL_S + DWELL_PER_RIDER_S * (boarded + alight_w + alight_m)
+        # A new bus is empty at its first stop, and nobody waits for a regular trip at its last.
+        if i > 0 and not self._terminus(i):
+            for handler in self.on_arrival:
+                handler(event)
 
     def _depart(self, bus: Bus) -> None:
         bus.reading = self.make_reading(bus)
         event = self._event(bus, "departure")
-        last = bus.stop_index >= len(self.stops) - 1
+        if bus.stop_index >= len(self.stops) - 1:
+            bus.state = "done"
+        else:
+            bus.state = "travel"
+            bus.remaining_s = self.segments[bus.stop_index] * self.rng.uniform(0.9, 1.2)
         # Everyone leaves at a regular trip's last stop, so there is nothing to measure.
-        if not last or self.cfg.get("loop", False):
+        if not self._terminus(bus.stop_index):
             for handler in self.on_departure:
                 handler(event)
-        if last:
-            bus.state = "done"
-            return
-        bus.state = "travel"
-        bus.remaining_s = self.segments[bus.stop_index] * self.rng.uniform(0.9, 1.2)
 
     def step(self, dt: float = 1.0) -> None:
         self.time_s += dt
