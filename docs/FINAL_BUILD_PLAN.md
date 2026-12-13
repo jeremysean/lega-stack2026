@@ -525,7 +525,7 @@ Unseen layout test set, as Judge 1 asked. No frame here is used in training, and
 | Standing area | [bus-head-detector](https://universe.roboflow.com/baiel-shakirov-s-workspace/bus-head-detector-20cf8) (Roboflow, CC BY 4.0), camera `hiv00400` | 36 (197) | Unseen layout, standing passengers |
 | Door view | Same dataset, door cameras | 82 (182), 9 of them empty | Closest public angle to a TJ door camera |
 | Bus aisle, fisheye | [Bus Head Detection](https://universe.roboflow.com/hihi159753/bus-head-detection-qlwge) (Roboflow, CC BY 4.0), real camera frames only | 21 (183) | Unseen layout, low light |
-| TJ cabin CCTV | 3 TV news clips of TJ cabin cameras (`muFt1wNpD-s`, `UUc22GZFtR8`, `nHsBe3Q0mNk`), faces blurred | 21 (heads to label) | Real TJ camera angle |
+| TJ cabin CCTV | Neutral TV news clips of TJ cabin cameras, faces blurred. So far 1 clip (`nHsBe3Q0mNk`) | 6 so far (heads to label) | Real TJ camera angle |
 | TJ eye level | Our 42 frames from passenger and bus fan videos (`docs/TJ_FOOTAGE_LOG.md`) | 42 | TJ cabins at every level. Level labels and kappa come from this slice |
 | Empty bus | The 9 empty door view frames and the empty frames among the TJ 42 | about 20 | False heads |
 | Blocked aisle | Frames where front passengers hide the rear, picked from the slices above | 20 | Far-aisle misses |
@@ -533,7 +533,7 @@ Unseen layout test set, as Judge 1 asked. No frame here is used in training, and
 
 The slices live in `engine/data/unseen/<slice>/` and are built by `benchmarks/import_roboflow.py`. PHD (carriage CCTV) was dropped on 12 Dec: its download needs a Baidu account, and a Baidu account needs a Chinese phone number. Bus Passenger Detection (seat-facing, person boxes) was dropped too: it has no downloadable version.
 
-The TJ cabin CCTV slice is small. Its 21 frames come from 3 clips, and 2 of those clips film the same incident from 2 cameras. So it holds about 3 camera views, and frames from one clip are close copies of each other. We report it per head, with the frame, head and clip counts next to the number, and with a 95% range from resampling whole clips. Each extra news clip adds a camera view, so more clips (#24) help more than more frames from the same clips.
+The TJ cabin CCTV slice is small. Almost every TJ cabin CCTV clip on the news shows an incident, and incident clips are out (rules below). Its 6 frames come from one clip and one camera, and frames from one clip are close copies of each other. We report it per head, with the frame, head and clip counts next to the number, as a direction only. Each extra neutral clip adds a camera view, so more clips (#24) help more than more frames from the same clip.
 
 Training data for the bus model. These come from other buses and other cameras than the test slices:
 
@@ -557,7 +557,7 @@ Report rule: show each slice as its own row. Never merge them into one flatterin
 Rules for TJ footage (item 30):
 - Footage we collect ourselves (news clips, passenger and bus fan videos, the TJ 42, PPID clips) is evaluation only. Never train on it.
 - A public dataset with an open licence may be used for training, even when it shows TJ scenes. Name the source and licence, and keep the frames out of `lega-stack2026`. The TJ bus stop CCTV set above is the only one so far. A third party uploaded it, so TJ never released it themselves.
-- Prefer news segments and official TJ uploads with neutral cabin scenes. Never use harassment clips. Theft and other incident clips may give test numbers only, and their frames never appear in the deck, README, video or any shared image. The 2 theft clips in the TJ cabin CCTV slice fall under this rule.
+- Use news segments and official TJ uploads with neutral cabin scenes only. Skip incident and harassment clips (theft, crashes, harassment), because they show victims who never agreed to this use. Blurring does not change that.
 - Blur faces before labelling. Keep frames in local storage or the private `lega` repo, never in `lega-stack2026`.
 - Log the source URL and timestamp of each frame.
 - An empty-bus frame we take ourselves at a terminus, with no passenger in view, is also fine and helps the calibration demo.
