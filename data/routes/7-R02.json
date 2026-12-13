@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "7",
   "name": "Kampung Rambutan - Kampung Melayu",
   "direction": "Toward Kampung Rambutan",
@@ -10,6 +10,7 @@
     "trip_id": "7-R02"
   },
   "headway_s": 400,
+  "trips_per_day": 216.0,
   "stops": [
     {
       "id": "G00672",
@@ -19,7 +20,7 @@
       "lat": -6.224679,
       "lon": 106.866996,
       "toward": "Kampung Rambutan",
-      "board_per_min": 1.53,
+      "board_per_min": 1.8,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.229726,
       "lon": 106.867262,
       "toward": "Kampung Rambutan",
-      "board_per_min": 1.05,
+      "board_per_min": 1.24,
       "alight_share": 0.08
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.235433,
       "lon": 106.867994,
       "toward": "Kampung Rambutan",
-      "board_per_min": 1.09,
+      "board_per_min": 1.29,
       "alight_share": 0.08
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.243619,
       "lon": 106.868804,
       "toward": "Kampung Rambutan",
-      "board_per_min": 2.1,
+      "board_per_min": 2.47,
       "alight_share": 0.09
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.245836,
       "lon": 106.871212,
       "toward": "Kampung Rambutan",
-      "board_per_min": 2.22,
+      "board_per_min": 2.61,
       "alight_share": 0.1
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.250384,
       "lon": 106.873616,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.99,
+      "board_per_min": 1.16,
       "alight_share": 0.11
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.257707,
       "lon": 106.870045,
       "toward": "Kampung Rambutan",
-      "board_per_min": 1.68,
+      "board_per_min": 1.98,
       "alight_share": 0.12
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.262484,
       "lon": 106.866388,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.8,
+      "board_per_min": 0.94,
       "alight_share": 0.14
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.26876,
       "lon": 106.866674,
       "toward": "Kampung Rambutan",
-      "board_per_min": 2.15,
+      "board_per_min": 2.52,
       "alight_share": 0.17
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.294223,
       "lon": 106.8721,
       "toward": "Kampung Rambutan",
-      "board_per_min": 1.68,
+      "board_per_min": 1.98,
       "alight_share": 0.2
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.301977,
       "lon": 106.868061,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.9,
+      "board_per_min": 1.06,
       "alight_share": 0.25
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.3065,
       "lon": 106.8657,
       "toward": "Kampung Rambutan",
-      "board_per_min": 0.97,
+      "board_per_min": 1.15,
       "alight_share": 0.33
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.307866,
       "lon": 106.87389,
       "toward": "Kampung Rambutan",
-      "board_per_min": 1.23,
+      "board_per_min": 1.45,
       "alight_share": 0.5
     },
     {
