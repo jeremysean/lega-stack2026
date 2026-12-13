@@ -34,8 +34,23 @@ async function pickRoute() {
   pick.onchange = () => { location.search = "?trip=" + pick.value; };
 }
 
+let token = sessionStorage.getItem("lega-operator-token");
+let timer;
+
 async function refresh() {
-  const data = await (await fetch("/api/fleet?trip=" + encodeURIComponent(trip))).json();
+  const res = await fetch("/api/fleet?trip=" + encodeURIComponent(trip),
+    { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  if (res.status === 401) {
+    token = prompt("Operator token");
+    if (token) {
+      sessionStorage.setItem("lega-operator-token", token);
+    } else {
+      clearInterval(timer);
+      document.getElementById("alerts").textContent = "Operator token required. Reload the page to enter it.";
+    }
+    return;
+  }
+  const data = await res.json();
   document.getElementById("title").textContent = `Route ${data.route} · ${data.name} · ${data.direction}`;
   const n = data.stops.length - 1;
   const pct = p => (100 * p / n).toFixed(2) + "%";
@@ -53,7 +68,7 @@ async function refresh() {
 }
 pickRoute();
 refresh();
-setInterval(refresh, 2000);
+timer = setInterval(refresh, 2000);
 </script>
 </body>
 </html>
