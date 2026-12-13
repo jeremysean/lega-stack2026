@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-14",
   "weights": "yolo26n_crowdhuman_head.pt",
   "conf": 0.25,
   "level_from_count_assumes": {
@@ -42,8 +42,8 @@
       "within_one_level": null,
       "count": {
         "n": 82,
-        "MAE": 1.76,
-        "bias": -1.76
+        "MAE": 1.67,
+        "bias": -1.67
       },
       "level_from_count": {
         "agreement": 1.0,
@@ -56,7 +56,7 @@
         ]
       },
       "false_heads_per_empty_frame": 0.0,
-      "recall": 0.217,
+      "recall": 0.22,
       "recall_top_quarter": 0.0
     },
     "standing_area": {
@@ -67,8 +67,8 @@
       "within_one_level": null,
       "count": {
         "n": 36,
-        "MAE": 3.75,
-        "bias": -3.75
+        "MAE": 3.69,
+        "bias": -3.69
       },
       "level_from_count": {
         "agreement": 1.0,
@@ -80,7 +80,7 @@
           0
         ]
       },
-      "recall": 0.256,
+      "recall": 0.259,
       "recall_top_quarter": 0.083
     }
   }

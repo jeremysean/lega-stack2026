@@ -1,8 +1,8 @@
 """Turn a Roboflow YOLO export (head boxes only) into one eval_slices.py slice (#6).
 
 Writes data/unseen/<slice>/images/, labels.csv (heads_hand, no level) and points.json (box
-centres in pixels). Polygons become their bounding box. A polygon that overlaps a box by IoU 0.3
-or more is the same head labelled twice and is dropped. Classes not in --head-classes are dropped
+centres in pixels). Polygons become their bounding box. A polygon that overlaps a box or an earlier
+polygon by IoU 0.3 or more is the same head labelled twice and is dropped. Classes not in --head-classes are dropped
 (bus-head-detector also labels whole frames as "train"). Frames listed in
 benchmarks/unseen_exclude/<slice>.txt are left out: they show passengers but have no labels, so
 they would count as empty buses.
@@ -48,7 +48,10 @@ def heads(label: Path, classes: set[str]) -> list[tuple[float, ...]]:
         else:
             xs, ys = v[0::2], v[1::2]
             polys.append((min(xs), min(ys), max(xs), max(ys)))
-    return boxes + [q for q in polys if all(iou(q, b) < 0.3 for b in boxes)]
+    for q in polys:
+        if all(iou(q, b) < 0.3 for b in boxes):
+            boxes.append(q)
+    return boxes
 
 
 def main() -> None:
