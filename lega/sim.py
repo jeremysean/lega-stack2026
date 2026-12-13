@@ -298,15 +298,20 @@ class Corridor:
         return out[:limit]
 
     def fleet(self) -> list[dict]:
-        """Corridor view for the operator dashboard, with a simple bunching flag."""
+        """Corridor view for the operator monitor, with a simple bunching flag."""
         rows: list[dict[str, Any]] = []
         for bus in sorted(
             self.buses, key=lambda b: (b.stop_index, b.state == "travel"), reverse=True
         ):
             pos = bus.stop_index + (0.5 if bus.state == "travel" else 0.0)
+            r = bus.reading
+            # Without the engine the simulator is the measurement. With it, a bus has no level
+            # until the engine reads it, so the monitor never shows truth as a measurement.
             level = (
-                bus.reading.levels["bus"]
-                if bus.reading
+                r.levels["bus"]
+                if r
+                else None
+                if self.engine
                 else bus.vehicle.level(bus.riders / bus.vehicle.capacity)
             )
             rows.append(
@@ -318,12 +323,17 @@ class Corridor:
                     "bus_type": bus.vehicle.bus_type,
                     "bus_model": bus.vehicle.bus_model,
                     "tier": bus.vehicle.tier,
-                    "model_version": bus.reading.model_version if bus.reading else None,
+                    "confidence": bus.vehicle.confidence,
+                    "measured_at_stop": self.stops[r.stop_index]["name"] if r else None,
+                    "measured_ago_s": round(self.time_s - r.time_s) if r else None,
+                    "model_version": r.model_version if r else None,
                     "simulated": True,
                 }
             )
         # Bunching: two consecutive buses within one stop, leader at least two levels fuller.
         for lead, follow in pairwise(rows):
+            if lead["level"] is None or follow["level"] is None:
+                continue
             gap = lead["position"] - follow["position"]
             diff = LEVELS.index(lead["level"]) - LEVELS.index(follow["level"])
             if gap <= 1.0 and diff >= 2:
