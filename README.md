@@ -20,9 +20,10 @@ Updated as the Final build progresses. Last update: 8 Dec 2026.
 | Crowding API with live push (`lega/api.py`) | Works |
 | Bus stop screen (`web/halte.html`) | Works on simulated data |
 | Operator dashboard (`web/dashboard.html`) | Works on simulated data |
+| Pinned route page (`web/pin.html`) | Works on simulated data. Web push not built yet. |
 | Occupancy engine (`engine/`): head detector, floor mapping, zone levels | Works on still frames. Floor mapping tested on an example camera profile only. |
 | Engine wired into the live flow | Planned for the Final build |
-| Passenger view, pinned route page | Planned for the Final build |
+| Passenger view | Planned for the Final build |
 | GTFS-Realtime feed | Planned for the Final build |
 
 ## Repository layout
@@ -51,6 +52,7 @@ python -m uvicorn lega.api:app --port 8000
 Then open:
 - Bus stop screen: http://localhost:8000/halte.html?stop=G00034
 - Operator dashboard: http://localhost:8000/dashboard.html
+- Pinned route page: http://localhost:8000/pin.html (location needs HTTPS or localhost)
 
 Environment variables: `LEGA_SPEED` sets simulated seconds per real second (default 5). `LEGA_SEED` fixes the random seed so the demo repeats (default 7).
 
