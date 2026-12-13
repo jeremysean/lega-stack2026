@@ -221,7 +221,7 @@ def main() -> None:
         "path: .\ntrain: images/train\nval: images/val\nnames:\n  0: head\n", encoding="utf-8"
     )
     shutil.copy2(Path(__file__).with_name("tj_augment.py"), out / "tj_augment.py")
-    for weights in ("lega_bus_best.pt", "lega_bus_v2.pt"):
+    for weights in ("lega_bus_v3.pt",):
         shutil.copy2(ROOT / "models" / weights, out / weights)
     manifest = {
         "counts": counts,

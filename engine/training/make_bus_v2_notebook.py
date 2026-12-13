@@ -1,4 +1,4 @@
-"""Builds bus_v2_publicmix.ipynb (Kaggle): retrain the head detector on the public bus mix (#6), run 2.
+"""Builds bus_v2_publicmix.ipynb (Kaggle): train the head detector on the public bus mix (#6), run 3.
 Edit the cells HERE, never the .ipynb, then run: python training/make_bus_v2_notebook.py
 (tests/ checks that the committed notebook matches this generator.)
 
@@ -30,11 +30,11 @@ def code(text):
 
 
 md(r"""
-# Lega: bus v2 run 2, retrain the head detector on public bus CCTV (Kaggle)
+# Lega: bus run 3, train the head detector on public bus CCTV at 960 px (Kaggle, overnight)
 
-**Why:** the champion (`lega_bus_best.pt`, XiamenBus only) finds 0.90 of heads on XiamenBus test but only 0.15 to 0.38 on bus cameras it never saw (#6). Run 1 (`lega_bus_v2.pt`, public mix at 640 px) raised that to 0.60 / 0.49 / 0.31, but still misses every head in the top quarter of door and standing-area frames. Run 2 adds 1,000 real TJ bus stop CCTV frames full of far and hijab heads, trains at 960 px so small heads keep more pixels, and fixes run 1's validation leak (below).
+**Why:** the champion (`lega_bus_v3.pt`, run 2: public mix at 640 px) finds 0.71 / 0.52 / 0.46 of heads on three bus cameras it never saw (#6), but almost none in the top quarter of door and standing-area frames. Run 3 trains at 960 px so small far heads keep more pixels, and starts from the CrowdHuman base model so the earlier XiamenBus-only stages do not shape it. It trains for a fixed time budget, sized for one overnight Kaggle session.
 
-**Leakage:** run 1's val held copies of training frames (the uploaders split consecutive video frames at random), so its val numbers were too good. Its test numbers stand: no test frame is near a training frame. Run 2 splits by clip, joins near-identical frames, and the build stops if any val or test frame is a near-duplicate of a training frame. It starts from the champion, because run 1 (`lega_bus_v2.pt`) trained on frames that are now in val.
+**Leakage:** the data is split by clip, near-identical frames are joined, and the build stops if any val or test frame is a near-duplicate of a training frame (13 Dec 2026 audit). No starting weights have seen val.
 
 **Data:** `lega_publicmix_yolo.zip`, made locally by `training/make_publicmix_yolo.py` (see `training/README.md`).
 - train: XiamenBus 769, Mono fisheye aisle 968, PassengerHead door 1,447, bus-counter door 2,124, synthetic renders 313, TJ bus stop CCTV 1,000
@@ -44,28 +44,29 @@ md(r"""
 **TJ-style copies:** `tj_augment.py` (shipped in the zip) adds blurred faces, fisheye distortion, low resolution, JPEG artefacts, motion blur, dim light and timestamp overlays.
 
 **Before you run (right panel):**
-1. *Add Input*: your private Kaggle dataset made from `training/upload/lega_publicmix_yolo.zip` (468 MB). **Keep it Private**: XiamenBus states no licence.
+1. *Add Input*: your private Kaggle dataset made from `training/upload/lega_publicmix_yolo.zip` (467 MB, it now carries `lega_bus_v3.pt`). **Keep it Private**: XiamenBus states no licence.
 2. *Accelerator:* **GPU T4**. *Internet:* **On** (pip and the CrowdHuman base model).
-3. *Run All*. About 4 to 6 hours for 60 epochs at 960 px on a T4.
+3. **Save Version → Save & Run All (Commit)**, not Run All in the editor: a commit keeps running with the browser closed. Training stops after `TRAIN_HOURS` (10 h), then scoring takes about 15 minutes, inside Kaggle's 12-hour limit. It uses about 10.5 h of the weekly GPU quota.
 
-Outputs in `/kaggle/working/`: `lega_bus_v3.pt`, `metrics.json`, `results.png`.
+Outputs in the version's Output tab: `lega_bus_v4.pt`, `metrics.json`, `results.png`.
 """)
 
 code(r"""
 # 1. Settings + install
 import os
-EPOCHS = 60
+EPOCHS = 300        # upper bound; TRAIN_HOURS ends training first and sets the learning-rate schedule
+TRAIN_HOURS = 10
 IMGSZ = 960          # training size; the new model is also scored at 640 (cheaper on CPU)
 BATCH = 16
 AUG_COPIES = 1       # TJ-style degraded copies per training frame
-START = "champion"   # "champion" = lega_bus_best.pt, "base" = CrowdHuman model. Not run 1: it trained on today's val
+START = "base"       # "base" = CrowdHuman model, "champion" = lega_bus_v3.pt
 CONFS = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4]
 # Optional: the folder of YOUR dataset, e.g. "/kaggle/input/<your-dataset-slug>".
 DATA_DIR = None
 
 SMOKE = os.environ.get("LEGA_SMOKE") == "1"          # local CPU smoke test only
 if SMOKE:
-    EPOCHS, BATCH = 1, 4
+    EPOCHS, BATCH, TRAIN_HOURS = 1, 4, None
 else:
     !pip -q install "ultralytics>=8.4.211" huggingface_hub
 
@@ -111,8 +112,7 @@ print(json.loads((DS / "manifest.json").read_text())["counts"])
 sys.path.insert(0, str(DS))
 import tj_augment
 
-CHAMPION = str(DS / "lega_bus_best.pt")
-V2 = str(DS / "lega_bus_v2.pt")
+CHAMPION = str(DS / "lega_bus_v3.pt")
 from huggingface_hub import hf_hub_download
 BASE = hf_hub_download("wesjos/YOLO26n-Crowdhuman-Head-Detection", "best.pt", local_dir=TMP / "base")
 """)
@@ -211,8 +211,7 @@ def evaluate(weights, name, imgsz, conf=None):
         print(f"  {s:14s} recall {r['recall']:.2f}  MAE {r['count_MAE']:.2f}  bias {r['bias']:+.2f}  (conf {conf}, {imgsz} px)")
     return res
 
-# Run 1 trained on frames that are now in val, so it keeps the conf it picked in run 1.
-before = evaluate(V2, "BEFORE: run 1 lega_bus_v2.pt (conf from run 1)", 640, conf=0.3)
+before = evaluate(CHAMPION, "BEFORE: champion lega_bus_v3.pt", 640)
 """)
 
 code(r"""
@@ -220,36 +219,37 @@ code(r"""
 start = {"champion": CHAMPION, "base": BASE}[START]
 print("start weights:", start)
 model = YOLO(start)
-model.train(data=str(DS / "data.yaml"), epochs=EPOCHS, imgsz=IMGSZ, batch=BATCH, device=DEVICE,
-            project=str((TMP / "runs").resolve()), name="bus_v2", exist_ok=True, patience=20, plots=True,
+model.train(data=str(DS / "data.yaml"), epochs=EPOCHS, time=TRAIN_HOURS, imgsz=IMGSZ, batch=BATCH, device=DEVICE,
+            project=str((TMP / "runs").resolve()), name="bus_v4", exist_ok=True, patience=40, plots=True,
             workers=0 if SMOKE else 4)
-BEST = TMP / "runs" / "bus_v2" / "weights" / "best.pt"
+BEST = TMP / "runs" / "bus_v4" / "weights" / "best.pt"
 """)
 
 code(r"""
 # 6. Evaluate, compare, save outputs
-after = evaluate(str(BEST), f"AFTER: run 2 at {IMGSZ} px", IMGSZ)
-after_640 = evaluate(str(BEST), "AFTER: run 2 at 640 px (CPU cost of run 1)", 640)
+after = evaluate(str(BEST), f"AFTER: run 3 at {IMGSZ} px", IMGSZ)
+after_640 = evaluate(str(BEST), "AFTER: run 3 at 640 px (CPU cost of the champion)", 640)
 unseen = [s for s in SETS if s not in ("val", "xiamenbus")]
 gain = {s: round(after[s]["recall"] - before[s]["recall"], 3) for s in unseen}
 xb_drop = round(before["xiamenbus"]["count_MAE"] - after["xiamenbus"]["count_MAE"], 2)
 print("recall gain on unseen cameras:", gain, "| XiamenBus MAE change (positive = better):", xb_drop)
-shutil.copy(BEST, WORK / "lega_bus_v3.pt")
-res = TMP / "runs" / "bus_v2" / "results.png"
+shutil.copy(BEST, WORK / "lega_bus_v4.pt")
+res = TMP / "runs" / "bus_v4" / "results.png"
 if res.exists():
     shutil.copy(res, WORK / "results.png")
-json.dump({"before": before, "after": after, "after_640": after_640, "recall_gain_unseen": gain, "start": START, "epochs": EPOCHS,
+json.dump({"before": before, "after": after, "after_640": after_640, "recall_gain_unseen": gain, "start": START,
+           "epochs": EPOCHS, "train_hours": TRAIN_HOURS,
            "imgsz": IMGSZ, "aug_copies": AUG_COPIES, "manifest": json.loads((DS / "manifest.json").read_text()),
            "protocol": "conf chosen on val; tests scored against head points"},
           open(WORK / "metrics.json", "w"), indent=2)
-print("Saved to", WORK, ": lega_bus_v3.pt, metrics.json, results.png")
+print("Saved to", WORK, ": lega_bus_v4.pt, metrics.json, results.png")
 """)
 
 md(r"""
 ## After the run
-1. Output panel → download `lega_bus_v3.pt`, `metrics.json`, `results.png` into `training/output/<run>/` (git-ignored).
-2. Weights → `models/`. Check on CPU: `python benchmarks/eval_slices.py --weights models/lega_bus_v3.pt --name <date>_unseen_v3` and `python benchmarks/eval_points.py --weights models/lega_bus_v3.pt --imgsz 640 960 --name <date>_xiamenbus_v3`.
-3. `metrics.json` + `results.png` → `benchmarks/results/<date>_bus_v3/`, and a row in `benchmarks/LEADERBOARD.md`.
+1. Output tab → download `lega_bus_v4.pt`, `metrics.json`, `results.png` into `training/output/<run>/` (git-ignored).
+2. Weights → `models/`. Check on CPU: `python benchmarks/eval_slices.py --weights models/lega_bus_v4.pt --name <date>_unseen_v4` and `python benchmarks/eval_points.py --weights models/lega_bus_v4.pt --imgsz 640 960 --name <date>_xiamenbus_v4`.
+3. `metrics.json` + `results.png` → `benchmarks/results/<date>_bus_v4/`, and a row in `benchmarks/LEADERBOARD.md`.
 4. Promote to champion only if recall rises on the unseen slices and XiamenBus test holds (plan section 6). At 960 px, also rerun `benchmarks/load_test.py`: inference costs about 2.25 times more CPU than at 640. Comparing runs on the unseen slices makes them a selection set, so the hand-labelled TJ frames stay untouched until one run is chosen, and are scored once as the final test.
 """)
 

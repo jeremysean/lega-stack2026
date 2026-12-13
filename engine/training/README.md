@@ -9,7 +9,7 @@ We train on **Kaggle** (free T4 GPU). On our own machines we prepare data, smoke
 | `make_bus_notebook.py` → `bus_finetune.ipynb` | Stage 2: SCUT model → XiamenBus (60 epochs, ~20 min on T4) |
 | `make_publicmix_yolo.py` | Bus v2 data: XiamenBus + Mono + PassengerHead + bus-counter + synthetic renders + TJ bus stop CCTV (head-0nbge), one copy per source frame, split by clip, stops on any val/test near-duplicate of a training frame, with the unseen-camera slices as tests; writes `training/upload/lega_publicmix_yolo.zip` (468 MB) |
 | `tj_augment.py` | TJ-style degraded copies (blurred faces, fisheye, low resolution, JPEG, motion blur, dim light, timestamps). Shipped inside the zip |
-| `make_bus_v2_notebook.py` → `bus_v2_publicmix.ipynb` | Stage 3, run 2: champion → public mix + TJ-style copies at 960 px (60 epochs, about 4 to 6 h on T4), clip-level split with a build-time leak check, scored on every test set at 640 and 960 px. Run 1 used champion → mix at 640 px, 80 epochs (`benchmarks/results/2026-12-12_bus_v2_publicmix/`) |
+| `make_bus_v2_notebook.py` → `bus_v2_publicmix.ipynb` | Run 3: CrowdHuman base → public mix + TJ-style copies at 960 px for a 10-hour budget (one overnight Kaggle commit), clip-level split with a build-time leak check, scored on every test set at 640 and 960 px. Run 2 (`bus_v1` → mix at 640 px, 80 epochs) gave the champion `lega_bus_v3.pt` (`benchmarks/results/2026-12-13_bus_v3_publicmix/`). Run 1 had a val leak and is not used |
 | `run_notebook_local.py` | Runs a notebook's code cells on your machine (`LEGA_SMOKE=1` = 1 epoch, 8 images per split) |
 
 Edit the `make_*_notebook.py` generators and regenerate the `.ipynb`; a test checks that they match.
