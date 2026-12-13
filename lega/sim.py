@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import random
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from itertools import pairwise
 from pathlib import Path
@@ -50,10 +51,25 @@ class Reading:
     simulated: bool = True
 
 
+@dataclass(frozen=True)
+class Departure:
+    """A bus leaving a stop: the event that triggers a capture. women and mixed are the simulated truth."""
+
+    vehicle: SimVehicle
+    trip_id: str
+    stop_id: str
+    stop_sequence: int
+    women: int
+    mixed: int
+    trip_started_s: float
+    time_s: float
+
+
 @dataclass
 class Bus:
     bus_id: str
     vehicle: SimVehicle
+    started_s: float
     women: int = 0
     mixed: int = 0
     stop_index: int = 0  # current halte (dwelling) or last halte left (travelling)
@@ -76,6 +92,7 @@ class Corridor:
     next_dispatch_s: float = 0.0
     dispatched: int = 0
     registry: Registry = field(default_factory=default_registry)
+    on_departure: list[Callable[[Departure], None]] = field(default_factory=list)
     # Time asked for but not yet stepped, because it was less than one step.
     carry_s: float = 0.0
 
@@ -107,7 +124,9 @@ class Corridor:
     def _dispatch(self) -> None:
         self.dispatched += 1
         bus_id = f"{self.cfg['source']['trip_id']}-{self.dispatched:03d}"
-        bus = Bus(bus_id, self.registry.new_vehicle(bus_id, self.cfg["route"], self.rng))
+        bus = Bus(
+            bus_id, self.registry.new_vehicle(bus_id, self.cfg["route"], self.rng), self.time_s
+        )
         self.buses.append(bus)
         self._arrive(bus)
         jitter = self.rng.uniform(-0.25, 0.25)
@@ -140,7 +159,22 @@ class Corridor:
 
     def _depart(self, bus: Bus) -> None:
         bus.reading = self.make_reading(bus)
-        if bus.stop_index >= len(self.stops) - 1:
+        event = Departure(
+            vehicle=bus.vehicle,
+            trip_id=self.cfg["source"]["trip_id"],
+            stop_id=self.stops[bus.stop_index]["id"],
+            stop_sequence=bus.stop_index,
+            women=bus.women,
+            mixed=bus.mixed,
+            trip_started_s=bus.started_s,
+            time_s=self.time_s,
+        )
+        last = bus.stop_index >= len(self.stops) - 1
+        # Everyone leaves at a regular trip's last stop, so there is nothing to measure.
+        if not last or self.cfg.get("loop", False):
+            for handler in self.on_departure:
+                handler(event)
+        if last:
             bus.state = "done"
             return
         bus.state = "travel"

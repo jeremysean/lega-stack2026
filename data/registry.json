@@ -1,6 +1,9 @@
 {
   "note": "Bus registry (plan section 3.6). Bus types and capacity live in levels.json. Layouts, bus models and the fleet mix below are what the simulator assigns to each bus.",
   "default_women_area_share": 0.3,
+  "default_cameras": 1,
+  "default_visibility": 0.5,
+  "default_note": "Used for a bus whose model has no layout yet (tier T2 from its type alone). Placeholders.",
   "layouts": {
     "older_single": {
       "bus_type": "SB",

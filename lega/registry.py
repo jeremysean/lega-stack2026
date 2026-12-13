@@ -48,6 +48,9 @@ class FleetMix(_Entry):
 class RegistryFile(_Entry):
     note: str
     default_women_area_share: float = Field(gt=0, lt=1)
+    default_cameras: int = Field(ge=1)
+    default_visibility: float = Field(gt=0, le=1)
+    default_note: str
     layouts: dict[str, Layout]
     bus_models: dict[str, BusModel]
     fleet_mix: FleetMix
@@ -63,6 +66,9 @@ class SimVehicle:
     capacity: int
     women_cap: int
     type_capacity: BusTypeCapacity
+    cameras: int
+    visibility: float
+    profile: str | None
 
     @property
     def mixed_cap(self) -> int:
@@ -114,11 +120,8 @@ class Registry:
     def vehicle(self, vehicle_id: str, model_id: str) -> SimVehicle:
         model = self.raw.bus_models[model_id]
         capacity = self.bus_types[model.bus_type]
-        share = (
-            self.raw.layouts[model.layout].women_area_share
-            if model.layout
-            else self.raw.default_women_area_share
-        )
+        layout = self.raw.layouts[model.layout] if model.layout else None
+        share = layout.women_area_share if layout else self.raw.default_women_area_share
         return SimVehicle(
             vehicle_id=vehicle_id,
             bus_model=model_id,
@@ -128,6 +131,9 @@ class Registry:
             capacity=capacity.capacity,
             women_cap=round(capacity.capacity * share),
             type_capacity=capacity,
+            cameras=layout.cameras if layout else self.raw.default_cameras,
+            visibility=layout.visibility if layout else self.raw.default_visibility,
+            profile=layout.profile if layout else None,
         )
 
     def new_vehicle(self, vehicle_id: str, route: str, rng: random.Random) -> SimVehicle:
