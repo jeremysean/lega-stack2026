@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "13",
   "name": "Ciledug - Tegal Mampang",
   "direction": "Toward Tegal Mampang dan Ciledug",
@@ -10,6 +10,7 @@
     "trip_id": "13-L01"
   },
   "headway_s": 800,
+  "trips_per_day": 108.0,
   "stops": [
     {
       "id": "G00612",
@@ -19,7 +20,7 @@
       "lat": -6.223635,
       "lon": 106.70907,
       "toward": "Tegal Mampang",
-      "board_per_min": 0.26,
+      "board_per_min": 0.3,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.230596,
       "lon": 106.72602,
       "toward": "Tegal Mampang",
-      "board_per_min": 0.43,
+      "board_per_min": 0.5,
       "alight_share": 0.04
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.236393,
       "lon": 106.7476,
       "toward": "Tegal Mampang",
-      "board_per_min": 0.4,
+      "board_per_min": 0.46,
       "alight_share": 0.04
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.236138,
       "lon": 106.754899,
       "toward": "Tegal Mampang",
-      "board_per_min": 0.26,
+      "board_per_min": 0.3,
       "alight_share": 0.04
     },
     {
@@ -63,8 +64,8 @@
       "lat": -6.237505,
       "lon": 106.760657,
       "toward": "Tegal Mampang",
-      "board_per_min": 0.53,
-      "alight_share": 0.04
+      "board_per_min": 0.61,
+      "alight_share": 0.05
     },
     {
       "id": "G00597",
@@ -74,7 +75,7 @@
       "lat": -6.237767,
       "lon": 106.765415,
       "toward": "Tegal Mampang",
-      "board_per_min": 0.36,
+      "board_per_min": 0.41,
       "alight_share": 0.05
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.238018,
       "lon": 106.771219,
       "toward": "Tegal Mampang",
-      "board_per_min": 0.2,
+      "board_per_min": 0.23,
       "alight_share": 0.05
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.238299,
       "lon": 106.777528,
       "toward": "Tegal Mampang",
-      "board_per_min": 0.28,
+      "board_per_min": 0.32,
       "alight_share": 0.05
     },
     {
@@ -107,8 +108,8 @@
       "lat": -6.239378,
       "lon": 106.785479,
       "toward": "Tegal Mampang",
-      "board_per_min": 0.42,
-      "alight_share": 0.05
+      "board_per_min": 0.48,
+      "alight_share": 0.06
     },
     {
       "id": "G00585",
@@ -118,7 +119,7 @@
       "lat": -6.241883,
       "lon": 106.790748,
       "toward": "Tegal Mampang",
-      "board_per_min": 0.56,
+      "board_per_min": 0.65,
       "alight_share": 0.06
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.239927,
       "lon": 106.798428,
       "toward": "Tegal Mampang",
-      "board_per_min": 0.2,
+      "board_per_min": 0.23,
       "alight_share": 0.06
     },
     {
@@ -140,8 +141,8 @@
       "lat": -6.239168,
       "lon": 106.807773,
       "toward": "Tegal Mampang",
-      "board_per_min": 0.53,
-      "alight_share": 0.06
+      "board_per_min": 0.6,
+      "alight_share": 0.07
     },
     {
       "id": "G00580",
@@ -151,7 +152,7 @@
       "lat": -6.238912,
       "lon": 106.816194,
       "toward": "Tegal Mampang",
-      "board_per_min": 0.37,
+      "board_per_min": 0.42,
       "alight_share": 0.07
     },
     {
@@ -162,8 +163,8 @@
       "lat": -6.24021,
       "lon": 106.830969,
       "toward": "CBD Ciledug",
-      "board_per_min": 0.28,
-      "alight_share": 0.07
+      "board_per_min": 0.32,
+      "alight_share": 0.08
     },
     {
       "id": "G00008",
@@ -173,7 +174,7 @@
       "lat": -6.240215,
       "lon": 106.830883,
       "toward": "CBD Ciledug",
-      "board_per_min": 0.39,
+      "board_per_min": 0.45,
       "alight_share": 0.08
     },
     {
@@ -184,8 +185,8 @@
       "lat": -6.238945,
       "lon": 106.81627,
       "toward": "CBD Ciledug",
-      "board_per_min": 0.4,
-      "alight_share": 0.08
+      "board_per_min": 0.46,
+      "alight_share": 0.09
     },
     {
       "id": "G00584",
@@ -195,8 +196,8 @@
       "lat": -6.239238,
       "lon": 106.807773,
       "toward": "CBD Ciledug",
-      "board_per_min": 0.49,
-      "alight_share": 0.09
+      "board_per_min": 0.57,
+      "alight_share": 0.1
     },
     {
       "id": "G00760",
@@ -206,8 +207,8 @@
       "lat": -6.239927,
       "lon": 106.798428,
       "toward": "CBD Ciledug",
-      "board_per_min": 0.19,
-      "alight_share": 0.1
+      "board_per_min": 0.22,
+      "alight_share": 0.11
     },
     {
       "id": "G00587",
@@ -217,8 +218,8 @@
       "lat": -6.241938,
       "lon": 106.790765,
       "toward": "CBD Ciledug",
-      "board_per_min": 0.58,
-      "alight_share": 0.11
+      "board_per_min": 0.66,
+      "alight_share": 0.12
     },
     {
       "id": "G00592",
@@ -228,8 +229,8 @@
       "lat": -6.239463,
       "lon": 106.785485,
       "toward": "CBD Ciledug",
-      "board_per_min": 0.29,
-      "alight_share": 0.12
+      "board_per_min": 0.33,
+      "alight_share": 0.14
     },
     {
       "id": "G00594",
@@ -239,8 +240,8 @@
       "lat": -6.238344,
       "lon": 106.777524,
       "toward": "CBD Ciledug",
-      "board_per_min": 0.37,
-      "alight_share": 0.14
+      "board_per_min": 0.42,
+      "alight_share": 0.17
     },
     {
       "id": "G00596",
@@ -250,8 +251,8 @@
       "lat": -6.238071,
       "lon": 106.771215,
       "toward": "CBD Ciledug",
-      "board_per_min": 0.35,
-      "alight_share": 0.17
+      "board_per_min": 0.41,
+      "alight_share": 0.2
     },
     {
       "id": "G00598",
@@ -261,8 +262,8 @@
       "lat": -6.237854,
       "lon": 106.76541,
       "toward": "CBD Ciledug",
-      "board_per_min": 0.49,
-      "alight_share": 0.2
+      "board_per_min": 0.56,
+      "alight_share": 0.25
     },
     {
       "id": "G00600",
@@ -272,8 +273,8 @@
       "lat": -6.237569,
       "lon": 106.760657,
       "toward": "CBD Ciledug",
-      "board_per_min": 0.41,
-      "alight_share": 0.25
+      "board_per_min": 0.47,
+      "alight_share": 0.33
     },
     {
       "id": "G00602",
@@ -283,8 +284,8 @@
       "lat": -6.236174,
       "lon": 106.754926,
       "toward": "CBD Ciledug",
-      "board_per_min": 0.37,
-      "alight_share": 0.33
+      "board_per_min": 0.43,
+      "alight_share": 0.5
     },
     {
       "id": "G00603",
@@ -294,8 +295,8 @@
       "lat": -6.23644,
       "lon": 106.747589,
       "toward": "CBD Ciledug",
-      "board_per_min": 0.22,
-      "alight_share": 0.5
+      "board_per_min": 0.0,
+      "alight_share": 1.0
     }
   ],
   "segment_travel_s": [

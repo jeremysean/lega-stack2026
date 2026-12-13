@@ -35,11 +35,11 @@ We picked the conf threshold on **val** and report **test**, scored against head
 
 | Slice | Frames | bus_v1 recall | v3 recall | v3 count MAE (bias) | v3 recall, top quarter of frame |
 |---|---|---|---|---|---|
-| aisle_fisheye | 21 | 0.15 | **0.71** | 2.67 (−0.48) | 0.58 |
-| standing_area | 36 | 0.38 | **0.52** | 2.56 (−2.56) | 0.08 |
-| door_view | 82 | 0.29 | **0.46** | 1.28 (−1.21) | 0.0 |
+| aisle_fisheye | 21 | 0.15 | **0.68** | 2.52 (−0.71) | 0.53 |
+| standing_area | 36 | 0.39 | **0.49** | 2.67 (−2.67) | 0.0 |
+| door_view | 82 | 0.30 | **0.46** | 1.22 (−1.15) | 0.0 |
 
-Result files: `benchmarks/results/2026-12-13_bus_v3_publicmix/`, `2026-12-13_xiamenbus_test_bus_v3_cpu.json`, `2026-12-13_unseen_bus_v3.json`.
+Result files: `benchmarks/results/2026-12-13_bus_v3_publicmix/`, `2026-12-13_xiamenbus_test_bus_v3_cpu.json`, `2026-12-14_unseen_bus_v3.json` (rerun after #66 removed 8 heads labelled twice).
 
 ## Limits
 

@@ -61,8 +61,7 @@ def count_level(heads: int, bus: dict, visibility: float) -> int:
 def slice_report(
     rows: list[dict], pred: dict, dets: dict, points: dict, bus: dict, visibility: float
 ) -> dict:
-    """rows: frames of one slice. pred: file -> level, for frames with a human level.
-    dets: file -> (boxes, confs, image height)."""
+    """pred maps file to level for levelled frames. dets maps file to (boxes, confs, height)."""
     levelled = [r for r in rows if r["level"] is not None]
     true = [r["level"] for r in levelled]
     guess = [pred[r["file"]] for r in levelled]
@@ -156,7 +155,7 @@ def main() -> None:
     for s in slices:
         rows, skipped = load_labels(base / s / "labels.csv", keep_unlevelled=True)
         if skipped:
-            print(f"{s}: skipped { ({k: len(v) for k, v in skipped.items()}) }")
+            print(f"{s}: kept for counts only { ({k: len(v) for k, v in skipped.items()}) }")
         pfile = base / s / "points.json"
         spoints = json.loads(pfile.read_text("utf-8")) if pfile.exists() else {}
         for r in rows:
@@ -214,7 +213,10 @@ def main() -> None:
             m["level_accuracy"],
             m["within_one_level"],
             f"{c['MAE']} ({c['bias']:+})" if c else "",
-            f"{lc['agreement']} (within one {lc['within_one']})" if lc else "",
+            # With every frame at one true level, agreement only says the detector stayed in it.
+            f"{lc['agreement']} (within one {lc['within_one']})"
+            if lc and sum(n > 0 for n in lc["true_levels"]) > 1
+            else ("one level only" if lc else ""),
             m.get("false_heads_per_empty_frame", ""),
             m.get("recall", ""),
             m.get("recall_top_quarter", ""),

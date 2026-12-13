@@ -125,3 +125,20 @@ def test_count_level_follows_tj_rule():
     mod = _load_slices()
     bus = {"seats": 29, "hand_grips": 36, "capacity": 65}
     assert [mod.count_level(h, bus, 0.5) for h in (14, 15, 24, 33)] == [0, 1, 2, 3]
+
+
+def test_import_drops_a_head_labelled_twice_as_polygons(tmp_path):
+    spec = importlib.util.spec_from_file_location(
+        "import_roboflow", ROOT / "benchmarks" / "import_roboflow.py"
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    label = tmp_path / "a.txt"
+    label.write_text(
+        "0 0.1 0.1 0.3 0.1 0.3 0.3 0.1 0.3\n"  # head 1
+        "0 0.11 0.1 0.31 0.1 0.31 0.3 0.11 0.3\n"  # head 1 again
+        "0 0.6 0.6 0.8 0.6 0.8 0.8 0.6 0.8\n"  # head 2
+        "1 0.0 0.0 1.0 1.0\n",  # not a head class
+        "utf-8",
+    )
+    assert len(mod.heads(label, {"0"})) == 2

@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "6",
   "name": "Ragunan - Galunggung",
   "direction": "Toward Galunggung",
@@ -10,6 +10,7 @@
     "trip_id": "6-R05"
   },
   "headway_s": 360,
+  "trips_per_day": 170.0,
   "stops": [
     {
       "id": "G00304",
@@ -19,7 +20,7 @@
       "lat": -6.305707,
       "lon": 106.818712,
       "toward": "Galunggung",
-      "board_per_min": 0.68,
+      "board_per_min": 0.55,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.294596,
       "lon": 106.822111,
       "toward": "Galunggung",
-      "board_per_min": 1.76,
+      "board_per_min": 1.43,
       "alight_share": 0.06
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.290953,
       "lon": 106.82362,
       "toward": "Galunggung",
-      "board_per_min": 1.18,
+      "board_per_min": 0.96,
       "alight_share": 0.06
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.285343,
       "lon": 106.826286,
       "toward": "Galunggung",
-      "board_per_min": 0.76,
+      "board_per_min": 0.62,
       "alight_share": 0.06
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.278385,
       "lon": 106.829687,
       "toward": "Galunggung",
-      "board_per_min": 1.41,
+      "board_per_min": 1.15,
       "alight_share": 0.07
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.274343,
       "lon": 106.830266,
       "toward": "Galunggung",
-      "board_per_min": 1.79,
+      "board_per_min": 1.46,
       "alight_share": 0.07
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.262377,
       "lon": 106.829762,
       "toward": "Galunggung",
-      "board_per_min": 1.73,
+      "board_per_min": 1.41,
       "alight_share": 0.08
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.25697,
       "lon": 106.828067,
       "toward": "Galunggung",
-      "board_per_min": 1.42,
+      "board_per_min": 1.16,
       "alight_share": 0.08
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.252331,
       "lon": 106.826951,
       "toward": "Galunggung",
-      "board_per_min": 1.13,
+      "board_per_min": 0.92,
       "alight_share": 0.09
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.242663,
       "lon": 106.825685,
       "toward": "Galunggung",
-      "board_per_min": 1.22,
+      "board_per_min": 0.99,
       "alight_share": 0.1
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.234712,
       "lon": 106.829043,
       "toward": "Galunggung",
-      "board_per_min": 0.84,
+      "board_per_min": 0.68,
       "alight_share": 0.11
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.232627,
       "lon": 106.832079,
       "toward": "Galunggung",
-      "board_per_min": 0.63,
+      "board_per_min": 0.51,
       "alight_share": 0.12
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.228755,
       "lon": 106.833168,
       "toward": "Galunggung",
-      "board_per_min": 1.22,
+      "board_per_min": 0.99,
       "alight_share": 0.14
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.221593,
       "lon": 106.832224,
       "toward": "Galunggung",
-      "board_per_min": 1.3,
+      "board_per_min": 1.06,
       "alight_share": 0.17
     },
     {
@@ -173,7 +174,7 @@
       "lat": -6.216644,
       "lon": 106.830727,
       "toward": "Galunggung",
-      "board_per_min": 0.91,
+      "board_per_min": 0.74,
       "alight_share": 0.2
     },
     {
@@ -184,7 +185,7 @@
       "lat": -6.213407,
       "lon": 106.830459,
       "toward": "Galunggung",
-      "board_per_min": 1.56,
+      "board_per_min": 1.27,
       "alight_share": 0.25
     },
     {
@@ -195,7 +196,7 @@
       "lat": -6.209157,
       "lon": 106.830202,
       "toward": "Galunggung",
-      "board_per_min": 1.15,
+      "board_per_min": 0.94,
       "alight_share": 0.33
     },
     {
@@ -206,7 +207,7 @@
       "lat": -6.202779,
       "lon": 106.827655,
       "toward": "Galunggung",
-      "board_per_min": 0.82,
+      "board_per_min": 0.67,
       "alight_share": 0.5
     },
     {
