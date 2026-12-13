@@ -73,10 +73,18 @@ def cmd_count(args) -> None:
 
 def cmd_estimate(args) -> None:
     profile = Profile.load(args.profile)
+    cameras = profile.raw["cameras"]
+    specs = []
+    for spec in args.frame:
+        cam, sep, path = spec.partition("=")
+        if not sep or not cam or not path:
+            raise SystemExit(f"--frame takes camera=path, got '{spec}'")
+        if cam not in cameras:
+            raise SystemExit(f"camera '{cam}' is not in the profile. Cameras: {', '.join(cameras)}")
+        specs.append((cam, path))
     det = HeadDetector(args.weights, conf=args.conf)
     heads: dict[str, list] = {}
-    for spec in args.frame:
-        cam, _, path = spec.partition("=")
+    for cam, path in specs:
         img = cv2.imread(path)
         if img is None:
             raise SystemExit(f"cannot read {path}")

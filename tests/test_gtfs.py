@@ -134,3 +134,16 @@ def test_merge_names_stops_without_demand(feed):
     current = {"stops": [{"id": "G1", "board_per_min": 2.0, "alight_share": 0.1}]}
     with pytest.raises(ValueError, match="Tosari, Glodok"):
         merge(r07(feed), current)
+
+
+def test_trip_without_stop_times_names_the_trip(tmp_path):
+    path = tmp_path / "gtfs.zip"
+    files = FEED | {
+        "trips.txt": FEED["trips.txt"] + "1-X01,1,Blok M\n",
+        "frequencies.txt": FEED["frequencies.txt"] + "1-X01,05:00:00,22:00:00,600\n",
+    }
+    with zipfile.ZipFile(path, "w") as z:
+        for name, text in files.items():
+            z.writestr(name, text)
+    with pytest.raises(ValueError, match="1-X01"):
+        routes_from_feed(path, ["1-X01"])

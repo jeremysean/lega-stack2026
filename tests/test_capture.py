@@ -222,3 +222,12 @@ def test_departure_from_a_clip_gives_a_reading(tmp_path):
     worker = CaptureWorker(ClipSource(clip, [1]), second_of, "fake@0", START)
     r = worker.capture(departure("skywell_njl6126bev", 20, 20))
     assert r.phase == "departure" and r.passengers > 0
+
+
+def test_no_capture_at_the_last_stop_of_a_regular_trip():
+    cfg = load_config(CORRIDOR_1)
+    stops = []
+    Corridor(cfg, seed=2, on_departure=[lambda d: stops.append(d.stop_id)]).run(7200)
+    assert stops
+    if not cfg.get("loop", False):
+        assert cfg["stops"][-1]["id"] not in stops

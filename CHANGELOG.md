@@ -9,3 +9,4 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 ### Added
 
 - `CHANGELOG.md` and the `semifinal-baseline` tag.
+- Docker image of the app and simulator, pushed to GitHub Container Registry on every merge to `main`.
