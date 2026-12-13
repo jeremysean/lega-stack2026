@@ -47,7 +47,8 @@ jobs:
       - name: Smoke test
         run: |
           docker run -d --name app -p 8000:8000 "$IMAGE:${{ github.sha }}"
-          curl -fsS --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8000/api/stops || { docker logs app; exit 1; }
+          # Startup waits for the 5 h simulator warm-up, which takes 5 to 15 s on a CI runner.
+          curl -fsS --retry 60 --retry-delay 1 --retry-all-errors http://localhost:8000/api/stops || { docker logs app; exit 1; }
           curl -fsS -o /dev/null http://localhost:8000/dashboard.html
       - name: Push
         if: github.event_name == 'push'
