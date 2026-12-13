@@ -59,8 +59,11 @@ def _stops_or_404(stop_ids: str) -> list[dict]:
         raise HTTPException(404, f"unknown stop {e}") from None
 
 
-def _board(stop_ids: str) -> dict:
+def _board(stop_ids: str, trip: str | None = None) -> dict:
     stops = _stops_or_404(stop_ids)
+    ids = [s["id"] for s in stops]
+    if trip is not None and not any(t["trip"] == trip for i in ids for t in network.trips(i)):
+        raise HTTPException(404, f"trip '{trip}' does not board at {stop_ids}")
     return {
         "stop": {
             "id": stop_ids,
@@ -69,7 +72,8 @@ def _board(stop_ids: str) -> dict:
         },
         "sim_time_s": round(network.time_s),
         "simulated": True,
-        "arrivals": network.arrivals([s["id"] for s in stops]),
+        # A pinned route shows its next 2 or 3 buses (plan 2.1).
+        "arrivals": network.arrivals(ids, 3 if trip else 5, trip),
     }
 
 
@@ -79,8 +83,13 @@ async def stops() -> list[dict]:
 
 
 @app.get("/api/stops/{stop_ids}/arrivals")
-async def arrivals(stop_ids: str) -> dict:
-    return _board(stop_ids)
+async def arrivals(stop_ids: str, trip: str | None = None) -> dict:
+    return _board(stop_ids, trip)
+
+
+@app.get("/api/stops/{stop_ids}/trips")
+async def stop_trips(stop_ids: str) -> list[dict]:
+    return [t for s in _stops_or_404(stop_ids) for t in network.trips(s["id"])]
 
 
 @app.get("/api/routes")
@@ -119,13 +128,13 @@ async def fleet(trip: str = Query("1-R07", description="GTFS trip of the corrido
 
 
 @app.get("/api/stops/{stop_ids}/stream")
-async def stream(stop_ids: str) -> StreamingResponse:
-    """Server-Sent Events: pushes the bus stop screen every 2 s."""
-    _stops_or_404(stop_ids)
+async def stream(stop_ids: str, trip: str | None = None) -> StreamingResponse:
+    """Server-Sent Events: pushes the bus stop screen, or one trip's buses, every 2 s."""
+    _board(stop_ids, trip)
 
     async def events():
         while True:
-            yield f"data: {json.dumps(_board(stop_ids))}\n\n"
+            yield f"data: {json.dumps(_board(stop_ids, trip))}\n\n"
             await asyncio.sleep(2)
 
     return StreamingResponse(events(), media_type="text/event-stream")
