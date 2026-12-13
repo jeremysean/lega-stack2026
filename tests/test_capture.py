@@ -1,6 +1,4 @@
-import builtins
 import dataclasses
-import io
 import random
 from datetime import datetime, timezone
 
@@ -40,19 +38,6 @@ def departure(model_id: str, women: int, mixed: int) -> Departure:
         trip_started_s=0,
         time_s=600,
     )
-
-
-@pytest.fixture
-def no_file_writes(monkeypatch):
-    real_open = builtins.open
-
-    def guarded(file, mode="r", *args, **kwargs):
-        if any(c in mode for c in "wax+"):
-            raise AssertionError(f"capture wrote a file: {file}")
-        return real_open(file, mode, *args, **kwargs)
-
-    monkeypatch.setattr(builtins, "open", guarded)
-    monkeypatch.setattr(io, "open", guarded)
 
 
 def test_departure_in_reading_out_no_file_written(no_file_writes):

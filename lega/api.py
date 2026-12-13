@@ -3,6 +3,8 @@
 Run:  uvicorn lega.api:app --reload      (from the lega/ folder)
 Env:  LEGA_SPEED  simulated seconds per real second (default 5)
       LEGA_SEED   random seed for a repeatable demo (default 7)
+      LEGA_ENGINE 1 runs the head detector on frame bank frames for corridor 1 (needs engine/
+                  and engine/data). Unset, every reading is simulator truth.
 """
 
 from __future__ import annotations
@@ -11,15 +13,20 @@ import asyncio
 import json
 import logging
 import os
+import random
 import time
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
+from .capture import CaptureWorker, FrameBankSource, engine_counter
+from .framebank import FrameBank
+from .live import LiveCapture
 from .models import Levels
 from .sim import load_network
 
@@ -35,6 +42,14 @@ WARMUP_S = 5 * 3600
 TICK_REAL_S = 0.5
 # No good tick for this long and the simulator counts as stalled.
 STALE_S = 10.0
+ENGINE = os.getenv("LEGA_ENGINE") == "1"
+# Corridor 1 both ways, the demo story. A laptop CPU reads about 25 frames/s (LOAD_TEST.md), and
+# every BRT route would need about 100.
+ENGINE_TRIPS = ("1-R07", "1-R08")
+# Simulated second 0, set so the clock reads about now when the warm-up ends. The capture worker
+# uses it too, so Reading.measured_at and the simulator share one clock. That clock runs LEGA_SPEED
+# times faster than the wall clock, so measured_at must not be shown as a wall time.
+SIM_EPOCH = datetime.now(timezone.utc) - timedelta(seconds=WARMUP_S)
 
 network = load_network(seed=SEED)
 log = logging.getLogger(__name__)
@@ -69,6 +84,19 @@ class SimHealth:
 
 
 health = SimHealth()
+live: LiveCapture | None = None
+
+
+def _start_engine() -> LiveCapture:
+    count, version = engine_counter()
+    frames = FrameBankSource(FrameBank.load(), random.Random(SEED))
+    capture = LiveCapture(CaptureWorker(frames, count, version, SIM_EPOCH))
+    for trip in ENGINE_TRIPS:
+        corridor = network.corridor(trip)
+        corridor.engine = True
+        corridor.on_departure.append(capture.submit)
+    capture.start()
+    return capture
 
 
 async def _run_sim() -> None:
@@ -78,6 +106,9 @@ async def _run_sim() -> None:
         # and /api/health and the screens show the simulator as stalled after STALE_S.
         try:
             network.run(SPEED * TICK_REAL_S)
+            # One at a time, so a reading that fails to apply does not lose the ones after it.
+            while live and (reading := live.take()):
+                network.apply(reading, SIM_EPOCH)
             health.ok(time.monotonic())
         except Exception as e:
             if health.failed(e):
@@ -90,7 +121,11 @@ def _sim_ok() -> bool:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    global live
     await asyncio.to_thread(network.run, WARMUP_S)
+    # Attached after the warm-up, which would otherwise queue 5 h of departures.
+    if ENGINE:
+        live = await asyncio.to_thread(_start_engine)
     health.ok(time.monotonic())
     task = asyncio.create_task(_run_sim())
     yield
@@ -172,7 +207,11 @@ async def fleet(trip: str = Query("1-R07", description="GTFS trip of the corrido
 @app.get("/api/health")
 async def health_check() -> JSONResponse:
     """200 while the simulator ticks, 503 once it has had no good tick for STALE_S seconds."""
-    report = health.report(time.monotonic())
+    now = time.monotonic()
+    engine = live.stats(now) if live else None
+    report = health.report(now) | {"engine": engine}
+    # A failing engine leaves its buses off every screen, so it counts as down too.
+    report["ok"] = report["ok"] and (engine is None or engine["ok"])
     return JSONResponse(report, status_code=200 if report["ok"] else 503)
 
 
