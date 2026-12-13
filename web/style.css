@@ -75,7 +75,7 @@ body.pin h2 { margin: 24px 0 4px; font-size: 20px; }
 body.pin button, body.pin select, body.pin .pin-actions a { min-height: 44px; font-size: 16px; color: inherit; }
 body.pin button { display: flex; gap: 12px; align-items: center; width: 100%; margin: 8px 0; padding: 8px 14px; background: var(--navy2); border: 0; border-radius: 8px; text-align: left; cursor: pointer; }
 body.pin select { width: 100%; margin-top: 6px; }
-body.pin [hidden] { display: none; }
+body.pin [hidden], body.pin .badge:empty { display: none; }
 body.pin :focus-visible { outline: 3px solid var(--door); outline-offset: 2px; }
 body.pin .badge { width: 44px; height: 44px; flex: none; font-size: 18px; }
 .pin-head { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }

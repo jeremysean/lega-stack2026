@@ -89,13 +89,15 @@ function bus(a) {
 
 async function showPinned(stop, trip) {
   $("pinned").hidden = false;
+  const tripsUrl = `/api/stops/${encodeURIComponent(stop)}/trips`;
+  const stale = "This route no longer stops here. Remove this pin or pin another route.";
   let pin = pins.find(p => p.stop === stop && p.trip === trip);
   $("unpin").hidden = !pin;
   if (!pin) {
-    const [board, trips] = await Promise.all(["arrivals", "trips"].map(async what =>
-      (await fetch(`/api/stops/${encodeURIComponent(stop)}/${what}`)).json()));
-    const t = trips.find(t => t.trip === trip);
-    if (!t) { $("pin-status").textContent = "This pin is no longer served."; return; }
+    const [board, trips] = await Promise.all([`/api/stops/${encodeURIComponent(stop)}/arrivals`, tripsUrl]
+      .map(async url => { const res = await fetch(url); return res.ok ? res.json() : null; }));
+    const t = trips && trips.find(t => t.trip === trip);
+    if (!t) { $("pin-status").textContent = stale; return; }
     pin = { stop, trip, route: t.route, direction: t.direction, platform: platform({ name: board.stop.name, doors: board.stop.doors[0] }) };
   }
   $("pin-route").textContent = pin.route;
@@ -120,7 +122,15 @@ async function showPinned(stop, trip) {
     // The stream repeats every 2 s. Rewrite only on change so screen readers announce real updates.
     if (html !== shown) $("buses").innerHTML = shown = html;
   };
-  es.onerror = () => { $("pin-status").textContent = "Reconnecting…"; };
+  // The browser retries a dropped connection by itself, but gives up for good on an error
+  // response, such as the 404 for a pin whose route no longer stops here.
+  es.onerror = async () => {
+    if (es.readyState !== EventSource.CLOSED) { $("pin-status").textContent = "Reconnecting…"; return; }
+    const res = await fetch(tripsUrl);
+    const served = res.ok && (await res.json()).some(t => t.trip === trip);
+    $("buses").innerHTML = shown = "";
+    $("pin-status").textContent = served ? "Updates stopped. Reload the page to try again." : stale;
+  };
 }
 
 function distanceM(lat1, lon1, lat2, lon2) {
