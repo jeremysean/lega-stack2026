@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "12",
   "name": "Tanjung Priok - Pluit",
   "direction": "Toward Tanjung Priok",
@@ -10,6 +10,7 @@
     "trip_id": "12-R04"
   },
   "headway_s": 1690,
+  "trips_per_day": 51.1,
   "stops": [
     {
       "id": "G00677",
@@ -19,7 +20,7 @@
       "lat": -6.115788,
       "lon": 106.79125,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.16,
+      "board_per_min": 0.15,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.125236,
       "lon": 106.79971,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.33,
+      "board_per_min": 0.31,
       "alight_share": 0.05
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.127951,
       "lon": 106.804748,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.29,
+      "board_per_min": 0.28,
       "alight_share": 0.05
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.133882,
       "lon": 106.81214,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.3,
+      "board_per_min": 0.29,
       "alight_share": 0.06
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.136827,
       "lon": 106.814876,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.33,
+      "board_per_min": 0.32,
       "alight_share": 0.06
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.136805,
       "lon": 106.832428,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.21,
+      "board_per_min": 0.2,
       "alight_share": 0.07
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.146731,
       "lon": 106.834332,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.28,
+      "board_per_min": 0.27,
       "alight_share": 0.08
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.152119,
       "lon": 106.85423,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.3,
+      "board_per_min": 0.29,
       "alight_share": 0.08
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.146869,
       "lon": 106.858043,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.23,
+      "board_per_min": 0.22,
       "alight_share": 0.09
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.14122,
       "lon": 106.856896,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.32,
+      "board_per_min": 0.31,
       "alight_share": 0.1
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.139717,
       "lon": 106.859198,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.31,
+      "board_per_min": 0.3,
       "alight_share": 0.11
     },
     {
@@ -173,7 +174,7 @@
       "lat": -6.137576,
       "lon": 106.870787,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.23,
+      "board_per_min": 0.22,
       "alight_share": 0.12
     },
     {
@@ -184,7 +185,7 @@
       "lat": -6.149644,
       "lon": 106.888982,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.31,
+      "board_per_min": 0.3,
       "alight_share": 0.14
     },
     {
@@ -195,7 +196,7 @@
       "lat": -6.14293,
       "lon": 106.890714,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.33,
+      "board_per_min": 0.32,
       "alight_share": 0.17
     },
     {
@@ -206,7 +207,7 @@
       "lat": -6.128475,
       "lon": 106.89373,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.22,
+      "board_per_min": 0.21,
       "alight_share": 0.2
     },
     {
@@ -217,7 +218,7 @@
       "lat": -6.118845,
       "lon": 106.893125,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.22,
+      "board_per_min": 0.21,
       "alight_share": 0.25
     },
     {
@@ -239,7 +240,7 @@
       "lat": -6.110132,
       "lon": 106.892389,
       "toward": "Tanjung Priok",
-      "board_per_min": 0.12,
+      "board_per_min": 0.11,
       "alight_share": 0.5
     },
     {

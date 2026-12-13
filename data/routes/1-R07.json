@@ -10,6 +10,7 @@
     "trip_id": "1-R07"
   },
   "headway_s": 360,
+  "trips_per_day": 240.0,
   "stops": [
     {
       "id": "P00017",

@@ -1,0 +1,8 @@
+{
+  "_note": "Passengers per BRT corridor (TJ 'Group Rute' 1 to 14) per month. python -m lega.gtfs turns them into a daily average and sets each generated route's boardings per trip from it. Routes with hand-set demand keep theirs.",
+  "source": "Transjakarta PPID, Data Jumlah Pelanggan Transjakarta: 'Pelanggan BRT Transjakarta Periode September 2026' and 'Periode Oktober 2026' (xlsx).",
+  "months": {
+    "2026-09": {"days": 30, "corridors": {"1": 2394648, "2": 1160788, "3": 988133, "4": 583239, "5": 1023301, "6": 1079654, "7": 905378, "8": 1359947, "9": 2139588, "10": 835486, "11": 288263, "12": 299179, "13": 1494666, "14": 86741}},
+    "2026-10": {"days": 31, "corridors": {"1": 2467118, "2": 1154470, "3": 1000588, "4": 601750, "5": 1065111, "6": 1096693, "7": 931556, "8": 1428600, "9": 2169333, "10": 883055, "11": 298807, "12": 302676, "13": 1568521, "14": 83061}}
+  }
+}
