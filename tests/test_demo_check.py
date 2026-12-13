@@ -1,3 +1,5 @@
+import http.client
+
 from lega.demo_check import Http, run
 
 GOOD = {
@@ -87,3 +89,41 @@ def test_the_token_goes_in_a_bearer_header(monkeypatch):
     Http("http://test").get_json("/api/stops")
     assert sent[0].get_header("Authorization") == "Bearer t"
     assert sent[1].get_header("Authorization") is None
+
+
+def test_a_down_app_is_not_called_a_stalled_simulator(monkeypatch):
+    ok, lines = check(GOOD | {"/api/health": (502, None)}, monkeypatch)
+    assert not ok
+    assert "FAIL health: HTTP 502" in lines
+
+
+def test_several_platforms_are_each_checked(monkeypatch):
+    many = GOOD | {"/api/stops": (200, [{"id": "G00034"}, {"id": "G00035"}])}
+    many["/api/stops/G00034,G00035/arrivals"] = many["/api/stops/G00034/arrivals"]
+    lines: list[str] = []
+    monkeypatch.setattr("lega.demo_check.urllib.request.urlopen", _page)
+    assert run(Fake(many), "G00034,G00035", "1-R07", out=lines.append)
+    assert not run(Fake(many), "G00034,G00099", "1-R07", out=lines.append)
+    assert "FAIL stops: stop G00099 is not listed" in lines
+
+
+def test_a_cut_stream_is_a_failed_check_not_a_crash(monkeypatch):
+    class Cut(Fake):
+        def first_event(self, path):
+            raise http.client.IncompleteRead(b"")
+
+    lines: list[str] = []
+    monkeypatch.setattr("lega.demo_check.urllib.request.urlopen", _page)
+    assert not run(Cut(GOOD), "G00034", "1-R07", out=lines.append)
+    assert lines[-1] == "NOT READY"
+
+
+def test_an_html_error_page_keeps_the_status(monkeypatch):
+    import io
+    import urllib.error
+
+    def urlopen(req, timeout):
+        raise urllib.error.HTTPError(req.full_url, 502, "Bad Gateway", {}, io.BytesIO(b"<html>"))
+
+    monkeypatch.setattr("lega.demo_check.urllib.request.urlopen", urlopen)
+    assert Http("http://test").get_json("/api/health") == (502, None)

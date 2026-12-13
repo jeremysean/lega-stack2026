@@ -10,6 +10,7 @@ so a rehearsal starts only on a clean run. Uses the standard library only.
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import sys
@@ -39,7 +40,10 @@ class Http:
             with urllib.request.urlopen(req, timeout=self.timeout) as r:
                 return r.status, json.loads(r.read())
         except urllib.error.HTTPError as e:
-            return e.code, json.loads(e.read() or b"null")
+            try:
+                return e.code, json.loads(e.read() or b"null")
+            except ValueError:  # a proxy's HTML error page
+                return e.code, None
 
     def first_event(self, path: str) -> Any:
         """The data of the first Server-Sent Event on `path`."""
@@ -65,13 +69,16 @@ def _expect(ok: bool, reason: str) -> None:
 def checks(stop: str, trip: str) -> list[Check]:
     def health(h: Http) -> str:
         status, body = h.get_json("/api/health")
-        _expect(status == 200, f"HTTP {status}, simulator stalled: {body}")
+        _expect(status != 503, f"HTTP 503, simulator stalled: {body}")
+        _expect(status == 200, f"HTTP {status}")
         return f"last good tick {body['last_ok_ago_s']} s ago, {body['failed_ticks']} failed ticks"
 
     def stops(h: Http) -> str:
         status, body = h.get_json("/api/stops")
         _expect(status == 200, f"HTTP {status}")
-        _expect(any(s["id"] == stop for s in body), f"stop {stop} is not listed")
+        listed = {s["id"] for s in body}
+        missing = [i for i in stop.split(",") if i not in listed]
+        _expect(not missing, f"stop {', '.join(missing)} is not listed")
         return f"{len(body)} platforms, {stop} listed"
 
     def arrivals(h: Http) -> str:
@@ -113,7 +120,7 @@ def checks(stop: str, trip: str) -> list[Check]:
 def _attempt(c: Check, h: Http) -> tuple[bool, str]:
     try:
         return True, c.run(h)
-    except (CheckFailed, OSError, KeyError, ValueError) as e:
+    except (CheckFailed, OSError, KeyError, ValueError, TypeError, http.client.HTTPException) as e:
         return False, str(e) or type(e).__name__
 
 
