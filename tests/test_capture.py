@@ -181,3 +181,12 @@ def test_real_engine_on_the_frame_bank():
     r = worker.capture(departure("zhongtong_lck6180gc", 20, 60))
     assert r.model_version.startswith("lega_bus_best.pt@")
     assert 50 <= r.passengers <= 110
+
+
+def test_no_capture_at_the_last_stop_of_a_regular_trip():
+    cfg = load_config(CORRIDOR_1)
+    stops = []
+    Corridor(cfg, seed=2, on_departure=[lambda d: stops.append(d.stop_id)]).run(7200)
+    assert stops
+    if not cfg.get("loop", False):
+        assert cfg["stops"][-1]["id"] not in stops

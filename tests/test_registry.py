@@ -80,9 +80,15 @@ def test_unknown_model_in_fleet_mix_is_rejected():
         _registry(change)
 
 
-def test_missing_profile_is_rejected():
-    def change(raw):
-        raw["layouts"]["new_single"]["profile"] = "engine/profiles/missing.json"
+def test_seeded_profiles_exist_in_the_repo():
+    for layout in default_registry().raw.layouts.values():
+        if layout.profile is not None:
+            assert (REGISTRY.parents[1] / layout.profile).is_file()
 
-    with pytest.raises(FileNotFoundError, match="missing.json"):
+
+def test_zero_weight_in_fleet_mix_is_rejected():
+    def change(raw):
+        raw["fleet_mix"]["routes"]["1"] = {"mb_oh1626": 0}
+
+    with pytest.raises(ValueError, match="greater than 0"):
         _registry(change)
