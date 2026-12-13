@@ -60,6 +60,8 @@ def routes_from_feed(path: Path, trip_ids: list[str]) -> list[dict]:
             raise ValueError(f"trip '{trip_id}' has no headway in frequencies.txt")
         trip = trips[trip_id]
         seq = sorted(calls[trip_id], key=lambda c: int(c["stop_sequence"]))
+        if len(seq) < 2:
+            raise ValueError(f"trip '{trip_id}' has fewer than 2 calls in stop_times.txt")
         trip_stops = [_stop(stops, c["stop_id"]) for c in seq]
         # A loop trip ends at the station it started from, at times on another platform. Its
         # last call adds nothing for passengers waiting.
