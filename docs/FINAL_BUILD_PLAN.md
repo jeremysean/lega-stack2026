@@ -324,18 +324,30 @@ Rules for when the bus is faster anyway:
 
 We do not know Transjakarta's internal stack. So we present the stack we would recommend for this load, built on plain, widely used parts, with an adapter at every TJ touchpoint.
 
+**Where it runs.** We assume no TJ infrastructure. The default is TJ's own servers in the control centre, where the cabin CCTV already streams, so frames never leave the building. The same Docker images also run in an Indonesian data centre or a Jakarta cloud region (AWS, Google Cloud and Microsoft all have one). No part of the stack needs a cloud-only service.
+
+Sizing for 4,000 buses in service at peak (section 3.2):
+
+| Part | Load | Machines |
+|---|---|---|
+| Inference workers | 16 to 32 CPU cores, fewer after ONNX (item 24) | 1 to 2 servers, or 1 with a mid-range GPU |
+| API + Redis | The TJ app backend pulling the GTFS-RT feed every 15 s, about 1,000 bus stop screens, the operator monitor, and up to 20,000 open passenger views and pinned pages. Behind them sit a few hundred distinct answers, one per bus stop and direction. | 2 VMs |
+| PostgreSQL | About 33 writes per second, about 25 GB a year | Primary + replica |
+
+That is about 5 machines in a rack TJ already runs. Each open passenger view holds one SSE stream. A new reading is published once per bus stop channel through Redis pub/sub, so the API cost grows with open streams and stays flat as readings grow. The 20,000 streams on 2 VMs is an estimate we have not measured yet. For comparison, the readings tier on AWS Jakarta (EC2, ElastiCache, RDS Multi-AZ) costs about $800 a month on demand. The deck appendix uses this for the "what if cloud" question.
+
 | Layer | Prototype (built) | Fleet scale (designed) | Why |
 |---|---|---|---|
 | Event and capture queue | In-process `asyncio.Queue` behind a `CaptureQueue` interface | Redis Streams. Kafka only if TJ already runs it. | Same producer and consumer code. One process needs no broker. |
 | Inference workers | ONNX Runtime on CPU (item 24), one worker | N worker processes pulling from one queue. The frames of one departure run as one batch. | No GPU needed. Scale by adding processes. |
-| Readings store | SQLAlchemy on SQLite in WAL mode (item 4) | PostgreSQL + TimescaleDB with the same models | One SQL database for readings, registry and access log. Compression and continuous aggregates at scale. |
+| Readings store | SQLAlchemy on SQLite in WAL mode (item 4). The EC2 demo moves to PostgreSQL in Docker Compose by 16 Dec if every Must works. | PostgreSQL with native partitioning by day (`pg_partman`), same models | One SQL database for readings, registry and access log. Plain PostgreSQL runs on any host and any managed service. Old partitions drop or move to Parquet in one step. |
 | Latest state | In-memory dict per vehicle | Redis hash per vehicle | Clients read the latest level in O(1) |
 | API | FastAPI, Pydantic models, SSE. One process, because the SSE broadcaster lives in memory. | Several processes behind a load balancer, SSE fan-out through Redis pub/sub | Typed contract and OpenAPI docs for TJ |
 | Read path | `Cache-Control: max-age=5` and ETag on public GET routes. One SSE channel per bus stop and direction. | Same, plus a reverse proxy or CDN cache | Every passenger at one bus stop gets the same answer |
 | Feeds | GTFS-Realtime protobuf (`gtfs-realtime-bindings`) | Same | The standard transit apps already read |
 | Analytics | None | Daily Parquet export to S3-compatible storage | Data science tools read Parquet directly |
-| Packaging and hosting | Docker image on a Hugging Face Space (free CPU tier), plus `uvicorn` on the demo laptop | Docker Compose, then Kubernetes or TJ's own platform | Runs inside TJ's network on their servers |
-| Observability | `/healthz`, `/metrics`, JSON logs with a reading ID | Prometheus and the alerts in 3.10 | See 3.10 |
+| Packaging and hosting | Docker image from GHCR on one AWS EC2 `t3.small` in Jakarta, the demo host (`docs/deploy-aws.md`), plus `uvicorn` on the demo laptop | Docker Compose, then Kubernetes or TJ's own platform | Runs inside TJ's network on their servers |
+| Observability | `/api/health`, which returns 503 after 10 s without a good simulator tick (#57) | `/metrics`, JSON logs with a reading ID, Prometheus and the alerts in 3.10 | See 3.10 |
 
 Parallel inference: the demo needs one worker. At fleet scale, parallel means several worker processes pulling from one queue. At 100 frames per second we need no threads inside one process, no GPU and no model server such as Triton. Item 24 shows this with measured throughput for 1, 2 and 4 workers.
 
@@ -454,7 +466,7 @@ Status as of 10 Dec. Item numbers stay fixed, because section 14 turns each open
 | 11 | Analytics page from stored readings | Jeremy | 4 | | Cut to the deck |
 | 12 | Unseen layout test (section 6) | Jeremy | none | Result rows in `engine/benchmarks/LEADERBOARD.md` | Open |
 | 13 | Passenger test with women (section 7) | Stevan | 7, 8 | At least 8 participants, 4 or more women, notes and changes logged | Open |
-| 14 | Deployment: public demo URL on a Hugging Face Space (Docker, simulated data) + local fallback (`uvicorn`, no Docker needed) | Takeshi | 5 | A fresh clone runs in under 10 minutes by the README | Open |
+| 14 | Deployment: public demo URL on AWS EC2 in Jakarta (Docker, simulated data, `docs/deploy-aws.md`) + local fallback (`uvicorn`, no Docker needed) | Takeshi | 5 | A fresh clone runs in under 10 minutes by the README | Open |
 | 15 | README: setup, environment, demo access, limits, simulated parts, credits, Final Day record | Stevan + all | all | Meets every Product Requirement line | Skeleton done 8 Dec |
 | 16 | CI: lint and tests on every pull request | Jeremy | none | Green check on pull requests | Done in PR #1 |
 | 17 | Deck (15 slides excluding cover and appendix, both logos on every slide) and 1080p backup demo video | Stevan | 13 | PDF ready 17 Dec. Outline in #26. | Open |
@@ -630,7 +642,7 @@ Applied to all new code in `lega-stack2026`. The day-to-day rules (branches, com
 ## 11. Open questions for the team
 
 1. Frontend: stay with plain HTML and web components (no build step, simplest fallback) or move to a framework? This plan assumes plain web components. Takeshi decides by 11 Dec. Flutter only under the conditions in section 2.2.
-2. Public demo host: this plan proposes a Hugging Face Space (Docker, free CPU tier). It holds the model in memory and gives HTTPS. It sleeps when idle, so we wake it before judging. Takeshi confirms by 12 Dec with the skeleton deploy.
+2. Public demo host: answered 11 Dec on #20. One AWS EC2 `t3.small` in Jakarta runs the app and the simulator, with Fly as the fallback. It is the demo host. Production runs on TJ's own servers (section 3.9).
 3. Committee: the pocket book answers how judges get the repo (links through the STACK website by 18 Dec 23:59 WIB). Still open: the submission page and the pitching order. Stevan watches the committee channel.
 
 Answered since 8 Dec: Jeremy handles all correspondence with Transjakarta. The judges' repo will be public before submission (section 15).
