@@ -1,6 +1,7 @@
 """Check a running Lega app before a rehearsal or the pitch (#27).
 
 Run:  python -m lega.demo_check [http://localhost:8000] [--stop G00034] [--trip 1-R07]
+Env:  LEGA_OPERATOR_TOKEN  the server's operator token, sent to /api/fleet (#32)
 
 Each check prints PASS or FAIL with a reason. The exit code is 0 only when every check passes,
 so a rehearsal starts only on a clean run. Uses the standard library only.
@@ -10,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import urllib.error
 import urllib.request
@@ -27,12 +29,14 @@ class CheckFailed(Exception):
 class Http:
     """The two calls the checks need, against a base URL."""
 
-    def __init__(self, base: str, timeout: float = TIMEOUT_S):
-        self.base, self.timeout = base.rstrip("/"), timeout
+    def __init__(self, base: str, timeout: float = TIMEOUT_S, token: str = ""):
+        self.base, self.timeout, self.token = base.rstrip("/"), timeout, token
 
     def get_json(self, path: str) -> tuple[int, Any]:
+        headers = {"Authorization": f"Bearer {self.token}"} if self.token else {}
+        req = urllib.request.Request(self.base + path, headers=headers)
         try:
-            with urllib.request.urlopen(self.base + path, timeout=self.timeout) as r:
+            with urllib.request.urlopen(req, timeout=self.timeout) as r:
                 return r.status, json.loads(r.read())
         except urllib.error.HTTPError as e:
             return e.code, json.loads(e.read() or b"null")
@@ -80,6 +84,7 @@ def checks(stop: str, trip: str) -> list[Check]:
 
     def fleet(h: Http) -> str:
         status, body = h.get_json(f"/api/fleet?trip={trip}")
+        _expect(status != 401, "HTTP 401, set LEGA_OPERATOR_TOKEN to the server's token")
         _expect(status == 200, f"HTTP {status}")
         _expect(len(body["buses"]) > 0, f"no buses on {trip}")
         return f"{len(body['buses'])} buses on route {body['route']}"
@@ -130,7 +135,8 @@ def main() -> None:
     )
     ap.add_argument("--trip", default="1-R07", help="route the dashboard opens")
     args = ap.parse_args()
-    sys.exit(0 if run(Http(args.base), args.stop, args.trip) else 1)
+    h = Http(args.base, token=os.getenv("LEGA_OPERATOR_TOKEN", ""))
+    sys.exit(0 if run(h, args.stop, args.trip) else 1)
 
 
 if __name__ == "__main__":

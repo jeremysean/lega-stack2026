@@ -63,3 +63,27 @@ def test_an_empty_board_fails_the_run(monkeypatch):
     ok, lines = check(GOOD | {"/api/stops/G00034/arrivals": (200, board)}, monkeypatch)
     assert not ok
     assert "FAIL arrivals: no bus with a reading yet" in lines
+
+
+def test_a_missing_operator_token_says_how_to_fix_it(monkeypatch):
+    ok, lines = check(GOOD | {"/api/fleet?trip=1-R07": (401, {"detail": "x"})}, monkeypatch)
+    assert not ok
+    assert any(line.startswith("FAIL fleet") and "LEGA_OPERATOR_TOKEN" in line for line in lines)
+
+
+def test_the_token_goes_in_a_bearer_header(monkeypatch):
+    sent = []
+
+    class Resp(_page):
+        def read(self):
+            return b"{}"
+
+    def urlopen(req, timeout):
+        sent.append(req)
+        return Resp()
+
+    monkeypatch.setattr("lega.demo_check.urllib.request.urlopen", urlopen)
+    Http("http://test", token="t").get_json("/api/fleet")
+    Http("http://test").get_json("/api/stops")
+    assert sent[0].get_header("Authorization") == "Bearer t"
+    assert sent[1].get_header("Authorization") is None
