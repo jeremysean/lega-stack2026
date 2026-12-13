@@ -1,16 +1,4 @@
 {
-  "_note": "Shared by every simulated route. A route file can override any key.",
-  "demand_scale": 1.0,
-  "bus": {
-    "_note": "Placeholder capacity for a 12 m BRT bus. Replace with the manufacturer's rated capacity.",
-    "seats": 30,
-    "capacity": 85,
-    "women_area_share": 0.3
-  },
-  "level_thresholds": {
-    "_note": "Load factor (riders / zone capacity) upper bounds per level. PLACEHOLDER until reference [11] is found.",
-    "SEATS_AVAILABLE": 0.35,
-    "STANDING": 0.7,
-    "CROWDED": 0.9
-  }
+  "_note": "Shared by every simulated route. A route file can override any key. Bus capacity and level cutoffs come from the bus registry (registry.json, levels.json).",
+  "demand_scale": 1.0
 }
