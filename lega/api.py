@@ -118,6 +118,9 @@ app.add_middleware(SecurityHeaders)
 # A dropped stream reconnects about every 3 s (20 a minute), and judges at the venue share one
 # IP, so 60 a minute only stops a client that opens streams in a loop.
 sse_connects = RateLimit(60)
+# Buses per board. A whole bus stop such as Rasuna Said has 10 directions, so the passenger view
+# asks for up to 30 to show each direction's next buses.
+LIMIT = Query(5, ge=1, le=30)
 NOT_FOUND_PAGE = (WEB / "404.html").read_text(encoding="utf-8")
 
 
@@ -137,7 +140,7 @@ def _stops_or_404(stop_ids: str) -> list[dict]:
         raise HTTPException(404, f"unknown stop {e}") from None
 
 
-def _board(stop_ids: str, trip: str | None = None) -> dict:
+def _board(stop_ids: str, trip: str | None, limit: int) -> dict:
     stops = _stops_or_404(stop_ids)
     ids = [s["id"] for s in stops]
     if trip is not None and not any(t["trip"] == trip for i in ids for t in network.trips(i)):
@@ -151,8 +154,7 @@ def _board(stop_ids: str, trip: str | None = None) -> dict:
         "sim_time_s": round(network.time_s),
         "simulated": True,
         "sim_ok": _sim_ok(),
-        # A pinned route shows its next 2 or 3 buses (plan 2.1).
-        "arrivals": network.arrivals(ids, 3 if trip else 5, trip),
+        "arrivals": network.arrivals(ids, limit, trip),
     }
 
 
@@ -162,8 +164,8 @@ async def stops() -> list[dict]:
 
 
 @app.get("/api/stops/{stop_ids}/arrivals")
-async def arrivals(stop_ids: str, trip: str | None = None) -> dict:
-    return _board(stop_ids, trip)
+async def arrivals(stop_ids: str, trip: str | None = None, limit: int = LIMIT) -> dict:
+    return _board(stop_ids, trip, limit)
 
 
 @app.get("/api/stops/{stop_ids}/trips")
@@ -216,14 +218,17 @@ async def health_check() -> JSONResponse:
 
 @app.get("/api/stops/{stop_ids}/stream")
 async def stream(
-    stop_ids: str, trip: str | None = None, _: None = Depends(sse_connects)
+    stop_ids: str,
+    trip: str | None = None,
+    limit: int = LIMIT,
+    _: None = Depends(sse_connects),
 ) -> StreamingResponse:
     """Server-Sent Events: pushes the bus stop screen, or one trip's buses, every 2 s."""
-    _board(stop_ids, trip)
+    _board(stop_ids, trip, limit)
 
     async def events():
         while True:
-            yield f"data: {json.dumps(_board(stop_ids, trip))}\n\n"
+            yield f"data: {json.dumps(_board(stop_ids, trip, limit))}\n\n"
             await asyncio.sleep(2)
 
     return StreamingResponse(events(), media_type="text/event-stream")

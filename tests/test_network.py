@@ -90,11 +90,32 @@ def test_unknown_platform_or_trip_is_404():
     assert client.get("/api/stops/NOPE/trips").status_code == 404
 
 
+def test_board_size_follows_limit():
+    client = TestClient(app)
+    for limit in (0, 31):
+        assert client.get(f"/api/stops/G00034/arrivals?limit={limit}").status_code == 422
+        assert client.get(f"/api/stops/G00034/stream?limit={limit}").status_code == 422
+    net = load_network(seed=1)
+    net.run(5 * 3600)
+    rasuna_said = [s["id"] for s in net.stops() if s["name"] == "Rasuna Said"]
+    assert len(net.arrivals(rasuna_said, 30)) > len(net.arrivals(rasuna_said, 5)) == 5
+
+
+def test_each_arrival_names_its_platform():
+    c = corridor("1", "1-R07", seed=1)
+    net = Network([c])
+    net.run(3600)
+    karet, tosari = "G00690", "G00027"
+    arr = net.arrivals([karet, tosari], limit=50)
+    assert arr
+    assert {a["stop_id"] for a in arr} <= {karet, tosari}
+
+
 def test_pinned_trip_board_lists_at_most_three_buses():
     client = TestClient(app)
     trips = client.get("/api/stops/G00034/trips").json()
     assert {"trip": "1-R07", "route": "1", "direction": "Toward Kali Besar Barat"} in trips
-    board = client.get("/api/stops/G00034/arrivals?trip=1-R07").json()
+    board = client.get("/api/stops/G00034/arrivals?trip=1-R07&limit=3").json()
     assert board["simulated"] is True
     assert len(board["arrivals"]) <= 3
     assert {a["route"] for a in board["arrivals"]} <= {"1"}

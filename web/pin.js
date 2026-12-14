@@ -57,7 +57,7 @@ async function showPinned(stop, trip) {
     location.replace(pins.length ? pinUrl(pins[0]) : "pin.html?new=1");
   };
 
-  const es = new EventSource(`/api/stops/${encodeURIComponent(stop)}/stream?trip=${encodeURIComponent(trip)}`);
+  const es = new EventSource(`/api/stops/${encodeURIComponent(stop)}/stream?trip=${encodeURIComponent(trip)}&limit=3`);
   let shown = "";
   es.onmessage = ev => {
     const board = JSON.parse(ev.data);

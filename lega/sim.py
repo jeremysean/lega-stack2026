@@ -244,6 +244,7 @@ class Corridor:
             out.append(
                 {
                     "route": self.cfg["route"],
+                    "stop_id": stop_id,
                     "direction": f"Toward {self.stops[target]['toward']}",
                     "bus_id": bus.bus_id,
                     "eta_min": max(1, round(self.eta_s(bus, target) / 60)),
