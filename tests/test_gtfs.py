@@ -2,7 +2,20 @@ import zipfile
 
 import pytest
 
-from lega.gtfs import PEAK_LOAD, merge, placeholder_demand, routes_from_feed
+from lega.gtfs import (
+    GENERATED_NOTE,
+    MAX_PEAK_SHARE,
+    PEAK_LOAD,
+    boardings_per_trip,
+    capped,
+    corridor_of,
+    daily_passengers,
+    merge,
+    placeholder_demand,
+    routes_from_feed,
+)
+from lega.registry import default_registry
+from lega.sim import ROUTES, Corridor, load_config
 
 FEED = {
     "routes.txt": "route_id,route_short_name,route_long_name\n1,1,Blok M - Kota\n",
@@ -134,3 +147,87 @@ def test_merge_names_stops_without_demand(feed):
     current = {"stops": [{"id": "G1", "board_per_min": 2.0, "alight_share": 0.1}]}
     with pytest.raises(ValueError, match="Tosari, Glodok"):
         merge(r07(feed), current)
+
+
+def test_trips_per_day_add_up_every_frequency_window(feed):
+    # 05:00-10:00 every 360 s is 50 trips, 10:00-22:00 every 600 s is 72.
+    assert r07(feed)["trips_per_day"] == 122
+
+
+@pytest.mark.parametrize(("route", "corridor"), [("1", 1), ("9A", 9), ("10H", 10), ("L13E", 13)])
+def test_corridor_is_the_number_in_the_route_name(route, corridor):
+    assert corridor_of(route) == corridor
+
+
+def test_daily_passengers_average_over_all_days():
+    table = {
+        "months": {
+            "a": {"days": 30, "corridors": {"1": 300, "4": 60}},
+            "b": {"days": 30, "corridors": {"1": 300}},
+        }
+    }
+    assert daily_passengers(table) == {1: 10.0, 4: 1.0}
+
+
+def test_boardings_follow_tj_ratios_softened_and_average_the_peak_placeholder():
+    def route(name: str, trip: str, trips: float) -> dict:
+        return {"route": name, "trips_per_day": trips, "source": {"trip_id": trip}}
+
+    routes = [route("8", "8-R1", 100), route("4", "4-R1", 50), route("4A", "4A-R1", 50)]
+    out = boardings_per_trip(routes, {8: 2000.0, 4: 1000.0, 99: 5.0})
+    # Corridor 8 carries 20 per trip and corridor 4 carries 10, split evenly across its variants.
+    assert out["8-R1"] == pytest.approx(2**0.5 * out["4-R1"])
+    assert out["4-R1"] == pytest.approx(out["4A-R1"])
+    trips = {"8-R1": 100, "4-R1": 50, "4A-R1": 50}
+    mean = sum(out[t] * n for t, n in trips.items()) / sum(trips.values())
+    assert mean == pytest.approx(PEAK_LOAD * 4)
+
+
+def test_placeholder_demand_boards_exactly_the_target():
+    route = {"headway_s": 300, "stops": [{"id": f"S{i}"} for i in range(12)]}
+    demand = placeholder_demand(route, boardings=90)
+    assert sum(d["board_per_min"] for d in demand) * 300 / 60 == pytest.approx(90, abs=0.5)
+
+
+def test_merge_regenerates_generated_demand_and_keeps_hand_set(feed):
+    generated = r07(feed)
+    old = {
+        "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Old wording.",
+        "stops": [{"id": i, "board_per_min": 9.0, "alight_share": 0.1} for i in ("G1", "G2", "G3")],
+    }
+    route = merge(generated, old, boardings=30)
+    assert route["_note"] == GENERATED_NOTE
+    assert sum(s["board_per_min"] for s in route["stops"]) * route[
+        "headway_s"
+    ] / 60 == pytest.approx(30, abs=0.5)
+    hand = old | {"_note": "Corridor 1, hand-set"}
+    assert merge(generated, hand, boardings=30)["stops"][0]["board_per_min"] == 9.0
+
+
+def test_trip_without_stop_times_names_the_trip(tmp_path):
+    path = tmp_path / "gtfs.zip"
+    files = FEED | {
+        "trips.txt": FEED["trips.txt"] + "1-X01,1,Blok M\n",
+        "frequencies.txt": FEED["frequencies.txt"] + "1-X01,05:00:00,22:00:00,600\n",
+    }
+    with zipfile.ZipFile(path, "w") as z:
+        for name, text in files.items():
+            z.writestr(name, text)
+    with pytest.raises(ValueError, match="1-X01"):
+        routes_from_feed(path, ["1-X01"])
+
+
+def test_generated_boardings_stay_within_what_the_fleet_carries():
+    big, small = {"route": "1"}, {"route": "4"}
+    assert capped(big, 10_000.0) == pytest.approx(
+        4 * MAX_PEAK_SHARE * default_registry().mean_capacity("1")
+    )
+    assert capped(small, 50.0) == 50.0
+    assert capped(small, None) is None
+
+
+def test_busiest_generated_route_keeps_its_queues_short():
+    # Raw TJ ratios gave 1-R08 416 boardings per trip: every bus FULL and 1,000+ people waiting.
+    corridor = Corridor(load_config(ROUTES / "1-R08.json"), seed=7)
+    corridor.run(7 * 3600)
+    assert max(corridor.waiting) < 100

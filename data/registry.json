@@ -1,0 +1,48 @@
+{
+  "note": "Bus registry (plan section 3.6). Bus types and capacity live in levels.json. Layouts, bus models and the fleet mix below are what the simulator assigns to each bus.",
+  "default_women_area_share": 0.3,
+  "default_cameras": 1,
+  "default_visibility": 0.5,
+  "default_note": "Used for a bus whose model has no layout yet (tier T2 from its type alone). Placeholders.",
+  "layouts": {
+    "older_single": {
+      "bus_type": "SB",
+      "cameras": 1,
+      "profile": null,
+      "visibility": 0.5,
+      "women_area_share": 0.3,
+      "source": "1 cabin camera, on-site check 26 Nov. Visibility and women's area share are placeholders until fitted from labelled frames."
+    },
+    "new_single": {
+      "bus_type": "SB",
+      "cameras": 6,
+      "profile": "engine/profiles/example_new_single.json",
+      "visibility": 0.95,
+      "women_area_share": 0.3,
+      "source": "6 cabin cameras, on-site check 26 Nov. The profile is the engine's example with invented image points, used until a real empty-bus frame calibrates it."
+    },
+    "older_articulated": {
+      "bus_type": "AB",
+      "cameras": 2,
+      "profile": null,
+      "visibility": 0.6,
+      "women_area_share": 0.3,
+      "source": "2 cabin cameras, on-site check 26 Nov. Visibility and women's area share are placeholders until fitted from labelled frames."
+    }
+  },
+  "bus_models": {
+    "mb_oh1526": {"name": "Mercedes-Benz OH 1526", "bus_type": "SB", "layout": "older_single"},
+    "mb_oh1626": {"name": "Mercedes-Benz OH 1626", "bus_type": "SB", "layout": "older_single"},
+    "skywell_njl6126bev": {"name": "Skywell NJL6126BEV", "bus_type": "SB", "layout": "new_single"},
+    "zhongtong_lck6180gc": {"name": "Zhongtong LCK6180GC", "bus_type": "AB", "layout": "older_articulated"},
+    "scania_k320ia": {"name": "Scania K320IA", "bus_type": "AB", "layout": "older_articulated"},
+    "mb_oc500": {"name": "Mercedes-Benz OC 500", "bus_type": "MAXI", "layout": null}
+  },
+  "fleet_mix": {
+    "note": "Relative share of each bus model per route. PLACEHOLDER: TJ publishes no assignment of models to routes. Corridor 1 uses the models in its fleet list (TJ_PUBLIC_DATA.md section 2). Other BRT routes get a default mix of SB, AB and MAXI.",
+    "default": {"mb_oh1626": 3, "mb_oh1526": 2, "skywell_njl6126bev": 2, "scania_k320ia": 1, "mb_oc500": 1},
+    "routes": {
+      "1": {"zhongtong_lck6180gc": 3, "scania_k320ia": 2, "mb_oh1626": 2, "skywell_njl6126bev": 2, "mb_oc500": 1}
+    }
+  }
+}

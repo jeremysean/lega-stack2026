@@ -123,10 +123,15 @@ def fetch(name: str) -> Path:
 
     dst = path_of(name)
     dst.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy(hf_hub_download(*m.hf), dst)
-    if sha256(dst) != m.sha256:
-        print(
-            f"WARNING: {dst} downloaded but its hash differs from the registry (upstream changed?)",
-            file=sys.stderr,
+    tmp = dst.with_name(dst.name + ".part")
+    shutil.copy(hf_hub_download(*m.hf), tmp)
+    got = sha256(tmp)
+    if got != m.sha256:
+        # Keep a changed upstream file out of models/, or resolve() would load it as the fallback.
+        tmp.unlink()
+        raise SystemExit(
+            f"'{name}' downloaded but its sha256 is {got}, not {m.sha256} as in the registry. "
+            "Upstream changed the file. Check it, then update MODELS through a PR."
         )
+    tmp.replace(dst)
     return dst

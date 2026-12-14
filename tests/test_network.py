@@ -1,5 +1,6 @@
 import json
 
+import pytest
 from fastapi.testclient import TestClient
 
 from lega import api
@@ -96,3 +97,62 @@ def test_route_list_matches_the_fleet_view(monkeypatch):
     assert len(listed) == len(json.loads(TRIPS.read_text(encoding="utf-8"))["trips"])
     assert listed["9-R01"]["name"] == fleet["name"]
     assert fleet["route"] == "9"
+
+
+def test_a_failed_simulator_tick_is_logged_and_the_loop_goes_on(monkeypatch, caplog):
+    import asyncio
+
+    from lega import api
+
+    calls = []
+
+    def run(seconds):
+        calls.append(seconds)
+        if len(calls) in (1, 2):
+            raise KeyError("bad stop")
+        if len(calls) == 4:
+            raise asyncio.CancelledError
+
+    monkeypatch.setattr(api, "TICK_REAL_S", 0)
+    monkeypatch.setattr(api.network, "run", run)
+    with pytest.raises(asyncio.CancelledError):
+        asyncio.run(api._run_sim())
+    assert len(calls) == 4
+    # The same error twice in a row is logged once.
+    assert caplog.text.count("simulator tick failed") == 1
+
+
+def test_health_reports_a_stalled_simulator():
+    from lega.api import STALE_S, SimHealth
+
+    h = SimHealth()
+    assert h.report(0.0)["ok"] is False  # warm-up not finished
+    h.ok(100.0)
+    assert h.report(100.0 + STALE_S)["ok"] is True
+    assert h.failed(KeyError("x")) is True
+    assert h.failed(KeyError("x")) is False
+    stalled = h.report(100.0 + STALE_S + 1)
+    assert stalled == {
+        "ok": False,
+        "last_ok_ago_s": STALE_S + 1,
+        "failed_ticks": 2,
+        "last_error": "KeyError('x')",
+    }
+
+
+def test_health_endpoint_and_screens_follow_the_simulator(monkeypatch):
+    import time
+
+    from lega import api
+
+    client = TestClient(app)
+    monkeypatch.setattr(api, "health", api.SimHealth())
+    monkeypatch.setattr(api, "OPERATOR_TOKEN", "t")
+    api.health.ok(time.monotonic())
+    assert client.get("/api/health").status_code == 200
+    assert client.get("/api/stops/G00034/arrivals").json()["sim_ok"] is True
+    api.health.ok(time.monotonic() - api.STALE_S - 1)
+    assert client.get("/api/health").status_code == 503
+    assert client.get("/api/stops/G00034/arrivals").json()["sim_ok"] is False
+    fleet = client.get("/api/fleet", headers={"Authorization": "Bearer t"}).json()
+    assert fleet["sim_ok"] is False

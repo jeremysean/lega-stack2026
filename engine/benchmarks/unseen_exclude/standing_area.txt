@@ -1,0 +1,5 @@
+# Frames that show passengers but carry no head labels in the Roboflow export. Checked by eye, 12 Dec 2026.
+hiv00400_f0005412_t000902s_jpg.rf.6cf8f8742c499aed0346006c2dbdf9a8.jpg
+hiv00400_f0006054_t001009s_jpg.rf.307c0f8cf6a4db0980f26b7fb7f74616.jpg
+hiv00400_f0019332_t003222s_jpg.rf.46a30b9b7c601b72273b7c9af25fcbbb.jpg
+hiv00400_f0019656_t003276s_jpg.rf.a10ea8ae71123eb5e8db5e031a2fee61.jpg

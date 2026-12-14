@@ -14,14 +14,16 @@ import json
 import logging
 import os
 import secrets
+import time
 from contextlib import asynccontextmanager
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Annotated, Any
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.encoders import jsonable_encoder
-from fastapi.responses import RedirectResponse, StreamingResponse
+from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
 
@@ -42,8 +44,42 @@ OPERATOR_TOKEN = os.getenv("LEGA_OPERATOR_TOKEN", "")
 # Simulated second 0, set so the clock reads about now when the warm-up ends. The capture worker
 # (#4) uses it too, so Reading.measured_at and the board's generated_at share one clock.
 SIM_EPOCH = datetime.now(timezone.utc) - timedelta(seconds=WARMUP_S)
+# No good tick for this long and the simulator counts as stalled.
+STALE_S = 10.0
 
 network = load_network(seed=SEED)
+log = logging.getLogger(__name__)
+
+
+@dataclass
+class SimHealth:
+    """When the simulator last ticked cleanly, so a stalled one shows on screens and /api/health."""
+
+    last_ok: float | None = None  # time.monotonic() of the last good tick, None before warm-up ends
+    last_error: str | None = None
+    failed_ticks: int = 0
+
+    def ok(self, now: float) -> None:
+        self.last_ok, self.last_error = now, None
+
+    def failed(self, error: Exception) -> bool:
+        """Record a failed tick. True when the error differs from the previous one."""
+        new = repr(error) != self.last_error
+        self.last_error = repr(error)
+        self.failed_ticks += 1
+        return new
+
+    def report(self, now: float) -> dict:
+        ago = None if self.last_ok is None else now - self.last_ok
+        return {
+            "ok": ago is not None and ago <= STALE_S,
+            "last_ok_ago_s": None if ago is None else round(ago, 1),
+            "failed_ticks": self.failed_ticks,
+            "last_error": self.last_error,
+        }
+
+
+health = SimHealth()
 
 # One JSON line per operator request, granted or refused (plan 3.10). Stdout, so `docker logs` keeps it.
 access_log = logging.getLogger("lega.access")
@@ -55,12 +91,24 @@ access_log.propagate = False
 async def _run_sim() -> None:
     while True:
         await asyncio.sleep(TICK_REAL_S)
-        network.run(SPEED * TICK_REAL_S)
+        # One failed tick must not stop the simulator. The error is logged once until it changes,
+        # and /api/health and the screens show the simulator as stalled after STALE_S.
+        try:
+            network.run(SPEED * TICK_REAL_S)
+            health.ok(time.monotonic())
+        except Exception as e:
+            if health.failed(e):
+                log.exception("simulator tick failed")
+
+
+def _sim_ok() -> bool:
+    return health.report(time.monotonic())["ok"]
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     await asyncio.to_thread(network.run, WARMUP_S)
+    health.ok(time.monotonic())
     task = asyncio.create_task(_run_sim())
     yield
     task.cancel()
@@ -124,6 +172,7 @@ def _board(stop_ids: str) -> dict:
         "sim_time_s": round(network.time_s),
         "generated_at": (SIM_EPOCH + timedelta(seconds=network.time_s)).isoformat(),
         "simulated": True,
+        "sim_ok": _sim_ok(),
         "arrivals": network.arrivals([s["id"] for s in stops]),
     }
 
@@ -173,6 +222,7 @@ async def fleet(trip: str = Query("1-R07", description="GTFS trip of the corrido
         "stops": [s["name"] for s in corridor.stops],
         "buses": corridor.fleet(),
         "simulated": True,
+        "sim_ok": _sim_ok(),
     }
 
 
@@ -202,6 +252,13 @@ async def vehicle(vehicle_id: str) -> dict:
                 "simulated": True,
             }
     raise HTTPException(404, f"unknown vehicle '{vehicle_id}'")
+
+
+@app.get("/api/health")
+async def health_check() -> JSONResponse:
+    """200 while the simulator ticks, 503 once it has had no good tick for STALE_S seconds."""
+    report = health.report(time.monotonic())
+    return JSONResponse(report, status_code=200 if report["ok"] else 503)
 
 
 @app.get("/api/stops/{stop_ids}/stream")
