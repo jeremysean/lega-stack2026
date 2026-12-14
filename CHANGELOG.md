@@ -12,3 +12,4 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 - Docker image of the app and simulator, pushed to GitHub Container Registry on every merge to `main`.
 - Pinned route page (`web/pin.html`): pick a bus stop by location, pin one route and direction, and reopen its next 3 buses from the home screen ([#68](https://github.com/jeremysean/lega-stack2026/pull/68)).
 - Security headers with a CSP on every response, CORS limited to listed origins, a per-IP limit on stream connects, and the 404 and privacy pages ([#73](https://github.com/jeremysean/lega-stack2026/pull/73)).
+- Passenger view (`web/app.html`): pick a bus stop, see each direction's next buses with the level per area and the door group, open a bus for its load and "Was this right?", in Indonesian and English ([#74](https://github.com/jeremysean/lega-stack2026/pull/74)).
