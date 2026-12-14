@@ -6,7 +6,7 @@ from fastapi import HTTPException, Request
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 # 'unsafe-inline' scripts stay until halte.html and dashboard.html move theirs to files.
-# The pinned page has no inline script, so it gets the strict policy. Inline styles stay
+# The passenger view and the pinned page have no inline script, so they get the strict policy. Inline styles stay
 # allowed everywhere: the level bars set their height in a style attribute.
 CSP = (
     "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
@@ -14,7 +14,7 @@ CSP = (
     "form-action 'self'"
 )
 CSP_STRICT = CSP.replace("script-src 'self' 'unsafe-inline'", "script-src 'self'")
-STRICT_PAGES = {"/pin.html"}
+STRICT_PAGES = {"/pin.html", "/app.html"}
 OPERATOR_PAGES = {"/dashboard.html"}
 HEADERS = [
     (b"x-content-type-options", b"nosniff"),
