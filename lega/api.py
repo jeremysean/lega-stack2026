@@ -29,6 +29,7 @@ from fastapi.responses import (
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from . import feedback
 from .models import Levels
 from .security import RateLimit, SecurityHeaders
 from .sim import load_network
@@ -115,6 +116,7 @@ app.add_middleware(
     allow_methods=["GET"],
 )
 app.add_middleware(SecurityHeaders)
+app.include_router(feedback.router)
 # A dropped stream reconnects about every 3 s (20 a minute), and judges at the venue share one
 # IP, so 60 a minute only stops a client that opens streams in a loop.
 sse_connects = RateLimit(60)
