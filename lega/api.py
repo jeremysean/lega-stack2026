@@ -16,11 +16,21 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi.exception_handlers import http_exception_handler
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import (
+    HTMLResponse,
+    JSONResponse,
+    RedirectResponse,
+    Response,
+    StreamingResponse,
+)
 from fastapi.staticfiles import StaticFiles
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .models import Levels
+from .security import RateLimit, SecurityHeaders
 from .sim import load_network
 
 WEB = Path(__file__).resolve().parent.parent / "web"
@@ -98,6 +108,25 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Lega occupancy API (simulated data)", lifespan=lifespan)
+# Other sites may read the public API only from these origins, comma-separated. Empty: none.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[o for o in os.getenv("LEGA_CORS_ORIGINS", "").split(",") if o],
+    allow_methods=["GET"],
+)
+app.add_middleware(SecurityHeaders)
+# A dropped stream reconnects about every 3 s (20 a minute), and judges at the venue share one
+# IP, so 60 a minute only stops a client that opens streams in a loop.
+sse_connects = RateLimit(60)
+NOT_FOUND_PAGE = (WEB / "404.html").read_text(encoding="utf-8")
+
+
+@app.exception_handler(StarletteHTTPException)
+async def not_found_page(request: Request, exc: StarletteHTTPException) -> Response:
+    """A missing page gets the 404 page. The API keeps its JSON errors."""
+    if exc.status_code == 404 and not request.url.path.startswith("/api/"):
+        return HTMLResponse(NOT_FOUND_PAGE, status_code=404)
+    return await http_exception_handler(request, exc)
 
 
 def _stops_or_404(stop_ids: str) -> list[dict]:
@@ -186,7 +215,9 @@ async def health_check() -> JSONResponse:
 
 
 @app.get("/api/stops/{stop_ids}/stream")
-async def stream(stop_ids: str, trip: str | None = None) -> StreamingResponse:
+async def stream(
+    stop_ids: str, trip: str | None = None, _: None = Depends(sse_connects)
+) -> StreamingResponse:
     """Server-Sent Events: pushes the bus stop screen, or one trip's buses, every 2 s."""
     _board(stop_ids, trip)
 
