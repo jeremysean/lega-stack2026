@@ -98,6 +98,8 @@ def test_vehicle_detail(client):
     detail = client.get(f"/api/vehicles/{bus['bus_id']}", headers=AUTH).json()
     assert detail["vehicle_id"] == bus["bus_id"]
     assert detail["route"] == "1"
+    assert detail["bus_type"] in {"SB", "MB", "AB", "MAXI", "LE"}
+    assert detail["tier"] in {"T0", "T1", "T2", "T3"}
     assert detail["simulated"] is True
     assert client.get("/api/vehicles/NOPE", headers=AUTH).status_code == 404
 

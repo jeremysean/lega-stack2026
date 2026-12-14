@@ -237,6 +237,8 @@ async def vehicle(vehicle_id: str) -> dict:
             r = bus.reading
             return {
                 "vehicle_id": bus.bus_id,
+                "bus_type": bus.vehicle.bus_type,
+                "tier": bus.vehicle.tier,
                 "trip": c.cfg["source"]["trip_id"],
                 "route": c.cfg["route"],
                 "direction": c.cfg["direction"],
