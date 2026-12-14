@@ -150,7 +150,7 @@ def _cached(request: Request, data: Any) -> Response:
     body = json.dumps(jsonable_encoder(data), separators=(",", ":")).encode()
     etag = f'"{hashlib.sha256(body).hexdigest()[:16]}"'
     headers = {"Cache-Control": "public, max-age=5", "ETag": etag}
-    if request.headers.get("if-none-match") == etag:
+    if request.headers.get("if-none-match", "").removeprefix("W/") == etag:
         return Response(status_code=304, headers=headers)
     return Response(body, media_type="application/json", headers=headers)
 

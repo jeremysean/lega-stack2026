@@ -52,6 +52,8 @@ def test_public_get_can_be_reused_for_5_s(client):
     assert first.headers["cache-control"] == "public, max-age=5"
     again = client.get("/api/levels", headers={"If-None-Match": first.headers["etag"]})
     assert again.status_code == 304
+    weak = client.get("/api/levels", headers={"If-None-Match": "W/" + first.headers["etag"]})
+    assert weak.status_code == 304
     assert again.content == b""
 
 
