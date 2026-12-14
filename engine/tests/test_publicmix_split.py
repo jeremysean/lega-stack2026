@@ -16,24 +16,14 @@ def _image(path: Path, seed: int) -> Path:
     return path
 
 
-def test_frames_of_one_clip_share_a_split(tmp_path):
-    frames = {}
-    for clip in range(20):
-        for frame in range(3):
-            key = f"front_2026-05-22_07-42-53_seg{clip:03d}_{frame}"
-            frames[key] = _image(tmp_path / f"{key}.jpg", clip * 10 + frame)
-    held = mix.val_keys("buscounter", frames)
-    assert held
-    for clip in range(20):
-        in_val = {f"front_2026-05-22_07-42-53_seg{clip:03d}_{f}" in held for f in range(3)}
-        assert len(in_val) == 1
-
-
-def test_near_identical_frames_in_different_blocks_share_a_split(tmp_path):
-    frames = {f"{n:06d}": _image(tmp_path / f"{n:06d}.jpg", n) for n in range(0, 4000, 200)}
-    frames["000150"] = _image(tmp_path / "000150.jpg", 3800)  # copy of 003800, another block
-    held = mix.val_keys("passengerhead", frames)
-    assert ("000150" in held) == ("003800" in held)
+def test_val_holds_only_the_listed_cameras():
+    assert mix.split_of("mono", "16-8335BUS_0-251017-230225-231225-20010300_0006") == "val"
+    assert mix.split_of("mono", "018270245215_0-251020-101500-102500-20010300_0001") == "val"
+    assert mix.split_of("mono", "16-8272_0-251115-063929-064929-20010300_0003") == "train"
+    assert mix.split_of("buscounter", "rear_2026-05-22_21-09-04_seg001_3") == "val"
+    assert mix.split_of("buscounter", "middle_2026-06-15_09-04-42_seg002_1") == "train"
+    assert mix.split_of("passengerhead", "000505") == "train"
+    assert mix.split_of("tjhalte", "Transjakarta_day_001") == "train"
 
 
 def _build(out: Path, val_seed: int) -> None:
