@@ -42,7 +42,9 @@ WARMUP_S = 5 * 3600
 TICK_REAL_S = 0.5
 OPERATOR_TOKEN = os.getenv("LEGA_OPERATOR_TOKEN", "")
 # Simulated second 0, set so the clock reads about now when the warm-up ends. The capture worker
-# (#4) uses it too, so Reading.measured_at and the board's generated_at share one clock.
+# (#4) uses it too, so Reading.measured_at and the board's generated_at share one clock. That clock
+# runs at LEGA_SPEED and drifts ahead of real time: clients compare generated_at with measured_at,
+# never with their own clock.
 SIM_EPOCH = datetime.now(timezone.utc) - timedelta(seconds=WARMUP_S)
 # No good tick for this long and the simulator counts as stalled.
 STALE_S = 10.0
@@ -81,7 +83,7 @@ class SimHealth:
 
 health = SimHealth()
 
-# One JSON line per operator request, granted or refused (plan 3.10). Stdout, so `docker logs` keeps it.
+# One JSON line per operator request, granted or refused (plan 3.10). Stderr, which `docker logs` keeps.
 access_log = logging.getLogger("lega.access")
 access_log.setLevel(logging.INFO)
 access_log.addHandler(logging.StreamHandler())
