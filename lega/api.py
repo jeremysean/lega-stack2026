@@ -9,12 +9,15 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
+import time
 from contextlib import asynccontextmanager
+from dataclasses import dataclass
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import RedirectResponse, StreamingResponse
+from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from .models import Levels
@@ -30,19 +33,65 @@ SEED = int(os.getenv("LEGA_SEED", "7"))
 # about 4.6 h in the simulator.
 WARMUP_S = 5 * 3600
 TICK_REAL_S = 0.5
+# No good tick for this long and the simulator counts as stalled.
+STALE_S = 10.0
 
 network = load_network(seed=SEED)
+log = logging.getLogger(__name__)
+
+
+@dataclass
+class SimHealth:
+    """When the simulator last ticked cleanly, so a stalled one shows on screens and /api/health."""
+
+    last_ok: float | None = None  # time.monotonic() of the last good tick, None before warm-up ends
+    last_error: str | None = None
+    failed_ticks: int = 0
+
+    def ok(self, now: float) -> None:
+        self.last_ok, self.last_error = now, None
+
+    def failed(self, error: Exception) -> bool:
+        """Record a failed tick. True when the error differs from the previous one."""
+        new = repr(error) != self.last_error
+        self.last_error = repr(error)
+        self.failed_ticks += 1
+        return new
+
+    def report(self, now: float) -> dict:
+        ago = None if self.last_ok is None else now - self.last_ok
+        return {
+            "ok": ago is not None and ago <= STALE_S,
+            "last_ok_ago_s": None if ago is None else round(ago, 1),
+            "failed_ticks": self.failed_ticks,
+            "last_error": self.last_error,
+        }
+
+
+health = SimHealth()
 
 
 async def _run_sim() -> None:
     while True:
         await asyncio.sleep(TICK_REAL_S)
-        network.run(SPEED * TICK_REAL_S)
+        # One failed tick must not stop the simulator. The error is logged once until it changes,
+        # and /api/health and the screens show the simulator as stalled after STALE_S.
+        try:
+            network.run(SPEED * TICK_REAL_S)
+            health.ok(time.monotonic())
+        except Exception as e:
+            if health.failed(e):
+                log.exception("simulator tick failed")
+
+
+def _sim_ok() -> bool:
+    return health.report(time.monotonic())["ok"]
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     await asyncio.to_thread(network.run, WARMUP_S)
+    health.ok(time.monotonic())
     task = asyncio.create_task(_run_sim())
     yield
     task.cancel()
@@ -72,6 +121,7 @@ def _board(stop_ids: str, trip: str | None = None) -> dict:
         },
         "sim_time_s": round(network.time_s),
         "simulated": True,
+        "sim_ok": _sim_ok(),
         # A pinned route shows its next 2 or 3 buses (plan 2.1).
         "arrivals": network.arrivals(ids, 3 if trip else 5, trip),
     }
@@ -124,7 +174,15 @@ async def fleet(trip: str = Query("1-R07", description="GTFS trip of the corrido
         "stops": [s["name"] for s in corridor.stops],
         "buses": corridor.fleet(),
         "simulated": True,
+        "sim_ok": _sim_ok(),
     }
+
+
+@app.get("/api/health")
+async def health_check() -> JSONResponse:
+    """200 while the simulator ticks, 503 once it has had no good tick for STALE_S seconds."""
+    report = health.report(time.monotonic())
+    return JSONResponse(report, status_code=200 if report["ok"] else 503)
 
 
 @app.get("/api/stops/{stop_ids}/stream")

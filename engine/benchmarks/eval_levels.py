@@ -47,7 +47,8 @@ from lega_engine.level_eval import (  # noqa: E402 (needs the sys.path line abov
 )
 
 
-def load_labels(path: Path) -> tuple[list[dict], dict]:
+def load_labels(path: Path, keep_unlevelled: bool = False) -> tuple[list[dict], dict]:
+    """keep_unlevelled keeps frames with no agreed level (level None), for count-only slices."""
     rows, skipped = [], defaultdict(list)
     with open(path, newline="", encoding="utf-8-sig") as fh:
         for r in csv.DictReader(fh):
@@ -56,8 +57,9 @@ def load_labels(path: Path) -> tuple[list[dict], dict]:
             a, b, final = (parse_level(r.get(k, "")) for k in ("level_a", "level_b", "level_final"))
             if final is None and a is not None and (b is None or a == b):
                 final = a
-            if final is None:
+            if final is None and (a is not None or b is not None or not keep_unlevelled):
                 skipped["no agreed level"].append(r["file"])
+            if final is None and not keep_unlevelled:
                 continue
             hand = (r.get("heads_hand") or "").strip()
             rows.append(

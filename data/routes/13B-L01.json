@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "13B",
   "name": "Puri Beta - Pancoran",
   "direction": "Toward Pancoran dan Puri Beta",
@@ -10,6 +10,7 @@
     "trip_id": "13B-L01"
   },
   "headway_s": 300,
+  "trips_per_day": 204.0,
   "stops": [
     {
       "id": "G00609",
@@ -19,7 +20,7 @@
       "lat": -6.230557,
       "lon": 106.723678,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.48,
+      "board_per_min": 1.55,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.230596,
       "lon": 106.72602,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.11,
+      "board_per_min": 1.16,
       "alight_share": 0.04
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.236393,
       "lon": 106.7476,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.03,
+      "board_per_min": 1.08,
       "alight_share": 0.04
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.236138,
       "lon": 106.754899,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 0.68,
+      "board_per_min": 0.71,
       "alight_share": 0.04
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.237505,
       "lon": 106.760657,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.37,
+      "board_per_min": 1.44,
       "alight_share": 0.04
     },
     {
@@ -74,8 +75,8 @@
       "lat": -6.237767,
       "lon": 106.765415,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 0.92,
-      "alight_share": 0.04
+      "board_per_min": 0.96,
+      "alight_share": 0.05
     },
     {
       "id": "G00595",
@@ -85,7 +86,7 @@
       "lat": -6.238018,
       "lon": 106.771219,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 0.51,
+      "board_per_min": 0.53,
       "alight_share": 0.05
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.238299,
       "lon": 106.777528,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 0.71,
+      "board_per_min": 0.74,
       "alight_share": 0.05
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.239378,
       "lon": 106.785583,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.41,
+      "board_per_min": 1.48,
       "alight_share": 0.05
     },
     {
@@ -118,8 +119,8 @@
       "lat": -6.241883,
       "lon": 106.790748,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.45,
-      "alight_share": 0.05
+      "board_per_min": 1.52,
+      "alight_share": 0.06
     },
     {
       "id": "G00090",
@@ -129,7 +130,7 @@
       "lat": -6.239869,
       "lon": 106.798482,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.26,
+      "board_per_min": 1.32,
       "alight_share": 0.06
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.239168,
       "lon": 106.807773,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 1.35,
+      "board_per_min": 1.42,
       "alight_share": 0.06
     },
     {
@@ -151,8 +152,8 @@
       "lat": -6.238909,
       "lon": 106.816264,
       "toward": "Pancoran Arah Timur",
-      "board_per_min": 0.53,
-      "alight_share": 0.06
+      "board_per_min": 0.56,
+      "alight_share": 0.07
     },
     {
       "id": "G00735",
@@ -162,7 +163,7 @@
       "lat": -6.241511,
       "lon": 106.837777,
       "toward": "Puri Beta 2",
-      "board_per_min": 0.68,
+      "board_per_min": 0.71,
       "alight_share": 0.07
     },
     {
@@ -173,8 +174,8 @@
       "lat": -6.24169906,
       "lon": 106.83743298,
       "toward": "Puri Beta 2",
-      "board_per_min": 1.37,
-      "alight_share": 0.07
+      "board_per_min": 1.44,
+      "alight_share": 0.08
     },
     {
       "id": "G00007",
@@ -184,7 +185,7 @@
       "lat": -6.24021,
       "lon": 106.830969,
       "toward": "Puri Beta 2",
-      "board_per_min": 0.71,
+      "board_per_min": 0.74,
       "alight_share": 0.08
     },
     {
@@ -195,8 +196,8 @@
       "lat": -6.238945,
       "lon": 106.81627,
       "toward": "Puri Beta 2",
-      "board_per_min": 1.04,
-      "alight_share": 0.08
+      "board_per_min": 1.09,
+      "alight_share": 0.09
     },
     {
       "id": "G00584",
@@ -206,8 +207,8 @@
       "lat": -6.239238,
       "lon": 106.807773,
       "toward": "Puri Beta 2",
-      "board_per_min": 1.27,
-      "alight_share": 0.09
+      "board_per_min": 1.33,
+      "alight_share": 0.1
     },
     {
       "id": "G00761",
@@ -217,8 +218,8 @@
       "lat": -6.239927,
       "lon": 106.798428,
       "toward": "Puri Beta 2",
-      "board_per_min": 1.26,
-      "alight_share": 0.1
+      "board_per_min": 1.32,
+      "alight_share": 0.11
     },
     {
       "id": "G00587",
@@ -228,8 +229,8 @@
       "lat": -6.241938,
       "lon": 106.790765,
       "toward": "Puri Beta 2",
-      "board_per_min": 1.48,
-      "alight_share": 0.11
+      "board_per_min": 1.55,
+      "alight_share": 0.12
     },
     {
       "id": "G00592",
@@ -239,8 +240,8 @@
       "lat": -6.239463,
       "lon": 106.785485,
       "toward": "Puri Beta 2",
-      "board_per_min": 0.74,
-      "alight_share": 0.12
+      "board_per_min": 0.78,
+      "alight_share": 0.14
     },
     {
       "id": "G00594",
@@ -250,8 +251,8 @@
       "lat": -6.238344,
       "lon": 106.777524,
       "toward": "Puri Beta 2",
-      "board_per_min": 0.95,
-      "alight_share": 0.14
+      "board_per_min": 1.0,
+      "alight_share": 0.17
     },
     {
       "id": "G00596",
@@ -261,8 +262,8 @@
       "lat": -6.238071,
       "lon": 106.771215,
       "toward": "Puri Beta 2",
-      "board_per_min": 0.91,
-      "alight_share": 0.17
+      "board_per_min": 0.95,
+      "alight_share": 0.2
     },
     {
       "id": "G00598",
@@ -272,8 +273,8 @@
       "lat": -6.237854,
       "lon": 106.76541,
       "toward": "Puri Beta 2",
-      "board_per_min": 1.26,
-      "alight_share": 0.2
+      "board_per_min": 1.32,
+      "alight_share": 0.25
     },
     {
       "id": "G00600",
@@ -283,8 +284,8 @@
       "lat": -6.237569,
       "lon": 106.760657,
       "toward": "Puri Beta 2",
-      "board_per_min": 1.06,
-      "alight_share": 0.25
+      "board_per_min": 1.11,
+      "alight_share": 0.33
     },
     {
       "id": "G00602",
@@ -294,8 +295,8 @@
       "lat": -6.236174,
       "lon": 106.754926,
       "toward": "Puri Beta 2",
-      "board_per_min": 0.96,
-      "alight_share": 0.33
+      "board_per_min": 1.01,
+      "alight_share": 0.5
     },
     {
       "id": "G00606",
@@ -305,8 +306,8 @@
       "lat": -6.236503,
       "lon": 106.747903,
       "toward": "Puri Beta 2",
-      "board_per_min": 1.24,
-      "alight_share": 0.5
+      "board_per_min": 0.0,
+      "alight_share": 1.0
     }
   ],
   "segment_travel_s": [

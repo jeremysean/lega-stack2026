@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "5C",
   "name": "Cililitan - Juanda",
   "direction": "Toward Juanda",
@@ -10,6 +10,7 @@
     "trip_id": "5C-R09"
   },
   "headway_s": 240,
+  "trips_per_day": 255.0,
   "stops": [
     {
       "id": "G00322",

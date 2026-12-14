@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "3H",
   "name": "Damai - Kota",
   "direction": "Toward Kota",
@@ -10,6 +10,7 @@
     "trip_id": "3H-R06"
   },
   "headway_s": 1800,
+  "trips_per_day": 34.0,
   "stops": [
     {
       "id": "G00147",
@@ -19,7 +20,7 @@
       "lat": -6.163347,
       "lon": 106.77525,
       "toward": "Kota",
-      "board_per_min": 0.43,
+      "board_per_min": 0.47,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.166481,
       "lon": 106.786459,
       "toward": "Kota",
-      "board_per_min": 0.45,
+      "board_per_min": 0.48,
       "alight_share": 0.08
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.166777,
       "lon": 106.789663,
       "toward": "Kota",
-      "board_per_min": 0.25,
+      "board_per_min": 0.27,
       "alight_share": 0.09
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.166262,
       "lon": 106.796706,
       "toward": "Kota",
-      "board_per_min": 0.38,
+      "board_per_min": 0.42,
       "alight_share": 0.1
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.169948,
       "lon": 106.816978,
       "toward": "Kota",
-      "board_per_min": 0.32,
+      "board_per_min": 0.35,
       "alight_share": 0.11
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.162684,
       "lon": 106.819639,
       "toward": "Kota",
-      "board_per_min": 0.21,
+      "board_per_min": 0.23,
       "alight_share": 0.12
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.157418,
       "lon": 106.81846,
       "toward": "Kota",
-      "board_per_min": 0.34,
+      "board_per_min": 0.37,
       "alight_share": 0.14
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.153266,
       "lon": 106.817481,
       "toward": "Kota",
-      "board_per_min": 0.52,
+      "board_per_min": 0.57,
       "alight_share": 0.17
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.149307,
       "lon": 106.816641,
       "toward": "Kota",
-      "board_per_min": 0.36,
+      "board_per_min": 0.39,
       "alight_share": 0.2
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.144448,
       "lon": 106.815417,
       "toward": "Kota",
-      "board_per_min": 0.25,
+      "board_per_min": 0.28,
       "alight_share": 0.25
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.135355,
       "lon": 106.81143,
       "toward": "Kota",
-      "board_per_min": 0.42,
+      "board_per_min": 0.45,
       "alight_share": 0.33
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.133882,
       "lon": 106.81214,
       "toward": "Kota",
-      "board_per_min": 0.48,
+      "board_per_min": 0.52,
       "alight_share": 0.5
     },
     {
