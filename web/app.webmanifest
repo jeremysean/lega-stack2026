@@ -1,0 +1,15 @@
+{
+  "name": "Lega",
+  "short_name": "Lega",
+  "description": "How full each upcoming bus is at your bus stop. Simulated data.",
+  "lang": "id",
+  "start_url": "/app.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#121a2b",
+  "theme_color": "#121a2b",
+  "icons": [
+    { "src": "/lega-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

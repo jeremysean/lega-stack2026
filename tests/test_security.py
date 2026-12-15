@@ -24,14 +24,16 @@ def test_every_response_has_security_headers(path):
     assert "geolocation=(self)" in resp.headers["permissions-policy"]
 
 
-def test_pinned_page_forbids_inline_scripts():
+@pytest.mark.parametrize("page", ["pin.html", "app.html"])
+def test_passenger_pages_forbid_inline_scripts(page):
     client = TestClient(app)
-    assert script_src(client.get("/pin.html")) == "'self'"
+    assert script_src(client.get(f"/{page}")) == "'self'"
     assert "'unsafe-inline'" in script_src(client.get("/halte.html"))
 
 
-def test_pages_with_a_strict_policy_have_no_inline_script():
-    html = (WEB / "pin.html").read_text(encoding="utf-8")
+@pytest.mark.parametrize("page", ["pin.html", "app.html"])
+def test_pages_with_a_strict_policy_have_no_inline_script(page):
+    html = (WEB / page).read_text(encoding="utf-8")
     assert "<script>" not in html
     assert not re.search(r"\son[a-z]+=", html)
 
