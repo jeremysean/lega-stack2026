@@ -10,6 +10,12 @@
 | OpenCV | Image handling, homography | Apache-2.0 |
 | NumPy | Arrays | BSD-3-Clause |
 
+## Fonts
+
+| Font | Use | Licence |
+|---|---|---|
+| PT Sans (ParaType), Latin subset, regular and bold, in `web/fonts/` | All screens | SIL Open Font License 1.1, text in `web/fonts/OFL.txt` |
+
 ## Models
 
 | Model | Use | Licence |
