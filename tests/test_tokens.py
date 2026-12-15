@@ -110,6 +110,12 @@ def test_theme_colour_pattern_matches_the_tag_in_the_passenger_view():
     assert THEME_COLOUR.findall('<meta name="theme-color" content="#121a2b">') == ["#121a2b"]
 
 
+@pytest.mark.parametrize("token", ["screen-level", "screen-area"])
+def test_the_bus_stop_screen_words_are_100_px_on_a_1080p_panel(token):
+    # Plan 8.3: 100 px for 6 m on a 43" screen. The token is in vw, so 1920 px wide is 100 vw.
+    assert float(DARK[token].removesuffix("vw")) * 1920 / 100 >= 100
+
+
 def test_font_files_exist():
     files = re.findall(r'url\("([^"]+)"\)', TOKENS)
     assert files
