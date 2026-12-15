@@ -1,91 +1,197 @@
-# Lega: live bus crowding for Transjakarta bus stops
+<div align="center">
+
+<img src="web/lega-icon.svg" alt="Lega logo" width="96">
+
+# Lega
+
+**See how full the next Transjakarta bus is, and where inside it there is room.**
+
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![YOLO26](https://img.shields.io/badge/detector-YOLO26n-111F68)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![License AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)
 
 Team InfokanPiaoLiang · STACK 2026 (GDGoC ITB) · Case 2: Stronger Communities and Everyday Services
 
-Lega tells passengers at a Transjakarta bus stop how full each upcoming bus is, and where inside it they will find room (women's area or mixed area). It counts passengers from the cabin CCTV that buses already carry, deletes the image after counting, and attaches a crowding level to each bus's arrival estimate.
+</div>
 
-> **This prototype runs on SIMULATED buses.** None of the bus data comes from Transjakarta, and every screen fed by simulated data shows a "SIMULATED DATA" banner. Not affiliated with or endorsed by PT Transjakarta.
+> **This prototype runs on simulated buses.** None of the bus data comes from Transjakarta, and every screen fed by simulated data shows a "SIMULATED DATA" banner. Not affiliated with or endorsed by PT Transjakarta.
 
-## Core user flow
+<p align="center">
+  <img src="docs/images/bus-stop-screen.png" alt="The bus stop screen: a table of five buses on route 1 toward Kali Besar Barat, each with a bus drawn in the level of its areas, a level word, a chip per area, the last stop, the bus number and the minutes to arrive" width="900">
+</p>
 
-A simulated bus leaves a bus stop. The engine counts heads on a cabin frame and returns a level per area. The bus stop screen and the passenger view downstream show the bus with its level and "Measured at <stop>". The operator monitor shows the same bus.
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/passenger-view.png" alt="The passenger view on a phone: the next buses toward Kali Besar Barat with the level of the whole bus, the women's area and the mixed area as a word and a bar count" width="260"></td>
+    <td align="center"><img src="docs/images/operator-monitor.png" alt="The operator monitor: a strip of route 1 with a dot per bus, pipeline health cards and a fleet table with tier, confidence and level" width="620"></td>
+  </tr>
+  <tr>
+    <td align="center">Passenger view</td>
+    <td align="center">Operator monitor</td>
+  </tr>
+</table>
 
-## Status
+The images are captures of the running simulator at 1920 x 1080, 390 x 844 and 1280 x 800. The pages show Indonesian, since that is the passengers' language.
 
-Updated as the Final build progresses. Last update: 8 Dec 2026.
+## What it does
 
-| Part | Status |
+A crowded bus looks the same as an empty one from the bus stop. Passengers on a Transjakarta corridor wait without knowing whether the next bus has a seat, standing room or no room, or whether the women's area at the front has space.
+
+Lega counts heads on the cabin CCTV that buses already carry, turns the count into a level (seats, standing, crowded, full) for the whole bus and for each area, and shows it at the bus stop and on the passenger's phone before the bus arrives. A level always comes as a word and a bar count, so colour never carries the meaning alone.
+
+## Features
+
+- **Simulator for all 31 BRT routes** (49 corridors, 527 platforms) built from Transjakarta's GTFS feed, with bus types and capacity from Transjakarta's written answer.
+- **Bus stop screen** for a 1080p panel: the table passengers already know, with a bus drawn in the level of each area. A screen can cover several door groups.
+- **Passenger view** for phones, in Indonesian and English: pick a bus stop or use your location, see the next buses by direction, open one for its load per area, and answer "Was this right?".
+- **Pinned route page**: pin one route and direction at a bus stop and reopen it from the home screen. Web push is not built.
+- **Operator monitor** behind a token: corridor strip, fleet table with tier and confidence, bunching alert, pipeline health.
+- **Live push** to every screen over Server-Sent Events.
+- **Occupancy engine** (`engine/`): a YOLO26n head detector, floor mapping from image to cabin zones, and zone levels. With `LEGA_ENGINE=1` the app runs it on stand-in cabin frames for corridor 1.
+- **Capability tiers**: a bus with a calibrated camera layout (T3) gets a level per area. A bus known only by type (T2) gets one level for the whole bus.
+
+## How it works
+
+```mermaid
+flowchart LR
+    GTFS[TJ GTFS feed] --> SIM[Corridor simulator]
+    SIM -- bus at a stop --> CAP[Capture worker]
+    CAP -- cabin frame --> ENG[Occupancy engine]
+    ENG -- head count and level --> SIM
+    SIM --> API[FastAPI + SSE]
+    API --> HALTE[Bus stop screen]
+    API --> APP[Passenger view]
+    API --> OPS[Operator monitor]
+```
+
+A simulated bus calls at a stop and leaves it. The capture worker takes a cabin frame, the engine counts heads and maps them to zones, and the level for each area goes to the API. The screens receive it by push. The levels follow the seats, hand grips and capacity of each bus type from Transjakarta's table.
+
+A real response from `GET /api/stops/G00034/arrivals`:
+
+```json
+{
+  "route": "1",
+  "direction": "Toward Kali Besar Barat",
+  "bus_id": "1-R07-047",
+  "eta_min": 1,
+  "stops_away": 1,
+  "measured_at_stop": "Tosari",
+  "measured_ago_s": 38,
+  "levels": { "women": "STANDING", "mixed": "STANDING", "bus": "STANDING" },
+  "load_pct": { "women": 35, "mixed": 59 },
+  "bus_type": "AB",
+  "tier": "T2",
+  "simulated": true
+}
+```
+
+## Tech stack
+
+| Part | Technology |
 |---|---|
-| Simulator for all 31 BRT routes from TJ's GTFS feed (`lega/sim.py`, `lega/gtfs.py`) | Works, simulated |
-| Crowding API with live push (`lega/api.py`) | Works |
-| Bus stop screen (`web/halte.html`) | Works on simulated data |
-| Operator dashboard (`web/dashboard.html`) | Works on simulated data |
-| Pinned route page (`web/pin.html`) | Works on simulated data. Web push not built yet. |
-| Occupancy engine (`engine/`): head detector, floor mapping, zone levels | Works on still frames. Floor mapping tested on an example camera profile only. |
-| Engine wired into the live flow | Planned for the Final build |
-| Passenger view (`web/app.html`) | Works on simulated data, in Indonesian and English |
-| GTFS-Realtime feed | Planned for the Final build |
+| App and simulator | Python 3.10 to 3.13, FastAPI, Uvicorn, Pydantic |
+| Push | Server-Sent Events |
+| Clients | Plain HTML, JavaScript and web components. No framework, no build step. PT Sans served from the app. |
+| Detector | Ultralytics YOLO26n, ONNX Runtime export, OpenCV |
+| Data | Transjakarta GTFS static feed (CC BY 4.0), TJ capacity table, TJ passenger totals |
+| Checks | pytest, Node test runner, ruff, mypy, pre-commit |
+| Delivery | GitHub Actions CI, Docker image pushed to GHCR on every merge to `main` |
 
-## Repository layout
+## Quick start
 
-```
-lega/        app package: API (FastAPI + Server-Sent Events) and corridor simulator
-web/         bus stop screen, operator dashboard, shared stylesheet
-data/        BRT routes from GTFS (routes/), trip list, shared simulator settings
-tests/       app tests
-engine/      occupancy engine package (lega-engine): detector, floor mapping, benchmarks, training scripts
-             weights go in engine/models/ (see engine/models/README.md)
-```
-
-## Setup
-
-Supported environment: Windows, macOS or Linux, Python 3.10 to 3.13, a current Chrome, Edge, Firefox or Safari.
-
-App only (enough for the simulated demo):
-
-```
+```bash
+git clone https://github.com/jeremysean/lega-stack2026.git
+cd lega-stack2026
 pip install -r requirements.txt
-python -m pytest -q
-python -m uvicorn lega.api:app --port 8000
+LEGA_OPERATOR_TOKEN=demo python -m uvicorn lega.api:app --port 8000
 ```
 
-Then open:
-- Bus stop screen: http://localhost:8000/halte.html?stop=G00034
-- Operator dashboard: http://localhost:8000/dashboard.html
-- Passenger view: http://localhost:8000/app.html (location needs HTTPS or localhost)
-- Pinned route page: http://localhost:8000/pin.html
-- Privacy: http://localhost:8000/privacy.html
+On Windows PowerShell, set the token first with `$env:LEGA_OPERATOR_TOKEN = "demo"`. The simulator warms up for 5 simulated hours at start, which takes 10 to 15 seconds. Then open:
 
-Environment variables: `LEGA_SPEED` sets simulated seconds per real second (default 5). `LEGA_SEED` fixes the random seed so the demo repeats (default 7). `LEGA_OPERATOR_TOKEN` is the bearer token for the operator routes (`/api/fleet`, `/api/vehicles/...`). Without it they refuse every request, so set it before you start the server, for example `LEGA_OPERATOR_TOKEN=demo`. The dashboard asks for it once per tab.
+| Page | URL |
+|---|---|
+| Bus stop screen | http://localhost:8000/halte.html?stop=G00034 |
+| Passenger view | http://localhost:8000/app.html |
+| Pinned route page | http://localhost:8000/pin.html |
+| Operator monitor | http://localhost:8000/dashboard.html (asks for the token) |
+| Privacy | http://localhost:8000/privacy.html |
 
-`LEGA_CORS_ORIGINS` lists other sites, comma-separated, that may read the public API from a browser (default: none).
+The passenger view asks for your location only on a button press, and the browser allows that on `localhost` or HTTPS only. To run in Docker: `docker build -t lega .` then `docker run -p 8000:8000 lega`.
 
-Engine (counting on frames):
+| Variable | Default | Purpose |
+|---|---|---|
+| `LEGA_SPEED` | `5` | Simulated seconds per real second |
+| `LEGA_SEED` | `7` | Random seed, so a demo repeats |
+| `LEGA_OPERATOR_TOKEN` | unset | Bearer token for the operator routes. Unset, they refuse every request. |
+| `LEGA_CORS_ORIGINS` | none | Other sites, comma-separated, that may read the public API from a browser |
+| `LEGA_ENGINE` | unset | `1` runs the detector on stand-in frames for corridor 1. Needs `engine/` installed and its weights and data. |
 
-```
+The engine on its own:
+
+```bash
 pip install -e "./engine[dev]"
-python -m pytest -q engine/tests
-lega-engine weights
+lega-engine weights                          # lists the weight files and whether each is present
 lega-engine count <folder of images> --out runs/count
 ```
 
-Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md) for branches, commits, checks and code rules.
+The champion weights are a GitHub release asset, see [engine/models/README.md](engine/models/README.md). Host setup and teardown for the demo: [docs/deploy-aws.md](docs/deploy-aws.md). There is no public deployment at the moment.
 
-## Demo access
+## API overview
 
-- Public URL: to be added before Final Day. Host setup, deploy steps and teardown: [docs/deploy-aws.md](docs/deploy-aws.md).
-- Local fallback: the setup above, no internet needed after install.
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| GET | `/api/stops` | none | Every BRT platform with its routes and door group |
+| GET | `/api/stops/{ids}/arrivals` | none | Next buses at one or more platforms, with levels |
+| GET | `/api/stops/{ids}/stream` | none | The same board as Server-Sent Events |
+| GET | `/api/stops/{ids}/trips` | none | Route and direction of every trip a passenger can board there |
+| GET | `/api/routes` | none | Simulated trips |
+| GET | `/api/levels` | none | Level cutoffs per bus type |
+| GET | `/api/health` | none | Simulator and engine health |
+| POST | `/api/feedback` | none, rate limited | "Was this right?" answer |
+| GET | `/api/feedback` | none | Tally of the answers since the last restart |
+| GET | `/api/fleet` | operator token | Corridor view for the monitor |
+| GET | `/api/vehicles/{id}` | operator token | One bus with its tier and reading |
 
-## Known limitations
+`{ids}` takes one platform ID or several separated by commas. Responses carry security headers and a content security policy, and public reads can be cached for 5 seconds.
 
-- Buses, positions and passenger flows are simulated. Stops, door groups, travel times and headways of the 31 BRT routes come from the Transjakarta GTFS feed. Boarding rates per stop (hand-set on corridor 1, generated elsewhere) and bus capacity in `data/sim.json` are placeholders.
-- The detector was trained and tested on XiamenBus (Chinese city-bus ceiling CCTV, 352 x 288 fisheye). On its 222 held-out test frames the count error is 1.32 heads per frame. Train and test frames share buses and cameras, and we expect a larger error on Transjakarta cameras. We have no Transjakarta cabin frames yet.
-- The detector reports some false heads on empty buses and misses small heads at the far end of the aisle.
-- Floor mapping uses an example camera profile. No real Transjakarta camera is calibrated.
-- The model weights carry research-only licences (see THIRD_PARTY.md).
-- The operator dashboard still has an inline script, so its Content Security Policy allows `'unsafe-inline'` scripts. The other pages have none and forbid them.
-- "Was this right?" answers go to the server log and an in-memory tally (`GET /api/feedback`). A restart clears the tally. They move to the database once it has a feedback table (#31).
-- Rate limits live in the app's memory, so a restart resets them. Behind the HTTPS proxy they count real client IPs only when the app trusts the proxy's `X-Forwarded-For` header.
+## Project structure
+
+```
+lega/        FastAPI app, corridor simulator, GTFS import, capture worker, bus registry, data contract (models.py)
+web/         bus stop screen, passenger view, pinned page, operator monitor, shared components and tokens
+data/        BRT routes from GTFS, trip list, level cutoffs, bus registry, frame bank list
+engine/      occupancy engine package (lega-engine): detector, floor mapping, benchmarks, training scripts
+tests/       app tests (pytest) and page logic tests (Node)
+docs/        build plan, decision records, public data notes, deploy notes, footage log, screenshots
+```
+
+## Testing
+
+```bash
+ruff check . && ruff format --check .
+mypy
+python -m pytest -q tests
+node --test tests/format.test.mjs tests/search.test.mjs
+python -m pytest -q engine/tests
+```
+
+CI runs these on every pull request, then builds the Docker image and smoke-tests it.
+
+On 16 Dec 2026 the suites held 231 app tests, 9 page logic tests and 49 engine tests, and all that ran passed. A few skip when weights or data are missing, such as the test that needs the Ultralytics weights. The tests cover the simulator and its demand, the registry and level cutoffs, the API routes, token check and rate limits, the data contract, the design token contrast pairs, and the engine's geometry and scoring. They do not cover the page markup in a browser. Contrast is checked from the tokens, and no Lighthouse run is recorded.
+
+## Status and limitations
+
+- **Simulated data.** Buses, positions and passenger flows are simulated. Stops, door groups, travel times and headways come from the Transjakarta GTFS feed. Boarding rates and bus capacity in `data/sim.json` are placeholders, and so is the assignment of bus models to routes.
+- **The detector has not seen a Transjakarta camera.** It was trained and tested on XiamenBus (Chinese city-bus ceiling CCTV, 352 x 288 fisheye). On its 222 held-out frames the count error is 1.32 heads per frame, with train and test frames from the same buses and cameras. On public bus cameras it never saw, recall was 0.15 to 0.39. A larger error is expected on Transjakarta. [engine/benchmarks/LEADERBOARD.md](engine/benchmarks/LEADERBOARD.md) lists every run.
+- **False and missed heads.** The detector reports some false heads on empty buses and misses small heads at the far end of the aisle.
+- **Floor mapping** uses an example camera profile. No real Transjakarta camera is calibrated.
+- **Not built yet:** web push for the pinned page, a GTFS-Realtime feed, and a database. Feedback answers go to the server log and an in-memory tally, and a restart clears the tally. Readings are held in memory as well.
+- **Rate limits** live in the app's memory, so a restart resets them. Behind an HTTPS proxy they count real client IPs only when the app trusts the proxy's `X-Forwarded-For` header.
+- **The operator monitor** still has an inline script, so its content security policy allows inline scripts. The other pages have none and forbid them.
+- **Screens at a distance.** The bus stop screen follows the concept C mockup, so its level words are about 26 px at 1080p. They are readable from about 1 to 2 m, not from 6 m. The passenger distance test has not run.
+- **Model weights** carry research-only licences, see [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## Final Day record
 
@@ -97,7 +203,7 @@ Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md) for branches, commits, chec
 
 ## History of this repository
 
-This repository started as a copy of the team's private development repositories, with internal documents removed (proposal sources, correspondence, survey files). Commit dates and authors are unchanged. Since 10 Dec 2026 the team works in this repository directly, and the Final build plan, ADRs and research notes live in `docs/`.
+This repository started as a copy of the team's private development repositories, with internal documents removed (proposal sources, correspondence, survey files). Commit dates and authors are unchanged. Since 10 Dec 2026 the team works in this repository directly. The Final build plan, ADRs and research notes are in `docs/`.
 
 - App history comes from the private `lega` repository, from its first commit on 24 Nov 2026.
 - The engine was developed 22 to 24 Nov 2026 outside git and first committed on 8 Dec 2026. Evidence of the earlier work: benchmark results dated 23 and 24 Nov in `engine/benchmarks/results/`, and the 1.32 result reported in our semifinal proposal (submitted 30 Nov 2026).
@@ -112,13 +218,15 @@ The committee may ask the team to show the private repositories.
 | Jeremy Sean | AI Engineer | Occupancy engine: dataset search, detector training and benchmark, floor mapping and zone levels |
 | Takeshi Henderson | Software Engineer (full-stack) | Corridor simulator, API, bus stop screen, operator dashboard |
 
-Final build contributions are added as they land.
+Final build contributions are added as they land. Each change is in the pull requests and in [CHANGELOG.md](CHANGELOG.md).
 
 ## Third-party resources and AI assistance
 
-Libraries, datasets and models with their licences: [THIRD_PARTY.md](THIRD_PARTY.md).
+Libraries, datasets and models with their licences: [THIRD_PARTY.md](THIRD_PARTY.md). Data sources and how much each is trusted: [docs/TJ_PUBLIC_DATA.md](docs/TJ_PUBLIC_DATA.md).
 
 Claude (Anthropic) was used to help structure the proposal, improve the wording, and assist with coding (simulator, API, pages, engine, training notebooks, tests and docs). The team made all design decisions, verified the results, and answers for the code.
+
+How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
