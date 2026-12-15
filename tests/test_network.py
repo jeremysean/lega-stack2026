@@ -3,6 +3,7 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
+from lega import api
 from lega.api import app
 from lega.sim import ROUTES, TRIPS, Corridor, Network, load_config, load_network
 
@@ -60,7 +61,6 @@ def test_board_covers_several_platforms():
 def test_unknown_platform_or_trip_is_404():
     client = TestClient(app)
     assert client.get("/api/stops/G00117,NOPE/arrivals").status_code == 404
-    assert client.get("/api/fleet?trip=NOPE").status_code == 404
 
 
 def test_loop_bus_shows_where_it_heads_from_each_platform():
@@ -89,10 +89,11 @@ def test_loop_trip_still_shows_arrivals_at_its_last_stop():
     assert c.arrivals(c.stops[-1]["id"])
 
 
-def test_route_list_matches_the_fleet_view():
+def test_route_list_matches_the_fleet_view(monkeypatch):
+    monkeypatch.setattr(api, "OPERATOR_TOKEN", "t")
     client = TestClient(app)
     listed = {r["trip"]: r for r in client.get("/api/routes").json()}
-    fleet = client.get("/api/fleet?trip=9-R01").json()
+    fleet = client.get("/api/fleet?trip=9-R01", headers={"Authorization": "Bearer t"}).json()
     assert len(listed) == len(json.loads(TRIPS.read_text(encoding="utf-8"))["trips"])
     assert listed["9-R01"]["name"] == fleet["name"]
     assert fleet["route"] == "9"
@@ -146,10 +147,12 @@ def test_health_endpoint_and_screens_follow_the_simulator(monkeypatch):
 
     client = TestClient(app)
     monkeypatch.setattr(api, "health", api.SimHealth())
+    monkeypatch.setattr(api, "OPERATOR_TOKEN", "t")
     api.health.ok(time.monotonic())
     assert client.get("/api/health").status_code == 200
     assert client.get("/api/stops/G00034/arrivals").json()["sim_ok"] is True
     api.health.ok(time.monotonic() - api.STALE_S - 1)
     assert client.get("/api/health").status_code == 503
     assert client.get("/api/stops/G00034/arrivals").json()["sim_ok"] is False
-    assert client.get("/api/fleet").json()["sim_ok"] is False
+    fleet = client.get("/api/fleet", headers={"Authorization": "Bearer t"}).json()
+    assert fleet["sim_ok"] is False

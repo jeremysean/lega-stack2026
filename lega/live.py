@@ -1,7 +1,7 @@
 """Runs the capture worker beside the live simulator (#4).
 
-The simulator only queues departures, so a slow engine never holds up a tick. One thread works
-through the queue, which keeps the newest departure per bus: when the engine falls behind, a bus
+The simulator only queues stop events, so a slow engine never holds up a tick. One thread works
+through the queue, which keeps the newest event per bus: when the engine falls behind, a bus
 skips a stop instead of every screen falling further behind. The simulator collects finished
 readings with take() on its own tick, so bus state is only ever changed from one thread.
 """
@@ -15,7 +15,7 @@ from collections import OrderedDict, deque
 
 from .capture import CaptureWorker
 from .models import Reading
-from .sim import Departure
+from .sim import StopEvent
 
 log = logging.getLogger(__name__)
 # Capture times kept for the p95 in stats().
@@ -25,7 +25,7 @@ RECENT = 200
 class LiveCapture:
     def __init__(self, worker: CaptureWorker):
         self.worker = worker
-        self._jobs: OrderedDict[str, tuple[Departure, float]] = OrderedDict()
+        self._jobs: OrderedDict[str, tuple[StopEvent, float]] = OrderedDict()
         self._ready = threading.Condition()
         self._readings: deque[Reading] = deque()
         self._seconds: deque[float] = deque(maxlen=RECENT)
@@ -35,12 +35,12 @@ class LiveCapture:
         self.last_error: str | None = None
         self.last_failed = False
 
-    def submit(self, d: Departure) -> None:
+    def submit(self, d: StopEvent) -> None:
         with self._ready:
             queued = self._jobs.get(d.vehicle.vehicle_id)
             if queued is not None:
                 self.dropped += 1
-            # A newer departure replaces the old one in place, so a bus that departs often keeps
+            # A newer event replaces the old one in place, so a bus that stops often keeps
             # its turn and its waiting time instead of going back to the end of the queue.
             self._jobs[d.vehicle.vehicle_id] = (d, queued[1] if queued else time.monotonic())
             self._ready.notify()
