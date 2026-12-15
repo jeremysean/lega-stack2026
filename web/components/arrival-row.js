@@ -3,7 +3,7 @@ import "./bus-glyph.js";
 import "./level.js";
 import "./measured-at.js";
 import { el } from "./dom.js";
-import { levelState, place } from "./format.js";
+import { levelClass, levelState, place } from "./format.js";
 import { strings } from "./strings.js";
 
 // One bus as a row of the bus stop table (plan 8.2, large variant): Rute, Arah with the bus and a chip
@@ -41,7 +41,13 @@ class LegaArrivalRow extends HTMLElement {
       make("lega-level", { level: a.levels.bus, state }),
     );
     const chips = el("div", "lega-chips");
-    chips.append(area("women"), area("mixed"));
+    // A T2 bus has no level per area, so one chip says the level is an estimate for the whole bus.
+    if (a.tier === "T2") {
+      const nodata = state === "nodata";
+      chips.append(el("span", `lega-chip ${nodata ? "l0" : levelClass(a.levels.bus)}`, nodata ? t.noData : t.estimate));
+    } else {
+      chips.append(area("women"), area("mixed"));
+    }
 
     this.dataset.state = state;
     this.setAttribute("role", "row");

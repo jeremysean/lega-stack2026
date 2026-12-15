@@ -18,6 +18,7 @@ const STR = {
     stopsAway: n => (n === 1 ? "1 halte lagi" : `${n} halte lagi`),
     doors: d => `Pintu ${d}`,
     bus: "Bus",
+    estimate: "Perkiraan dari tipe bus saja",
     women: "Area wanita",
     mixed: "Area campuran",
     measured: (stop, m) => `Diukur di ${stop}, ${m} mnt lalu`,
@@ -60,6 +61,7 @@ const STR = {
     stopsAway: n => (n === 1 ? "1 stop away" : `${n} stops away`),
     doors: d => `Doors ${d}`,
     bus: "Bus",
+    estimate: "Estimate from the bus type only",
     women: "Women's area",
     mixed: "Mixed area",
     measured: (stop, m) => `Measured at ${stop}, ${m} min ago`,
@@ -151,7 +153,9 @@ function card(a) {
   const doors = doorsOf[a.stop_id];
   const levels = noData
     ? `<span class="app-nodata">${t.noData}</span>`
-    : level(a.levels.bus, t.bus) + level(a.levels.women, t.women) + level(a.levels.mixed, t.mixed);
+    : a.tier === "T2"
+      ? level(a.levels.bus, t.bus) + `<span class="sub">${t.estimate}</span>`
+      : level(a.levels.bus, t.bus) + level(a.levels.women, t.women) + level(a.levels.mixed, t.mixed);
   return `<details class="app-bus${stale ? " stale" : ""}" data-bus="${a.bus_id}"${open.has(a.bus_id) ? " open" : ""}>
     <summary id="s-${a.bus_id}">
       <span class="app-bus-top"><span class="badge">${a.route}</span>
@@ -161,7 +165,7 @@ function card(a) {
       <span class="fresh">${t.measured(a.measured_at_stop, ago)}${stale && !noData ? ` · ${t.stale}` : ""}</span>
     </summary>
     <div class="app-detail">
-      ${noData ? "" : `<p>${t.women}: ${t.full(a.load_pct.women)} · ${t.mixed}: ${t.full(a.load_pct.mixed)}</p>`}
+      ${noData || a.tier === "T2" ? "" : `<p>${t.women}: ${t.full(a.load_pct.women)} · ${t.mixed}: ${t.full(a.load_pct.mixed)}</p>`}
       <p>${t.type[a.bus_type] || a.bus_type}</p>
       ${noData ? "" : feedback(a)}
     </div>

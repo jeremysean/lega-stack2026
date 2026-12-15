@@ -7,6 +7,7 @@ import pytest
 
 from lega.models import Levels
 from lega.registry import LEVELS, REGISTRY, Registry, RegistryFile, default_registry
+from lega.sim import Corridor, load_config
 
 
 def _registry(change) -> Registry:
@@ -32,6 +33,24 @@ def test_tier_follows_calibration():
     assert reg.tier("skywell_njl6126bev") == "T3"
     assert reg.tier("zhongtong_lck6180gc") == "T2"
     assert reg.tier("mb_oc500") == "T2"
+
+
+def test_a_bus_model_with_only_its_type_reads_as_one_level_for_the_whole_bus():
+    # The registry alone makes the change: no code knows this model.
+    def only_its_type(raw):
+        raw["bus_models"]["type_only"] = {"name": "Type only", "bus_type": "MB", "layout": None}
+        raw["fleet_mix"]["default"] = {"type_only": 1}
+        raw["fleet_mix"]["routes"] = {}
+
+    c = Corridor(load_config(), seed=2, registry=_registry(only_its_type))
+    c.run(3600)
+    rows = c.fleet()
+    assert rows and {r["tier"] for r in rows} == {"T2"}
+    arrivals = c.arrivals("G00034")
+    assert arrivals
+    for a in arrivals:
+        assert a["tier"] == "T2"
+        assert a["levels"]["women"] == a["levels"]["mixed"] == a["levels"]["bus"]
 
 
 def test_vehicle_takes_capacity_and_cutoffs_from_tj_table():

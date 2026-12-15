@@ -119,6 +119,9 @@ class Corridor:
     def make_reading(self, bus: Bus) -> Reading:
         v = bus.vehicle
         lf = bus.riders / v.capacity
+        whole = v.level(lf)
+        # Only T3 has a level per area. T2 has one level for the whole bus, as in apply().
+        t3 = v.tier == "T3"
         return Reading(
             bus_id=bus.bus_id,
             stop_index=bus.stop_index,
@@ -126,9 +129,9 @@ class Corridor:
             women=bus.women,
             mixed=bus.mixed,
             levels={
-                "women": v.area_level("women", bus.women),
-                "mixed": v.area_level("mixed", bus.mixed),
-                "bus": v.level(lf),
+                "women": v.area_level("women", bus.women) if t3 else whole,
+                "mixed": v.area_level("mixed", bus.mixed) if t3 else whole,
+                "bus": whole,
             },
             load_factor=round(lf, 2),
         )
