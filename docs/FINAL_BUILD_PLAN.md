@@ -518,24 +518,46 @@ Deploy early: a skeleton deploy on 12 Dec finds hosting problems while there is 
 
 ## 6. Validation plan (Validation and Impact, 10%)
 
-Unseen layout test set, as Judge 1 asked:
+Unseen layout test set, as Judge 1 asked. No frame here is used in training, and none is a near-duplicate of a training frame (leak check on 13 Dec, closest scene similarity 0.73):
 
-| Slice | Source | Count | Why |
+| Slice | Source | Frames (heads) | Why |
 |---|---|---|---|
-| Different bus, different camera | PHD carriage CCTV (never used in training) | 100 frames | Unseen layout |
-| Door camera view | PassengerHead (CC BY 4.0, never used in training) | 50 frames | Unseen angle |
-| Transjakarta-like | Public photos and CCTV clips of TJ cabins from news and social media, faces blurred | 30 to 50 frames | Closest to TJ |
-| Empty bus | Empty cabin photos, including the 2 TJ photos we have | 20 frames | False alarms |
-| Blocked aisle | Frames where front passengers hide the rear, picked from the slices above | 20 frames | Far-aisle misses |
+| Standing area | [bus-head-detector](https://universe.roboflow.com/baiel-shakirov-s-workspace/bus-head-detector-20cf8) (Roboflow, CC BY 4.0), camera `hiv00400` | 36 (197) | Unseen layout, standing passengers |
+| Door view | Same dataset, door cameras | 82 (182), 9 of them empty | Closest public angle to a TJ door camera |
+| Bus aisle, fisheye | [Bus Head Detection](https://universe.roboflow.com/hihi159753/bus-head-detection-qlwge) (Roboflow, CC BY 4.0), real camera frames only | 21 (183) | Unseen layout, low light |
+| TJ cabin CCTV | Neutral TV news clips of TJ cabin cameras, faces blurred. So far 1 clip (`nHsBe3Q0mNk`) | 6 so far (heads to label) | Real TJ camera angle |
+| TJ eye level | Our 42 frames from passenger and bus fan videos (`docs/TJ_FOOTAGE_LOG.md`) | 42 | TJ cabins at every level. Level labels and kappa come from this slice |
+| Empty bus | The 9 empty door view frames and the empty frames among the TJ 42 | about 20 | False heads |
+| Blocked aisle | Frames where front passengers hide the rear, picked from the slices above | 20 | Far-aisle misses |
 | TJ footage, if it arrives | Clips from PPID | any | Real target |
+
+The slices live in `engine/data/unseen/<slice>/` and are built by `benchmarks/import_roboflow.py`. PHD (carriage CCTV) was dropped on 12 Dec: its download needs a Baidu account, and a Baidu account needs a Chinese phone number. Bus Passenger Detection (seat-facing, person boxes) was dropped too: it has no downloadable version.
+
+The TJ cabin CCTV slice is small. Almost every TJ cabin CCTV clip on the news shows an incident, and incident clips are out (rules below). Its 6 frames come from one clip and one camera, and frames from one clip are close copies of each other. We report it per head, with the frame, head and clip counts next to the number, as a direction only. Each extra neutral clip adds a camera view, so more clips (#24) help more than more frames from the same clip.
+
+Training data for the bus model. These come from other buses and other cameras than the test slices:
+
+| Source | Images | View | Use |
+|---|---|---|---|
+| XiamenBus | 886 | Ceiling cameras, one bus fleet | Train and val |
+| [Bus Seat Detection Head Only](https://universe.roboflow.com/mono-0ijem/bus-seat-detection-head-only-ksk2u) (version 5, no augmentation) | 1,174 | Ceiling camera down the aisle, several buses | Train and val |
+| [PassengerHead](https://universe.roboflow.com/traffic-light-lhgbt/passengerhead) | 1,879 | Top-down at a door | Train and val |
+| [bus-counter](https://universe.roboflow.com/eskenders-workspace/bus-counter-bne6l) | 2,298 | Overhead inside a bus, front, middle and rear cameras | Train and val |
+| Synthetic renders from Bus Head Detection (`Screenshot_*`) | 311 | Rendered cabin | Train only |
+| [TJ bus stop CCTV](https://universe.roboflow.com/achmad-dzidan-bth73/head-0nbge) (Roboflow, CC BY 4.0) | 1,000 | One platform camera at a TJ bus stop, day and night | Train only |
+
+All are CC BY 4.0 with head boxes. Roboflow augmented copies are cut to one per source frame. The TJ bus stop set is train only, since it is one camera and any val frame would be a neighbour of a training frame. For the same reason it is never a test slice. Its camera sits on a bus stop platform and every TJ test slice sits inside a bus, so the TJ cabin slices still measure an unseen camera.
+
+A retrained model replaces the champion only if it beats it on the test slices above and does not get worse on the XiamenBus test.
 
 Metrics: level accuracy (4 steps), within-one-level rate, count error, false heads per empty frame, recall in the top quarter of the frame. Labels by two team members with agreement (kappa), using `benchmarks/eval_levels.py`.
 
-Report rule: show each slice as its own row. Never merge them into one flattering number. Present XiamenBus 1.32 only with its caveat.
+Report rule: show each slice as its own row. Never merge them into one flattering number. Present XiamenBus numbers only with their caveat (its test shares cameras with its training set).
 
-Rules for public TJ footage (item 30):
-- Evaluation only. Never train on it.
-- Prefer news segments and official TJ uploads with neutral cabin scenes. Skip incident and harassment clips, because they show victims.
+Rules for TJ footage (item 30):
+- Footage we collect ourselves (news clips, passenger and bus fan videos, the TJ 42, PPID clips) is evaluation only. Never train on it.
+- A public dataset with an open licence may be used for training, even when it shows TJ scenes. Name the source and licence, and keep the frames out of `lega-stack2026`. The TJ bus stop CCTV set above is the only one so far. A third party uploaded it, so TJ never released it themselves.
+- Use news segments and official TJ uploads with neutral cabin scenes only. Skip incident and harassment clips (theft, crashes, harassment), because they show victims who never agreed to this use. Blurring does not change that.
 - Blur faces before labelling. Keep frames in local storage or the private `lega` repo, never in `lega-stack2026`.
 - Log the source URL and timestamp of each frame.
 - An empty-bus frame we take ourselves at a terminus, with no passenger in view, is also fine and helps the calibration demo.
@@ -606,6 +628,8 @@ Rules:
 - Use cues that survive distance: the filled-bar count (1 to 4), large words, and the pink block for the women's area. The window details of the bus glyph and the single and paired pictograms disappear at distance, so they never carry meaning alone.
 - Text contrast 7:1 or higher.
 - Check with the distance test and the icon comprehension test in section 7.
+
+Update 16 Dec: the bus stop screen follows the concept C mockup (`halte_screen_lega.png` in the semifinal figures) in place of the three bus layout above. It shows five buses in the real Transjakarta table: Rute, Arah with a bus drawn in the level of each area and a chip per area, Halte Terakhir, No Bus and Estimasi. Passengers already know that table. The sizes are the mockup's, scaled to the window: about 26 px for the level word and 20 px for the chips at 1080p, readable from about 1 to 2 m. The 100 px rule and the 7:1 text rule above are not met. Every colour pair still passes 4.5:1, which `tests/test_tokens.py` checks.
 
 ---
 

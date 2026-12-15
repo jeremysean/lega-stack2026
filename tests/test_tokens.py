@@ -18,7 +18,7 @@ def scope(selector: str) -> dict[str, str]:
 
 
 DARK = scope(":root")
-LIGHT = DARK | scope("body.dash")
+LIGHT = DARK | scope("body.dash, body.halte")
 
 
 def colour(name: str, tokens: dict[str, str]) -> str:
@@ -86,9 +86,15 @@ def test_pairs_on_light_surfaces(fg, bg, minimum):
     assert contrast(fg, bg, LIGHT) >= minimum
 
 
+@pytest.mark.parametrize("level", [*LEVELS, "nodata"])
+def test_the_digit_in_a_bus_dot_on_the_light_monitor(level):
+    # The dot is filled with the level's text colour and the digit is the colour-free cue.
+    assert contrast("text", f"level-{level}-fg", LIGHT) >= 4.5
+
+
 def test_the_light_monitor_overrides_every_level_colour():
     # A level colour written once in the dark block and read on the light page would be too pale.
-    light = scope("body.dash")
+    light = scope("body.dash, body.halte")
     for level in [*LEVELS, "nodata"]:
         assert f"level-{level}" in light and f"level-{level}-fg" in light
 
@@ -108,6 +114,28 @@ def test_theme_colour_meta_matches_the_screen_surface():
 
 def test_theme_colour_pattern_matches_the_tag_in_the_passenger_view():
     assert THEME_COLOUR.findall('<meta name="theme-color" content="#121a2b">') == ["#121a2b"]
+
+
+@pytest.mark.parametrize("level", [*LEVELS, "nodata"])
+def test_chip_text_on_its_tint(level):
+    assert contrast(f"chip-{level}-fg", f"chip-{level}-bg", DARK) >= 4.5
+
+
+@pytest.mark.parametrize(
+    ("fg", "bg", "minimum"),
+    [
+        ("brand-blue", "surface-board", 7),
+        ("text", "brand-blue", 7),
+        ("text", "ticker-dark", 7),
+        ("text-muted", "ticker-dark", 4.5),
+        ("text", "route-red", 4.5),
+        ("eta", "surface-ops", 4.5),
+        ("ink", "surface-board", 7),
+        ("text-muted-ops", "surface-ops", 4.5),
+    ],
+)
+def test_bus_stop_screen_pairs(fg, bg, minimum):
+    assert contrast(fg, bg, LIGHT) >= minimum
 
 
 def test_font_files_exist():

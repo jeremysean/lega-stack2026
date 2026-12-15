@@ -10,24 +10,24 @@
       "cameras": 1,
       "profile": null,
       "visibility": 0.5,
-      "women_area_share": 0.3,
-      "source": "1 cabin camera, on-site check 26 Nov. Visibility and women's area share are placeholders until fitted from labelled frames."
+      "areas": {"women": {"seats": 6.45, "hand_grips": 8.37, "capacity": 14.83}, "mixed": {"seats": 22.55, "hand_grips": 27.63, "capacity": 50.17}},
+      "source": "1 cabin camera, on-site check 26 Nov. Visibility is a placeholder until fitted from labelled frames. Area seats, hand grips and capacity are the sums of its zones in engine/layouts/older_single.json. A test keeps them equal."
     },
     "new_single": {
       "bus_type": "SB",
       "cameras": 6,
       "profile": "engine/profiles/example_new_single.json",
       "visibility": 0.95,
-      "women_area_share": 0.3,
-      "source": "6 cabin cameras, on-site check 26 Nov. The profile is the engine's example with invented image points, used until a real empty-bus frame calibrates it."
+      "areas": {"women": {"seats": 6.33, "hand_grips": 8.52, "capacity": 14.85}, "mixed": {"seats": 22.67, "hand_grips": 27.48, "capacity": 50.15}},
+      "source": "6 cabin cameras, on-site check 26 Nov. The profile is the engine's example with invented image points, used until a real empty-bus frame calibrates it. Area seats, hand grips and capacity are the sums of its zones in engine/layouts/new_single.json. A test keeps them equal."
     },
     "older_articulated": {
       "bus_type": "AB",
       "cameras": 2,
       "profile": null,
       "visibility": 0.6,
-      "women_area_share": 0.3,
-      "source": "2 cabin cameras, on-site check 26 Nov. Visibility and women's area share are placeholders until fitted from labelled frames."
+      "areas": {"women": {"seats": 16.7, "hand_grips": 30.82, "capacity": 47.52}, "mixed": {"seats": 23.3, "hand_grips": 44.18, "capacity": 67.48}},
+      "source": "2 cabin cameras, on-site check 26 Nov. Visibility is a placeholder until fitted from labelled frames. Area seats, hand grips and capacity are the sums of its zones in engine/layouts/older_articulated.json. A test keeps them equal."
     }
   },
   "bus_models": {

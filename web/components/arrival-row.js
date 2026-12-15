@@ -1,0 +1,58 @@
+import "./area-badge.js";
+import "./bus-glyph.js";
+import "./level.js";
+import "./measured-at.js";
+import { el } from "./dom.js";
+import { levelState, place } from "./format.js";
+import { strings } from "./strings.js";
+
+// One bus as a row of the bus stop table (plan 8.2, large variant): Rute, Arah with the bus and a chip
+// per area, Halte Terakhir, No Bus and Estimasi. Set `arrival` to an item of the arrivals board.
+// `arrival.doors`, when set, says where to wait, for a screen over several door groups.
+class LegaArrivalRow extends HTMLElement {
+  set arrival(arrival) {
+    this._arrival = arrival;
+    this.render();
+  }
+
+  render() {
+    const a = this._arrival;
+    if (!a) return;
+    const t = strings(this);
+    const state = levelState(a.measured_ago_s);
+    const make = (tag, attributes) => {
+      const node = document.createElement(tag);
+      for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+      return node;
+    };
+    const cell = (className, ...children) => {
+      const node = el("div", `lega-cell ${className}`);
+      node.setAttribute("role", "cell");
+      node.append(...children);
+      return node;
+    };
+    const area = name => make("lega-area-badge", { area: name, level: a.levels[name], state });
+
+    const to = el("div", "lega-to", place(a.direction));
+    if (a.doors) to.append(el("span", "lega-door", t.doors(a.doors)));
+    const bus = el("div", "lega-bus");
+    bus.append(
+      make("lega-bus-glyph", { type: a.bus_type, women: a.levels.women, mixed: a.levels.mixed, state }),
+      make("lega-level", { level: a.levels.bus, state }),
+    );
+    const chips = el("div", "lega-chips");
+    chips.append(area("women"), area("mixed"));
+
+    this.dataset.state = state;
+    this.setAttribute("role", "row");
+    this.replaceChildren(
+      cell("lega-route", el("span", "badge", a.route)),
+      cell("lega-dest", to, bus, chips),
+      cell("lega-last", make("lega-measured-at", { stop: a.measured_at_stop, state })),
+      cell("lega-plate-cell", el("span", "lega-plate", a.bus_id)),
+      cell("lega-eta", el("span", "lega-min", a.eta_min), el("span", "lega-unit", t.min)),
+    );
+  }
+}
+
+customElements.define("lega-arrival-row", LegaArrivalRow);
