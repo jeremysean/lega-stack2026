@@ -82,14 +82,29 @@ async function pickRoute() {
 let token = sessionStorage.getItem("lega-operator-token");
 let timer;
 
+// Thresholds from plan 3.10. A flagged value also says so in words, since a border is only colour.
+const QUEUE_LAG_S = 10;
+const P95_S = 2;
+
 function stat(label, value, bad) {
-  return `<div class="${bad ? "bad" : ""}"><dt>${label}</dt><dd>${esc(value)}</dd></div>`;
+  return `<div class="${bad ? "bad" : ""}"><dt>${label}</dt><dd>${esc(value)}${bad ? " (check this)" : ""}</dd></div>`;
+}
+
+// Set once per change, so a screen reader does not read the same text again every tick.
+function say(id, html) {
+  const el = document.getElementById(id);
+  if (el.dataset.html !== html) {
+    el.innerHTML = html;
+    el.dataset.html = html;
+  }
 }
 
 async function pipeline() {
-  const h = await (await fetch("/api/health")).json();
+  const res = await fetch("/api/health");
+  if (res.status !== 200 && res.status !== 503) throw new Error(`health ${res.status}`);
+  const h = await res.json();
   const e = h.engine;
-  const ticking = h.last_ok_ago_s !== null && h.last_ok_ago_s <= 10;
+  const ticking = h.last_ok_ago_s !== null && h.last_ok_ago_s <= h.stale_after_s;
   const rows = [
     stat("Simulator", h.last_ok_ago_s === null ? "warming up"
       : `${ticking ? "ticking" : "stalled"}, last good tick ${h.last_ok_ago_s} s ago`, !ticking),
@@ -100,8 +115,9 @@ async function pipeline() {
     rows.push(
       stat("Engine", e.ok ? "reading" : "failing", !e.ok),
       stat("Model", e.model_version),
-      stat("Queue", `${e.queued} buses, oldest waiting ${e.queue_lag_s} s`, e.queue_lag_s > 30),
-      stat("Capture p95", e.capture_p95_s === null ? "no capture yet" : `${e.capture_p95_s} s per bus`),
+      stat("Queue", `${e.queued} buses, oldest waiting ${e.queue_lag_s} s`, e.queue_lag_s > QUEUE_LAG_S),
+      stat("Capture p95", e.capture_p95_s === null ? "no capture yet" : `${e.capture_p95_s} s per bus`,
+        e.capture_p95_s > P95_S),
       stat("Readings", `${e.readings} done, ${e.skipped} skipped, ${e.failed} failed`, e.failed > 0),
     );
     if (e.last_error) rows.push(stat("Last error", e.last_error, true));
@@ -120,10 +136,17 @@ async function refresh() {
       sessionStorage.setItem("lega-operator-token", token);
     } else {
       clearInterval(timer);
-      document.getElementById("alerts").textContent = "Operator token required. Reload the page to enter it.";
+      say("alerts", "Operator token required. Reload the page to enter it.");
     }
     return;
   }
+  if (res.status === 404) {
+    clearInterval(timer);
+    say("alerts", `Route "${esc(trip)}" not found. Pick a route above.`);
+    document.getElementById("title").textContent = "Unknown route";
+    return;
+  }
+  if (!res.ok) throw new Error(`fleet ${res.status}`);
   const data = await res.json();
   document.getElementById("stall").hidden = data.sim_ok !== false;
   document.getElementById("title").textContent = `Route ${data.route} · ${data.name} · ${data.direction}`;
@@ -151,13 +174,15 @@ async function refresh() {
   }).join("");
 
   const alerts = data.buses.filter(b => b.bunching_alert);
-  document.getElementById("alerts").innerHTML = alerts.length
+  say("alerts", alerts.length
     ? `<b>Bunching alert:</b> ${alerts.map(b => esc(b.bus_id)).join(", ")}`
-    : "No bunching alert.";
+    : "No bunching alert.");
 }
 
 async function tick() {
-  await Promise.all([refresh(), pipeline()]);
+  const results = await Promise.allSettled([refresh(), pipeline()]);
+  const failed = results.some(r => r.status === "rejected");
+  if (failed) say("alerts", "Cannot read from the server. Trying again every 2 s.");
 }
 pickRoute();
 tick();

@@ -48,6 +48,12 @@
   --shadow-2: 0 4px 16px rgba(18, 26, 43, 0.28);
   --motion-fast: 150ms; --motion-base: 250ms;
 
+  /* Bus stop screen (plan 8.3), in vw so a 4K panel shows the same physical size as 1080p.
+     At 1920 px wide the level word and area label are 100 px, for 6 m on a 43" screen. */
+  --screen-level: 5.2084vw; --screen-area: 5.2084vw; --screen-eta: 4.1667vw; --screen-badge: 6.6667vw;
+  --screen-title: 3.3333vw; --screen-clock: 2.9167vw; --screen-meta: 1.4583vw; --screen-bars: 4.6vw;
+  --screen-bus-col: 20.8333vw;
+
   /* Names the screens used before the tokens. Drop them once no page reads them. */
   --navy: var(--surface-screen); --navy2: var(--surface-screen-raised); --muted: var(--text-muted);
   --l4: var(--level-full); --l0: var(--level-nodata); --women: var(--area-women);

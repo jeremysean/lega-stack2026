@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lega · Seberapa penuh bus berikutnya</title>
+<meta name="description" content="See how full each upcoming Transjakarta bus is, for the whole bus and the women's area. Simulated data.">
+<meta name="theme-color" content="#121a2b">
+<meta property="og:title" content="Lega · How full is the next bus?">
+<meta property="og:description" content="Level per bus and per area at your bus stop. Concept for Transjakarta, simulated data.">
+<meta property="og:image" content="/og.png">
+<meta property="og:type" content="website">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="lega-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="screen app">
+  <div class="sim-banner" data-t="banner">DATA SIMULASI · bukan data Transjakarta asli</div>
+  <header class="app-head">
+    <span class="app-name">Lega</span>
+    <button type="button" id="lang" class="app-lang"></button>
+  </header>
+
+  <main id="pick" hidden>
+    <h1 data-t="pick">Pilih halte kamu</h1>
+    <p class="sub" data-t="pickHint"></p>
+    <button type="button" id="locate" data-t="locate"></button>
+    <p class="sub" id="locate-status" role="status"></p>
+    <div id="nearby"></div>
+    <p class="sub" data-t="orChoose"></p>
+    <lega-picker id="halte-select"></lega-picker>
+  </main>
+
+  <main id="board" hidden>
+    <h1 id="halte-name"></h1>
+    <p><a href="app.html" data-t="change"></a></p>
+    <p class="sub" id="board-status" role="status"></p>
+    <div id="arrivals"></div>
+    <div id="announce" class="visually-hidden" aria-live="polite"></div>
+  </main>
+
+  <footer class="board-foot">
+    <span data-t="note"></span><br>
+    <a href="privacy.html" data-t="privacy"></a> ·
+    Concept for Transjakarta. Not affiliated.
+  </footer>
+<script type="module" src="components/picker.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -57,7 +57,7 @@ async function showPinned(stop, trip) {
     location.replace(pins.length ? pinUrl(pins[0]) : "pin.html?new=1");
   };
 
-  const es = new EventSource(`/api/stops/${encodeURIComponent(stop)}/stream?trip=${encodeURIComponent(trip)}`);
+  const es = new EventSource(`/api/stops/${encodeURIComponent(stop)}/stream?trip=${encodeURIComponent(trip)}&limit=3`);
   let shown = "";
   es.onmessage = ev => {
     const board = JSON.parse(ev.data);
@@ -107,9 +107,11 @@ async function chooseStop(stop) {
 async function showSetup() {
   $("setup").hidden = false;
   const stops = await (await fetch("/api/stops")).json();
-  const sel = $("stop-select");
-  sel.innerHTML += stops.map((s, i) => `<option value="${i}">${platform(s)} · ${s.routes.join(", ")}</option>`).join("");
-  sel.onchange = () => sel.value && chooseStop(stops[sel.value]);
+  // The page script runs before the module that defines the picker, so wait for it.
+  await customElements.whenDefined("lega-picker");
+  const picker = $("stop-select");
+  picker.items = stops.map((s, i) => ({ value: String(i), label: `${platform(s)} · ${s.routes.join(", ")}` }));
+  picker.addEventListener("pick", ev => chooseStop(stops[ev.detail]));
 
   $("locate").onclick = () => {
     if (!navigator.geolocation) { $("locate-status").textContent = "Location is not available. Choose your bus stop below."; return; }

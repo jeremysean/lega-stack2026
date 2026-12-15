@@ -86,6 +86,12 @@ def test_pairs_on_light_surfaces(fg, bg, minimum):
     assert contrast(fg, bg, LIGHT) >= minimum
 
 
+@pytest.mark.parametrize("level", [*LEVELS, "nodata"])
+def test_the_digit_in_a_bus_dot_on_the_light_monitor(level):
+    # The dot is filled with the level's text colour and the digit is the colour-free cue.
+    assert contrast("text", f"level-{level}-fg", LIGHT) >= 4.5
+
+
 def test_the_light_monitor_overrides_every_level_colour():
     # A level colour written once in the dark block and read on the light page would be too pale.
     light = scope("body.dash")
@@ -108,6 +114,12 @@ def test_theme_colour_meta_matches_the_screen_surface():
 
 def test_theme_colour_pattern_matches_the_tag_in_the_passenger_view():
     assert THEME_COLOUR.findall('<meta name="theme-color" content="#121a2b">') == ["#121a2b"]
+
+
+@pytest.mark.parametrize("token", ["screen-level", "screen-area"])
+def test_the_bus_stop_screen_words_are_100_px_on_a_1080p_panel(token):
+    # Plan 8.3: 100 px for 6 m on a 43" screen. The token is in vw, so 1920 px wide is 100 vw.
+    assert float(DARK[token].removesuffix("vw")) * 1920 / 100 >= 100
 
 
 def test_font_files_exist():

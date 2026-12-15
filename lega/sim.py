@@ -298,6 +298,7 @@ class Corridor:
             out.append(
                 {
                     "route": self.cfg["route"],
+                    "stop_id": stop_id,
                     "direction": f"Toward {self.stops[target]['toward']}",
                     "bus_id": bus.bus_id,
                     "eta_min": max(1, round(self.eta_s(bus, target) / 60)),
@@ -329,13 +330,12 @@ class Corridor:
             r = bus.reading
             # Without the engine the simulator is the measurement. With it, a bus has no level
             # until the engine reads it, so the monitor never shows truth as a measurement.
-            level = (
-                r.levels["bus"]
-                if r
-                else None
-                if self.engine
-                else bus.vehicle.level(bus.riders / bus.vehicle.capacity)
-            )
+            if r:
+                level = r.levels["bus"]
+            elif self.engine:
+                level = None
+            else:
+                level = bus.vehicle.level(bus.riders / bus.vehicle.capacity)
             rows.append(
                 {
                     "bus_id": bus.bus_id,
