@@ -1,0 +1,11 @@
+{
+  "name": "Lega pinned route",
+  "short_name": "Lega",
+  "description": "Next buses on your pinned route, with how full each one is. Simulated data.",
+  "start_url": "/pin.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#121a2b",
+  "theme_color": "#121a2b",
+  "icons": [{ "src": "/lega-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

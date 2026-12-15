@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lega · Pinned route</title>
+<meta name="description" content="Next buses on your pinned Transjakarta route, with how full each one is.">
+<link rel="manifest" href="pin.webmanifest">
+<link rel="icon" href="lega-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="screen pin">
+  <div class="sim-banner">SIMULATED DATA · not real Transjakarta data</div>
+
+  <main id="setup" hidden>
+    <h1>Pin your route</h1>
+    <p class="sub">Pick your bus stop, then the route and direction you wait for. The pin opens straight to its next buses.</p>
+    <button type="button" id="locate">Use my location</button>
+    <p class="sub" id="locate-status" role="status"></p>
+    <div id="nearby"></div>
+    <label class="sub" for="stop-select">Or choose a bus stop</label>
+    <select id="stop-select"><option value="">Choose…</option></select>
+    <section id="trips" hidden>
+      <h2 id="trips-stop"></h2>
+      <p class="sub">Choose the platform where you wait. Then pick your route and direction.</p>
+      <div id="trip-list"></div>
+    </section>
+  </main>
+
+  <main id="pinned" hidden>
+    <header class="pin-head">
+      <div class="badge" id="pin-route"></div>
+      <div>
+        <h1 id="pin-direction"></h1>
+        <div class="sub" id="pin-stop"></div>
+      </div>
+    </header>
+    <p class="sub" id="pin-status" role="status"></p>
+    <div id="buses" aria-live="polite"></div>
+    <div class="pin-actions">
+      <button type="button" id="install" hidden>Add to home screen</button>
+      <a href="pin.html?new=1">Pin another route</a>
+      <button type="button" id="unpin">Remove this pin</button>
+    </div>
+    <p class="sub" id="install-hint">To open this pin from your home screen, use "Add to Home screen" in your browser menu.</p>
+    <nav id="other-pins"></nav>
+  </main>
+
+  <footer class="board-foot">
+    Load is measured as each bus leaves a bus stop and can change at the next stop. Lega stores your pins on this phone only: no account, no location history.<br>
+    Concept for Transjakarta. Not affiliated.
+  </footer>
+
+<script src="pin.js"></script>
+</body>
+</html>

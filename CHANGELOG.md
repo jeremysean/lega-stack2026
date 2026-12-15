@@ -10,4 +10,5 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 
 - `CHANGELOG.md` and the `semifinal-baseline` tag.
 - Docker image of the app and simulator, pushed to GitHub Container Registry on every merge to `main`.
+- Pinned route page (`web/pin.html`): pick a bus stop by location, pin one route and direction, and reopen its next 3 buses from the home screen ([#68](https://github.com/jeremysean/lega-stack2026/pull/68)).
 - Design tokens in `web/tokens.css` with PT Sans served from the app. Every screen colour now comes from a token, and a test checks the contrast of each pair.
