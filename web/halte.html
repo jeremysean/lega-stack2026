@@ -11,20 +11,34 @@
   <lega-sim-banner></lega-sim-banner>
   <div class="stall-banner" id="stall" role="alert" hidden>Simulator berhenti · waktu dan kepadatan di bawah tidak diperbarui</div>
   <header class="halte-head">
-    <div>
-      <h1 id="stop-name">…</h1>
-      <div class="halte-doors" id="doors"></div>
-    </div>
-    <div class="halte-right">
-      <lega-picker id="stop-select" label="Pilih halte" placeholder="Cari halte…"></lega-picker>
-      <div class="halte-clock" id="clock"></div>
-    </div>
+    <h1 id="stop-name">…</h1>
+    <div class="halte-routes" id="routes"></div>
+    <span class="halte-doors" id="doors"></span>
+    <lega-picker id="stop-select" label="Pilih halte" placeholder="Cari halte…"></lega-picker>
   </header>
-  <main id="rows"></main>
-  <p class="halte-status" id="status"></p>
-  <footer class="halte-foot">
-    Kepadatan diukur saat bus meninggalkan halte dan bisa berubah di halte berikutnya.
-    Concept for Transjakarta. Not affiliated.
+  <div class="halte-body">
+    <aside class="halte-side">
+      <div class="halte-panel halte-video">Video / informasi layanan</div>
+      <div class="halte-panel halte-info">Info aplikasi</div>
+    </aside>
+    <section class="halte-table" role="table" aria-label="Bus berikutnya">
+      <div class="halte-cols" role="row">
+        <span role="columnheader">Rute</span>
+        <span role="columnheader">Arah</span>
+        <span role="columnheader">Halte Terakhir</span>
+        <span role="columnheader">No Bus</span>
+        <span role="columnheader">Estimasi</span>
+      </div>
+      <div class="halte-rows" id="rows"></div>
+      <p class="halte-status" id="status"></p>
+    </section>
+  </div>
+  <footer class="halte-ticker">
+    <p class="halte-note">KEPADATAN DIHITUNG SAAT BUS BERANGKAT DARI HALTE TERAKHIRNYA</p>
+    <div class="halte-clockbar">
+      <div class="halte-clock" id="clock"></div>
+      <div class="halte-concept">Concept for Transjakarta. Not affiliated.</div>
+    </div>
   </footer>
   <script type="module" src="halte.js"></script>
 </body>

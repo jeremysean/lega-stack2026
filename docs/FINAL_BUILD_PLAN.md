@@ -629,6 +629,8 @@ Rules:
 - Text contrast 7:1 or higher.
 - Check with the distance test and the icon comprehension test in section 7.
 
+Update 16 Dec: the bus stop screen follows the concept C mockup (`halte_screen_lega.png` in the semifinal figures) in place of the three bus layout above. It shows five buses in the real Transjakarta table: Rute, Arah with a bus drawn in the level of each area and a chip per area, Halte Terakhir, No Bus and Estimasi. Passengers already know that table. The sizes are the mockup's, scaled to the window: about 26 px for the level word and 20 px for the chips at 1080p, readable from about 1 to 2 m. The 100 px rule and the 7:1 text rule above are not met. Every colour pair still passes 4.5:1, which `tests/test_tokens.py` checks.
+
 ---
 
 ## 9. Development Progress evidence (10%)
