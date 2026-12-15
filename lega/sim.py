@@ -12,10 +12,12 @@ import json
 import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import datetime
 from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
+from . import models
 from .models import Phase
 from .registry import Registry, SimVehicle, default_registry
 
@@ -50,6 +52,7 @@ class Reading:
     levels: dict[str, str]
     load_factor: float
     simulated: bool = True
+    model_version: str | None = None  # set when the engine measured it, None for simulator truth
 
 
 @dataclass(frozen=True)
@@ -101,6 +104,8 @@ class Corridor:
     on_departure: list[Callable[[StopEvent], None]] = field(default_factory=list)
     # Time asked for but not yet stepped, because it was less than one step.
     carry_s: float = 0.0
+    # True once the capture worker measures this corridor: departures then wait for apply().
+    engine: bool = False
 
     def __post_init__(self) -> None:
         self.rng = random.Random(self.seed)
@@ -186,8 +191,38 @@ class Corridor:
             for handler in self.on_arrival:
                 handler(event)
 
+    def apply(self, r: models.Reading, time_s: float) -> None:
+        """Show an engine reading on its bus unless the bus is gone or shows a newer stop."""
+        bus = next((b for b in self.buses if b.vehicle.vehicle_id == r.vehicle_id), None)
+        if bus is None or (bus.reading and bus.reading.stop_index > r.stop_sequence):
+            return
+        v = bus.vehicle
+        levels: dict[str, str]
+        if r.areas:
+            women = next(a for a in r.areas if a.area == "women")
+            mixed = next(a for a in r.areas if a.area == "mixed")
+            counts = (women.passengers, mixed.passengers)
+            levels = {"women": women.level, "mixed": mixed.level, "bus": r.level}
+        else:
+            # T2 has one level for the whole bus. Both areas show it, split by floor share.
+            w = round(r.passengers * v.women_cap / v.capacity)
+            counts = (w, r.passengers - w)
+            levels = {"women": r.level, "mixed": r.level, "bus": r.level}
+        bus.reading = Reading(
+            bus_id=bus.bus_id,
+            stop_index=r.stop_sequence,
+            time_s=time_s,
+            women=counts[0],
+            mixed=counts[1],
+            levels=levels,
+            load_factor=r.load_factor,
+            simulated=r.simulated,
+            model_version=r.model_version,
+        )
+
     def _depart(self, bus: Bus) -> None:
-        bus.reading = self.make_reading(bus)
+        if not self.engine:
+            bus.reading = self.make_reading(bus)
         event = self._event(bus, "departure")
         if bus.stop_index >= len(self.stops) - 1:
             bus.state = "done"
@@ -278,6 +313,7 @@ class Corridor:
                     },
                     "bus_type": bus.vehicle.bus_type,
                     "tier": bus.vehicle.tier,
+                    "model_version": r.model_version,
                     "simulated": r.simulated,
                 }
             )
@@ -305,6 +341,7 @@ class Corridor:
                     "bus_type": bus.vehicle.bus_type,
                     "bus_model": bus.vehicle.bus_model,
                     "tier": bus.vehicle.tier,
+                    "model_version": bus.reading.model_version if bus.reading else None,
                     "simulated": True,
                 }
             )
@@ -386,6 +423,10 @@ class Network:
         for a in sorted(out, key=lambda a: a["eta_min"]):
             first.setdefault(a["bus_id"], a)
         return list(first.values())[:limit]
+
+    def apply(self, r: models.Reading, epoch: datetime) -> None:
+        """An engine reading, timed by the clock whose simulated second 0 is `epoch`."""
+        self.corridor(r.trip_id).apply(r, (r.measured_at - epoch).total_seconds())
 
     def corridor(self, trip_id: str) -> Corridor:
         for c in self.corridors:
