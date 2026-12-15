@@ -40,6 +40,19 @@
   --ink: #1f2a44;
   --text-muted-ops: #5b6475;
 
+  /* Bus stop screen, concept C (semifinal mockup): a white page with a blue headline, red route badges,
+     orange minutes and a pale chip per area. Chip text is darker than the level text so it passes on the tint. */
+  --surface-board: #ffffff;
+  --brand-blue: #1d4a9d;
+  --route-red: #c4262b;
+  --eta: #c2410c;
+  --ticker-dark: #232b3b;
+  --chip-seats-bg: #deefe7;     --chip-seats-fg: #206f49;
+  --chip-standing-bg: #f4eadb;  --chip-standing-fg: #865a13;
+  --chip-crowded-bg: #f8e8dd;   --chip-crowded-fg: #994f1d;
+  --chip-full-bg: #fbe2e3;      --chip-full-fg: #ad373a;
+  --chip-nodata-bg: #e5e6e9;    --chip-nodata-fg: #586171;
+
   --font-ui: "PT Sans", Arial, Helvetica, sans-serif;
   --fs-12: 12px; --fs-14: 14px; --fs-16: 16px; --fs-20: 20px; --fs-28: 28px; --fs-40: 40px; --fs-64: 64px;
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-6: 24px; --sp-8: 32px; --sp-12: 48px;
@@ -48,11 +61,6 @@
   --shadow-2: 0 4px 16px rgba(18, 26, 43, 0.28);
   --motion-fast: 150ms; --motion-base: 250ms;
 
-  /* Bus stop screen (plan 8.3), in vw so a 4K panel shows the same physical size as 1080p.
-     At 1920 px wide the level word and area label are 100 px, for 6 m on a 43" screen. */
-  --screen-level: 5.2084vw; --screen-area: 5.2084vw; --screen-eta: 4.1667vw; --screen-badge: 6.6667vw;
-  --screen-title: 3.3333vw; --screen-clock: 2.9167vw; --screen-meta: 1.4583vw; --screen-bars: 4.6vw;
-  --screen-bus-col: 20.8333vw;
 
   /* Names the screens used before the tokens. Drop them once no page reads them. */
   --navy: var(--surface-screen); --navy2: var(--surface-screen-raised); --muted: var(--text-muted);
@@ -60,8 +68,8 @@
   --paper: var(--surface-ops-card); --line: var(--line-ops); --dim: var(--text-muted-ops);
 }
 
-/* Light surfaces (the operator monitor). The same names, darker: fills reach 3:1 and text 4.5:1. */
-body.dash {
+/* Light surfaces (the operator monitor and the bus stop screen). The same names, darker: fills reach 3:1 and text 4.5:1. */
+body.dash, body.halte {
   --level-seats: #2e9d68;      --level-seats-fg: #258054;
   --level-standing: #ba7d1b;   --level-standing-fg: #986616;
   --level-crowded: #d56e28;    --level-crowded-fg: #ae5a21;

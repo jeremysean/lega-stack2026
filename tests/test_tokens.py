@@ -18,7 +18,7 @@ def scope(selector: str) -> dict[str, str]:
 
 
 DARK = scope(":root")
-LIGHT = DARK | scope("body.dash")
+LIGHT = DARK | scope("body.dash, body.halte")
 
 
 def colour(name: str, tokens: dict[str, str]) -> str:
@@ -88,7 +88,7 @@ def test_pairs_on_light_surfaces(fg, bg, minimum):
 
 def test_the_light_monitor_overrides_every_level_colour():
     # A level colour written once in the dark block and read on the light page would be too pale.
-    light = scope("body.dash")
+    light = scope("body.dash, body.halte")
     for level in [*LEVELS, "nodata"]:
         assert f"level-{level}" in light and f"level-{level}-fg" in light
 
@@ -110,10 +110,26 @@ def test_theme_colour_pattern_matches_the_tag_in_the_passenger_view():
     assert THEME_COLOUR.findall('<meta name="theme-color" content="#121a2b">') == ["#121a2b"]
 
 
-@pytest.mark.parametrize("token", ["screen-level", "screen-area"])
-def test_the_bus_stop_screen_words_are_100_px_on_a_1080p_panel(token):
-    # Plan 8.3: 100 px for 6 m on a 43" screen. The token is in vw, so 1920 px wide is 100 vw.
-    assert float(DARK[token].removesuffix("vw")) * 1920 / 100 >= 100
+@pytest.mark.parametrize("level", [*LEVELS, "nodata"])
+def test_chip_text_on_its_tint(level):
+    assert contrast(f"chip-{level}-fg", f"chip-{level}-bg", DARK) >= 4.5
+
+
+@pytest.mark.parametrize(
+    ("fg", "bg", "minimum"),
+    [
+        ("brand-blue", "surface-board", 7),
+        ("text", "brand-blue", 7),
+        ("text", "ticker-dark", 7),
+        ("text-muted", "ticker-dark", 4.5),
+        ("text", "route-red", 4.5),
+        ("eta", "surface-ops", 4.5),
+        ("ink", "surface-board", 7),
+        ("text-muted-ops", "surface-ops", 4.5),
+    ],
+)
+def test_bus_stop_screen_pairs(fg, bg, minimum):
+    assert contrast(fg, bg, LIGHT) >= minimum
 
 
 def test_font_files_exist():

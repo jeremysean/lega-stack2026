@@ -1,10 +1,10 @@
 import "./components/picker.js";
 import "./components/sim-banner.js";
 import "./components/arrival-row.js";
-import { rowKey } from "./components/format.js";
+import { formatClock, rowKey } from "./components/format.js";
 
 // One screen covers one or more platforms (door groups): ?stop=G00117 or ?stop=G00117,G00120.
-const SHOWN = 3;
+const SHOWN = 5;
 const MSG = {
   empty: "Belum ada bus dengan data di halte ini.",
   reconnecting: "Menyambung ulang…",
@@ -17,6 +17,19 @@ const stopParam = new URLSearchParams(location.search).get("stop") || "G00034";
 const ids = stopParam.split(",").filter(Boolean);
 const path = ids.map(encodeURIComponent).join(",");
 
+// Route numbers sort as numbers first, so 2 comes before 10 and 2A after 2.
+const byRoute = (a, b) => a.localeCompare(b, undefined, { numeric: true });
+
+function showRoutes(routes) {
+  const badges = routes.sort(byRoute).map(route => {
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = route;
+    return badge;
+  });
+  $("routes").replaceChildren(...badges);
+}
+
 async function fillPicker() {
   const stops = await (await fetch("/api/stops")).json();
   const items = stops.map(s => ({ value: s.id, label: `${s.name} · ${s.doors || "-"} · ${s.routes.join(", ")}` }));
@@ -25,6 +38,7 @@ async function fillPicker() {
     const first = stops.find(s => s.id === ids[0]);
     items.unshift({ value: stopParam, label: `${first ? first.name : stopParam} · ${ids.length}` });
   }
+  showRoutes([...new Set(stops.filter(s => ids.includes(s.id)).flatMap(s => s.routes))]);
   const picker = $("stop-select");
   picker.items = items;
   picker.value = stopParam;
@@ -71,9 +85,7 @@ function connect() {
   };
 }
 
-const tick = () => {
-  $("clock").textContent = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-};
+const tick = () => { $("clock").textContent = formatClock(); };
 setInterval(tick, 1000);
 tick();
 fillPicker();
