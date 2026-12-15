@@ -10,3 +10,4 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 
 - `CHANGELOG.md` and the `semifinal-baseline` tag.
 - Docker image of the app and simulator, pushed to GitHub Container Registry on every merge to `main`.
+- Design tokens in `web/tokens.css` with PT Sans served from the app. Every screen colour now comes from a token, and a test checks the contrast of each pair.
