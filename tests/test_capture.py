@@ -198,6 +198,18 @@ def test_clip_source_grabs_after_the_settle_time(tmp_path):
     assert [second_of(source.grab(0)) for _ in range(3)] == [8, 10, 8]
 
 
+def test_the_api_grabs_from_the_clip_in_the_environment(tmp_path, monkeypatch):
+    from lega import api
+
+    clip = tmp_path / "bus.avi"
+    write_clip(clip, 12)
+    monkeypatch.setattr(api, "CLIP", str(clip))
+    monkeypatch.setenv("LEGA_DOOR_CLOSE", "0.5,2.5")
+    source = api._frame_source()
+    assert isinstance(source, ClipSource)
+    assert [second_of(source.grab(0)) for _ in range(3)] == [8, 10, 8]
+
+
 def test_clip_source_rejects_a_door_close_too_late(tmp_path):
     clip = tmp_path / "bus.avi"
     write_clip(clip, 12)
