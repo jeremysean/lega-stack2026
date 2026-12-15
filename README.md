@@ -91,7 +91,7 @@ A real response from `GET /api/stops/G00034/arrivals`:
 
 | Part | Technology |
 |---|---|
-| App and simulator | Python 3.10 to 3.13, FastAPI, Uvicorn, Pydantic |
+| App and simulator | Python 3.10 or newer (the Docker image uses 3.12), FastAPI, Uvicorn, Pydantic |
 | Push | Server-Sent Events |
 | Clients | Plain HTML, JavaScript and web components. No framework, no build step. PT Sans served from the app. |
 | Detector | Ultralytics YOLO26n, ONNX Runtime export, OpenCV |
@@ -179,7 +179,7 @@ python -m pytest -q engine/tests
 
 CI runs these on every pull request, then builds the Docker image and smoke-tests it.
 
-On 16 Dec 2026 the suites held 231 app tests, 9 page logic tests and 49 engine tests, and all that ran passed. A few skip when weights or data are missing, such as the test that needs the Ultralytics weights. The tests cover the simulator and its demand, the registry and level cutoffs, the API routes, token check and rate limits, the data contract, the design token contrast pairs, and the engine's geometry and scoring. They do not cover the page markup in a browser. Contrast is checked from the tokens, and no Lighthouse run is recorded.
+On `main` on 16 Dec 2026 the suites held 233 app tests, 9 page logic tests and 49 engine tests. All pass in CI. A few skip when weights or data are missing, such as the engine test that needs the Ultralytics weights. The tests cover the simulator and its demand, the registry and level cutoffs, the API routes, token check and rate limits, the data contract, the design token contrast pairs, and the engine's geometry and scoring. They do not cover the page markup in a browser. Contrast is checked from the tokens, and no Lighthouse run is recorded.
 
 ## Status and limitations
 
