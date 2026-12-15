@@ -1,0 +1,188 @@
+{
+  "before": {
+    "val": {
+      "conf": 0.3,
+      "n": 490,
+      "count_MAE": 0.44,
+      "bias": 0.1,
+      "precision": 0.953,
+      "recall": 0.967
+    },
+    "aisle_fisheye": {
+      "conf": 0.3,
+      "n": 21,
+      "count_MAE": 2.52,
+      "bias": -0.71,
+      "precision": 0.738,
+      "recall": 0.678
+    },
+    "door_view": {
+      "conf": 0.3,
+      "n": 82,
+      "count_MAE": 1.22,
+      "bias": -1.15,
+      "precision": 0.955,
+      "recall": 0.462
+    },
+    "standing_area": {
+      "conf": 0.3,
+      "n": 36,
+      "count_MAE": 2.67,
+      "bias": -2.67,
+      "precision": 0.96,
+      "recall": 0.492
+    },
+    "xiamenbus": {
+      "conf": 0.3,
+      "n": 222,
+      "count_MAE": 1.18,
+      "bias": -0.32,
+      "precision": 0.915,
+      "recall": 0.894
+    }
+  },
+  "after": {
+    "val": {
+      "conf": 0.15,
+      "n": 490,
+      "count_MAE": 1.1,
+      "bias": -0.52,
+      "precision": 0.902,
+      "recall": 0.831
+    },
+    "aisle_fisheye": {
+      "conf": 0.15,
+      "n": 21,
+      "count_MAE": 3.05,
+      "bias": -2.95,
+      "precision": 0.777,
+      "recall": 0.514
+    },
+    "door_view": {
+      "conf": 0.15,
+      "n": 82,
+      "count_MAE": 0.88,
+      "bias": -0.76,
+      "precision": 0.9,
+      "recall": 0.593
+    },
+    "standing_area": {
+      "conf": 0.15,
+      "n": 36,
+      "count_MAE": 2.22,
+      "bias": -2.17,
+      "precision": 0.832,
+      "recall": 0.503
+    },
+    "xiamenbus": {
+      "conf": 0.15,
+      "n": 222,
+      "count_MAE": 2.3,
+      "bias": 1.9,
+      "precision": 0.812,
+      "recall": 0.923
+    }
+  },
+  "after_640": {
+    "val": {
+      "conf": 0.15,
+      "n": 490,
+      "count_MAE": 1.1,
+      "bias": -0.52,
+      "precision": 0.902,
+      "recall": 0.831
+    },
+    "aisle_fisheye": {
+      "conf": 0.15,
+      "n": 21,
+      "count_MAE": 3.05,
+      "bias": -2.95,
+      "precision": 0.777,
+      "recall": 0.514
+    },
+    "door_view": {
+      "conf": 0.15,
+      "n": 82,
+      "count_MAE": 0.88,
+      "bias": -0.76,
+      "precision": 0.9,
+      "recall": 0.593
+    },
+    "standing_area": {
+      "conf": 0.15,
+      "n": 36,
+      "count_MAE": 2.22,
+      "bias": -2.17,
+      "precision": 0.832,
+      "recall": 0.503
+    },
+    "xiamenbus": {
+      "conf": 0.15,
+      "n": 222,
+      "count_MAE": 2.3,
+      "bias": 1.9,
+      "precision": 0.812,
+      "recall": 0.923
+    }
+  },
+  "recall_gain_unseen": {
+    "aisle_fisheye": -0.164,
+    "door_view": 0.131,
+    "standing_area": 0.011
+  },
+  "start": "bus_v1",
+  "epochs": 80,
+  "train_hours": null,
+  "imgsz": 640,
+  "aug_copies": 1,
+  "manifest": {
+    "counts": {
+      "xiamenbus": {
+        "train": 886
+      },
+      "mono": {
+        "val": 260,
+        "train": 914
+      },
+      "passengerhead": {
+        "train": 1646
+      },
+      "buscounter": {
+        "train": 2068,
+        "val": 230
+      },
+      "synthetic": {
+        "train": 313
+      },
+      "tjhalte": {
+        "train": 1000
+      }
+    },
+    "tests": {
+      "aisle_fisheye": 21,
+      "door_view": 82,
+      "standing_area": 36,
+      "xiamenbus": 222
+    },
+    "val_cameras": {
+      "mono": "^(16-8335BUS|018270245215)_",
+      "buscounter": "^rear_"
+    },
+    "leak_check_max_similarity_to_train": {
+      "val": 0.842,
+      "test:aisle_fisheye": 0.573,
+      "test:door_view": 0.733,
+      "test:standing_area": 0.652,
+      "test:xiamenbus": 0.643
+    },
+    "sources": {
+      "xiamenbus": "github.com/AIOTGzg/PA-CAE, no licence stated, keep private",
+      "mono": "universe.roboflow.com (train_mono-bus-head), CC BY 4.0",
+      "passengerhead": "universe.roboflow.com (train_passengerhead), CC BY 4.0",
+      "buscounter": "universe.roboflow.com (train_bus-counter), CC BY 4.0",
+      "synthetic": "universe.roboflow.com (test_bus-head-detection-hihi), CC BY 4.0",
+      "tjhalte": "universe.roboflow.com (train_tj-halte-head), CC BY 4.0"
+    }
+  },
+  "protocol": "conf chosen on val; tests scored against head points"
+}
