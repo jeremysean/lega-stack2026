@@ -40,3 +40,15 @@ def test_a_page_with_a_picker_loads_it_as_a_module():
         html = page.read_text(encoding="utf-8")
         if "<lega-picker" in html:
             assert 'type="module"' in html, page.name
+
+
+def test_every_page_class_has_rules_in_the_stylesheet():
+    # A rebuild of one screen once dropped the rules of the passenger view and left the page unstyled.
+    css = (WEB / "style.css").read_text(encoding="utf-8")
+    for page in WEB.glob("*.html"):
+        body = re.search(r'<body class="([^"]+)"', page.read_text(encoding="utf-8"))
+        assert body, page.name
+        for name in set(body.group(1).split()) - {"screen"}:
+            assert f"body.{name}" in css, (
+                f"{page.name} has body.{name}, which style.css never styles"
+            )
