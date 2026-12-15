@@ -48,7 +48,7 @@ This needs the Session Manager plugin for the AWS CLI. There is no SSH key and p
    ```
 
    CI pushes this image on every merge to `main`, tagged `latest` and with the commit SHA. While the repository is private, run `docker login ghcr.io` once on the server with a token that only has `read:packages`.
-2. In `Caddyfile`, replace `root * /srv` and `file_server` with `reverse_proxy app:8000`. Caddy passes Server-Sent Events through without buffering.
+2. In `Caddyfile`, replace `root * /srv` and `file_server` with `encode zstd gzip` and `reverse_proxy app:8000`. The app sends its text files uncompressed, and `encode` shrinks the pinned page's HTML, CSS and JS from 27 KB to about 11 KB. Caddy passes Server-Sent Events through without buffering.
 3. Run `docker compose pull app && docker compose up -d` in `/opt/lega`. After a `Caddyfile` change, also run `docker compose restart caddy`. To roll back, run `TAG=<full 40-character commit SHA> docker compose up -d`.
 4. Point the Route 53 health check at `/api/health` once #57 merges. It returns 200 while the simulator runs and 503 after 10 s without a good tick.
 
