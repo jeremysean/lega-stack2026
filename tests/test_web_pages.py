@@ -32,3 +32,11 @@ def test_the_bus_stop_screen_loads_its_script_as_a_module():
     assert '<script type="module" src="halte.js"></script>' in (WEB / "halte.html").read_text(
         encoding="utf-8"
     )
+
+
+def test_a_page_with_a_picker_loads_it_as_a_module():
+    # A classic page script cannot import, so the page loads picker.js itself or through a module script.
+    for page in WEB.glob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        if "<lega-picker" in html:
+            assert 'type="module"' in html, page.name

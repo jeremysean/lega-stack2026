@@ -29,7 +29,7 @@ jobs:
         # The floor sits a little under today's coverage (89%) so it can only rise.
         run: python -m pytest -q tests --cov=lega --cov-report=term-missing:skip-covered --cov-fail-under=85
       - name: Page logic tests
-        run: node --test tests/format.test.mjs
+        run: node --test tests/format.test.mjs tests/search.test.mjs
       - name: Engine tests
         # Floor a little under 71%. Detector and ONNX paths need weights that CI does not download.
         run: python -m pytest -q engine/tests --cov=lega_engine --cov-report=term-missing:skip-covered --cov-fail-under=65
