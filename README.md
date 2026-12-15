@@ -83,7 +83,7 @@ Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md) for branches, commits, chec
 - The detector reports some false heads on empty buses and misses small heads at the far end of the aisle.
 - Floor mapping uses an example camera profile. No real Transjakarta camera is calibrated.
 - The model weights carry research-only licences (see THIRD_PARTY.md).
-- The bus stop screen and the operator dashboard still have inline scripts, so their Content Security Policy allows `'unsafe-inline'` scripts. The pinned route page has none and forbids them. The other pages get the same strict policy once their scripts move to files.
+- The operator dashboard still has an inline script, so its Content Security Policy allows `'unsafe-inline'` scripts. The other pages have none and forbid them.
 - "Was this right?" answers go to the server log and an in-memory tally (`GET /api/feedback`). A restart clears the tally. They move to the database once it has a feedback table (#31).
 - Rate limits live in the app's memory, so a restart resets them. Behind the HTTPS proxy they count real client IPs only when the app trusts the proxy's `X-Forwarded-For` header.
 

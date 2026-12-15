@@ -1,107 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lega · Halte display</title>
+<title>Lega · Layar halte</title>
+<link rel="icon" href="lega-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="screen">
-  <div class="sim-banner">SIMULATED DATA · not real Transjakarta data</div>
-  <div class="stall-banner" id="stall" role="alert" hidden>Simulator stalled · times and loads below are not updating</div>
-  <header class="board-head">
+<body class="screen halte">
+  <lega-sim-banner></lega-sim-banner>
+  <div class="stall-banner" id="stall" role="alert" hidden>Simulator berhenti · waktu dan kepadatan di bawah tidak diperbarui</div>
+  <header class="halte-head">
     <div>
       <h1 id="stop-name">…</h1>
-      <div class="sub" id="direction">…</div>
+      <div class="halte-doors" id="doors"></div>
     </div>
-    <div class="head-right">
-      <select id="stop-select" aria-label="Choose halte"></select>
-      <div class="clock" id="clock"></div>
+    <div class="halte-right">
+      <select id="stop-select" aria-label="Pilih halte"></select>
+      <div class="halte-clock" id="clock"></div>
     </div>
   </header>
-  <main id="rows" aria-live="polite"></main>
-  <footer class="board-foot">
-    Load is measured as each bus leaves a halte and can change at the next stop. Front of the bus on the left; yellow marks are doors.
+  <main id="rows"></main>
+  <p class="halte-status" id="status"></p>
+  <footer class="halte-foot">
+    Kepadatan diukur saat bus meninggalkan halte dan bisa berubah di halte berikutnya.
+    Concept for Transjakarta. Not affiliated.
   </footer>
-
-<script>
-const LEVEL = {
-  SEATS_AVAILABLE: { en: "Seats", id: "Ada kursi", bars: 1, cls: "l1" },
-  STANDING:        { en: "Standing", id: "Bisa berdiri", bars: 2, cls: "l2" },
-  CROWDED:         { en: "Crowded", id: "Padat", bars: 3, cls: "l3" },
-  FULL:            { en: "Full", id: "Penuh", bars: 4, cls: "l4" },
-};
-const params = new URLSearchParams(location.search);
-const stopId = params.get("stop") || "G00034";
-
-function meter(level) {
-  const L = LEVEL[level];
-  const bars = [0, 1, 2, 3].map(i =>
-    `<span class="bar ${i < L.bars ? L.cls : "off"}" style="height:${10 + i * 7}px"></span>`).join("");
-  return `<span class="meter"><span class="person ${L.cls}"></span>${bars}</span>`;
-}
-
-function strip(a) {
-  const w = LEVEL[a.levels.women], m = LEVEL[a.levels.mixed];
-  return `
-    <div class="strip">
-      <div class="strip-labels"><span>Women's area</span><span>Mixed</span></div>
-      <div class="bus">
-        <div class="seg women ${w.cls}" title="Women's area ${a.load_pct.women}%"></div>
-        <div class="seg mixed ${m.cls}" title="Mixed ${a.load_pct.mixed}%"></div>
-        <span class="door d1"></span><span class="door d2"></span>
-      </div>
-      <div class="strip-labels"><span class="t-${w.cls}">${w.en}</span><span class="t-${m.cls}">${m.en}</span></div>
-    </div>`;
-}
-
-function row(a) {
-  const L = LEVEL[a.levels.bus];
-  const stops = a.stops_away === 1 ? "1 stop away" : `${a.stops_away} stops away`;
-  return `
-    <section class="row">
-      <div class="badge">${a.route}</div>
-      <div class="eta">
-        <div class="mins">${a.eta_min} min</div>
-        <div class="sub">${a.direction}</div>
-        <div class="sub">${stops}</div>
-        <div class="fresh">as of ${a.measured_at_stop}</div>
-      </div>
-      <div class="level">
-        ${meter(a.levels.bus)}
-        <div><div class="word t-${L.cls}">${L.en}</div><div class="sub">${L.id}</div></div>
-      </div>
-      ${strip(a)}
-    </section>`;
-}
-
-function render(board) {
-  document.getElementById("stall").hidden = board.sim_ok !== false;
-  document.getElementById("stop-name").textContent = board.stop.name;
-  const doors = board.stop.doors.filter(Boolean);
-  document.getElementById("direction").textContent = doors.length ? `Doors ${doors.join(" · ")}` : "";
-  document.getElementById("rows").innerHTML = board.arrivals.length
-    ? board.arrivals.map(row).join("")
-    : `<p class="empty">No bus with a reading yet.</p>`;
-}
-
-async function init() {
-  const stops = await (await fetch("/api/stops")).json();
-  const sel = document.getElementById("stop-select");
-  sel.innerHTML = stops.map(s =>
-    `<option value="${s.id}" ${s.id === stopId ? "selected" : ""}>${s.name} · ${s.doors || "-"} · ${s.routes.join(", ")}</option>`).join("");
-  sel.onchange = () => { location.search = `?stop=${sel.value}`; };
-
-  const es = new EventSource(`/api/stops/${stopId}/stream`);
-  es.onmessage = ev => render(JSON.parse(ev.data));
-  es.onerror = () => { document.getElementById("rows").innerHTML = `<p class="empty">Reconnecting…</p>`; };
-}
-
-setInterval(() => {
-  document.getElementById("clock").textContent =
-    new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-}, 1000);
-init();
-</script>
+  <script type="module" src="halte.js"></script>
 </body>
 </html>
