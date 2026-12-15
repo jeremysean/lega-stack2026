@@ -28,8 +28,8 @@
     <button type="button" id="locate" data-t="locate"></button>
     <p class="sub" id="locate-status" role="status"></p>
     <div id="nearby"></div>
-    <label class="sub" for="halte-select" data-t="orChoose"></label>
-    <select id="halte-select"><option value="" data-t="choose"></option></select>
+    <p class="sub" data-t="orChoose"></p>
+    <lega-picker id="halte-select"></lega-picker>
   </main>
 
   <main id="board" hidden>
@@ -45,6 +45,7 @@
     <a href="privacy.html" data-t="privacy"></a> ·
     Concept for Transjakarta. Not affiliated.
   </footer>
+<script type="module" src="components/picker.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

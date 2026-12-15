@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lega · Operator dashboard</title>
+<title>Lega · Operator monitor</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="dash">
@@ -12,31 +12,118 @@
   <header class="dash-head">
     <h1 id="title">Loading route</h1>
     <select id="route-pick" aria-label="Route"></select>
-    <div class="sub">Each dot is a bus, coloured by load. A red ring marks a bunching alert: two buses within one stop, the leader at least two levels fuller.</div>
+    <div class="sub">Each dot is a bus, with its level as bars. A red ring and "Bunching" in the table mark two buses within one stop, the leader at least two levels fuller.</div>
   </header>
   <div id="corridor" class="corridor"></div>
-  <div id="alerts" class="alerts"></div>
-  <div class="legend">
-    <span><i class="dot l1"></i>Seats</span><span><i class="dot l2"></i>Standing</span>
-    <span><i class="dot l3"></i>Crowded</span><span><i class="dot l4"></i>Full</span>
-  </div>
+  <div id="alerts" class="alerts" role="status"></div>
+  <div class="legend" id="legend"></div>
+
+  <section class="panel" aria-labelledby="pipeline-title">
+    <h2 id="pipeline-title">Pipeline</h2>
+    <dl id="pipeline" class="stats"></dl>
+  </section>
+
+  <section class="panel scroll-x" aria-labelledby="fleet-title">
+    <h2 id="fleet-title">Fleet</h2>
+    <table class="fleet">
+      <thead>
+        <tr>
+          <th scope="col">Bus</th><th scope="col">Model</th><th scope="col">Tier</th>
+          <th scope="col">Confidence</th><th scope="col">Level</th><th scope="col">Measured at</th>
+          <th scope="col">Source</th><th scope="col">Alert</th>
+        </tr>
+      </thead>
+      <tbody id="fleet"></tbody>
+    </table>
+  </section>
+  <footer class="dash-foot">Concept for Transjakarta. Not affiliated.</footer>
 
 <script>
-const CLS = { SEATS_AVAILABLE: "l1", STANDING: "l2", CROWDED: "l3", FULL: "l4" };
+const LEVEL = {
+  SEATS_AVAILABLE: { en: "Seats", bars: 1, cls: "l1" },
+  STANDING:        { en: "Standing", bars: 2, cls: "l2" },
+  CROWDED:         { en: "Crowded", bars: 3, cls: "l3" },
+  FULL:            { en: "Full", bars: 4, cls: "l4" },
+};
+const UNREAD = { en: "Not read yet", bars: 0, cls: "l0" };
 
 const trip = new URLSearchParams(location.search).get("trip") || "1-R07";
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+function bars(L) {
+  return `<span class="mini-meter" aria-hidden="true">${[0, 1, 2, 3].map(i =>
+    `<span class="bar ${i < L.bars ? L.cls : "off"}" style="height:${5 + i * 3}px"></span>`).join("")}</span>`;
+}
+
+function levelCell(L) {
+  return `${bars(L)} <span>${L.en}</span>${L.bars ? ` <span class="muted">(${L.bars}/4)</span>` : ""}`;
+}
+
+function ago(s) {
+  return s < 90 ? `${s} s ago` : `${Math.round(s / 60)} min ago`;
+}
+
+document.getElementById("legend").innerHTML = Object.values(LEVEL)
+  .map(L => `<span>${bars(L)} ${L.en}</span>`).join("") + `<span>${bars(UNREAD)} ${UNREAD.en}</span>`;
 
 async function pickRoute() {
   const routes = (await (await fetch("/api/routes")).json())
     .sort((a, b) => a.trip.localeCompare(b.trip, undefined, { numeric: true }));
   const pick = document.getElementById("route-pick");
   pick.innerHTML = routes.map(r =>
-    `<option value="${r.trip}" ${r.trip === trip ? "selected" : ""}>${r.route} · ${r.direction}</option>`).join("");
-  pick.onchange = () => { location.search = "?trip=" + pick.value; };
+    `<option value="${esc(r.trip)}" ${r.trip === trip ? "selected" : ""}>${esc(r.route)} · ${esc(r.direction)}</option>`).join("");
+  pick.onchange = () => { location.search = "?trip=" + encodeURIComponent(pick.value); };
 }
 
 let token = sessionStorage.getItem("lega-operator-token");
 let timer;
+
+// Thresholds from plan 3.10. A flagged value also says so in words, since a border is only colour.
+const QUEUE_LAG_S = 10;
+const P95_S = 2;
+
+function stat(label, value, bad) {
+  return `<div class="${bad ? "bad" : ""}"><dt>${label}</dt><dd>${esc(value)}${bad ? " (check this)" : ""}</dd></div>`;
+}
+
+// Set once per change, so a screen reader does not read the same text again every tick.
+function say(id, html) {
+  const el = document.getElementById(id);
+  if (el.dataset.html !== html) {
+    el.innerHTML = html;
+    el.dataset.html = html;
+  }
+}
+
+async function pipeline() {
+  const res = await fetch("/api/health");
+  if (res.status !== 200 && res.status !== 503) throw new Error(`health ${res.status}`);
+  const h = await res.json();
+  const e = h.engine;
+  const ticking = h.last_ok_ago_s !== null && h.last_ok_ago_s <= h.stale_after_s;
+  const rows = [
+    stat("Simulator", h.last_ok_ago_s === null ? "warming up"
+      : `${ticking ? "ticking" : "stalled"}, last good tick ${h.last_ok_ago_s} s ago`, !ticking),
+  ];
+  if (!e) {
+    rows.push(stat("Engine", "off: every level is simulator truth"));
+  } else {
+    rows.push(
+      stat("Engine", e.ok ? "reading" : "failing", !e.ok),
+      stat("Model", e.model_version),
+      stat("Queue", `${e.queued} buses, oldest waiting ${e.queue_lag_s} s`, e.queue_lag_s > QUEUE_LAG_S),
+      stat("Capture p95", e.capture_p95_s === null ? "no capture yet" : `${e.capture_p95_s} s per bus`,
+        e.capture_p95_s > P95_S),
+      stat("Readings", `${e.readings} done, ${e.skipped} skipped, ${e.failed} failed`, e.failed > 0),
+    );
+    if (e.last_error) rows.push(stat("Last error", e.last_error, true));
+  }
+  document.getElementById("pipeline").innerHTML = rows.join("");
+}
 
 async function refresh() {
   const sent = token;
@@ -49,30 +136,57 @@ async function refresh() {
       sessionStorage.setItem("lega-operator-token", token);
     } else {
       clearInterval(timer);
-      document.getElementById("alerts").textContent = "Operator token required. Reload the page to enter it.";
+      say("alerts", "Operator token required. Reload the page to enter it.");
     }
     return;
   }
+  if (res.status === 404) {
+    clearInterval(timer);
+    say("alerts", `Route "${esc(trip)}" not found. Pick a route above.`);
+    document.getElementById("title").textContent = "Unknown route";
+    return;
+  }
+  if (!res.ok) throw new Error(`fleet ${res.status}`);
   const data = await res.json();
   document.getElementById("stall").hidden = data.sim_ok !== false;
   document.getElementById("title").textContent = `Route ${data.route} · ${data.name} · ${data.direction}`;
   const n = data.stops.length - 1;
   const pct = p => (100 * p / n).toFixed(2) + "%";
   const stops = data.stops.map((s, i) =>
-    `<div class="stop" style="left:${pct(i)}"><span class="tick"></span><span class="name">${s}</span></div>`).join("");
-  const buses = data.buses.map(b =>
-    `<div class="bus-dot ${CLS[b.level]} ${b.bunching_alert ? "alert" : ""}" style="left:${pct(b.position)}"
-          title="${b.bus_id}: ${b.riders} riders"></div>`).join("");
+    `<div class="stop" style="left:${pct(i)}"><span class="tick"></span><span class="name">${esc(s)}</span></div>`).join("");
+  const buses = data.buses.map(b => {
+    const L = LEVEL[b.level] || UNREAD;
+    return `<div class="bus-dot ${L.cls} ${b.bunching_alert ? "alert" : ""}" style="left:${pct(b.position)}"
+          title="${esc(b.bus_id)}: ${L.en}">${L.bars || "?"}</div>`;
+  }).join("");
   document.getElementById("corridor").innerHTML = `<div class="line"></div>${stops}${buses}`;
 
+  document.getElementById("fleet").innerHTML = data.buses.map(b => {
+    const L = LEVEL[b.level] || UNREAD;
+    const measured = b.measured_at_stop
+      ? `${esc(b.measured_at_stop)}, ${ago(b.measured_ago_s)}` : "not yet";
+    return `<tr class="${b.bunching_alert ? "alert-row" : ""}">
+      <td>${esc(b.bus_id)}</td><td>${esc(b.bus_model)} (${esc(b.bus_type)})</td><td>${esc(b.tier)}</td>
+      <td>${esc(b.confidence)}</td><td>${levelCell(L)}</td><td>${measured}</td>
+      <td>${b.model_version ? `engine ${esc(b.model_version)}` : "simulator"}</td>
+      <td>${b.bunching_alert ? "<strong>Bunching</strong>" : ""}</td>
+    </tr>`;
+  }).join("");
+
   const alerts = data.buses.filter(b => b.bunching_alert);
-  document.getElementById("alerts").innerHTML = alerts.length
-    ? `<b>Bunching alert:</b> ${alerts.map(b => b.bus_id).join(", ")}`
-    : "No bunching alert.";
+  say("alerts", alerts.length
+    ? `<b>Bunching alert:</b> ${alerts.map(b => esc(b.bus_id)).join(", ")}`
+    : "No bunching alert.");
+}
+
+async function tick() {
+  const results = await Promise.allSettled([refresh(), pipeline()]);
+  const failed = results.some(r => r.status === "rejected");
+  if (failed) say("alerts", "Cannot read from the server. Trying again every 2 s.");
 }
 pickRoute();
-refresh();
-timer = setInterval(refresh, 2000);
+tick();
+timer = setInterval(tick, 2000);
 </script>
 </body>
 </html>

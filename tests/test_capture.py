@@ -129,8 +129,8 @@ def test_tier_without_cameras_is_refused():
 def test_t3_reads_each_area():
     source = CountingSource()
     r = exact_worker(source).capture(departure("skywell_njl6126bev", 20, 20))
-    # new_single: 6 cameras at visibility 0.95, 2 on the women's area and 4 on the mixed area.
-    assert source.asked == [10, 9, 5, 5, 5, 4]
+    # new_single: 6 cameras at visibility 0.95, 1 on the women's area (15 of 65 places) and 5 on the mixed area.
+    assert source.asked == [19, 4, 4, 4, 4, 3]
     women, mixed = r.areas
     assert (women.area, women.passengers, women.level) == ("women", 20, "FULL")
     assert (mixed.area, mixed.passengers, mixed.level) == ("mixed", 20, "SEATS_AVAILABLE")

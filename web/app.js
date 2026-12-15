@@ -11,7 +11,7 @@ const STR = {
     noGeo: "Lokasi tidak tersedia. Pilih halte dari daftar.",
     denied: "Lokasi tidak dibagikan. Pilih halte dari daftar.",
     orChoose: "Atau pilih dari daftar",
-    choose: "Pilih halte…",
+    search: "Cari halte…",
     change: "Ganti halte",
     toward: "Arah",
     min: "mnt",
@@ -53,7 +53,7 @@ const STR = {
     noGeo: "Location is not available. Pick your bus stop from the list.",
     denied: "Location was not shared. Pick your bus stop from the list.",
     orChoose: "Or pick from the list",
-    choose: "Choose a bus stop…",
+    search: "Search bus stops…",
     change: "Change bus stop",
     toward: "Toward",
     min: "min",
@@ -114,6 +114,8 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.title = t.title;
   document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
+  $("halte-select").setAttribute("label", t.orChoose);
+  $("halte-select").setAttribute("placeholder", t.search);
   const button = $("lang");
   button.textContent = t.langButton;
   button.lang = t.other;
@@ -266,10 +268,11 @@ async function showPick() {
   const haltes = [...byName.values()]
     .map(h => ({ name: h.name, ids: h.ids, lat: mean(h.lats), lon: mean(h.lons), routes: [...h.routes].sort() }))
     .sort((a, b) => a.name.localeCompare(b.name, "id"));
-  const sel = $("halte-select");
-  sel.insertAdjacentHTML("beforeend",
-    haltes.map((h, i) => `<option value="${i}">${h.name} · ${h.routes.join(", ")}</option>`).join(""));
-  sel.onchange = () => sel.value && go(haltes[sel.value]);
+  // The page script runs before the module that defines the picker, so wait for it.
+  await customElements.whenDefined("lega-picker");
+  const picker = $("halte-select");
+  picker.items = haltes.map((h, i) => ({ value: String(i), label: `${h.name} · ${h.routes.join(", ")}` }));
+  picker.addEventListener("pick", ev => go(haltes[ev.detail]));
 
   $("locate").onclick = () => {
     if (!navigator.geolocation) { say("locate-status", "noGeo"); return; }
