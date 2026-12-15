@@ -280,11 +280,14 @@ class Corridor:
             eta += 25 + self.segments[k]
         return eta
 
-    def arrivals(self, stop_id: str, limit: int = 3) -> list[dict]:
-        target = self.stop_index(stop_id)
+    def boards_at(self, stop_id: str) -> bool:
         # A regular trip ends at its last stop, so nobody can board there. A loop trip's last
         # stop is a real call on the way back to where it started.
-        if target == len(self.stops) - 1 and not self.cfg.get("loop", False):
+        return self.stop_index(stop_id) < len(self.stops) - 1 or bool(self.cfg.get("loop", False))
+
+    def arrivals(self, stop_id: str, limit: int = 3) -> list[dict]:
+        target = self.stop_index(stop_id)
+        if not self.boards_at(stop_id):
             return []
         out = []
         for bus in self.buses:
@@ -389,14 +392,39 @@ class Network:
         for stop_id, corridors in self.serving.items():
             s = self.stop(stop_id)
             routes = sorted({c.cfg["route"] for c in corridors})
-            out.append({"id": stop_id, "name": s["name"], "doors": s["doors"], "routes": routes})
+            out.append(
+                {
+                    "id": stop_id,
+                    "name": s["name"],
+                    "doors": s["doors"],
+                    "routes": routes,
+                    "lat": s["lat"],
+                    "lon": s["lon"],
+                }
+            )
         return sorted(out, key=lambda s: (s["name"], s["doors"]))
 
-    def arrivals(self, stop_ids: list[str], limit: int = 5) -> list[dict]:
+    def trips(self, stop_id: str) -> list[dict]:
+        """Route and direction of every trip a passenger can board at this platform."""
+        return sorted(
+            (
+                {
+                    "trip": c.cfg["source"]["trip_id"],
+                    "route": c.cfg["route"],
+                    "direction": f"Toward {c.stops[c.stop_index(stop_id)]['toward']}",
+                }
+                for c in self.serving[stop_id]
+                if c.boards_at(stop_id)
+            ),
+            key=lambda t: (t["route"], t["direction"]),
+        )
+
+    def arrivals(self, stop_ids: list[str], limit: int = 5, trip: str | None = None) -> list[dict]:
         out = [
             a
             for stop_id in stop_ids
             for c in self.serving[stop_id]
+            if trip is None or c.cfg["source"]["trip_id"] == trip
             for a in c.arrivals(stop_id, limit)
         ]
         # A loop bus can call at two of the platforms one screen covers. Show its first call.

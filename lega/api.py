@@ -26,14 +26,18 @@ from typing import Annotated, Any
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.encoders import jsonable_encoder
-from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
+from fastapi.exception_handlers import http_exception_handler
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .capture import CaptureWorker, FrameBankSource, engine_counter
 from .framebank import FrameBank
 from .live import LiveCapture
 from .models import Levels
+from .security import RateLimit, SecurityHeaders
 from .sim import load_network
 
 WEB = Path(__file__).resolve().parent.parent / "web"
@@ -187,6 +191,27 @@ def _cached(request: Request, data: Any) -> Response:
     return Response(body, media_type="application/json", headers=headers)
 
 
+# Other sites may read the public API only from these origins, comma-separated. Empty: none.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[o for o in os.getenv("LEGA_CORS_ORIGINS", "").split(",") if o],
+    allow_methods=["GET"],
+)
+app.add_middleware(SecurityHeaders)
+# A dropped stream reconnects about every 3 s (20 a minute), and judges at the venue share one
+# IP, so 60 a minute only stops a client that opens streams in a loop.
+sse_connects = RateLimit(60)
+NOT_FOUND_PAGE = (WEB / "404.html").read_text(encoding="utf-8")
+
+
+@app.exception_handler(StarletteHTTPException)
+async def not_found_page(request: Request, exc: StarletteHTTPException) -> Response:
+    """A missing page gets the 404 page. The API keeps its JSON errors."""
+    if exc.status_code == 404 and not request.url.path.startswith("/api/"):
+        return HTMLResponse(NOT_FOUND_PAGE, status_code=404)
+    return await http_exception_handler(request, exc)
+
+
 def _stops_or_404(stop_ids: str) -> list[dict]:
     """One screen covers one or more platforms (door groups), given as comma-separated IDs."""
     try:
@@ -195,8 +220,11 @@ def _stops_or_404(stop_ids: str) -> list[dict]:
         raise HTTPException(404, f"unknown stop {e}") from None
 
 
-def _board(stop_ids: str) -> dict:
+def _board(stop_ids: str, trip: str | None = None) -> dict:
     stops = _stops_or_404(stop_ids)
+    ids = [s["id"] for s in stops]
+    if trip is not None and not any(t["trip"] == trip for i in ids for t in network.trips(i)):
+        raise HTTPException(404, f"trip '{trip}' does not board at {stop_ids}")
     return {
         "stop": {
             "id": stop_ids,
@@ -207,7 +235,8 @@ def _board(stop_ids: str) -> dict:
         "generated_at": (SIM_EPOCH + timedelta(seconds=network.time_s)).isoformat(),
         "simulated": True,
         "sim_ok": _sim_ok(),
-        "arrivals": network.arrivals([s["id"] for s in stops]),
+        # A pinned route shows its next 2 or 3 buses (plan 2.1).
+        "arrivals": network.arrivals(ids, 3 if trip else 5, trip),
     }
 
 
@@ -217,8 +246,13 @@ async def stops(request: Request) -> Response:
 
 
 @app.get("/api/stops/{stop_ids}/arrivals")
-async def arrivals(stop_ids: str, request: Request) -> Response:
-    return _cached(request, _board(stop_ids))
+async def arrivals(stop_ids: str, request: Request, trip: str | None = None) -> Response:
+    return _cached(request, _board(stop_ids, trip))
+
+
+@app.get("/api/stops/{stop_ids}/trips")
+async def stop_trips(stop_ids: str, request: Request) -> Response:
+    return _cached(request, [t for s in _stops_or_404(stop_ids) for t in network.trips(s["id"])])
 
 
 @app.get("/api/routes")
@@ -302,13 +336,15 @@ async def health_check() -> JSONResponse:
 
 
 @app.get("/api/stops/{stop_ids}/stream")
-async def stream(stop_ids: str) -> StreamingResponse:
-    """Server-Sent Events: pushes the bus stop screen every 2 s."""
-    _stops_or_404(stop_ids)
+async def stream(
+    stop_ids: str, trip: str | None = None, _: None = Depends(sse_connects)
+) -> StreamingResponse:
+    """Server-Sent Events: pushes the bus stop screen, or one trip's buses, every 2 s."""
+    _board(stop_ids, trip)
 
     async def events():
         while True:
-            yield f"data: {json.dumps(_board(stop_ids))}\n\n"
+            yield f"data: {json.dumps(_board(stop_ids, trip))}\n\n"
             await asyncio.sleep(2)
 
     return StreamingResponse(events(), media_type="text/event-stream")

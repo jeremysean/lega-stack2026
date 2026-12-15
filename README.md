@@ -20,9 +20,10 @@ Updated as the Final build progresses. Last update: 8 Dec 2026.
 | Crowding API with live push (`lega/api.py`) | Works |
 | Bus stop screen (`web/halte.html`) | Works on simulated data |
 | Operator dashboard (`web/dashboard.html`) | Works on simulated data |
+| Pinned route page (`web/pin.html`) | Works on simulated data. Web push not built yet. |
 | Occupancy engine (`engine/`): head detector, floor mapping, zone levels | Works on still frames. Floor mapping tested on an example camera profile only. |
 | Engine wired into the live flow | Planned for the Final build |
-| Passenger view, pinned route page | Planned for the Final build |
+| Passenger view | Planned for the Final build |
 | GTFS-Realtime feed | Planned for the Final build |
 
 ## Repository layout
@@ -51,8 +52,12 @@ python -m uvicorn lega.api:app --port 8000
 Then open:
 - Bus stop screen: http://localhost:8000/halte.html?stop=G00034
 - Operator dashboard: http://localhost:8000/dashboard.html
+- Pinned route page: http://localhost:8000/pin.html (location needs HTTPS or localhost)
+- Privacy: http://localhost:8000/privacy.html
 
 Environment variables: `LEGA_SPEED` sets simulated seconds per real second (default 5). `LEGA_SEED` fixes the random seed so the demo repeats (default 7). `LEGA_OPERATOR_TOKEN` is the bearer token for the operator routes (`/api/fleet`, `/api/vehicles/...`). Without it they refuse every request, so set it before you start the server, for example `LEGA_OPERATOR_TOKEN=demo`. The dashboard asks for it once per tab.
+
+`LEGA_CORS_ORIGINS` lists other sites, comma-separated, that may read the public API from a browser (default: none).
 
 Engine (counting on frames):
 
@@ -77,6 +82,8 @@ Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md) for branches, commits, chec
 - The detector reports some false heads on empty buses and misses small heads at the far end of the aisle.
 - Floor mapping uses an example camera profile. No real Transjakarta camera is calibrated.
 - The model weights carry research-only licences (see THIRD_PARTY.md).
+- The bus stop screen and the operator dashboard still have inline scripts, so their Content Security Policy allows `'unsafe-inline'` scripts. The pinned route page has none and forbids them. The other pages get the same strict policy once their scripts move to files.
+- Rate limits live in the app's memory, so a restart resets them. Behind the HTTPS proxy they count real client IPs only when the app trusts the proxy's `X-Forwarded-For` header.
 
 ## Final Day record
 

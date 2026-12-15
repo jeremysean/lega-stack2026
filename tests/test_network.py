@@ -40,7 +40,31 @@ def test_bus_calling_at_two_covered_platforms_is_listed_once():
 def test_stop_list_names_every_route_at_a_platform():
     net = Network([corridor("1", "1-R07", seed=1), corridor("9X", "9X-R01", seed=2)])
     tosari = next(s for s in net.stops() if s["id"] == "G00027")
-    assert tosari == {"id": "G00027", "name": "Tosari", "doors": "G-H-J", "routes": ["1", "9X"]}
+    assert {k: tosari[k] for k in ("id", "name", "doors", "routes")} == {
+        "id": "G00027",
+        "name": "Tosari",
+        "doors": "G-H-J",
+        "routes": ["1", "9X"],
+    }
+    assert -6.3 < tosari["lat"] < -6.1 and 106.7 < tosari["lon"] < 107.0
+
+
+def test_trips_at_a_platform_skip_a_regular_trip_that_ends_there():
+    net = Network([Corridor(load_config(ROUTES / "5C-R09.json"), seed=1)])
+    first, last = net.corridors[0].stops[0]["id"], net.corridors[0].stops[-1]["id"]
+    assert [t["trip"] for t in net.trips(first)] == ["5C-R09"]
+    assert net.trips(first)[0]["direction"].startswith("Toward ")
+    assert net.trips(last) == []
+
+
+def test_arrivals_for_one_trip_show_only_its_buses():
+    net = Network([corridor("1", "1-R07", seed=1), corridor("9X", "9X-R01", seed=2)])
+    net.run(3600)
+    bundaran_hi = "G00034"
+    arr = net.arrivals([bundaran_hi], limit=3, trip="9X-R01")
+    assert arr
+    assert len(arr) <= 3
+    assert {a["route"] for a in arr} == {"9X"}
 
 
 def test_network_runs_every_listed_brt_trip():
@@ -58,9 +82,27 @@ def test_board_covers_several_platforms():
     assert board["simulated"] is True
 
 
-def test_unknown_platform_or_trip_is_404():
+def test_unknown_platform_or_trip_is_404(monkeypatch):
+    from lega import api
+
+    monkeypatch.setattr(api, "OPERATOR_TOKEN", "t")
     client = TestClient(app)
+    auth = {"Authorization": "Bearer t"}
     assert client.get("/api/stops/G00117,NOPE/arrivals").status_code == 404
+    assert client.get("/api/fleet?trip=NOPE", headers=auth).status_code == 404
+    assert client.get("/api/stops/G00034/arrivals?trip=NOPE").status_code == 404
+    assert client.get("/api/stops/G00034/stream?trip=NOPE").status_code == 404
+    assert client.get("/api/stops/NOPE/trips").status_code == 404
+
+
+def test_pinned_trip_board_lists_at_most_three_buses():
+    client = TestClient(app)
+    trips = client.get("/api/stops/G00034/trips").json()
+    assert {"trip": "1-R07", "route": "1", "direction": "Toward Kali Besar Barat"} in trips
+    board = client.get("/api/stops/G00034/arrivals?trip=1-R07").json()
+    assert board["simulated"] is True
+    assert len(board["arrivals"]) <= 3
+    assert {a["route"] for a in board["arrivals"]} <= {"1"}
 
 
 def test_loop_bus_shows_where_it_heads_from_each_platform():
