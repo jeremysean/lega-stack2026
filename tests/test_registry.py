@@ -36,7 +36,7 @@ def test_tier_follows_calibration():
 
 def test_vehicle_takes_capacity_and_cutoffs_from_tj_table():
     v = default_registry().vehicle("1-R07-001", "zhongtong_lck6180gc")
-    assert (v.bus_type, v.capacity, v.women_cap, v.mixed_cap) == ("AB", 115, 48, 67)
+    assert (v.bus_type, v.capacity, v.women_cap, v.mixed_cap) == ("AB", 115, 48, 68)
     assert v.contract().model_dump() == {
         "vehicle_id": "1-R07-001",
         "bus_type": "AB",
@@ -128,6 +128,24 @@ def test_a_large_area_has_larger_cutoffs():
     ]
 
 
+def test_each_area_reaches_full_at_its_cap():
+    reg = default_registry()
+    for model in reg.raw.bus_models:
+        v = reg.vehicle("x", model)
+        assert v.area_level("women", v.women_cap) == "FULL"
+        assert v.area_level("mixed", v.mixed_cap) == "FULL"
+        assert v.area_level("women", v.women_cap - 1) != "FULL"
+        assert v.area_level("mixed", v.mixed_cap - 1) != "FULL"
+
+
+def test_areas_that_do_not_add_up_to_the_bus_type_are_rejected():
+    def change(raw):
+        raw["layouts"]["older_single"]["areas"]["women"]["capacity"] = 20
+
+    with pytest.raises(ValueError, match="do not add up"):
+        _registry(change)
+
+
 def test_a_bus_without_a_layout_splits_the_type_by_the_default_share():
     # MAXI has no layout, so each area keeps the whole-bus cutoffs on its share of the places.
     v = default_registry().vehicle("x", "mb_oc500")
@@ -135,7 +153,8 @@ def test_a_bus_without_a_layout_splits_the_type_by_the_default_share():
         a = getattr(v.areas, area)
         for n in range(math.ceil(a.capacity) + 2):
             assert v.area_level(area, n) == v.type_capacity.level(n / a.capacity)
-    assert v.women_cap + v.mixed_cap == v.capacity
+    # Each cap rounds up so its area can read FULL. Boarding still stops at the bus capacity.
+    assert 0 <= v.women_cap + v.mixed_cap - v.capacity <= 1
 
 
 def test_area_levels_equal_the_engines_for_every_count():

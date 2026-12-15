@@ -6,6 +6,7 @@ per area. Any other bus of a known type reads at T2, one level for the whole bus
 
 from __future__ import annotations
 
+import math
 import random
 from dataclasses import dataclass
 from functools import cache
@@ -94,7 +95,7 @@ class SimVehicle:
 
     @property
     def mixed_cap(self) -> int:
-        return self.capacity - self.women_cap
+        return math.ceil(self.areas.mixed.capacity)
 
     def level(self, load_factor: float) -> Level:
         return self.type_capacity.level(load_factor)
@@ -117,6 +118,14 @@ class Registry:
     def __init__(self, raw: RegistryFile, levels: Levels):
         self.raw = raw
         self.bus_types: dict[BusType, BusTypeCapacity] = dict(levels.bus_types)
+        for layout_id, layout in raw.layouts.items():
+            total = self.bus_types[layout.bus_type]
+            for field in ("seats", "hand_grips", "capacity"):
+                parts = getattr(layout.areas.women, field) + getattr(layout.areas.mixed, field)
+                if abs(parts - getattr(total, field)) > 0.02:
+                    raise ValueError(
+                        f"layout {layout_id}: areas do not add up to {field} of its type"
+                    )
         for model_id, model in raw.bus_models.items():
             if model.layout is None:
                 continue
@@ -166,7 +175,7 @@ class Registry:
             layout_id=model.layout,
             tier=self.tier(model_id),
             capacity=capacity.capacity,
-            women_cap=round(areas.women.capacity),
+            women_cap=math.ceil(areas.women.capacity),
             type_capacity=capacity,
             areas=areas,
             cameras=layout.cameras if layout else self.raw.default_cameras,
