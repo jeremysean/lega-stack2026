@@ -85,3 +85,10 @@ body.pin .badge { width: 44px; height: 44px; flex: none; font-size: 18px; }
 .pin-actions { display: flex; flex-direction: column; margin-top: 16px; }
 .pin-actions a { display: flex; align-items: center; color: inherit; }
 #other-pins a { display: flex; align-items: center; min-height: 44px; color: inherit; }
+
+/* ---------- text pages: 404, privacy ---------- */
+body.page main { padding: 16px; max-width: 640px; margin: 0 auto; }
+body.page h1 { margin: 8px 0; font-size: 26px; }
+body.page h2 { margin: 24px 0 4px; font-size: 18px; }
+body.page p { line-height: 1.5; }
+body.page a, .board-foot a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
