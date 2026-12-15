@@ -55,7 +55,7 @@ Then open:
 - Pinned route page: http://localhost:8000/pin.html (location needs HTTPS or localhost)
 - Privacy: http://localhost:8000/privacy.html
 
-Environment variables: `LEGA_SPEED` sets simulated seconds per real second (default 5). `LEGA_SEED` fixes the random seed so the demo repeats (default 7).
+Environment variables: `LEGA_SPEED` sets simulated seconds per real second (default 5). `LEGA_SEED` fixes the random seed so the demo repeats (default 7). `LEGA_OPERATOR_TOKEN` is the bearer token for the operator routes (`/api/fleet`, `/api/vehicles/...`). Without it they refuse every request, so set it before you start the server, for example `LEGA_OPERATOR_TOKEN=demo`. The dashboard asks for it once per tab.
 
 `LEGA_CORS_ORIGINS` lists other sites, comma-separated, that may read the public API from a browser (default: none).
 
