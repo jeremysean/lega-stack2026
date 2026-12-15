@@ -1,6 +1,7 @@
 import pytest
 
 from lega.api import TICK_REAL_S
+from lega.registry import default_registry
 from lega.sim import LEVELS, Corridor, load_config
 
 # GTFS platform IDs toward Kota (trip 1-R07).
@@ -58,3 +59,15 @@ def test_simulated_time_follows_lega_speed(speed):
     for _ in range(round(20 / TICK_REAL_S)):
         c.run(speed * TICK_REAL_S)
     assert c.time_s == 20 * speed
+
+
+def test_reading_levels_use_the_area_cutoffs():
+    c = Corridor(load_config(), seed=1)
+    c.run(60)
+    bus = c.buses[0]
+    bus.vehicle = default_registry().vehicle("x", "mb_oh1626")
+    bus.women, bus.mixed = 7, 7
+    # 7 of the 15 places in the SB women's area is STANDING. The same 7 in the 50-place mixed area is
+    # still SEATS_AVAILABLE.
+    assert c.make_reading(bus).levels["women"] == "STANDING"
+    assert c.make_reading(bus).levels["mixed"] == "SEATS_AVAILABLE"

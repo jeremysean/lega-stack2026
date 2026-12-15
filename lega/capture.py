@@ -17,11 +17,9 @@ from pathlib import Path
 from typing import Protocol
 
 from .framebank import FrameBank
-from .models import AreaCount, Confidence, Reading
+from .models import AreaCount, Reading
 from .registry import SimVehicle
 from .sim import CORRIDOR_1, Corridor, StopEvent, load_config
-
-CONFIDENCE: dict[str, Confidence] = {"T3": "high", "T2": "medium"}
 
 
 class FrameSource(Protocol):
@@ -72,13 +70,13 @@ class CaptureWorker:
                     area="women",
                     passengers=women,
                     load_factor=round(women / v.women_cap, 2),
-                    level=v.level(women / v.women_cap),
+                    level=v.area_level("women", women),
                 ),
                 AreaCount(
                     area="mixed",
                     passengers=mixed,
                     load_factor=round(mixed / v.mixed_cap, 2),
-                    level=v.level(mixed / v.mixed_cap),
+                    level=v.area_level("mixed", mixed),
                 ),
             )
             passengers = women + mixed
@@ -96,7 +94,7 @@ class CaptureWorker:
             level=v.level(passengers / v.capacity),
             areas=areas,
             tier=v.tier,
-            confidence=CONFIDENCE[v.tier],
+            confidence=v.confidence,
             model_version=self.model_version,
             profile_version=Path(v.profile).stem if v.tier == "T3" and v.profile else None,
             measured_at=self.start + timedelta(seconds=d.time_s),

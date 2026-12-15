@@ -175,3 +175,29 @@ def test_health_is_down_while_the_engine_fails(monkeypatch):
     response = client.get("/api/health")
     assert response.status_code == 503
     assert response.json()["engine"]["failed"] == 1
+
+
+def test_fleet_rows_carry_confidence_and_where_they_were_measured():
+    corridor = Corridor(load_config(CORRIDOR_1), seed=3)
+    corridor.run(1800)
+    rows = corridor.fleet()
+    assert {r["confidence"] for r in rows} <= {"high", "medium"}
+    for r in rows:
+        assert r["confidence"] == ("high" if r["tier"] == "T3" else "medium")
+    measured = [r for r in rows if r["measured_at_stop"]]
+    assert measured and all(r["measured_ago_s"] >= 0 for r in measured)
+
+
+def test_engine_fleet_shows_no_level_until_the_engine_reads_the_bus():
+    capture = live()
+    corridor = engine_corridor(capture)
+    corridor.run(1800)
+    rows = corridor.fleet()
+    assert rows and all(r["level"] is None and r["measured_at_stop"] is None for r in rows)
+    assert not any(r.get("bunching_alert") for r in rows)
+    while capture.work_once(timeout=0):
+        pass
+    while r := capture.take():
+        corridor.apply(r, corridor.time_s)
+    read = [r for r in corridor.fleet() if r["level"] is not None]
+    assert read and all(r["model_version"] == "fake@0" for r in read)
