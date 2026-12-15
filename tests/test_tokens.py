@@ -6,6 +6,8 @@ import pytest
 WEB = Path(__file__).resolve().parent.parent / "web"
 TOKENS = (WEB / "tokens.css").read_text(encoding="utf-8")
 HEX = re.compile(r"#[0-9a-fA-F]{3,8}\b")
+# A meta attribute cannot read a token, so it repeats the screen colour and a test keeps them equal.
+THEME_COLOUR = re.compile(r'<meta name="theme-color" content="(#[0-9a-fA-F]{6})">')
 LEVELS = ["seats", "standing", "crowded", "full"]
 
 
@@ -94,7 +96,18 @@ def test_the_light_monitor_overrides_every_level_colour():
 def test_no_page_writes_a_raw_colour():
     for page in [*WEB.glob("*.css"), *WEB.glob("*.html")]:
         if page.name != "tokens.css":
-            assert not HEX.findall(page.read_text(encoding="utf-8")), page.name
+            text = THEME_COLOUR.sub("", page.read_text(encoding="utf-8"))
+            assert not HEX.findall(text), page.name
+
+
+def test_theme_colour_meta_matches_the_screen_surface():
+    for page in WEB.glob("*.html"):
+        for colour in THEME_COLOUR.findall(page.read_text(encoding="utf-8")):
+            assert colour == DARK["surface-screen"], page.name
+
+
+def test_theme_colour_pattern_matches_the_tag_in_the_passenger_view():
+    assert THEME_COLOUR.findall('<meta name="theme-color" content="#121a2b">') == ["#121a2b"]
 
 
 def test_font_files_exist():
