@@ -13,7 +13,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, PositiveInt
 
-from .models import BusType, BusTypeCapacity, Level, Levels, Tier, Vehicle
+from .models import BusType, BusTypeCapacity, Confidence, Level, Levels, Tier, Vehicle
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "data" / "registry.json"
@@ -69,6 +69,11 @@ class SimVehicle:
     cameras: int
     visibility: float
     profile: str | None
+
+    @property
+    def confidence(self) -> Confidence:
+        # A calibrated layout gives a level per area, so T3 rates higher than one level per bus.
+        return "high" if self.tier == "T3" else "medium"
 
     @property
     def mixed_cap(self) -> int:

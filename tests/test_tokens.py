@@ -86,6 +86,12 @@ def test_pairs_on_light_surfaces(fg, bg, minimum):
     assert contrast(fg, bg, LIGHT) >= minimum
 
 
+@pytest.mark.parametrize("level", [*LEVELS, "nodata"])
+def test_the_digit_in_a_bus_dot_on_the_light_monitor(level):
+    # The dot is filled with the level's text colour and the digit is the colour-free cue.
+    assert contrast("text", f"level-{level}-fg", LIGHT) >= 4.5
+
+
 def test_the_light_monitor_overrides_every_level_colour():
     # A level colour written once in the dark block and read on the light page would be too pale.
     light = scope("body.dash")

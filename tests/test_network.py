@@ -198,6 +198,7 @@ def test_health_reports_a_stalled_simulator():
     assert stalled == {
         "ok": False,
         "last_ok_ago_s": STALE_S + 1,
+        "stale_after_s": STALE_S,
         "failed_ticks": 2,
         "last_error": "KeyError('x')",
     }

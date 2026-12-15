@@ -91,6 +91,7 @@ class SimHealth:
         return {
             "ok": ago is not None and ago <= STALE_S,
             "last_ok_ago_s": None if ago is None else round(ago, 1),
+            "stale_after_s": STALE_S,
             "failed_ticks": self.failed_ticks,
             "last_error": self.last_error,
         }
