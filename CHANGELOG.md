@@ -14,3 +14,4 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 - Design tokens in `web/tokens.css` with PT Sans served from the app. Every screen colour now comes from a token, and a test checks the contrast of each pair.
 - Security headers with a CSP on every response, CORS limited to listed origins, a per-IP limit on stream connects, and the 404 and privacy pages ([#73](https://github.com/jeremysean/lega-stack2026/pull/73)).
 - Passenger view (`web/app.html`): pick a bus stop, see each direction's next buses with the level per area and the door group, open a bus for its load and "Was this right?", in Indonesian and English ([#74](https://github.com/jeremysean/lega-stack2026/pull/74)).
+- Area levels follow each area's own seats and standing places from the bus layout, so the simulator and the engine give the same level for the same count. An SB women's area now has 15 places and shows STANDING from 7 women (it showed it from 9 on 20 places).

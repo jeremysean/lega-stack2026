@@ -10,6 +10,7 @@ import random
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, PositiveInt
 
@@ -24,12 +25,32 @@ class _Entry(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
+class AreaCapacity(_Entry):
+    """Seats, hand grips and capacity of one area, kept unrounded like the bus type cutoffs."""
+
+    seats: float = Field(gt=0)
+    hand_grips: float = Field(ge=0)
+    capacity: float = Field(gt=0)
+
+    def level(self, passengers: float) -> Level:
+        if passengers < self.seats:
+            return "SEATS_AVAILABLE"
+        if passengers < self.seats + self.hand_grips / 2:
+            return "STANDING"
+        return "CROWDED" if passengers < self.capacity else "FULL"
+
+
+class Areas(_Entry):
+    women: AreaCapacity
+    mixed: AreaCapacity
+
+
 class Layout(_Entry):
     bus_type: BusType
     cameras: int = Field(ge=1)
     profile: str | None
     visibility: float = Field(gt=0, le=1)
-    women_area_share: float = Field(gt=0, lt=1)
+    areas: Areas
     source: str
 
 
@@ -66,6 +87,7 @@ class SimVehicle:
     capacity: int
     women_cap: int
     type_capacity: BusTypeCapacity
+    areas: Areas
     cameras: int
     visibility: float
     profile: str | None
@@ -75,8 +97,10 @@ class SimVehicle:
         return self.capacity - self.women_cap
 
     def level(self, load_factor: float) -> Level:
-        # Areas use the whole-bus cutoffs for now.
         return self.type_capacity.level(load_factor)
+
+    def area_level(self, area: Literal["women", "mixed"], passengers: float) -> Level:
+        return getattr(self.areas, area).level(passengers)
 
     def contract(self) -> Vehicle:
         return Vehicle(
@@ -117,11 +141,24 @@ class Registry:
         calibrated = layout is not None and self.raw.layouts[layout].profile is not None
         return "T3" if calibrated else "T2"
 
+    def _default_areas(self, type_capacity: BusTypeCapacity) -> Areas:
+        """A bus with no layout splits its seats, hand grips and capacity by the default share."""
+        share = self.raw.default_women_area_share
+
+        def part(f: float) -> AreaCapacity:
+            return AreaCapacity(
+                seats=type_capacity.seats * f,
+                hand_grips=type_capacity.hand_grips * f,
+                capacity=type_capacity.capacity * f,
+            )
+
+        return Areas(women=part(share), mixed=part(1 - share))
+
     def vehicle(self, vehicle_id: str, model_id: str) -> SimVehicle:
         model = self.raw.bus_models[model_id]
         capacity = self.bus_types[model.bus_type]
         layout = self.raw.layouts[model.layout] if model.layout else None
-        share = layout.women_area_share if layout else self.raw.default_women_area_share
+        areas = layout.areas if layout else self._default_areas(capacity)
         return SimVehicle(
             vehicle_id=vehicle_id,
             bus_model=model_id,
@@ -129,8 +166,9 @@ class Registry:
             layout_id=model.layout,
             tier=self.tier(model_id),
             capacity=capacity.capacity,
-            women_cap=round(capacity.capacity * share),
+            women_cap=round(areas.women.capacity),
             type_capacity=capacity,
+            areas=areas,
             cameras=layout.cameras if layout else self.raw.default_cameras,
             visibility=layout.visibility if layout else self.raw.default_visibility,
             profile=layout.profile if layout else None,

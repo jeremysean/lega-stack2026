@@ -1,4 +1,5 @@
 import json
+import math
 import random
 from collections import Counter
 
@@ -35,7 +36,7 @@ def test_tier_follows_calibration():
 
 def test_vehicle_takes_capacity_and_cutoffs_from_tj_table():
     v = default_registry().vehicle("1-R07-001", "zhongtong_lck6180gc")
-    assert (v.bus_type, v.capacity, v.women_cap, v.mixed_cap) == ("AB", 115, 34, 81)
+    assert (v.bus_type, v.capacity, v.women_cap, v.mixed_cap) == ("AB", 115, 48, 67)
     assert v.contract().model_dump() == {
         "vehicle_id": "1-R07-001",
         "bus_type": "AB",
@@ -92,3 +93,71 @@ def test_zero_weight_in_fleet_mix_is_rejected():
 
     with pytest.raises(ValueError, match="greater than 0"):
         _registry(change)
+
+
+def _levels(vehicle, area, counts):
+    return [vehicle.area_level(area, n) for n in counts]
+
+
+def test_a_small_area_reaches_standing_at_its_own_cutoff():
+    # SB women's area (older_single): 6.45 seats, 8.37 hand grips, 14.83 places. The whole-bus
+    # cutoffs on 20 places showed STANDING only from 9 women.
+    v = default_registry().vehicle("x", "mb_oh1626")
+    assert _levels(v, "women", [0, 6, 7, 10, 11, 14, 15]) == [
+        "SEATS_AVAILABLE",
+        "SEATS_AVAILABLE",
+        "STANDING",
+        "STANDING",
+        "CROWDED",
+        "CROWDED",
+        "FULL",
+    ]
+    assert v.women_cap == 15
+
+
+def test_a_large_area_has_larger_cutoffs():
+    # AB mixed area (older_articulated): 23.3 seats, 44.18 hand grips, 67.48 places.
+    v = default_registry().vehicle("x", "scania_k320ia")
+    assert _levels(v, "mixed", [23, 24, 45, 46, 67, 68]) == [
+        "SEATS_AVAILABLE",
+        "STANDING",
+        "STANDING",
+        "CROWDED",
+        "CROWDED",
+        "FULL",
+    ]
+
+
+def test_a_bus_without_a_layout_splits_the_type_by_the_default_share():
+    # MAXI has no layout, so each area keeps the whole-bus cutoffs on its share of the places.
+    v = default_registry().vehicle("x", "mb_oc500")
+    for area in ("women", "mixed"):
+        a = getattr(v.areas, area)
+        for n in range(math.ceil(a.capacity) + 2):
+            assert v.area_level(area, n) == v.type_capacity.level(n / a.capacity)
+    assert v.women_cap + v.mixed_cap == v.capacity
+
+
+def test_area_levels_equal_the_engines_for_every_count():
+    pytest.importorskip("lega_engine")
+    from lega_engine.coverage import Layout, RecallCurve, SeatsFirst, tj_level
+
+    root = REGISTRY.parents[1]
+    curve = RecallCurve.load(
+        root / "engine/benchmarks/results/2026-12-11_recall_by_size_xiamenbus_test.json"
+    )
+    reg = default_registry()
+    for name, layout in reg.raw.layouts.items():
+        zones = SeatsFirst(Layout.load(root / "engine/layouts" / f"{name}.json"), curve).zones
+        for area, stored in (("women", layout.areas.women), ("mixed", layout.areas.mixed)):
+            parts = [z for key, z in zones.items() if (key == "women") == (area == "women")]
+            seats = sum(z.seats for z in parts)
+            grips = sum(z.hand_grips for z in parts)
+            cap = sum(z.capacity for z in parts)
+            assert (stored.seats, stored.hand_grips, stored.capacity) == (
+                pytest.approx(seats, abs=0.005),
+                pytest.approx(grips, abs=0.005),
+                pytest.approx(cap, abs=0.005),
+            )
+            for n in range(math.ceil(cap) + 3):
+                assert stored.level(n) == tj_level(n, seats, grips, cap, False), (name, area, n)

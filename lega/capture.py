@@ -72,13 +72,13 @@ class CaptureWorker:
                     area="women",
                     passengers=women,
                     load_factor=round(women / v.women_cap, 2),
-                    level=v.level(women / v.women_cap),
+                    level=v.area_level("women", women),
                 ),
                 AreaCount(
                     area="mixed",
                     passengers=mixed,
                     load_factor=round(mixed / v.mixed_cap, 2),
-                    level=v.level(mixed / v.mixed_cap),
+                    level=v.area_level("mixed", mixed),
                 ),
             )
             passengers = women + mixed

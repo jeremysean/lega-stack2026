@@ -118,8 +118,6 @@ class Corridor:
     # ---------- levels ----------
     def make_reading(self, bus: Bus) -> Reading:
         v = bus.vehicle
-        lf_w = bus.women / v.women_cap
-        lf_m = bus.mixed / v.mixed_cap
         lf = bus.riders / v.capacity
         return Reading(
             bus_id=bus.bus_id,
@@ -127,7 +125,11 @@ class Corridor:
             time_s=self.time_s,
             women=bus.women,
             mixed=bus.mixed,
-            levels={"women": v.level(lf_w), "mixed": v.level(lf_m), "bus": v.level(lf)},
+            levels={
+                "women": v.area_level("women", bus.women),
+                "mixed": v.area_level("mixed", bus.mixed),
+                "bus": v.level(lf),
+            },
             load_factor=round(lf, 2),
         )
 
