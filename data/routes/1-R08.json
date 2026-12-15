@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "1",
   "name": "Blok M - Kota",
   "direction": "Toward Blok M",
@@ -10,6 +10,7 @@
     "trip_id": "1-R08"
   },
   "headway_s": 360,
+  "trips_per_day": 240.0,
   "stops": [
     {
       "id": "G00060",
@@ -19,7 +20,7 @@
       "lat": -6.135355,
       "lon": 106.81143,
       "toward": "Blok M",
-      "board_per_min": 1.23,
+      "board_per_min": 1.65,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.133882,
       "lon": 106.81214,
       "toward": "Blok M",
-      "board_per_min": 1.41,
+      "board_per_min": 1.9,
       "alight_share": 0.05
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.136827,
       "lon": 106.814876,
       "toward": "Blok M",
-      "board_per_min": 1.55,
+      "board_per_min": 2.08,
       "alight_share": 0.05
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.144438,
       "lon": 106.815498,
       "toward": "Blok M",
-      "board_per_min": 1.41,
+      "board_per_min": 1.9,
       "alight_share": 0.05
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.149291,
       "lon": 106.816732,
       "toward": "Blok M",
-      "board_per_min": 1.16,
+      "board_per_min": 1.55,
       "alight_share": 0.06
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.153943,
       "lon": 106.817952,
       "toward": "Blok M",
-      "board_per_min": 0.69,
+      "board_per_min": 0.93,
       "alight_share": 0.06
     },
     {
@@ -85,7 +86,7 @@
       "lat": -6.157366,
       "lon": 106.818702,
       "toward": "Blok M",
-      "board_per_min": 0.67,
+      "board_per_min": 0.9,
       "alight_share": 0.06
     },
     {
@@ -96,7 +97,7 @@
       "lat": -6.162764,
       "lon": 106.819961,
       "toward": "Blok M",
-      "board_per_min": 0.64,
+      "board_per_min": 0.86,
       "alight_share": 0.07
     },
     {
@@ -107,7 +108,7 @@
       "lat": -6.17635751,
       "lon": 106.82292759,
       "toward": "Blok M",
-      "board_per_min": 1.16,
+      "board_per_min": 1.55,
       "alight_share": 0.07
     },
     {
@@ -118,7 +119,7 @@
       "lat": -6.184195,
       "lon": 106.8232317,
       "toward": "Blok M",
-      "board_per_min": 1.43,
+      "board_per_min": 1.93,
       "alight_share": 0.08
     },
     {
@@ -129,7 +130,7 @@
       "lat": -6.188262,
       "lon": 106.82304,
       "toward": "Blok M",
-      "board_per_min": 1.45,
+      "board_per_min": 1.95,
       "alight_share": 0.08
     },
     {
@@ -140,7 +141,7 @@
       "lat": -6.193596,
       "lon": 106.82306,
       "toward": "Blok M",
-      "board_per_min": 1.27,
+      "board_per_min": 1.71,
       "alight_share": 0.09
     },
     {
@@ -151,7 +152,7 @@
       "lat": -6.19695,
       "lon": 106.823131,
       "toward": "Blok M",
-      "board_per_min": 1.1,
+      "board_per_min": 1.48,
       "alight_share": 0.1
     },
     {
@@ -162,7 +163,7 @@
       "lat": -6.205627,
       "lon": 106.822295,
       "toward": "Blok M",
-      "board_per_min": 0.53,
+      "board_per_min": 0.71,
       "alight_share": 0.11
     },
     {
@@ -173,7 +174,7 @@
       "lat": -6.212511,
       "lon": 106.820052,
       "toward": "Blok M",
-      "board_per_min": 0.59,
+      "board_per_min": 0.8,
       "alight_share": 0.12
     },
     {
@@ -184,7 +185,7 @@
       "lat": -6.217194,
       "lon": 106.815261,
       "toward": "Blok M",
-      "board_per_min": 1.22,
+      "board_per_min": 1.64,
       "alight_share": 0.14
     },
     {
@@ -195,7 +196,7 @@
       "lat": -6.221129,
       "lon": 106.81031,
       "toward": "Blok M",
-      "board_per_min": 0.91,
+      "board_per_min": 1.23,
       "alight_share": 0.17
     },
     {
@@ -206,7 +207,7 @@
       "lat": -6.224286,
       "lon": 106.805761,
       "toward": "Blok M",
-      "board_per_min": 0.57,
+      "board_per_min": 0.77,
       "alight_share": 0.2
     },
     {
@@ -217,7 +218,7 @@
       "lat": -6.227941,
       "lon": 106.800905,
       "toward": "Blok M",
-      "board_per_min": 1.26,
+      "board_per_min": 1.7,
       "alight_share": 0.25
     },
     {
@@ -228,7 +229,7 @@
       "lat": -6.236477,
       "lon": 106.798482,
       "toward": "Blok M",
-      "board_per_min": 1.58,
+      "board_per_min": 2.13,
       "alight_share": 0.33
     },
     {
@@ -239,7 +240,7 @@
       "lat": -6.24046,
       "lon": 106.798482,
       "toward": "Blok M",
-      "board_per_min": 0.82,
+      "board_per_min": 1.1,
       "alight_share": 0.5
     },
     {

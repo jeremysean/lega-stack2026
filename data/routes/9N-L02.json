@@ -1,5 +1,5 @@
 {
-  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Demand per stop is a placeholder.",
+  "_note": "Generated from the TJ GTFS feed (python -m lega.gtfs). Boardings per trip follow the corridor's TJ passengers per trip, scaled to peak. Demand per stop is a placeholder.",
   "route": "9N",
   "name": "Pinang Ranti - Simpang Cawang",
   "direction": "Toward Simpang Cawang dan Pinang Ranti",
@@ -10,6 +10,7 @@
     "trip_id": "9N-L02"
   },
   "headway_s": 1020,
+  "trips_per_day": 60.0,
   "stops": [
     {
       "id": "G00401",
@@ -19,7 +20,7 @@
       "lat": -6.291045,
       "lon": 106.886311,
       "toward": "Simpang Cawang",
-      "board_per_min": 0.67,
+      "board_per_min": 0.78,
       "alight_share": 0.0
     },
     {
@@ -30,7 +31,7 @@
       "lat": -6.290173,
       "lon": 106.881172,
       "toward": "Simpang Cawang",
-      "board_per_min": 1.29,
+      "board_per_min": 1.5,
       "alight_share": 0.17
     },
     {
@@ -41,7 +42,7 @@
       "lat": -6.250475,
       "lon": 106.873493,
       "toward": "Simpang Cawang",
-      "board_per_min": 0.87,
+      "board_per_min": 1.01,
       "alight_share": 0.2
     },
     {
@@ -52,7 +53,7 @@
       "lat": -6.244773,
       "lon": 106.875959,
       "toward": "Pinang Ranti",
-      "board_per_min": 1.64,
+      "board_per_min": 1.89,
       "alight_share": 0.25
     },
     {
@@ -63,7 +64,7 @@
       "lat": -6.244803,
       "lon": 106.876004,
       "toward": "Pinang Ranti",
-      "board_per_min": 1.69,
+      "board_per_min": 1.96,
       "alight_share": 0.33
     },
     {
@@ -74,7 +75,7 @@
       "lat": -6.250198,
       "lon": 106.873696,
       "toward": "Pinang Ranti",
-      "board_per_min": 1.04,
+      "board_per_min": 1.2,
       "alight_share": 0.5
     },
     {
