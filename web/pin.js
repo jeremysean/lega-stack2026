@@ -27,8 +27,9 @@ function bus(a) {
   return `<section class="pin-bus">
     <div class="pin-eta"><span class="mins">${a.eta_min} min</span> <span class="sub">${away}</span></div>
     ${level(a.levels.bus, "Bus")}
-    ${level(a.levels.women, "Women's area")}
-    ${level(a.levels.mixed, "Mixed area")}
+    ${a.tier === "T2"
+      ? '<div class="sub">Estimate from the bus type only · Perkiraan dari tipe bus saja</div>'
+      : level(a.levels.women, "Women's area") + level(a.levels.mixed, "Mixed area")}
     <div class="fresh">Measured at ${a.measured_at_stop}, ${ago} min ago</div>
   </section>`;
 }

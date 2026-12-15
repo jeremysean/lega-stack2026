@@ -35,7 +35,7 @@ const STR = {
     reconnect: "Menyambung ulang…",
     stopped: "Pembaruan berhenti. Muat ulang halaman.",
     unknown: "Halte ini tidak ditemukan.",
-    announce: (route, dir, bus, women) => `Rute ${route} ${dir}: bus ${bus}, area wanita ${women}`,
+    announce: (route, dir, bus, women) => `Rute ${route} ${dir}: bus ${bus}${women ? `, area wanita ${women}` : ""}`,
     other: "en",
     langButton: "English",
     langLabel: "Switch to English",
@@ -78,7 +78,7 @@ const STR = {
     reconnect: "Reconnecting…",
     stopped: "Updates stopped. Reload the page to try again.",
     unknown: "This bus stop was not found.",
-    announce: (route, dir, bus, women) => `Route ${route} ${dir}: bus ${bus}, women's area ${women}`,
+    announce: (route, dir, bus, women) => `Route ${route} ${dir}: bus ${bus}${women ? `, women's area ${women}` : ""}`,
     other: "id",
     langButton: "Bahasa Indonesia",
     langLabel: "Ganti ke Bahasa Indonesia",
@@ -196,7 +196,7 @@ function announce(arrivals) {
     const now = `${a.levels.bus}/${a.levels.women}`;
     const before = lastLevels.get(a.bus_id);
     if (before !== undefined && before !== now) {
-      changes.push(t.announce(a.route, `${t.toward} ${place(a.direction)}`, t.levels[a.levels.bus], t.levels[a.levels.women]));
+      changes.push(t.announce(a.route, `${t.toward} ${place(a.direction)}`, t.levels[a.levels.bus], a.tier === "T2" ? "" : t.levels[a.levels.women]));
     }
     lastLevels.set(a.bus_id, now);
   }
