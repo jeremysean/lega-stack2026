@@ -102,7 +102,7 @@ lega-arrival-row[data-state="stale"] lega-bus-glyph { opacity: 0.6; }
 .lega-bus { display: flex; align-items: center; gap: calc(12 * var(--u)); font-size: calc(22 * var(--u)); font-weight: bold; }
 lega-bus-glyph svg { display: block; width: auto; height: calc(24 * var(--u)); }
 lega-bus-glyph .body.l0 { fill: var(--level-nodata); } lega-bus-glyph .body.l1 { fill: var(--level-seats); } lega-bus-glyph .body.l2 { fill: var(--level-standing); }
-lega-bus-glyph lega-bus-glyph .body.l3 { fill: var(--level-crowded); } lega-bus-glyph .body.l4 { fill: var(--level-full); }
+lega-bus-glyph .body.l3 { fill: var(--level-crowded); } lega-bus-glyph .body.l4 { fill: var(--level-full); }
 lega-bus-glyph .window { fill: var(--surface-board); opacity: 0.75; }
 lega-bus-glyph .wheel { fill: var(--ink); }
 lega-bus-glyph .joint { fill: var(--line-strong-ops); }
