@@ -52,7 +52,7 @@ Then open:
 - Bus stop screen: http://localhost:8000/halte.html?stop=G00034
 - Operator dashboard: http://localhost:8000/dashboard.html
 
-Environment variables: `LEGA_SPEED` sets simulated seconds per real second (default 5). `LEGA_SEED` fixes the random seed so the demo repeats (default 7).
+Environment variables: `LEGA_SPEED` sets simulated seconds per real second (default 5). `LEGA_SEED` fixes the random seed so the demo repeats (default 7). `LEGA_OPERATOR_TOKEN` is the bearer token for the operator routes (`/api/fleet`, `/api/vehicles/...`). Without it they refuse every request, so set it before you start the server, for example `LEGA_OPERATOR_TOKEN=demo`. The dashboard asks for it once per tab.
 
 Engine (counting on frames):
 
