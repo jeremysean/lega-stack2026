@@ -1,12 +1,14 @@
 import "./area-badge.js";
+import "./bus-glyph.js";
 import "./level.js";
 import "./measured-at.js";
 import { el } from "./dom.js";
 import { levelState, place } from "./format.js";
 import { strings } from "./strings.js";
 
-// One bus: route, minutes, and the level of each area (plan 8.2, large variant for the bus stop screen).
-// Set `arrival` to an item of the arrivals board. `arrival.doors`, when set, says where to wait.
+// One bus as a row of the bus stop table (plan 8.2, large variant): Rute, Arah with the bus and a chip
+// per area, Halte Terakhir, No Bus and Estimasi. Set `arrival` to an item of the arrivals board.
+// `arrival.doors`, when set, says where to wait, for a screen over several door groups.
 class LegaArrivalRow extends HTMLElement {
   set arrival(arrival) {
     this._arrival = arrival;
@@ -18,30 +20,38 @@ class LegaArrivalRow extends HTMLElement {
     if (!a) return;
     const t = strings(this);
     const state = levelState(a.measured_ago_s);
-
-    const bus = el("div", "lega-bus");
-    bus.append(el("span", "badge", a.route), el("span", "mins", `${a.eta_min} ${t.min}`));
-
-    const area = name => {
-      const column = el("div", `lega-area-col ${name}`);
-      const badge = document.createElement("lega-area-badge");
-      badge.setAttribute("area", name);
-      const level = document.createElement("lega-level");
-      level.setAttribute("level", a.levels[name]);
-      level.setAttribute("state", state);
-      column.append(badge, level);
-      return column;
+    const make = (tag, attributes) => {
+      const node = document.createElement(tag);
+      for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+      return node;
     };
+    const cell = (className, ...children) => {
+      const node = el("div", `lega-cell ${className}`);
+      node.setAttribute("role", "cell");
+      node.append(...children);
+      return node;
+    };
+    const area = name => make("lega-area-badge", { area: name, level: a.levels[name], state });
 
-    const measured = document.createElement("lega-measured-at");
-    measured.setAttribute("stop", a.measured_at_stop);
-    measured.setAttribute("ago-s", a.measured_ago_s);
-    measured.setAttribute("state", state);
-    const where = [`${t.toward} ${place(a.direction)}`, a.doors && t.doors(a.doors), t.stopsAway(a.stops_away)];
-    const meta = el("div", "lega-meta");
-    meta.append(el("span", "", where.filter(Boolean).join(" · ")), measured);
+    const to = el("div", "lega-to", place(a.direction));
+    if (a.doors) to.append(el("span", "lega-door", t.doors(a.doors)));
+    const bus = el("div", "lega-bus");
+    bus.append(
+      make("lega-bus-glyph", { type: a.bus_type, women: a.levels.women, mixed: a.levels.mixed, state }),
+      make("lega-level", { level: a.levels.bus, state }),
+    );
+    const chips = el("div", "lega-chips");
+    chips.append(area("women"), area("mixed"));
 
-    this.replaceChildren(bus, area("women"), area("mixed"), meta);
+    this.dataset.state = state;
+    this.setAttribute("role", "row");
+    this.replaceChildren(
+      cell("lega-route", el("span", "badge", a.route)),
+      cell("lega-dest", to, bus, chips),
+      cell("lega-last", make("lega-measured-at", { stop: a.measured_at_stop, state })),
+      cell("lega-plate-cell", el("span", "lega-plate", a.bus_id)),
+      cell("lega-eta", el("span", "lega-min", a.eta_min), el("span", "lega-unit", t.min)),
+    );
   }
 }
 

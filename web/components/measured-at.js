@@ -1,9 +1,10 @@
-import { agoMinutes } from "./format.js";
+import { el } from "./dom.js";
 import { strings } from "./strings.js";
 
-// "Diukur di Karet, 1 mnt lalu". A stale reading adds a note, so the passenger knows it may have changed.
+// The "Halte Terakhir" cell: the stop where the reading was taken. A stale reading adds a note, so the
+// passenger knows the level may have changed since.
 class LegaMeasuredAt extends HTMLElement {
-  static observedAttributes = ["stop", "ago-s", "state"];
+  static observedAttributes = ["stop", "state"];
 
   connectedCallback() {
     this.render();
@@ -14,9 +15,8 @@ class LegaMeasuredAt extends HTMLElement {
   }
 
   render() {
-    const t = strings(this);
-    const text = t.measured(this.getAttribute("stop") ?? "", agoMinutes(Number(this.getAttribute("ago-s"))));
-    this.textContent = this.getAttribute("state") === "stale" ? `${text} · ${t.stale}` : text;
+    const stale = this.getAttribute("state") === "stale";
+    this.replaceChildren(this.getAttribute("stop") ?? "", ...(stale ? [el("span", "lega-note", strings(this).stale)] : []));
   }
 }
 
