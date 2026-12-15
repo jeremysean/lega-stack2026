@@ -16,6 +16,7 @@ from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
+from .models import Phase
 from .registry import Registry, SimVehicle, default_registry
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -52,9 +53,13 @@ class Reading:
 
 
 @dataclass(frozen=True)
-class Departure:
-    """A bus leaving a stop: the event that triggers a capture. women and mixed are the simulated truth."""
+class StopEvent:
+    """A bus at a stop: the event that triggers a capture. women and mixed are the simulated truth.
 
+    phase "arrival": the doors open, before anyone alights. phase "departure": the doors have closed.
+    """
+
+    phase: Phase
     vehicle: SimVehicle
     trip_id: str
     stop_id: str
@@ -92,7 +97,8 @@ class Corridor:
     next_dispatch_s: float = 0.0
     dispatched: int = 0
     registry: Registry = field(default_factory=default_registry)
-    on_departure: list[Callable[[Departure], None]] = field(default_factory=list)
+    on_arrival: list[Callable[[StopEvent], None]] = field(default_factory=list)
+    on_departure: list[Callable[[StopEvent], None]] = field(default_factory=list)
     # Time asked for but not yet stepped, because it was less than one step.
     carry_s: float = 0.0
 
@@ -132,9 +138,28 @@ class Corridor:
         jitter = self.rng.uniform(-0.25, 0.25)
         self.next_dispatch_s = self.time_s + self.cfg["headway_s"] * (1 + jitter)
 
+    def _event(self, bus: Bus, phase: Phase) -> StopEvent:
+        return StopEvent(
+            phase=phase,
+            vehicle=bus.vehicle,
+            trip_id=self.cfg["source"]["trip_id"],
+            stop_id=self.stops[bus.stop_index]["id"],
+            stop_sequence=bus.stop_index,
+            women=bus.women,
+            mixed=bus.mixed,
+            trip_started_s=bus.started_s,
+            time_s=self.time_s,
+        )
+
+    def _terminus(self, i: int) -> bool:
+        return i >= len(self.stops) - 1 and not self.cfg.get("loop", False)
+
     def _arrive(self, bus: Bus) -> None:
         i = bus.stop_index
         stop = self.stops[i]
+        # Counted before anyone alights. Sent once the bus state is final, so a failing handler
+        # can't leave the bus between stops.
+        event = self._event(bus, "arrival")
         alight_w = round(bus.women * stop["alight_share"])
         alight_m = round(bus.mixed * stop["alight_share"])
         bus.women -= alight_w
@@ -156,29 +181,23 @@ class Corridor:
                 bus.women += 1
         bus.state = "dwell"
         bus.remaining_s = BASE_DWELL_S + DWELL_PER_RIDER_S * (boarded + alight_w + alight_m)
+        # A new bus is empty at its first stop, and nobody waits for a regular trip at its last.
+        if i > 0 and not self._terminus(i):
+            for handler in self.on_arrival:
+                handler(event)
 
     def _depart(self, bus: Bus) -> None:
         bus.reading = self.make_reading(bus)
-        event = Departure(
-            vehicle=bus.vehicle,
-            trip_id=self.cfg["source"]["trip_id"],
-            stop_id=self.stops[bus.stop_index]["id"],
-            stop_sequence=bus.stop_index,
-            women=bus.women,
-            mixed=bus.mixed,
-            trip_started_s=bus.started_s,
-            time_s=self.time_s,
-        )
-        last = bus.stop_index >= len(self.stops) - 1
+        event = self._event(bus, "departure")
+        if bus.stop_index >= len(self.stops) - 1:
+            bus.state = "done"
+        else:
+            bus.state = "travel"
+            bus.remaining_s = self.segments[bus.stop_index] * self.rng.uniform(0.9, 1.2)
         # Everyone leaves at a regular trip's last stop, so there is nothing to measure.
-        if not last or self.cfg.get("loop", False):
+        if not self._terminus(bus.stop_index):
             for handler in self.on_departure:
                 handler(event)
-        if last:
-            bus.state = "done"
-            return
-        bus.state = "travel"
-        bus.remaining_s = self.segments[bus.stop_index] * self.rng.uniform(0.9, 1.2)
 
     def step(self, dt: float = 1.0) -> None:
         self.time_s += dt
