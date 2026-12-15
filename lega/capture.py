@@ -1,4 +1,4 @@
-"""Capture worker: a departure event in, camera frames through the engine, a Reading out.
+"""Capture worker: a stop event (doors open or doors closed) in, camera frames through the engine, a Reading out.
 
 Run:  python -m lega.capture --minutes 60      (corridor 1 with the real engine, needs engine/data)
 
@@ -19,7 +19,7 @@ from typing import Protocol
 from .framebank import FrameBank
 from .models import AreaCount, Reading
 from .registry import SimVehicle
-from .sim import CORRIDOR_1, Corridor, Departure, load_config
+from .sim import CORRIDOR_1, Corridor, StopEvent, load_config
 
 
 class FrameSource(Protocol):
@@ -55,7 +55,7 @@ class CaptureWorker:
         heads = sum(self.count_heads(self.frames.grab(base + (i < extra))) for i in range(views))
         return round(heads / v.visibility)
 
-    def capture(self, d: Departure) -> Reading:
+    def capture(self, d: StopEvent) -> Reading:
         v = d.vehicle
         if v.tier != "T2" and v.tier != "T3":
             raise ValueError(f"{v.vehicle_id}: tier {v.tier} has no camera reading")
@@ -88,7 +88,7 @@ class CaptureWorker:
             trip_started_at=self.start + timedelta(seconds=d.trip_started_s),
             stop_id=d.stop_id,
             stop_sequence=d.stop_sequence,
-            phase="departure",
+            phase=d.phase,
             passengers=passengers,
             load_factor=round(passengers / v.capacity, 2),
             level=v.level(passengers / v.capacity),
@@ -133,12 +133,14 @@ def main() -> None:
     )
     pairs: Counter[tuple[str, str, str]] = Counter()
 
-    def on_departure(d: Departure) -> None:
+    def on_stop(d: StopEvent) -> None:
         truth = d.vehicle.level((d.women + d.mixed) / d.vehicle.capacity)
         reading = worker.capture(d)
         pairs[(reading.tier, truth, reading.level)] += 1
 
-    corridor = Corridor(load_config(CORRIDOR_1), seed=args.seed, on_departure=[on_departure])
+    corridor = Corridor(
+        load_config(CORRIDOR_1), seed=args.seed, on_arrival=[on_stop], on_departure=[on_stop]
+    )
     corridor.run(args.minutes * 60)
     total = sum(pairs.values())
     same = sum(n for (_, truth, level), n in pairs.items() if truth == level)

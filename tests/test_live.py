@@ -3,8 +3,9 @@ from datetime import datetime, timezone
 
 from lega.capture import CaptureWorker
 from lega.live import LiveCapture
+from lega.models import Phase
 from lega.registry import default_registry
-from lega.sim import CORRIDOR_1, Corridor, Departure, load_config
+from lega.sim import CORRIDOR_1, Corridor, StopEvent, load_config
 
 START = datetime(2026, 12, 14, 7, 0, tzinfo=timezone.utc)
 
@@ -18,8 +19,11 @@ def live(count=lambda b: 0) -> LiveCapture:
     return LiveCapture(CaptureWorker(Source(), count, "fake@0", START))
 
 
-def departure(stop_sequence: int, vehicle_id: str = "1-R07-001") -> Departure:
-    return Departure(
+def departure(
+    stop_sequence: int, vehicle_id: str = "1-R07-001", phase: Phase = "departure"
+) -> StopEvent:
+    return StopEvent(
+        phase=phase,
         vehicle=default_registry().vehicle(vehicle_id, "mb_oh1626"),
         trip_id="1-R07",
         stop_id="G00027",
@@ -32,7 +36,12 @@ def departure(stop_sequence: int, vehicle_id: str = "1-R07-001") -> Departure:
 
 
 def engine_corridor(capture: LiveCapture) -> Corridor:
-    corridor = Corridor(load_config(CORRIDOR_1), seed=3, on_departure=[capture.submit])
+    corridor = Corridor(
+        load_config(CORRIDOR_1),
+        seed=3,
+        on_arrival=[capture.submit],
+        on_departure=[capture.submit],
+    )
     corridor.engine = True
     return corridor
 
@@ -84,6 +93,18 @@ def test_queue_keeps_the_newest_departure_per_bus():
         ("1-R07-002", 3),
     ]
     assert capture.stats(time.monotonic())["skipped"] == 1
+
+
+def test_a_bus_is_measured_when_its_doors_open():
+    capture = live()
+    corridor = engine_corridor(capture)
+    phases = set()
+    for _ in range(1800):
+        corridor.run(1)
+        while capture.work_once(timeout=0):
+            pass
+        phases |= {r.phase for r in iter(capture.take, None)}
+    assert phases == {"arrival", "departure"}
 
 
 def test_an_older_reading_never_replaces_a_newer_one():

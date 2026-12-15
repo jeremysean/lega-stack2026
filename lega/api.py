@@ -47,16 +47,17 @@ SEED = int(os.getenv("LEGA_SEED", "7"))
 WARMUP_S = 5 * 3600
 TICK_REAL_S = 0.5
 OPERATOR_TOKEN = os.getenv("LEGA_OPERATOR_TOKEN", "")
+# Simulated second 0, set so the clock reads about now when the warm-up ends. The capture worker
+# (#4) uses it too, so Reading.measured_at and the board's generated_at share one clock. That clock
+# runs at LEGA_SPEED and drifts ahead of real time: clients compare generated_at with measured_at,
+# never with their own clock.
+SIM_EPOCH = datetime.now(timezone.utc) - timedelta(seconds=WARMUP_S)
 # No good tick for this long and the simulator counts as stalled.
 STALE_S = 10.0
 ENGINE = os.getenv("LEGA_ENGINE") == "1"
 # Corridor 1 both ways, the demo story. A laptop CPU reads about 25 frames/s (LOAD_TEST.md), and
 # every BRT route would need about 100.
 ENGINE_TRIPS = ("1-R07", "1-R08")
-# Simulated second 0, set so the clock reads about now when the warm-up ends. The capture worker
-# uses it too, so Reading.measured_at and the simulator share one clock. That clock runs LEGA_SPEED
-# times faster than the wall clock, so measured_at must not be shown as a wall time.
-SIM_EPOCH = datetime.now(timezone.utc) - timedelta(seconds=WARMUP_S)
 
 network = load_network(seed=SEED)
 log = logging.getLogger(__name__)
@@ -101,12 +102,13 @@ def _start_engine() -> LiveCapture:
     for trip in ENGINE_TRIPS:
         corridor = network.corridor(trip)
         corridor.engine = True
+        corridor.on_arrival.append(capture.submit)
         corridor.on_departure.append(capture.submit)
     capture.start()
     return capture
 
 
-# One JSON line per operator request, granted or refused (plan 3.10). Stdout, so `docker logs` keeps it.
+# One JSON line per operator request, granted or refused (plan 3.10). Stderr, which `docker logs` keeps.
 access_log = logging.getLogger("lega.access")
 access_log.setLevel(logging.INFO)
 access_log.addHandler(logging.StreamHandler())
@@ -180,7 +182,7 @@ def _cached(request: Request, data: Any) -> Response:
     body = json.dumps(jsonable_encoder(data), separators=(",", ":")).encode()
     etag = f'"{hashlib.sha256(body).hexdigest()[:16]}"'
     headers = {"Cache-Control": "public, max-age=5", "ETag": etag}
-    if request.headers.get("if-none-match") == etag:
+    if request.headers.get("if-none-match", "").removeprefix("W/") == etag:
         return Response(status_code=304, headers=headers)
     return Response(body, media_type="application/json", headers=headers)
 
@@ -258,17 +260,6 @@ async def fleet(trip: str = Query("1-R07", description="GTFS trip of the corrido
     }
 
 
-@app.get("/api/health")
-async def health_check() -> JSONResponse:
-    """200 while the simulator ticks, 503 once it has had no good tick for STALE_S seconds."""
-    now = time.monotonic()
-    engine = live.stats(now) if live else None
-    report = health.report(now) | {"engine": engine}
-    # A failing engine leaves its buses off every screen, so it counts as down too.
-    report["ok"] = report["ok"] and (engine is None or engine["ok"])
-    return JSONResponse(report, status_code=200 if report["ok"] else 503)
-
-
 @app.get("/api/vehicles/{vehicle_id}", dependencies=[Depends(operator)])
 async def vehicle(vehicle_id: str) -> dict:
     for c in network.corridors:
@@ -278,6 +269,8 @@ async def vehicle(vehicle_id: str) -> dict:
             r = bus.reading
             return {
                 "vehicle_id": bus.bus_id,
+                "bus_type": bus.vehicle.bus_type,
+                "tier": bus.vehicle.tier,
                 "trip": c.cfg["source"]["trip_id"],
                 "route": c.cfg["route"],
                 "direction": c.cfg["direction"],
@@ -295,6 +288,17 @@ async def vehicle(vehicle_id: str) -> dict:
                 "simulated": True,
             }
     raise HTTPException(404, f"unknown vehicle '{vehicle_id}'")
+
+
+@app.get("/api/health")
+async def health_check() -> JSONResponse:
+    """200 while the simulator ticks, 503 once it has had no good tick for STALE_S seconds."""
+    now = time.monotonic()
+    engine = live.stats(now) if live else None
+    report = health.report(now) | {"engine": engine}
+    # A failing engine leaves its buses off every screen, so it counts as down too.
+    report["ok"] = report["ok"] and (engine is None or engine["ok"])
+    return JSONResponse(report, status_code=200 if report["ok"] else 503)
 
 
 @app.get("/api/stops/{stop_ids}/stream")

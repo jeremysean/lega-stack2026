@@ -147,12 +147,12 @@ def test_health_endpoint_and_screens_follow_the_simulator(monkeypatch):
 
     client = TestClient(app)
     monkeypatch.setattr(api, "health", api.SimHealth())
+    monkeypatch.setattr(api, "OPERATOR_TOKEN", "t")
     api.health.ok(time.monotonic())
     assert client.get("/api/health").status_code == 200
     assert client.get("/api/stops/G00034/arrivals").json()["sim_ok"] is True
     api.health.ok(time.monotonic() - api.STALE_S - 1)
     assert client.get("/api/health").status_code == 503
     assert client.get("/api/stops/G00034/arrivals").json()["sim_ok"] is False
-    monkeypatch.setattr(api, "OPERATOR_TOKEN", "t")
-    fleet = client.get("/api/fleet", headers={"Authorization": "Bearer t"})
-    assert fleet.json()["sim_ok"] is False
+    fleet = client.get("/api/fleet", headers={"Authorization": "Bearer t"}).json()
+    assert fleet["sim_ok"] is False

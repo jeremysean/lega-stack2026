@@ -110,9 +110,11 @@ async function pipeline() {
 }
 
 async function refresh() {
+  const sent = token;
   const res = await fetch("/api/fleet?trip=" + encodeURIComponent(trip),
-    { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+    { headers: sent ? { Authorization: `Bearer ${sent}` } : {} });
   if (res.status === 401) {
+    if (token !== sent) return;
     token = prompt("Operator token");
     if (token) {
       sessionStorage.setItem("lega-operator-token", token);
