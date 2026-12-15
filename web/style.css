@@ -173,3 +173,26 @@ body.page h1 { margin: 8px 0; font-size: 26px; }
 body.page h2 { margin: 24px 0 4px; font-size: 18px; }
 body.page p { line-height: 1.5; }
 body.page a, .board-foot a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+
+/* ---------- passenger view ---------- */
+body.app main, .app-head { padding: 8px 16px; max-width: 560px; margin: 0 auto; }
+.app-head { display: flex; justify-content: space-between; align-items: center; }
+.app-name { font-weight: bold; font-size: 20px; }
+body.app h1 { margin: 8px 0 4px; font-size: 26px; }
+body.app h2 { margin: 20px 0 0; font-size: 18px; color: var(--muted); }
+body.app button, body.app select { min-height: 44px; padding: 8px 14px; font-size: 16px; color: inherit; background: var(--navy2); border: 0; border-radius: 8px; cursor: pointer; }
+body.app #locate, body.app #nearby button, body.app select { display: flex; gap: 12px; align-items: center; width: 100%; margin: 8px 0; text-align: left; }
+body.app a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+body.app :focus-visible { outline: 3px solid var(--door); outline-offset: 2px; }
+body.app [hidden] { display: none; }
+body.app .badge { width: 44px; height: 44px; flex: none; font-size: 18px; }
+.app-bus { border-bottom: 1px solid var(--navy2); }
+.app-bus summary { padding: 12px 0; cursor: pointer; }
+.app-bus summary > span { display: block; }
+.app-bus-top { display: flex !important; gap: 12px; align-items: center; }
+.app-bus .mins { font-size: 28px; }
+.app-bus.stale .meter { opacity: 0.5; }
+.app-nodata { margin-top: 8px; color: var(--muted); }
+.app-detail { padding: 0 0 12px; }
+.app-fb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
