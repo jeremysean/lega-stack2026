@@ -7,7 +7,9 @@ body { margin: 0; font-family: var(--font-ui); }
 
 /* ---------- halte display ---------- */
 body.screen { background: var(--surface-screen); color: var(--text); min-height: 100vh; }
-select { background: var(--surface-screen-raised); color: var(--text); border: 0; padding: 6px 8px; border-radius: 6px; font-size: 14px; }
+select, lega-picker input { background: var(--surface-screen-raised); color: var(--text); border: 0; padding: 6px 8px; border-radius: 6px; font-size: 14px; }
+lega-picker { display: block; }
+lega-picker input { width: 100%; min-height: 44px; padding: 8px 14px; font-size: var(--fs-16); }
 .sub { color: var(--muted); font-size: 16px; margin-top: 4px; }
 .badge { width: 56px; height: 56px; border-radius: 50%; background: var(--badge); display: grid; place-items: center; font-size: 28px; font-weight: bold; }
 .mins { font-size: 38px; font-weight: bold; }
@@ -36,6 +38,7 @@ select { background: var(--surface-screen-raised); color: var(--text); border: 0
 .halte .sim-banner { font-size: var(--fs-20); padding: var(--sp-1); }
 .halte-doors { color: var(--text-muted); font-size: var(--screen-meta); }
 .halte-right { text-align: right; }
+.halte-right lega-picker { width: 24vw; margin-bottom: var(--sp-2); }
 .halte-clock { font-size: var(--screen-clock); font-weight: bold; line-height: 1.1; }
 .halte-status { margin: 0; padding: 0 var(--sp-8); color: var(--text-muted); font-size: var(--screen-meta); }
 .halte-foot { color: var(--text-muted); font-size: var(--fs-20); padding: var(--sp-3) var(--sp-8); }
@@ -64,7 +67,7 @@ lega-level[data-state="stale"] { opacity: 0.6; }
   .halte .sim-banner { font-size: var(--fs-14); }
   .halte-head { flex-direction: column; align-items: flex-start; gap: var(--sp-2); padding: var(--sp-4); }
   .halte-right { text-align: left; width: 100%; }
-  .halte-head select { width: 100%; }
+  .halte-right lega-picker { width: 100%; }
   lega-arrival-row { grid-template-columns: 1fr; row-gap: var(--sp-3); padding: var(--sp-4); }
   .lega-bars { gap: 3px; } .lega-bars .bar { width: 6px; }
   .lega-meta { flex-direction: column; gap: var(--sp-1); }

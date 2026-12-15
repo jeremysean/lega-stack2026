@@ -1,3 +1,4 @@
+import "./components/picker.js";
 import "./components/sim-banner.js";
 import "./components/arrival-row.js";
 import { rowKey } from "./components/format.js";
@@ -16,25 +17,18 @@ const stopParam = new URLSearchParams(location.search).get("stop") || "G00034";
 const ids = stopParam.split(",").filter(Boolean);
 const path = ids.map(encodeURIComponent).join(",");
 
-const option = (value, label, selected) => {
-  const o = document.createElement("option");
-  o.value = value;
-  o.textContent = label;
-  o.selected = selected;
-  return o;
-};
-
 async function fillPicker() {
   const stops = await (await fetch("/api/stops")).json();
-  const select = $("stop-select");
-  const label = s => `${s.name} · ${s.doors || "-"} · ${s.routes.join(", ")}`;
+  const items = stops.map(s => ({ value: s.id, label: `${s.name} · ${s.doors || "-"} · ${s.routes.join(", ")}` }));
   if (ids.length > 1) {
     // A screen over several platforms has no single entry in the list, so it gets its own.
     const first = stops.find(s => s.id === ids[0]);
-    select.append(option(stopParam, `${first ? first.name : stopParam} · ${ids.length}`, true));
+    items.unshift({ value: stopParam, label: `${first ? first.name : stopParam} · ${ids.length}` });
   }
-  select.append(...stops.map(s => option(s.id, label(s), ids.length === 1 && s.id === ids[0])));
-  select.onchange = () => { location.search = `?stop=${select.value}`; };
+  const picker = $("stop-select");
+  picker.items = items;
+  picker.value = stopParam;
+  picker.addEventListener("pick", ev => { location.search = `?stop=${ev.detail}`; });
 }
 
 let shown = "";

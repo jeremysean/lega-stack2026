@@ -18,8 +18,8 @@
     <button type="button" id="locate">Use my location</button>
     <p class="sub" id="locate-status" role="status"></p>
     <div id="nearby"></div>
-    <label class="sub" for="stop-select">Or choose a bus stop</label>
-    <select id="stop-select"><option value="">Choose…</option></select>
+    <p class="sub">Or choose a bus stop</p>
+    <lega-picker id="stop-select" label="Or choose a bus stop" placeholder="Search bus stops…"></lega-picker>
     <section id="trips" hidden>
       <h2 id="trips-stop"></h2>
       <p class="sub">Choose the platform where you wait. Then pick your route and direction.</p>
@@ -52,6 +52,7 @@
     Concept for Transjakarta. Not affiliated.
   </footer>
 
+<script type="module" src="components/picker.js"></script>
 <script src="pin.js"></script>
 </body>
 </html>

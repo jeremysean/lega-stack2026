@@ -15,3 +15,4 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 - Security headers with a CSP on every response, CORS limited to listed origins, a per-IP limit on stream connects, and the 404 and privacy pages ([#73](https://github.com/jeremysean/lega-stack2026/pull/73)).
 - Passenger view (`web/app.html`): pick a bus stop, see each direction's next buses with the level per area and the door group, open a bus for its load and "Was this right?", in Indonesian and English ([#74](https://github.com/jeremysean/lega-stack2026/pull/74)).
 - Bus stop screen rebuilt for a 1080p panel read from 6 m: three buses, the level of each area in 100 px words, built from five shared web components ([#35](https://github.com/jeremysean/lega-stack2026/issues/35)).\n
+- Bus stop pickers on the bus stop screen, the passenger view and the pinned page are search boxes: type part of a name to find one of the 527 platforms.
