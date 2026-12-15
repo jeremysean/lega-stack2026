@@ -14,4 +14,5 @@ COPY web web
 USER nobody
 EXPOSE 8000
 # One process, the simulator lives in memory. Open event streams never end, so shutdown needs a limit.
-CMD ["python", "-m", "uvicorn", "lega.api:app", "--host", "0.0.0.0", "--port", "8000", "--timeout-graceful-shutdown", "3"]
+# Only Caddy can reach the app, so trusting X-Forwarded-For from any address is safe and logs real clients.
+CMD ["python", "-m", "uvicorn", "lega.api:app", "--host", "0.0.0.0", "--port", "8000", "--timeout-graceful-shutdown", "3", "--forwarded-allow-ips", "*"]

@@ -12,10 +12,13 @@ import json
 import random
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import datetime
 from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
+from . import models
+from .models import Phase
 from .registry import Registry, SimVehicle, default_registry
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -49,12 +52,17 @@ class Reading:
     levels: dict[str, str]
     load_factor: float
     simulated: bool = True
+    model_version: str | None = None  # set when the engine measured it, None for simulator truth
 
 
 @dataclass(frozen=True)
-class Departure:
-    """A bus leaving a stop: the event that triggers a capture. women and mixed are the simulated truth."""
+class StopEvent:
+    """A bus at a stop: the event that triggers a capture. women and mixed are the simulated truth.
 
+    phase "arrival": the doors open, before anyone alights. phase "departure": the doors have closed.
+    """
+
+    phase: Phase
     vehicle: SimVehicle
     trip_id: str
     stop_id: str
@@ -92,9 +100,12 @@ class Corridor:
     next_dispatch_s: float = 0.0
     dispatched: int = 0
     registry: Registry = field(default_factory=default_registry)
-    on_departure: list[Callable[[Departure], None]] = field(default_factory=list)
+    on_arrival: list[Callable[[StopEvent], None]] = field(default_factory=list)
+    on_departure: list[Callable[[StopEvent], None]] = field(default_factory=list)
     # Time asked for but not yet stepped, because it was less than one step.
     carry_s: float = 0.0
+    # True once the capture worker measures this corridor: departures then wait for apply().
+    engine: bool = False
 
     def __post_init__(self) -> None:
         self.rng = random.Random(self.seed)
@@ -132,9 +143,28 @@ class Corridor:
         jitter = self.rng.uniform(-0.25, 0.25)
         self.next_dispatch_s = self.time_s + self.cfg["headway_s"] * (1 + jitter)
 
+    def _event(self, bus: Bus, phase: Phase) -> StopEvent:
+        return StopEvent(
+            phase=phase,
+            vehicle=bus.vehicle,
+            trip_id=self.cfg["source"]["trip_id"],
+            stop_id=self.stops[bus.stop_index]["id"],
+            stop_sequence=bus.stop_index,
+            women=bus.women,
+            mixed=bus.mixed,
+            trip_started_s=bus.started_s,
+            time_s=self.time_s,
+        )
+
+    def _terminus(self, i: int) -> bool:
+        return i >= len(self.stops) - 1 and not self.cfg.get("loop", False)
+
     def _arrive(self, bus: Bus) -> None:
         i = bus.stop_index
         stop = self.stops[i]
+        # Counted before anyone alights. Sent once the bus state is final, so a failing handler
+        # can't leave the bus between stops.
+        event = self._event(bus, "arrival")
         alight_w = round(bus.women * stop["alight_share"])
         alight_m = round(bus.mixed * stop["alight_share"])
         bus.women -= alight_w
@@ -156,29 +186,53 @@ class Corridor:
                 bus.women += 1
         bus.state = "dwell"
         bus.remaining_s = BASE_DWELL_S + DWELL_PER_RIDER_S * (boarded + alight_w + alight_m)
+        # A new bus is empty at its first stop, and nobody waits for a regular trip at its last.
+        if i > 0 and not self._terminus(i):
+            for handler in self.on_arrival:
+                handler(event)
+
+    def apply(self, r: models.Reading, time_s: float) -> None:
+        """Show an engine reading on its bus unless the bus is gone or shows a newer stop."""
+        bus = next((b for b in self.buses if b.vehicle.vehicle_id == r.vehicle_id), None)
+        if bus is None or (bus.reading and bus.reading.stop_index > r.stop_sequence):
+            return
+        v = bus.vehicle
+        levels: dict[str, str]
+        if r.areas:
+            women = next(a for a in r.areas if a.area == "women")
+            mixed = next(a for a in r.areas if a.area == "mixed")
+            counts = (women.passengers, mixed.passengers)
+            levels = {"women": women.level, "mixed": mixed.level, "bus": r.level}
+        else:
+            # T2 has one level for the whole bus. Both areas show it, split by floor share.
+            w = round(r.passengers * v.women_cap / v.capacity)
+            counts = (w, r.passengers - w)
+            levels = {"women": r.level, "mixed": r.level, "bus": r.level}
+        bus.reading = Reading(
+            bus_id=bus.bus_id,
+            stop_index=r.stop_sequence,
+            time_s=time_s,
+            women=counts[0],
+            mixed=counts[1],
+            levels=levels,
+            load_factor=r.load_factor,
+            simulated=r.simulated,
+            model_version=r.model_version,
+        )
 
     def _depart(self, bus: Bus) -> None:
-        bus.reading = self.make_reading(bus)
-        event = Departure(
-            vehicle=bus.vehicle,
-            trip_id=self.cfg["source"]["trip_id"],
-            stop_id=self.stops[bus.stop_index]["id"],
-            stop_sequence=bus.stop_index,
-            women=bus.women,
-            mixed=bus.mixed,
-            trip_started_s=bus.started_s,
-            time_s=self.time_s,
-        )
-        last = bus.stop_index >= len(self.stops) - 1
+        if not self.engine:
+            bus.reading = self.make_reading(bus)
+        event = self._event(bus, "departure")
+        if bus.stop_index >= len(self.stops) - 1:
+            bus.state = "done"
+        else:
+            bus.state = "travel"
+            bus.remaining_s = self.segments[bus.stop_index] * self.rng.uniform(0.9, 1.2)
         # Everyone leaves at a regular trip's last stop, so there is nothing to measure.
-        if not last or self.cfg.get("loop", False):
+        if not self._terminus(bus.stop_index):
             for handler in self.on_departure:
                 handler(event)
-        if last:
-            bus.state = "done"
-            return
-        bus.state = "travel"
-        bus.remaining_s = self.segments[bus.stop_index] * self.rng.uniform(0.9, 1.2)
 
     def step(self, dt: float = 1.0) -> None:
         self.time_s += dt
@@ -226,11 +280,14 @@ class Corridor:
             eta += 25 + self.segments[k]
         return eta
 
-    def arrivals(self, stop_id: str, limit: int = 3) -> list[dict]:
-        target = self.stop_index(stop_id)
+    def boards_at(self, stop_id: str) -> bool:
         # A regular trip ends at its last stop, so nobody can board there. A loop trip's last
         # stop is a real call on the way back to where it started.
-        if target == len(self.stops) - 1 and not self.cfg.get("loop", False):
+        return self.stop_index(stop_id) < len(self.stops) - 1 or bool(self.cfg.get("loop", False))
+
+    def arrivals(self, stop_id: str, limit: int = 3) -> list[dict]:
+        target = self.stop_index(stop_id)
+        if not self.boards_at(stop_id):
             return []
         out = []
         for bus in self.buses:
@@ -241,6 +298,7 @@ class Corridor:
             out.append(
                 {
                     "route": self.cfg["route"],
+                    "stop_id": stop_id,
                     "direction": f"Toward {self.stops[target]['toward']}",
                     "bus_id": bus.bus_id,
                     "eta_min": max(1, round(self.eta_s(bus, target) / 60)),
@@ -255,6 +313,7 @@ class Corridor:
                     },
                     "bus_type": bus.vehicle.bus_type,
                     "tier": bus.vehicle.tier,
+                    "model_version": r.model_version,
                     "simulated": r.simulated,
                 }
             )
@@ -282,6 +341,7 @@ class Corridor:
                     "bus_type": bus.vehicle.bus_type,
                     "bus_model": bus.vehicle.bus_model,
                     "tier": bus.vehicle.tier,
+                    "model_version": bus.reading.model_version if bus.reading else None,
                     "simulated": True,
                 }
             )
@@ -323,14 +383,39 @@ class Network:
         for stop_id, corridors in self.serving.items():
             s = self.stop(stop_id)
             routes = sorted({c.cfg["route"] for c in corridors})
-            out.append({"id": stop_id, "name": s["name"], "doors": s["doors"], "routes": routes})
+            out.append(
+                {
+                    "id": stop_id,
+                    "name": s["name"],
+                    "doors": s["doors"],
+                    "routes": routes,
+                    "lat": s["lat"],
+                    "lon": s["lon"],
+                }
+            )
         return sorted(out, key=lambda s: (s["name"], s["doors"]))
 
-    def arrivals(self, stop_ids: list[str], limit: int = 5) -> list[dict]:
+    def trips(self, stop_id: str) -> list[dict]:
+        """Route and direction of every trip a passenger can board at this platform."""
+        return sorted(
+            (
+                {
+                    "trip": c.cfg["source"]["trip_id"],
+                    "route": c.cfg["route"],
+                    "direction": f"Toward {c.stops[c.stop_index(stop_id)]['toward']}",
+                }
+                for c in self.serving[stop_id]
+                if c.boards_at(stop_id)
+            ),
+            key=lambda t: (t["route"], t["direction"]),
+        )
+
+    def arrivals(self, stop_ids: list[str], limit: int = 5, trip: str | None = None) -> list[dict]:
         out = [
             a
             for stop_id in stop_ids
             for c in self.serving[stop_id]
+            if trip is None or c.cfg["source"]["trip_id"] == trip
             for a in c.arrivals(stop_id, limit)
         ]
         # A loop bus can call at two of the platforms one screen covers. Show its first call.
@@ -338,6 +423,10 @@ class Network:
         for a in sorted(out, key=lambda a: a["eta_min"]):
             first.setdefault(a["bus_id"], a)
         return list(first.values())[:limit]
+
+    def apply(self, r: models.Reading, epoch: datetime) -> None:
+        """An engine reading, timed by the clock whose simulated second 0 is `epoch`."""
+        self.corridor(r.trip_id).apply(r, (r.measured_at - epoch).total_seconds())
 
     def corridor(self, trip_id: str) -> Corridor:
         for c in self.corridors:
