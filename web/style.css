@@ -95,17 +95,17 @@ body.halte lega-picker input { background: var(--surface-ops); color: var(--ink)
 .halte .empty, .halte-status { margin: 0; padding: calc(20 * var(--u)) calc(24 * var(--u)); color: var(--text-muted-ops); font-size: calc(20 * var(--u)); }
 
 lega-arrival-row { height: calc(130 * var(--u)); border-bottom: 1px solid var(--line-ops); }
-lega-arrival-row[data-state="stale"] .lega-dest { opacity: 0.6; }
+lega-arrival-row[data-state="stale"] lega-bus-glyph { opacity: 0.6; }
 .lega-dest { display: flex; flex-direction: column; gap: calc(5 * var(--u)); }
 .lega-to { font-size: calc(30 * var(--u)); font-weight: bold; line-height: 1.1; }
 .lega-door { margin-left: calc(12 * var(--u)); color: var(--text-muted-ops); font-size: calc(16 * var(--u)); font-weight: normal; }
 .lega-bus { display: flex; align-items: center; gap: calc(12 * var(--u)); font-size: calc(22 * var(--u)); font-weight: bold; }
 lega-bus-glyph svg { display: block; width: auto; height: calc(24 * var(--u)); }
-.body.l0 { fill: var(--level-nodata); } .body.l1 { fill: var(--level-seats); } .body.l2 { fill: var(--level-standing); }
-.body.l3 { fill: var(--level-crowded); } .body.l4 { fill: var(--level-full); }
-.window { fill: var(--surface-board); opacity: 0.75; }
-.wheel { fill: var(--ink); }
-.joint { fill: var(--line-strong-ops); }
+lega-bus-glyph .body.l0 { fill: var(--level-nodata); } lega-bus-glyph .body.l1 { fill: var(--level-seats); } lega-bus-glyph .body.l2 { fill: var(--level-standing); }
+lega-bus-glyph lega-bus-glyph .body.l3 { fill: var(--level-crowded); } lega-bus-glyph .body.l4 { fill: var(--level-full); }
+lega-bus-glyph .window { fill: var(--surface-board); opacity: 0.75; }
+lega-bus-glyph .wheel { fill: var(--ink); }
+lega-bus-glyph .joint { fill: var(--line-strong-ops); }
 lega-level[data-level="SEATS_AVAILABLE"] { color: var(--level-seats-fg); }
 lega-level[data-level="STANDING"] { color: var(--level-standing-fg); }
 lega-level[data-level="CROWDED"] { color: var(--level-crowded-fg); }
