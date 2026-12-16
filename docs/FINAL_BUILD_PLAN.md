@@ -526,8 +526,8 @@ Unseen layout test set, as Judge 1 asked. No frame here is used in training, and
 | Door view | Same dataset, door cameras | 82 (182), 9 of them empty | Closest public angle to a TJ door camera |
 | Bus aisle, fisheye | [Bus Head Detection](https://universe.roboflow.com/hihi159753/bus-head-detection-qlwge) (Roboflow, CC BY 4.0), real camera frames only | 21 (183) | Unseen layout, low light |
 | TJ cabin CCTV | Neutral TV news clips of TJ cabin cameras, faces blurred. So far 1 clip (`nHsBe3Q0mNk`) | 6 so far (heads to label) | Real TJ camera angle |
-| TJ eye level | Our 42 frames from passenger and bus fan videos (`docs/TJ_FOOTAGE_LOG.md`) | 42 | TJ cabins at every level. Level labels and kappa come from this slice |
-| Empty bus | The 9 empty door view frames and the empty frames among the TJ 42 | about 20 | False heads |
+| TJ eye level | Our clear frames from passenger, bus fan and ride vlog videos: 40 from clips 1 to 9 and 47 from clips 13 to 18 (`docs/TJ_FOOTAGE_LOG.md`) | 87 | TJ cabins at every level. Level labels and kappa come from this slice |
+| Empty bus | The 9 empty door view frames and the empty frames among the TJ eye level frames | about 20 | False heads |
 | Blocked aisle | Frames where front passengers hide the rear, picked from the slices above | 20 | Far-aisle misses |
 | TJ footage, if it arrives | Clips from PPID | any | Real target |
 
@@ -555,7 +555,7 @@ Metrics: level accuracy (4 steps), within-one-level rate, count error, false hea
 Report rule: show each slice as its own row. Never merge them into one flattering number. Present XiamenBus numbers only with their caveat (its test shares cameras with its training set).
 
 Rules for TJ footage (item 30):
-- Footage we collect ourselves (news clips, passenger and bus fan videos, the TJ 42, PPID clips) is evaluation only. Never train on it.
+- Footage we collect ourselves (news clips, passenger and bus fan videos, the TJ eye level frames, PPID clips) is evaluation only. Never train on it.
 - A public dataset with an open licence may be used for training, even when it shows TJ scenes. Name the source and licence, and keep the frames out of `lega-stack2026`. The TJ bus stop CCTV set above is the only one so far. A third party uploaded it, so TJ never released it themselves.
 - Use news segments and official TJ uploads with neutral cabin scenes only. Skip incident and harassment clips (theft, crashes, harassment), because they show victims who never agreed to this use. Blurring does not change that.
 - Label on clear frames (changed 16 Dec). The engine sees clear frames in production, and blur cuts what the champion finds from 47% to 26% of visible heads, so a blurred test understates it. Clear frames stay on a local disk outside every repo, go to nobody outside the team and are deleted after the Final. Record each frame's SHA-256 in `docs/tj_clear_frames.sha256`. Keep the blurred set for the champion's blurred baseline and for anything shown outside the team, including the deck and the video.
