@@ -34,9 +34,6 @@ lega-picker input { width: 100%; min-height: 44px; padding: 8px 14px; font-size:
 
 /* ---------- operator dashboard ---------- */
 body.dash { background: var(--surface-ops); color: var(--ink); }
-.dash-head { padding: 20px 28px 0; }
-.dash-head h1 { margin: 0 0 6px; font-size: 24px; }
-.dash-head .sub { color: var(--text-muted-ops); font-size: 14px; }
 .corridor { position: relative; height: 170px; margin: 30px 60px 10px; }
 .corridor .line { position: absolute; top: 60px; left: 0; right: 0; height: 4px; background: var(--line-strong-ops); border-radius: 2px; }
 .stop { position: absolute; top: 54px; transform: translateX(-50%); }
@@ -70,6 +67,50 @@ body.dash { background: var(--surface-ops); color: var(--ink); }
 .mini-meter .bar.off { background: var(--line-ops); }
 .dash-foot { color: var(--text-muted-ops); font-size: 13px; padding: 12px 28px 28px; }
 
+/* ---------- operator monitor: every route at once ---------- */
+.alerts:empty { display: none; }
+.ops-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 14px 28px; background: var(--surface-ops-card); border-bottom: 1px solid var(--line-ops); }
+.ops-bar h1 { margin: 0; color: var(--brand-blue); font-size: 26px; }
+.ops-bar .legend { margin: 0 0 0 auto; }
+.ops-kpis { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.ops-kpis div { min-width: 96px; padding: 6px 14px; border: 1px solid var(--line-ops); border-radius: var(--radius-md); background: var(--surface-ops); }
+.ops-kpis div.bad { border-color: var(--level-full); box-shadow: inset 4px 0 0 var(--level-full); }
+.ops-kpis dt { color: var(--text-muted-ops); font-size: var(--fs-12); }
+.ops-kpis dd { margin: 2px 0 0; font-size: 24px; font-weight: bold; }
+.ops-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr) 280px; gap: 16px; align-items: start; padding: 16px 28px 0; }
+.ops-routes, .ops-map, .ops-side { background: var(--surface-ops-card); border: 1px solid var(--line-ops); border-radius: var(--radius-md); }
+.ops-routes { max-height: 640px; overflow-y: auto; padding: 8px; }
+.ops-filter { position: sticky; top: 0; z-index: 1; display: flex; gap: 8px; padding: 0 0 8px; background: var(--surface-ops-card); }
+.ops-filter button { flex: 1; min-height: 44px; border: 1px solid var(--line-ops); border-radius: var(--radius-md); background: var(--surface-ops); color: var(--ink); font: inherit; cursor: pointer; }
+.ops-filter button[aria-pressed="true"] { border-color: var(--brand-blue); background: var(--brand-blue); color: var(--text); font-weight: bold; }
+.ops-route { display: grid; grid-template-columns: 40px 1fr; column-gap: 10px; align-items: center; width: 100%; min-height: 44px; padding: 8px; border: 0; border-radius: var(--radius-md); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ops-route:hover { background: var(--surface-ops); }
+.ops-route.on { background: var(--surface-ops); box-shadow: inset 4px 0 0 var(--brand-blue); }
+.ops-route lega-route-badge { grid-row: 1 / 3; width: 36px; height: 36px; font-size: 14px; }
+.ops-route-name { font-weight: bold; }
+.ops-route-count { color: var(--text-muted-ops); font-size: var(--fs-12); }
+.ops-strip { position: relative; grid-column: 1 / -1; height: 8px; margin: 10px 4px 4px; border-radius: 4px; background: var(--line-ops); }
+.ops-strip i { position: absolute; top: -2px; width: 8px; height: 12px; border-radius: 3px; transform: translateX(-50%); }
+.ops-strip i.alert { box-shadow: 0 0 0 2px var(--level-full); }
+.ops-map { padding: 10px 12px; }
+.ops-map svg { display: block; width: 100%; height: auto; max-height: 600px; border-radius: var(--radius-md); background: var(--surface-ops); }
+.ops-map .sub { margin: 8px 0 0; color: var(--text-muted-ops); font-size: var(--fs-12); }
+.map-line { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.4; cursor: pointer; }
+.map-line:hover { opacity: 0.85; }
+.map-line.on { stroke-width: 5; opacity: 1; }
+.map-stop { fill: var(--surface-ops-card); stroke: var(--ink); stroke-width: 1; }
+.map-bus circle { stroke: var(--surface-ops-card); stroke-width: 1.5; }
+.map-bus.l0 circle { fill: var(--level-nodata-fg); } .map-bus.l1 circle { fill: var(--level-seats-fg); } .map-bus.l2 circle { fill: var(--level-standing-fg); }
+.map-bus.l3 circle { fill: var(--level-crowded-fg); } .map-bus.l4 circle { fill: var(--level-full-fg); }
+.map-bus.alert circle { stroke: var(--level-full); stroke-width: 3; }
+.map-bus text { fill: var(--text); font-size: 11px; font-weight: bold; pointer-events: none; }
+.ops-side { max-height: 640px; padding: 12px; overflow-y: auto; }
+.ops-side h2 { margin: 0 0 8px; font-size: 18px; }
+.ops-queue { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ops-alert { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 44px; padding: 8px; border: 1px solid var(--line-ops); border-left: 4px solid var(--level-full); border-radius: var(--radius-md); background: var(--surface-ops); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ops-alert lega-route-badge { width: 32px; height: 32px; font-size: 13px; }
+@media (max-width: 1100px) { .ops-grid { grid-template-columns: 1fr; } .ops-routes { max-height: 320px; } }
+
 /* ---------- bus stop screen, concept C. Sizes are in u, 1/1600 of the window width, so the 1600 px
    semifinal mockup scales to any 16:9 panel ---------- */
 body.halte { --u: 0.0625vw; display: flex; flex-direction: column; background: var(--surface-board); color: var(--ink); }
@@ -80,7 +121,7 @@ body.halte { --u: 0.0625vw; display: flex; flex-direction: column; background: v
 .halte-doors { color: var(--text-muted-ops); font-size: calc(20 * var(--u)); }
 .halte-head lega-picker { width: calc(300 * var(--u)); margin-left: auto; }
 body.halte lega-picker input { background: var(--surface-ops); color: var(--ink); border: 1px solid var(--line-ops); }
-.halte .badge { flex: none; width: calc(46 * var(--u)); height: calc(46 * var(--u)); background: var(--route-red); color: var(--text); font-size: calc(20 * var(--u)); }
+.halte lega-route-badge { width: calc(46 * var(--u)); height: calc(46 * var(--u)); font-size: calc(20 * var(--u)); }
 
 .halte-body { display: grid; flex: 1; grid-template-columns: calc(496 * var(--u)) 1fr; gap: calc(28 * var(--u)); padding: 0 calc(44 * var(--u)) calc(14 * var(--u)); }
 .halte-side { display: flex; flex-direction: column; gap: calc(18 * var(--u)); }
@@ -100,12 +141,15 @@ lega-arrival-row[data-state="stale"] lega-bus-glyph { opacity: 0.6; }
 .lega-to { font-size: calc(30 * var(--u)); font-weight: bold; line-height: 1.1; }
 .lega-door { margin-left: calc(12 * var(--u)); color: var(--text-muted-ops); font-size: calc(16 * var(--u)); font-weight: normal; }
 .lega-bus { display: flex; align-items: center; gap: calc(12 * var(--u)); font-size: calc(22 * var(--u)); font-weight: bold; }
-lega-bus-glyph svg { display: block; width: auto; height: calc(24 * var(--u)); }
+lega-bus-glyph svg { display: block; width: auto; height: calc(42 * var(--u)); overflow: visible; }
 lega-bus-glyph .body.l0 { fill: var(--level-nodata); } lega-bus-glyph .body.l1 { fill: var(--level-seats); } lega-bus-glyph .body.l2 { fill: var(--level-standing); }
 lega-bus-glyph .body.l3 { fill: var(--level-crowded); } lega-bus-glyph .body.l4 { fill: var(--level-full); }
-lega-bus-glyph .window { fill: var(--surface-board); opacity: 0.75; }
-lega-bus-glyph .wheel { fill: var(--ink); }
-lega-bus-glyph .joint { fill: var(--line-strong-ops); }
+lega-bus-glyph .glass { fill: var(--bus-glass); fill-opacity: 0.82; }
+lega-bus-glyph .mirror { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; }
+lega-bus-glyph .pod { fill: var(--bus-pod); }
+lega-bus-glyph .split { stroke: var(--bus-glass); stroke-width: 3; }
+lega-bus-glyph .bellows { fill: var(--bus-bellows); } lega-bus-glyph .fold { stroke: var(--bus-fold); stroke-width: 0.8; }
+lega-bus-glyph .arch { fill: var(--surface-board); } lega-bus-glyph .tyre { fill: var(--bus-tyre); } lega-bus-glyph .hub { fill: var(--bus-hub); }
 lega-level[data-level="SEATS_AVAILABLE"] { color: var(--level-seats-fg); }
 lega-level[data-level="STANDING"] { color: var(--level-standing-fg); }
 lega-level[data-level="CROWDED"] { color: var(--level-crowded-fg); }
@@ -147,6 +191,23 @@ lega-level[data-state="nodata"] { color: var(--level-nodata-fg); }
   .halte-ticker { grid-template-columns: 1fr; }
 }
 
+/* ---------- route badge, shared ---------- */
+lega-route-badge { display: inline-grid; place-items: center; flex: none; border-radius: 50%; background: var(--route-other); color: var(--route-other-fg); font-weight: bold; line-height: 1; }
+lega-route-badge[data-line="1"] { background: var(--route-1); color: var(--route-1-fg); }
+lega-route-badge[data-line="2"] { background: var(--route-2); color: var(--route-2-fg); }
+lega-route-badge[data-line="3"] { background: var(--route-3); color: var(--route-3-fg); }
+lega-route-badge[data-line="4"] { background: var(--route-4); color: var(--route-4-fg); }
+lega-route-badge[data-line="5"] { background: var(--route-5); color: var(--route-5-fg); }
+lega-route-badge[data-line="6"] { background: var(--route-6); color: var(--route-6-fg); }
+lega-route-badge[data-line="7"] { background: var(--route-7); color: var(--route-7-fg); }
+lega-route-badge[data-line="8"] { background: var(--route-8); color: var(--route-8-fg); }
+lega-route-badge[data-line="9"] { background: var(--route-9); color: var(--route-9-fg); }
+lega-route-badge[data-line="10"] { background: var(--route-10); color: var(--route-10-fg); }
+lega-route-badge[data-line="11"] { background: var(--route-11); color: var(--route-11-fg); }
+lega-route-badge[data-line="12"] { background: var(--route-12); color: var(--route-12-fg); }
+lega-route-badge[data-line="13"] { background: var(--route-13); color: var(--route-13-fg); }
+lega-route-badge[data-line="14"] { background: var(--route-14); color: var(--route-14-fg); }
+
 /* ---------- pinned route page ---------- */
 body.pin main { padding: 16px; max-width: 560px; margin: 0 auto; }
 body.pin h1 { margin: 0; font-size: 26px; }
@@ -174,25 +235,81 @@ body.page h2 { margin: 24px 0 4px; font-size: 18px; }
 body.page p { line-height: 1.5; }
 body.page a, .board-foot a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
 
-/* ---------- passenger view ---------- */
-body.app main, .app-head { padding: 8px 16px; max-width: 560px; margin: 0 auto; }
-.app-head { display: flex; justify-content: space-between; align-items: center; }
+/* ---------- passenger view: a light page in the TJ app's style ---------- */
+body.app { background: var(--surface-board); color: var(--ink); min-height: 100vh; }
+body.app main, .app-head { max-width: 560px; margin: 0 auto; }
+.app-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: var(--brand-blue); color: var(--text); max-width: none; }
 .app-name { font-weight: bold; font-size: 20px; }
 body.app h1 { margin: 8px 0 4px; font-size: 26px; }
-body.app h2 { margin: 20px 0 0; font-size: 18px; color: var(--muted); }
-body.app button, body.app select { min-height: 44px; padding: 8px 14px; font-size: 16px; color: inherit; background: var(--navy2); border: 0; border-radius: 8px; cursor: pointer; }
-body.app #locate, body.app #nearby button, body.app select { display: flex; gap: 12px; align-items: center; width: 100%; margin: 8px 0; text-align: left; }
-body.app a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
-body.app :focus-visible { outline: 3px solid var(--door); outline-offset: 2px; }
+body.app .sub { color: var(--text-muted-ops); font-size: var(--fs-14); }
+body.app button, body.app select { min-height: 44px; padding: 8px 14px; font-size: var(--fs-16); color: inherit; font-family: inherit; background: var(--surface-ops); border: 0; border-radius: var(--radius-md); cursor: pointer; }
+.app-head .app-lang { background: transparent; border: 1px solid var(--text); color: var(--text); }
+body.app a { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand-blue); }
+body.app :focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 2px; }
 body.app [hidden] { display: none; }
-body.app .badge { width: 44px; height: 44px; flex: none; font-size: 18px; }
-.app-bus { border-bottom: 1px solid var(--navy2); }
-.app-bus summary { padding: 12px 0; cursor: pointer; }
-.app-bus summary > span { display: block; }
-.app-bus-top { display: flex !important; gap: 12px; align-items: center; }
-.app-bus .mins { font-size: 28px; }
-.app-bus.stale .meter { opacity: 0.5; }
-.app-nodata { margin-top: 8px; color: var(--muted); }
-.app-detail { padding: 0 0 12px; }
+body.app lega-picker input { width: 100%; background: var(--surface-board); color: var(--ink); border: 1px solid var(--line-ops); }
+body.app .board-foot { color: var(--text-muted-ops); }
+body.app .board-foot a { color: inherit; }
+.app-hero { margin: 0 -16px; padding: 12px 16px 20px; background: var(--brand-blue); color: var(--text); }
+.app-hero h1 { margin: 0; }
+.app-hero p { margin: 4px 0 12px; }
+.app-hero #locate { width: 100%; margin-top: 8px; background: var(--surface-board); color: var(--brand-blue); font-weight: bold; }
+body.app main { padding: 0 16px 16px; }
+.app-status { margin: 4px 0; color: var(--text-muted-ops); font-size: var(--fs-14); }
+.app-hero .app-status { color: var(--text); }
+.app-status:empty { display: none; }
+.app-tabs { display: flex; gap: 8px; margin: 16px 0 8px; }
+.app-tabs button[aria-pressed="true"], .chip[aria-pressed="true"] { background: var(--brand-blue); color: var(--text); font-weight: bold; }
+.app-list { display: grid; gap: 10px; }
+body.app .app-card { display: grid; gap: 2px; width: 100%; min-height: 44px; padding: 12px 14px; text-align: left; background: var(--surface-ops); border-radius: var(--radius-lg); color: var(--ink); text-decoration: none; }
+.app-card b { font-size: var(--fs-16); }
+.app-tag { justify-self: start; padding: 1px 8px; border-radius: var(--radius-sm); background: var(--line-ops); color: var(--text-muted-ops); font-size: var(--fs-12); font-weight: bold; }
+body.app .app-route-card { grid-template-columns: 44px 1fr; align-items: center; column-gap: 12px; }
+.app-route-card lega-route-badge, .app-route-head lega-route-badge { width: 44px; height: 44px; font-size: var(--fs-16); }
+.app-route-card span span { display: block; }
+body.app .app-back { margin-top: 8px; }
+.chips { display: flex; gap: 8px; margin: 12px 0; overflow-x: auto; padding-bottom: 4px; }
+body.app .chip { flex: none; min-width: 44px; border-radius: 999px; background: color-mix(in srgb, var(--chip, var(--route-other)) 28%, var(--surface-board)); font-weight: bold; }
+body.app .chip[aria-pressed="true"] { background: var(--chip, var(--route-other)); color: var(--chip-fg, var(--route-other-fg)); }
+body.app .chip[data-line="all"] { --chip: var(--brand-blue); --chip-fg: var(--text); }
+.app-dir h2 { margin: 16px 0 8px; font-size: var(--fs-16); color: var(--text-muted-ops); }
+.app-bus { margin-bottom: 10px; border-radius: var(--radius-lg); background: var(--surface-ops); }
+.app-bus summary { display: grid; gap: 8px; padding: 14px; cursor: pointer; list-style: none; }
+.app-bus summary::-webkit-details-marker { display: none; }
+.app-bus-top { display: flex; align-items: center; gap: 10px; }
+.app-bus lega-route-badge { width: 40px; height: 40px; font-size: var(--fs-16); }
+.lega-plate { padding: 2px 10px; border-radius: var(--radius-sm); background: var(--route-red); color: var(--text); font-size: var(--fs-16); font-weight: bold; }
+.app-eta { display: grid; margin-left: auto; text-align: right; }
+.app-bus .mins { color: var(--eta); font-size: 28px; font-weight: bold; }
+.app-level { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: bold; }
+.app-level lega-bus-glyph svg, .rv-bus lega-bus-glyph svg { display: block; width: auto; height: 34px; }
+.app-areas, .fresh { color: var(--text-muted-ops); font-size: var(--fs-14); }
+.app-bus.stale lega-bus-glyph { opacity: 0.6; }
+.app-nodata { color: var(--text-muted-ops); }
+.app-detail { padding: 0 14px 12px; }
 .app-fb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.app-fb button { background: var(--surface-board); border: 1px solid var(--line-ops); }
+.app-route-head { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.rv { margin: 12px 0 0; padding: 0 0 0 22px; list-style: none; border-left: 4px solid var(--brand-blue); }
+.rv-stop, .rv-gap { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 6px 0; }
+.rv-stop::before { content: ""; position: absolute; left: -31px; width: 12px; height: 12px; border: 3px solid var(--brand-blue); border-radius: 50%; background: var(--surface-board); }
+.rv-name { font-weight: bold; }
+.rv-gap { padding-left: 4px; }
+.rv-bus { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: var(--radius-md); background: var(--surface-ops); font-weight: bold; }
+.rv-bus .lega-plate { font-size: var(--fs-12); }
+.chips::-webkit-scrollbar { height: 4px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body.app .chip[data-line="1"] { --chip: var(--route-1); --chip-fg: var(--route-1-fg); }
+body.app .chip[data-line="2"] { --chip: var(--route-2); --chip-fg: var(--route-2-fg); }
+body.app .chip[data-line="3"] { --chip: var(--route-3); --chip-fg: var(--route-3-fg); }
+body.app .chip[data-line="4"] { --chip: var(--route-4); --chip-fg: var(--route-4-fg); }
+body.app .chip[data-line="5"] { --chip: var(--route-5); --chip-fg: var(--route-5-fg); }
+body.app .chip[data-line="6"] { --chip: var(--route-6); --chip-fg: var(--route-6-fg); }
+body.app .chip[data-line="7"] { --chip: var(--route-7); --chip-fg: var(--route-7-fg); }
+body.app .chip[data-line="8"] { --chip: var(--route-8); --chip-fg: var(--route-8-fg); }
+body.app .chip[data-line="9"] { --chip: var(--route-9); --chip-fg: var(--route-9-fg); }
+body.app .chip[data-line="10"] { --chip: var(--route-10); --chip-fg: var(--route-10-fg); }
+body.app .chip[data-line="11"] { --chip: var(--route-11); --chip-fg: var(--route-11-fg); }
+body.app .chip[data-line="12"] { --chip: var(--route-12); --chip-fg: var(--route-12-fg); }
+body.app .chip[data-line="13"] { --chip: var(--route-13); --chip-fg: var(--route-13-fg); }
+body.app .chip[data-line="14"] { --chip: var(--route-14); --chip-fg: var(--route-14-fg); }

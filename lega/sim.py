@@ -325,6 +325,20 @@ class Corridor:
         out.sort(key=lambda a: a["eta_min"])
         return out[:limit]
 
+    def live_buses(self) -> list[dict]:
+        """Every bus of the trip with the levels of its last reading, for the passenger route view."""
+        return [
+            {
+                "bus_id": bus.bus_id,
+                "position": bus.stop_index + (0.5 if bus.state == "travel" else 0.0),
+                "bus_type": bus.vehicle.bus_type,
+                "tier": bus.vehicle.tier,
+                "levels": bus.reading.levels if bus.reading else None,
+                "measured_ago_s": round(self.time_s - bus.reading.time_s) if bus.reading else None,
+            }
+            for bus in self.buses
+        ]
+
     def fleet(self) -> list[dict]:
         """Corridor view for the operator monitor, with a simple bunching flag."""
         rows: list[dict[str, Any]] = []

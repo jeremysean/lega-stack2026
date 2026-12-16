@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lega · Seberapa penuh bus berikutnya</title>
 <meta name="description" content="See how full each upcoming Transjakarta bus is, for the whole bus and the women's area. Simulated data.">
-<meta name="theme-color" content="#121a2b">
+<meta name="theme-color" content="#1d4a9d">
 <meta property="og:title" content="Lega · How full is the next bus?">
 <meta property="og:description" content="Level per bus and per area at your bus stop. Concept for Transjakarta, simulated data.">
 <meta property="og:image" content="/og.png">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="screen app">
+<body class="app" lang="id">
   <div class="sim-banner" data-t="banner">DATA SIMULASI · bukan data Transjakarta asli</div>
   <header class="app-head">
     <span class="app-name">Lega</span>
@@ -23,21 +23,36 @@
   </header>
 
   <main id="pick" hidden>
-    <h1 data-t="pick">Pilih halte kamu</h1>
-    <p class="sub" data-t="pickHint"></p>
-    <button type="button" id="locate" data-t="locate"></button>
-    <p class="sub" id="locate-status" role="status"></p>
-    <div id="nearby"></div>
-    <p class="sub" data-t="orChoose"></p>
-    <lega-picker id="halte-select"></lega-picker>
+    <section class="app-hero">
+      <h1 data-t="pick">Pilih halte kamu</h1>
+      <p data-t="pickHint"></p>
+      <lega-picker id="halte-select"></lega-picker>
+      <button type="button" id="locate" data-t="locate"></button>
+      <p class="app-status" id="locate-status" role="status"></p>
+    </section>
+    <div class="app-tabs" role="group">
+      <button type="button" id="tab-stops" aria-pressed="true" data-t="tabStops"></button>
+      <button type="button" id="tab-routes" aria-pressed="false" data-t="tabRoutes"></button>
+    </div>
+    <div id="nearby" class="app-list"></div>
+    <div id="routes" class="app-list" hidden></div>
   </main>
 
   <main id="board" hidden>
+    <a class="app-back" href="app.html" data-t="back" aria-label="Kembali"></a>
     <h1 id="halte-name"></h1>
-    <p><a href="app.html" data-t="change"></a></p>
-    <p class="sub" id="board-status" role="status"></p>
+    <div id="chips" class="chips" role="group" data-t-label="routeFilter"></div>
+    <p class="app-status" id="board-status" role="status"></p>
     <div id="arrivals"></div>
     <div id="announce" class="visually-hidden" aria-live="polite"></div>
+  </main>
+
+  <main id="route" hidden>
+    <a class="app-back" href="app.html" data-t="back" aria-label="Kembali"></a>
+    <div class="app-route-head"><lega-route-badge id="route-badge"></lega-route-badge><h1 id="route-title"></h1></div>
+    <p class="sub" id="route-dir"></p>
+    <p class="app-status" id="route-status" role="status"></p>
+    <ol id="route-line" class="rv"></ol>
   </main>
 
   <footer class="board-foot">
@@ -46,6 +61,9 @@
     Concept for Transjakarta. Not affiliated.
   </footer>
 <script type="module" src="components/picker.js"></script>
+<script type="module" src="components/bus-glyph.js"></script>
+<script type="module" src="components/route-badge.js"></script>
+<script type="module" src="components/level.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
