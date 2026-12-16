@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-17",
+  "weights": "yolo26n_crowdhuman_head.pt",
+  "conf": 0.25,
+  "level_from_count_assumes": {
+    "bus_type": "SB",
+    "seats": 29,
+    "hand_grips": 36,
+    "capacity": 65,
+    "visibility": 0.5
+  },
+  "slices": {
+    "tj_like": {
+      "n": 72,
+      "n_levelled": 72,
+      "kappa": null,
+      "level_accuracy": 0.583,
+      "within_one_level": 0.917,
+      "count": {
+        "n": 72,
+        "MAE": 1.92,
+        "bias": -1.78
+      },
+      "level_from_count": {
+        "agreement": 0.972,
+        "within_one": 1.0,
+        "true_levels": [
+          70,
+          2,
+          0,
+          0
+        ]
+      },
+      "false_heads_per_empty_frame": 0.4,
+      "recall": 0.632,
+      "recall_top_quarter": 0.84
+    }
+  }
+}
