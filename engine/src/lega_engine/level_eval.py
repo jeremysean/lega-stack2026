@@ -2,7 +2,7 @@
 
 Used by benchmarks/eval_levels.py. Pure functions, no detector, so they are unit-tested.
 
-Levels follow the team's halte load-log scale (same four steps as GTFS-Realtime occupancy status):
+Levels follow the team's bus stop load-log scale (same four steps as GTFS-Realtime occupancy status):
   L1 empty seats visible · L2 seats full, aisle passable · L3 aisle full · L4 full / riders left behind
 Until a real camera profile is calibrated, a still frame's level is predicted from its head count with
 three count cut points. The cut points are fitted with leave-one-out, so no frame is scored by cuts that

@@ -253,7 +253,7 @@ function distanceM(lat1, lon1, lat2, lon2) {
   return Math.round(Math.hypot(x, y) * 6371000);
 }
 
-const go = halte => { location.href = `app.html?stop=${halte.ids.map(encodeURIComponent).join(",")}`; };
+const go = busStop => { location.href = `app.html?stop=${busStop.ids.map(encodeURIComponent).join(",")}`; };
 
 async function showPick() {
   $("pick").hidden = false;
@@ -269,21 +269,21 @@ async function showPick() {
     byName.set(s.name, h);
   }
   const mean = xs => xs.reduce((sum, x) => sum + x, 0) / xs.length;
-  const haltes = [...byName.values()]
+  const busStops = [...byName.values()]
     .map(h => ({ name: h.name, ids: h.ids, lat: mean(h.lats), lon: mean(h.lons), routes: [...h.routes].sort() }))
     .sort((a, b) => a.name.localeCompare(b.name, "id"));
   // The page script runs before the module that defines the picker, so wait for it.
   await customElements.whenDefined("lega-picker");
   const picker = $("halte-select");
-  picker.items = haltes.map((h, i) => ({ value: String(i), label: `${h.name} · ${h.routes.join(", ")}` }));
-  picker.addEventListener("pick", ev => go(haltes[ev.detail]));
+  picker.items = busStops.map((h, i) => ({ value: String(i), label: `${h.name} · ${h.routes.join(", ")}` }));
+  picker.addEventListener("pick", ev => go(busStops[ev.detail]));
 
   $("locate").onclick = () => {
     if (!navigator.geolocation) { say("locate-status", "noGeo"); return; }
     say("locate-status", "locating");
     navigator.geolocation.getCurrentPosition(pos => {
       const { latitude: lat, longitude: lon } = pos.coords;
-      const near = haltes.map(h => ({ h, m: distanceM(lat, lon, h.lat, h.lon) }))
+      const near = busStops.map(h => ({ h, m: distanceM(lat, lon, h.lat, h.lon) }))
         .sort((a, b) => a.m - b.m).slice(0, 5);
       say("locate-status", "nearest");
       $("nearby").innerHTML = near.map(({ h, m }, i) =>

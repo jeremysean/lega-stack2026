@@ -78,7 +78,7 @@ The risk in this project is "can a camera-based count produce a trustworthy leve
 
 ## Action Items
 
-1. [x] Prototype: simulator, API, halte display, dashboard (23 Nov)
+1. [x] Prototype: simulator, API, bus stop screen, dashboard (23 Nov)
 2. [ ] Occupancy engine v0: pretrained head detector + camera profile + floor mapping + zone levels on still frames (started 24 Nov)
 3. [ ] Collect a small Transjakarta-like test set (50–100 frames, faces blurred) and label levels
 4. [ ] Run the early detector test; put the result in proposal §6.1

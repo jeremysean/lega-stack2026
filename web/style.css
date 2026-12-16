@@ -5,7 +5,7 @@ body { margin: 0; font-family: var(--font-ui); }
 .stall-banner[hidden] { display: none; }
 .sim-banner { background: var(--notice-bg); color: var(--notice-fg); font-weight: bold; text-align: center; padding: 6px; font-size: 14px; }
 
-/* ---------- halte display ---------- */
+/* ---------- bus stop screen ---------- */
 body.screen { background: var(--surface-screen); color: var(--text); min-height: 100vh; }
 select, lega-picker input { background: var(--surface-screen-raised); color: var(--text); border: 0; padding: 6px 8px; border-radius: 6px; font-size: 14px; }
 lega-picker { display: block; }
