@@ -18,6 +18,8 @@ Team InfokanPiaoLiang · STACK 2026 (GDGoC ITB) · Case 2: Stronger Communities 
 
 > **This prototype runs on simulated buses.** None of the bus data comes from Transjakarta, and every screen fed by simulated data shows a "SIMULATED DATA" banner. Not affiliated with or endorsed by PT Transjakarta.
 
+**Live demo:** https://15-233-30-0.sslip.io (simulated data, taken down after the Final)
+
 <p align="center">
   <img src="docs/images/bus-stop-screen.png" alt="The bus stop screen: a table of five buses on route 1 toward Kali Besar Barat, each with a bus drawn in the level of its areas, a level word, a chip per area, the last stop, the bus number and the minutes to arrive" width="900">
 </p>
@@ -108,7 +110,7 @@ pip install -r requirements.txt
 LEGA_OPERATOR_TOKEN=demo python -m uvicorn lega.api:app --port 8000
 ```
 
-On Windows PowerShell, set the token first with `$env:LEGA_OPERATOR_TOKEN = "demo"`. The simulator warms up for 5 simulated hours at start, which takes 10 to 15 seconds. Then open:
+On Windows PowerShell, set the token first with `$env:LEGA_OPERATOR_TOKEN = "demo"`. The simulator warms up for 5 simulated hours at start, which takes 15 to 25 seconds. Then open:
 
 | Page | URL |
 |---|---|
@@ -136,7 +138,7 @@ lega-engine weights                          # lists the weight files and whethe
 lega-engine count <folder of images> --out runs/count
 ```
 
-The champion weights are a GitHub release asset, see [engine/models/README.md](engine/models/README.md). Host setup and teardown for the demo: [docs/deploy-aws.md](docs/deploy-aws.md). There is no public deployment at the moment.
+The champion weights are a GitHub release asset, see [engine/models/README.md](engine/models/README.md). Host setup and teardown for the demo: [docs/deploy-aws.md](docs/deploy-aws.md). The demo runs on AWS behind Caddy with HTTPS and redeploys itself about 3 minutes after a merge to `main`. It is taken down after the Final.
 
 ## API overview
 
@@ -179,7 +181,7 @@ python -m pytest -q engine/tests
 
 CI runs these on every pull request, then builds the Docker image and smoke-tests it.
 
-On `main` on 16 Dec 2026 the suites held 233 app tests, 9 page logic tests and 49 engine tests. All pass in CI. A few skip when weights or data are missing, such as the engine test that needs the Ultralytics weights. The tests cover the simulator and its demand, the registry and level cutoffs, the API routes, token check and rate limits, the data contract, the design token contrast pairs, and the engine's geometry and scoring. They do not cover the page markup in a browser. Contrast is checked from the tokens, and no Lighthouse run is recorded.
+On `main` on 16 Dec 2026 the suites held 236 app tests, 9 page logic tests and 49 engine tests. All pass in CI. A few skip when weights or data are missing, such as the engine test that needs the Ultralytics weights. The tests cover the simulator and its demand, the registry and level cutoffs, the API routes, token check and rate limits, the data contract, the design token contrast pairs, and the engine's geometry and scoring. They do not cover the page markup in a browser. Contrast is checked from the tokens, and no Lighthouse run is recorded.
 
 ## Status and limitations
 
@@ -188,7 +190,7 @@ On `main` on 16 Dec 2026 the suites held 233 app tests, 9 page logic tests and 4
 - **False and missed heads.** The detector reports some false heads on empty buses and misses small heads at the far end of the aisle.
 - **Floor mapping** uses an example camera profile. No real Transjakarta camera is calibrated.
 - **Not built yet:** web push for the pinned page, a GTFS-Realtime feed, and a database. Feedback answers go to the server log and an in-memory tally, and a restart clears the tally. Readings are held in memory as well.
-- **Rate limits** live in the app's memory, so a restart resets them. Behind an HTTPS proxy they count real client IPs only when the app trusts the proxy's `X-Forwarded-For` header.
+- **Rate limits** live in the app's memory, so a restart resets them. The Docker image trusts the proxy's `X-Forwarded-For` header, so the demo counts real client IPs. Running uvicorn yourself behind a proxy needs `--forwarded-allow-ips`.
 - **The operator monitor** still has an inline script, so its content security policy allows inline scripts. The other pages have none and forbid them.
 - **Screens at a distance.** The bus stop screen follows the concept C mockup, so its level words are about 26 px at 1080p. They are readable from about 1 to 2 m, not from 6 m. The passenger distance test has not run.
 - **Model weights** carry research-only licences, see [THIRD_PARTY.md](THIRD_PARTY.md).
