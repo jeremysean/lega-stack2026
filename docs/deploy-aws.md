@@ -52,6 +52,20 @@ This needs the Session Manager plugin for the AWS CLI. There is no SSH key and p
 3. Run `docker compose pull app && docker compose up -d` in `/opt/lega`. After a `Caddyfile` change, also run `docker compose restart caddy`. To roll back, run `TAG=<full 40-character commit SHA> docker compose up -d`.
 4. Point the Route 53 health check at `/api/health` once #57 merges. It returns 200 while the simulator runs and 503 after 10 s without a good tick.
 
+## Auto-deploy and freeze
+
+A systemd timer on the server, `lega-deploy.timer`, runs `lega-deploy.service` every minute. The service pulls `latest` and runs `docker compose up -d --remove-orphans` in `/opt/lega`. A merge to `main` goes live about 3 minutes later, after CI pushes the image. The app restarts for a few seconds, so the demo shows a 502 during each deploy.
+
+Check it with `systemctl list-timers lega-deploy.timer` and `journalctl -u lega-deploy.service -n 20`.
+
+Before the rehearsals and the Final, stop it so a late merge cannot change the demo:
+
+```
+sudo systemctl disable --now lega-deploy.timer
+```
+
+Turn it back on with `sudo systemctl enable --now lega-deploy.timer`. After the freeze, deploy by hand with `docker compose pull app && docker compose up -d`, or pin a build with `TAG=<full 40-character commit SHA> docker compose up -d`.
+
 ## Teardown after the Final
 
 Delete everything once judging ends, so nothing keeps billing. Run these with an AWS login for the Lega account. The order matters: the security group and the Elastic IP can only go once the instance is gone.
