@@ -135,5 +135,5 @@ The clips were picked from titles, then 10 s previews, then a 144p scan of each 
 
 ## Still open
 
-1. Label each clear frame with two people for item 12 (level and head count). Use `label_tool/label_clear.html`.
+1. Jeremy labelled all 87 clear frames on 17 Dec with `label_tool/label_clear.html`, and 72 are scored. 15 were skipped as blurry, duplicate or unusable. A second labeller is still needed for kappa. `engine/benchmarks/merge_tj_labels.py` builds the slice from the exports.
 2. Articulated frames at high load: clip 6 adds 6 standing, crowded or full frames on corridor 1. No empty articulated frame on corridor 1 yet.

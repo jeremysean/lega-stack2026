@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-17",
+  "weights": "lega_bus_best.pt",
+  "conf": 0.25,
+  "level_from_count_assumes": {
+    "bus_type": "SB",
+    "seats": 29,
+    "hand_grips": 36,
+    "capacity": 65,
+    "visibility": 0.5
+  },
+  "slices": {
+    "tj_like": {
+      "n": 76,
+      "n_levelled": 76,
+      "kappa": null,
+      "level_accuracy": 0.553,
+      "within_one_level": 0.868,
+      "count": {
+        "n": 76,
+        "MAE": 2.41,
+        "bias": -2.38
+      },
+      "level_from_count": {
+        "agreement": 0.974,
+        "within_one": 1.0,
+        "true_levels": [
+          74,
+          2,
+          0,
+          0
+        ]
+      },
+      "false_heads_per_empty_frame": 0.0,
+      "recall": 0.468,
+      "recall_top_quarter": 0.516
+    }
+  }
+}
