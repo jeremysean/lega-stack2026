@@ -157,7 +157,7 @@ async function refresh() {
   const buses = data.buses.map(b => {
     const L = LEVEL[b.level] || UNREAD;
     return `<div class="bus-dot ${L.cls} ${b.bunching_alert ? "alert" : ""}" style="left:${pct(b.position)}"
-          title="${esc(b.bus_id)}: ${L.en}">${L.bars || "?"}</div>`;
+          title="${esc(b.bus_id)}: ${L.en}${b.tier === "T2" ? " (estimate)" : ""}">${L.bars || "?"}</div>`;
   }).join("");
   document.getElementById("corridor").innerHTML = `<div class="line"></div>${stops}${buses}`;
 
@@ -167,7 +167,7 @@ async function refresh() {
       ? `${esc(b.measured_at_stop)}, ${ago(b.measured_ago_s)}` : "not yet";
     return `<tr class="${b.bunching_alert ? "alert-row" : ""}">
       <td>${esc(b.bus_id)}</td><td>${esc(b.bus_model)} (${esc(b.bus_type)})</td><td>${esc(b.tier)}</td>
-      <td>${esc(b.confidence)}</td><td>${levelCell(L)}</td><td>${measured}</td>
+      <td>${esc(b.confidence)}</td><td>${levelCell(L)}${b.tier === "T2" && b.level ? ' <span class="muted">estimate</span>' : ""}</td><td>${measured}</td>
       <td>${b.model_version ? `engine ${esc(b.model_version)}` : "simulator"}</td>
       <td>${b.bunching_alert ? "<strong>Bunching</strong>" : ""}</td>
     </tr>`;
