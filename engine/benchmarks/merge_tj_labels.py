@@ -9,10 +9,11 @@ The labeller (label_clear.html) and the clear frames stay outside the repo, so p
 
 Writes images/, labels.csv and points.json for the kept frames to --out (default
 data/unseen/tj_like, which git ignores). The frames in window.SKIP of --skip-js are left out
-unless --keep names them. With one export, level_b stays blank, kappa is not computed and
-level_final is the level of that labeller. With two, a frame whose levels differ keeps level_final
-blank and is listed, so agree on it together, fill level_final and only then run eval_slices.py.
-Notes are tidied ("far = 1" becomes "far=1") and, with two labellers, joined with " / ".
+unless --keep names them (repeat --keep or --drop for each frame). With one export, level_b stays
+blank, kappa is not computed and level_final is the level of that labeller. With two, a frame whose
+levels differ keeps level_final blank and is listed, so agree on it together, fill level_final and
+only then run eval_slices.py. heads_hand and --points come from the first export, so pass its
+points file. Notes are tidied ("far = 1" becomes "far=1") and, with two labellers, joined with " / ".
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ import csv
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,19 +67,24 @@ def read(path: Path) -> dict[str, dict]:
         return {r["file"]: r for r in csv.DictReader(fh)}
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("a", type=Path, help="labeller A export (labels_clear_<name>.csv)")
     ap.add_argument("b", type=Path, nargs="?", help="labeller B export (optional)")
     ap.add_argument("--frames", type=Path, required=True, help="folder with the clear frames")
-    ap.add_argument("--points", type=Path, help="points_clear_<name>.json for the head points")
+    ap.add_argument("--points", type=Path, help="points_clear_<name>.json of labeller A")
     ap.add_argument("--skip-js", type=Path, help="frames_clear.js with the window.SKIP list")
     ap.add_argument("--out", type=Path, default=ROOT / "data" / "unseen" / "tj_like")
-    ap.add_argument("--keep", nargs="*", default=[], help="skipped frames to include anyway")
-    ap.add_argument("--drop", nargs="*", default=[], help="frames to leave out as well")
-    args = ap.parse_args()
+    ap.add_argument("--keep", action="append", default=[], help="skipped frame to include anyway")
+    ap.add_argument("--drop", action="append", default=[], help="frame to leave out as well")
+    args = ap.parse_args(argv)
 
     a, b = read(args.a), (read(args.b) if args.b else {})
+    unknown = (set(args.keep) | set(args.drop)) - set(a) - set(b)
+    if unknown:
+        ap.error(f"not in the exports: {', '.join(sorted(unknown))}")
+    if args.skip_js is None:
+        print("no --skip-js, so no frame is skipped", file=sys.stderr)
     urls = clip_urls()
     leave = (skipped(args.skip_js) - set(args.keep)) | set(args.drop)
     points_in = json.loads(args.points.read_text("utf-8")) if args.points else {}
@@ -88,7 +95,6 @@ def main() -> None:
             continue
         ra, rb = a.get(f, {}), b.get(f, {})
         la, lb = ra.get("level", ""), rb.get("level", "")
-        heads = [int(r["heads_hand"]) for r in (ra, rb) if r.get("heads_hand")]
         clip = re.match(r"tj_(\d+)_", f)
         rows.append(
             {
@@ -99,7 +105,7 @@ def main() -> None:
                 "level_a": la,
                 "level_b": lb,
                 "level_final": "",
-                "heads_hand": round(sum(heads) / len(heads)) if heads else "",
+                "heads_hand": ra.get("heads_hand") or rb.get("heads_hand", ""),
                 "note": " / ".join(n for n in (tidy(ra.get("note")), tidy(rb.get("note"))) if n),
             }
         )
@@ -112,8 +118,11 @@ def main() -> None:
         w = csv.DictWriter(fh, fieldnames=COLUMNS)
         w.writeheader()
         w.writerows(rows)
+    points_file = args.out / "points.json"
     if points:
-        (args.out / "points.json").write_text(json.dumps(points), encoding="utf-8")
+        points_file.write_text(json.dumps(points), encoding="utf-8")
+    else:
+        points_file.unlink(missing_ok=True)
     print(f"{len(rows)} frames to {args.out} ({len(leave)} left out)")
     if args.b:
         print(f"{len(rows) - len(differ)} agree, {len(differ)} differ. Fill level_final for:")
