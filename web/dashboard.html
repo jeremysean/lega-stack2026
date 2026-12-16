@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lega · Operator monitor</title>
+<link rel="icon" href="lega-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="dash">
   <div class="sim-banner">SIMULATED DATA · not real Transjakarta data</div>
   <div class="stall-banner" id="stall" role="alert" hidden>Simulator stalled · bus positions are not updating</div>
+  <main>
   <header class="dash-head">
     <h1 id="title">Loading route</h1>
     <select id="route-pick" aria-label="Route"></select>
@@ -36,6 +38,7 @@
       <tbody id="fleet"></tbody>
     </table>
   </section>
+  </main>
   <footer class="dash-foot">Concept for Transjakarta. Not affiliated.</footer>
 
 <script>
