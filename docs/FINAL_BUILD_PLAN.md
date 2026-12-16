@@ -558,7 +558,7 @@ Rules for TJ footage (item 30):
 - Footage we collect ourselves (news clips, passenger and bus fan videos, the TJ 42, PPID clips) is evaluation only. Never train on it.
 - A public dataset with an open licence may be used for training, even when it shows TJ scenes. Name the source and licence, and keep the frames out of `lega-stack2026`. The TJ bus stop CCTV set above is the only one so far. A third party uploaded it, so TJ never released it themselves.
 - Use news segments and official TJ uploads with neutral cabin scenes only. Skip incident and harassment clips (theft, crashes, harassment), because they show victims who never agreed to this use. Blurring does not change that.
-- Blur faces before labelling. Keep frames in local storage or the private `lega` repo, never in `lega-stack2026`.
+- Label on clear frames (changed 16 Dec). The engine sees clear frames in production, and blur cuts what the champion finds from 47% to 26% of visible heads, so a blurred test understates it. Clear frames stay on a local disk outside every repo, go to nobody outside the team and are deleted after the Final. Record each frame's SHA-256 in `docs/tj_clear_frames.sha256`. Keep the blurred set for the champion's blurred baseline and for anything shown outside the team, including the deck and the video.
 - Log the source URL and timestamp of each frame.
 - An empty-bus frame we take ourselves at a terminus, with no passenger in view, is also fine and helps the calibration demo.
 
