@@ -1,6 +1,6 @@
 # Public TJ cabin footage for the test set (item 30, #24)
 
-Started 10 Dec 2026 by Jeremy. Rules from plan section 6: evaluation only, never train on it. Neutral scenes only, no incident or harassment clips. Blur faces before labelling. Frames live in `STACK/resource/tj_footage/` (outside every repo), never in `lega-stack2026`. Log the source URL and timestamp of each frame.
+Started 10 Dec 2026 by Jeremy. Rules from plan section 6: evaluation only, never train on it. Neutral scenes only, no incident or harassment clips. Label on clear frames (rule changed 16 Dec, see "Clear frames" below). Frames live in `STACK/resource/tj_footage/` (outside every repo), never in `lega-stack2026`. Log the source URL and timestamp of each frame.
 
 ## What the search found
 
@@ -108,7 +108,32 @@ On ceiling CCTV (XiamenBus test, 222 frames) the champion finds 90% of heads. At
 
 **Women's area in the footage.** `tj_08_0446` shows the "Ruang Khusus Wanita" sign and red seats at the front section of an articulated bus. `tj_07_5300` shows the pink "Ruang Khusus Perempuan" sign at the front of a single bus. Both match section 4 of [TJ_PUBLIC_DATA.md](TJ_PUBLIC_DATA.md): the women's area runs from the driver to the middle door.
 
+## Clear frames
+
+Jeremy decided on 16 Dec to label on clear frames, which replaces the old "blur before labelling" rule (plan section 6). The engine sees clear frames in production, and on these frames the champion finds 47% of visible heads when clear and 26% when blurred, so a blurred test understates it.
+
+Rules for clear frames:
+- They stay in `STACK/resource/tj_footage/frames_clear/` on one local disk, outside every repo. They go to nobody outside the team.
+- They are deleted after the Final. The blurred frames stay for the champion's blurred baseline and for anything shown outside the team, including the deck and the video.
+- `docs/tj_clear_frames.sha256` holds the SHA-256 of every clear frame, so a label can always be tied to the exact image after the files are gone.
+- No raw clip is kept. Each frame was cut from the video stream at its timestamp, and any window file was deleted right after.
+
+87 clear frames exist:
+- 40 are clear twins of the blurred frames, with the same file names. Compared as small grey images, the median match is 0.99. The lowest is `tj_03_0001` at 0.45, where the handheld camera moved between the two cuts of the same second.
+- 47 are new, from clips 13 to 18. One planned frame, `tj_17_0109`, could not be cut.
+
+| # | Clip | Uploader | What it shows | Frames |
+|---|---|---|---|---|
+| 13 | [Corridor 5 full trip, Zhong Tong DMR](https://www.youtube.com/watch?v=aJTFRTfYEtE) | Wira Citywalk, ride vlog | Articulated bus. Seats available, then standing, then nearly empty. | 13 |
+| 14 | [Full trip corridor 1, Blok M to Kota](https://www.youtube.com/watch?v=uIsHIk87AiY) | WiseChoice POV, ride vlog | Single bus, mostly seated, masks worn | 7 |
+| 15 | [Articulated bus, corridor 9, rush hour](https://www.youtube.com/watch?v=VTVJTCKhGss) | OHH BUSWAY, ride vlog | Mostly seats available and empty, a few standing near the door | 10 |
+| 16 | [New electric bus ride](https://www.youtube.com/watch?v=lc3Mo5hYBmU) | Daffa HV, ride vlog | Electric bus, empty to a few passengers | 7 |
+| 17 | [T11, "desak-desakan"](https://www.youtube.com/watch?v=q-bxb5SsFdg) | Pak Cik Baim, passenger video | Packed cabin, shaky, with captions | 5 |
+| 18 | [Corridor 7C at night](https://www.youtube.com/watch?v=WPAo96YuHWg) | Maulana Mahendra, ride vlog | Heads seen from behind, dark | 5 |
+
+The clips were picked from titles, then 10 s previews, then a 144p scan of each for stretches at each load. They were looked at and rejected: `I8nXY6J2HMU` and `NkbWc4W5gC0` (no cabin), `fgQDj3kYct8`, `zPIZDBmGUDc` and `vJ1uWf0G3UU` (intercity buses, not TJ), `SB7AyLjlhOI` (a cinema). Marginal and not used: `KZcFDtoNNDw`, `rH_BZ2oS2i4`, `nWibzsZ8FXw` and the two news pieces `DTT2X6IMN5U` and `zLI6TGDKnvk`.
+
 ## Still open
 
-1. Label each frame with two people for item 12 (level and head count).
+1. Label each clear frame with two people for item 12 (level and head count). Use `label_tool/label_clear.html`.
 2. Articulated frames at high load: clip 6 adds 6 standing, crowded or full frames on corridor 1. No empty articulated frame on corridor 1 yet.

@@ -6,7 +6,7 @@ Folder layout (inside data/, which git ignores):
   data/unseen/<slice>/points.json   optional: {"file.jpg": [[x, y], ...]} head points
 Slices from public Roboflow sets (benchmarks/import_roboflow.py): aisle_fisheye (21, ceiling
 fisheye down a city bus aisle), standing_area (36, cabin camera over the standing area),
-door_view (82, camera on the front door). Still planned: tj_like (42, kept outside the repo),
+door_view (82, camera on the front door). Still planned: tj_like (87, kept outside the repo),
 empty_bus (20), blocked_aisle (20). Any folder under data/unseen/ is scored as a slice.
 
 Per slice: labeller kappa, level accuracy and within-one-level rate, count MAE and bias (from
