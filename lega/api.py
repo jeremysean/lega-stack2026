@@ -69,6 +69,9 @@ DB_PATH = os.getenv("LEGA_DB", "")
 
 network = load_network(seed=SEED)
 log = logging.getLogger(__name__)
+# The norm for a GTFS-Realtime feed (plan 2.3).
+GTFS_RT_S = 15
+gtfs_feed: tuple[float, bytes] = (float("-inf"), b"")
 
 
 @dataclass
@@ -343,9 +346,13 @@ async def route_stream(trip: str, _: None = Depends(sse_connects)) -> StreamingR
 @app.get("/gtfs-rt/vehicle-positions.pb")
 async def gtfs_rt_vehicle_positions() -> Response:
     """The feed TJ's own backend would pull (plan 2.3). Public, like the levels on the screens."""
-    # ponytail: built on each request, about 800 buses. Build every 15 s if many clients poll it.
-    body = gtfsrt.feed(network, int(time.time()))
-    headers = {"Cache-Control": "public, max-age=15"}
+    global gtfs_feed
+    # Built at most every GTFS_RT_S, so many requests cost no more than one.
+    built, body = gtfs_feed
+    if time.monotonic() - built >= GTFS_RT_S:
+        body = gtfsrt.feed(network, int(time.time()))
+        gtfs_feed = time.monotonic(), body
+    headers = {"Cache-Control": f"public, max-age={GTFS_RT_S}"}
     return Response(body, media_type="application/x-protobuf", headers=headers)
 
 

@@ -55,6 +55,8 @@ def test_the_route_serves_protobuf():
     # Entering the client runs the warm-up, which fills the routes with buses.
     with TestClient(app) as client:
         res = client.get("/gtfs-rt/vehicle-positions.pb")
+        # A second request inside 15 s gets the same build.
+        assert client.get("/gtfs-rt/vehicle-positions.pb").content == res.content
     assert res.status_code == 200
     assert res.headers["content-type"] == "application/x-protobuf"
     assert parse(res.content).entity
