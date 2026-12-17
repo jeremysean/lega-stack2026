@@ -42,6 +42,7 @@ const STR = {
     note: "Kepadatan diukur saat bus meninggalkan halte dan bisa berubah di halte berikutnya.",
     privacy: "Privasi",
     all: "Semua",
+    stopTag: "Halte",
     eta: "Perkiraan tiba",
     wholeRoute: "Lihat seluruh rute",
     back: "‹ Kembali",
@@ -96,6 +97,7 @@ const STR = {
     note: "Load is measured as each bus leaves a bus stop and can change at the next stop.",
     privacy: "Privacy",
     all: "All",
+    stopTag: "Bus stop",
     eta: "Estimated arrival",
     wholeRoute: "See the whole route",
     back: "‹ Back",
@@ -124,6 +126,7 @@ let trips = [];
 let selected = params.get("route") || "";
 let routeData = null;
 let routeBuses = [];
+let drawPick = null;
 const open = new Set();
 const answered = new Map();
 const lastLevels = new Map();
@@ -155,6 +158,7 @@ function applyLang() {
   }
   if (trips.length) drawChips();
   if (routeData) drawRoute();
+  if (drawPick) drawPick();
 }
 
 const esc = text => String(text ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -166,7 +170,11 @@ function drawChips() {
   const routes = [...new Set(trips.map(x => x.route))].sort(byRoute);
   const chip = (route, label) =>
     `<button type="button" class="chip" data-line="${lineOf(route)}" data-route="${esc(route)}" aria-pressed="${selected === route}">${esc(label)}</button>`;
-  $("chips").innerHTML = chip("", t.all).replace('data-line="0"', 'data-line="all"') + routes.map(r => chip(r, r)).join("");
+  // Replacing the row destroys the focused chip, so focus goes back to the chip for the same route.
+  const box = $("chips");
+  const focused = box.contains(document.activeElement) ? document.activeElement.dataset.route : null;
+  box.innerHTML = chip("", t.all).replace('data-line="0"', 'data-line="all"') + routes.map(r => chip(r, r)).join("");
+  if (focused !== null) box.querySelector(`[data-route="${CSS.escape(focused)}"]`)?.focus();
 }
 
 function feedback(a) {
@@ -352,17 +360,21 @@ async function showPick() {
   picker.addEventListener("pick", ev => go(busStops[ev.detail]));
 
   // Before the passenger shares a location, the bus stops with the most routes are the likeliest picks.
-  const stopCards = entries => {
-    $("nearby").innerHTML = entries.map(({ h, note }) =>
-      `<button type="button" class="app-card"><span class="app-tag">Bus Stop</span><b>${esc(h.name)}</b><span class="sub">${esc(note)}</span></button>`).join("");
-    $("nearby").querySelectorAll("button").forEach((b, i) => { b.onclick = () => go(entries[i].h); });
+  // The notes are functions so a language switch redraws them in the new language.
+  let cards = [...busStops].sort((a, b) => b.routes.length - a.routes.length).slice(0, 8)
+    .map(h => ({ h, note: () => h.routes.join(" · ") }));
+  let routes = [];
+  drawPick = () => {
+    $("nearby").innerHTML = cards.map(({ h, note }) =>
+      `<button type="button" class="app-card"><span class="app-tag">${t.stopTag}</span><b>${esc(h.name)}</b><span class="sub">${esc(note())}</span></button>`).join("");
+    $("nearby").querySelectorAll("button").forEach((b, i) => { b.onclick = () => go(cards[i].h); });
+    $("routes").innerHTML = routes.map(r =>
+      `<a class="app-card app-route-card" href="app.html?trip=${encodeURIComponent(r.trip)}"><lega-route-badge route="${esc(r.route)}"></lega-route-badge><span><b>${esc(r.name)}</b><span class="sub">${t.toward} ${esc(place(r.direction))}</span></span></a>`).join("");
   };
-  stopCards([...busStops].sort((a, b) => b.routes.length - a.routes.length).slice(0, 8)
-    .map(h => ({ h, note: h.routes.join(" · ") })));
-  const routes = (await (await fetch("/api/routes")).json())
+  drawPick();
+  routes = (await (await fetch("/api/routes")).json())
     .sort((a, b) => byRoute(a.route, b.route) || a.trip.localeCompare(b.trip));
-  $("routes").innerHTML = routes.map(r =>
-    `<a class="app-card app-route-card" href="app.html?trip=${encodeURIComponent(r.trip)}"><lega-route-badge route="${esc(r.route)}"></lega-route-badge><span><b>${esc(r.name)}</b><span class="sub">${t.toward} ${esc(place(r.direction))}</span></span></a>`).join("");
+  drawPick();
   for (const [tab, other, list, otherList] of [["tab-stops", "tab-routes", "nearby", "routes"], ["tab-routes", "tab-stops", "routes", "nearby"]]) {
     $(tab).onclick = () => {
       $(tab).setAttribute("aria-pressed", "true");
@@ -380,7 +392,8 @@ async function showPick() {
       const near = busStops.map(h => ({ h, m: distanceM(lat, lon, h.lat, h.lon) }))
         .sort((a, b) => a.m - b.m).slice(0, 5);
       say("locate-status", "nearest");
-      stopCards(near.map(({ h, m }) => ({ h, note: t.nearbyTitle(m) })));
+      cards = near.map(({ h, m }) => ({ h, note: () => t.nearbyTitle(m) }));
+      drawPick();
     }, () => say("locate-status", "denied"));
   };
 }

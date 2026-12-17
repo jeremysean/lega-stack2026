@@ -366,9 +366,12 @@ async function refresh() {
   }).join("");
 }
 
+const UNREACHABLE = "Cannot read from the server. Trying again every 2 s.";
+
 async function tick() {
   const results = await Promise.allSettled([loadNetwork(), refresh(), pipeline()]);
-  if (results.some(r => r.status === "rejected")) say("alerts", "Cannot read from the server. Trying again every 2 s.");
+  if (results.some(r => r.status === "rejected")) say("alerts", UNREACHABLE);
+  else if (document.getElementById("alerts").dataset.html === UNREACHABLE) say("alerts", "");
 }
 
 async function start() {
