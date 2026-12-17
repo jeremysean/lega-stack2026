@@ -8,6 +8,7 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 
 ### Added
 
+- New logo: a bus front with four rising bars in the windshield, in one blue and white. It replaces the icon, the favicon, the Apple touch icon and the social card, and the install manifests gain 192 and 512 px PNG icons.
 - Bus glyph redrawn from the semifinal mockup: raked windshield, window band, doors, roof pod and wheel arches, one solid colour per area, and a bellows between the two carriages of an articulated bus.
 - Route badges (`lega-route-badge`) take the line colour of the route on the bus stop screen, the passenger view and the operator monitor.
 - Operator monitor shows every route at once: a route list with a strip of buses per route, a schematic network map from stop coordinates, an alert queue across routes and KPI tiles. `GET /api/network` (operator token) feeds it, and `GET /api/routes` now lists each route's stops.
