@@ -18,7 +18,7 @@ def scope(selector: str) -> dict[str, str]:
 
 
 DARK = scope(":root")
-LIGHT = DARK | scope("body.dash, body.halte")
+LIGHT = DARK | scope("body.dash, body.halte, body.app")
 
 
 def colour(name: str, tokens: dict[str, str]) -> str:
@@ -94,7 +94,7 @@ def test_the_digit_in_a_bus_dot_on_the_light_monitor(level):
 
 def test_the_light_monitor_overrides_every_level_colour():
     # A level colour written once in the dark block and read on the light page would be too pale.
-    light = scope("body.dash, body.halte")
+    light = scope("body.dash, body.halte, body.app")
     for level in [*LEVELS, "nodata"]:
         assert f"level-{level}" in light and f"level-{level}-fg" in light
 
@@ -106,10 +106,12 @@ def test_no_page_writes_a_raw_colour():
             assert not HEX.findall(text), page.name
 
 
-def test_theme_colour_meta_matches_the_screen_surface():
+def test_theme_colour_meta_matches_the_top_of_the_page():
+    # The passenger view opens with the blue header band, the dark pages with their screen surface.
     for page in WEB.glob("*.html"):
+        want = DARK["brand-blue"] if page.name == "app.html" else DARK["surface-screen"]
         for colour in THEME_COLOUR.findall(page.read_text(encoding="utf-8")):
-            assert colour == DARK["surface-screen"], page.name
+            assert colour == want, page.name
 
 
 def test_theme_colour_pattern_matches_the_tag_in_the_passenger_view():

@@ -2,6 +2,7 @@ import "./area-badge.js";
 import "./bus-glyph.js";
 import "./level.js";
 import "./measured-at.js";
+import "./route-badge.js";
 import { el } from "./dom.js";
 import { levelClass, levelState, place } from "./format.js";
 import { strings } from "./strings.js";
@@ -52,7 +53,7 @@ class LegaArrivalRow extends HTMLElement {
     this.dataset.state = state;
     this.setAttribute("role", "row");
     this.replaceChildren(
-      cell("lega-route", el("span", "badge", a.route)),
+      cell("lega-route", make("lega-route-badge", { route: a.route })),
       cell("lega-dest", to, bus, chips),
       cell("lega-last", make("lega-measured-at", { stop: a.measured_at_stop, state })),
       cell("lega-plate-cell", el("span", "lega-plate", a.bus_id)),

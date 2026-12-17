@@ -2,7 +2,7 @@
 
 The occupancy engine behind **Lega** (STACK 2026, Team InfokanPiaoLiang). You give it bus-cabin CCTV frames; it returns a head count and a crowding level for each zone (women's area, mixed area). The engine drops each frame after counting, so only numbers leave it.
 
-The rider-facing app (simulator, API, halte display, dashboard) lives in a separate repo, **lega**, and pins tagged releases of this one.
+The rider-facing app (simulator, API, bus stop screen, dashboard) lives in a separate repo, **lega**, and pins tagged releases of this one.
 
 > This is a research prototype for the competition. We have not tested it on Transjakarta cameras yet; see [Limits](#limits).
 

@@ -599,6 +599,7 @@ Start from what exists: `web/style.css` level colours, the semifinal mockups, th
 | `lega-level` | all | seats, standing, crowded, full, no data. States: fresh, stale (older than 5 min, greyed with time), low confidence (dashed outline + "estimate") |
 | `lega-bus-glyph` | all | single, articulated (per carriage), women-only bus (one level) |
 | `lega-area-badge` | all | women, mixed |
+| `lega-route-badge` | all | route number in its line colour (2A takes the colour of line 2) |
 | `lega-measured-at` | all | "Measured at Karet, 1 min ago" |
 | `lega-arrival-row` | passenger view, bus stop screen | compact (phone), large (screen) |
 | `lega-feedback` | passenger view | idle, sent, error. Yes or no only. |
@@ -630,6 +631,8 @@ Rules:
 - Check with the distance test and the icon comprehension test in section 7.
 
 Update 16 Dec: the bus stop screen follows the concept C mockup (`halte_screen_lega.png` in the semifinal figures) in place of the three bus layout above. It shows five buses in the real Transjakarta table: Rute, Arah with a bus drawn in the level of each area and a chip per area, Halte Terakhir, No Bus and Estimasi. Passengers already know that table. The sizes are the mockup's, scaled to the window: about 26 px for the level word and 20 px for the chips at 1080p, readable from about 1 to 2 m. The 100 px rule and the 7:1 text rule above are not met. Every colour pair still passes 4.5:1, which `tests/test_tokens.py` checks.
+
+Update 17 Dec: the team has no TV at the viewing distance, so the distance check uses the same visual angle on a laptop. A 43" screen seen from 6 m spans 9.1 degrees. A 15.6" laptop (345 mm wide) spans the same angle from 2.2 m, and a 24" monitor from 3.3 m. Open `halte.html` full screen at 1920 by 1080, step back to that distance and read the level words and bus numbers. Any TV or classroom projector at hand is a bonus. Record the result with a photo on #35.
 
 ---
 

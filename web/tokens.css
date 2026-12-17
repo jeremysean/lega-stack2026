@@ -51,6 +51,25 @@
   --chip-standing-bg: #f4eadb;  --chip-standing-fg: #865a13;
   --chip-crowded-bg: #f8e8dd;   --chip-crowded-fg: #994f1d;
   --chip-full-bg: #fbe2e3;      --chip-full-fg: #ad373a;
+  /* Route colours by line number, read from the TJ app screenshots and bus stop photos (lines 1 to 8, 10 and 14)
+     and chosen to stay apart for 9, 11, 12 and 13. A route such as 2A takes the colour of line 2. */
+  --route-1: #d8232a; --route-1-fg: #ffffff;
+  --route-2: #2f4a9b; --route-2-fg: #ffffff;
+  --route-3: #ffcc1a; --route-3-fg: #1f2a44;
+  --route-4: #522b63; --route-4-fg: #ffffff;
+  --route-5: #d86a24; --route-5-fg: #ffffff;
+  --route-6: #2e8b57; --route-6-fg: #ffffff;
+  --route-7: #7a4a2a; --route-7-fg: #ffffff;
+  --route-8: #d6338a; --route-8-fg: #ffffff;
+  --route-9: #2aa3d6; --route-9-fg: #1f2a44;
+  --route-10: #7a1f2b; --route-10-fg: #ffffff;
+  --route-11: #8a4fb0; --route-11-fg: #ffffff;
+  --route-12: #1e3a6e; --route-12-fg: #ffffff;
+  --route-13: #1a8f8f; --route-13-fg: #ffffff;
+  --route-14: #b08a5a; --route-14-fg: #1f2a44;
+  --route-other: #5b6475; --route-other-fg: #ffffff;
+
+  --bus-glass: #ffffff; --bus-pod: #b9c0cc; --bus-bellows: #6b7280; --bus-fold: #a3aab8; --bus-tyre: #1a1a1a; --bus-hub: #c9ced8;
   --chip-nodata-bg: #e5e6e9;    --chip-nodata-fg: #586171;
 
   --font-ui: "PT Sans", Arial, Helvetica, sans-serif;
@@ -69,7 +88,7 @@
 }
 
 /* Light surfaces (the operator monitor and the bus stop screen). The same names, darker: fills reach 3:1 and text 4.5:1. */
-body.dash, body.halte {
+body.dash, body.halte, body.app {
   --level-seats: #2e9d68;      --level-seats-fg: #258054;
   --level-standing: #ba7d1b;   --level-standing-fg: #986616;
   --level-crowded: #d56e28;    --level-crowded-fg: #ae5a21;

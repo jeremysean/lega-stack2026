@@ -272,10 +272,37 @@ async def routes(request: Request) -> Response:
                 "route": c.cfg["route"],
                 "name": c.cfg["name"],
                 "direction": c.cfg["direction"],
+                "stops": [{k: s[k] for k in ("id", "name", "lat", "lon")} for s in c.stops],
             }
             for c in network.corridors
         ],
     )
+
+
+def _route_buses(trip: str) -> dict:
+    try:
+        corridor = network.corridor(trip)
+    except KeyError:
+        raise HTTPException(404, f"unknown trip '{trip}'") from None
+    return {"trip": trip, "buses": corridor.live_buses(), "simulated": True, "sim_ok": _sim_ok()}
+
+
+@app.get("/api/routes/{trip}/buses")
+async def route_buses(trip: str, request: Request) -> Response:
+    return _cached(request, _route_buses(trip))
+
+
+@app.get("/api/routes/{trip}/stream")
+async def route_stream(trip: str, _: None = Depends(sse_connects)) -> StreamingResponse:
+    """Server-Sent Events: pushes every bus of one trip with its levels, every 2 s."""
+    _route_buses(trip)
+
+    async def events():
+        while True:
+            yield f"data: {json.dumps(_route_buses(trip))}\n\n"
+            await asyncio.sleep(2)
+
+    return StreamingResponse(events(), media_type="text/event-stream")
 
 
 @app.get("/api/levels", response_model=Levels)
@@ -296,6 +323,28 @@ async def fleet(trip: str = Query("1-R07", description="GTFS trip of the corrido
         "direction": corridor.cfg["direction"],
         "stops": [s["name"] for s in corridor.stops],
         "buses": corridor.fleet(),
+        "simulated": True,
+        "sim_ok": _sim_ok(),
+    }
+
+
+@app.get("/api/network", dependencies=[Depends(operator)])
+async def network_overview() -> dict:
+    """Every corridor's buses at once, for the operator monitor's all-routes view."""
+    keep = ("bus_id", "position", "level", "tier", "bus_type")
+    return {
+        "corridors": [
+            {
+                "trip": c.cfg["source"]["trip_id"],
+                "route": c.cfg["route"],
+                "direction": c.cfg["direction"],
+                "buses": [
+                    {k: b[k] for k in keep} | {"bunching_alert": b.get("bunching_alert", False)}
+                    for b in c.fleet()
+                ],
+            }
+            for c in network.corridors
+        ],
         "simulated": True,
         "sim_ok": _sim_ok(),
     }
