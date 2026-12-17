@@ -34,7 +34,8 @@ class LegaArrivalRow extends HTMLElement {
     };
     const area = name => make("lega-area-badge", { area: name, level: a.levels[name], state });
 
-    const to = el("div", "lega-to", place(a.direction));
+    const dest = place(a.direction);
+    const to = el("div", `lega-to${dest.length > 22 ? " long" : ""}`, dest);
     if (a.doors) to.append(el("span", "lega-door", t.doors(a.doors)));
     const bus = el("div", "lega-bus");
     bus.append(

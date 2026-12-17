@@ -129,7 +129,7 @@ body.halte lega-picker input { background: var(--surface-ops); color: var(--ink)
 .halte-video { flex: 1; }
 .halte-info { height: calc(147 * var(--u)); }
 .halte-table { border-radius: calc(16 * var(--u)); background: var(--surface-ops); overflow: hidden; }
-.halte-cols, lega-arrival-row { display: grid; grid-template-columns: calc(70 * var(--u)) minmax(0, 1fr) calc(290 * var(--u)) calc(165 * var(--u)) calc(140 * var(--u)) calc(95 * var(--u)); align-items: center; padding: 0 calc(24 * var(--u)); }
+.halte-cols, lega-arrival-row { display: grid; grid-template-columns: calc(70 * var(--u)) minmax(calc(150 * var(--u)), 1fr) minmax(calc(290 * var(--u)), 0.8fr) calc(165 * var(--u)) calc(140 * var(--u)) calc(95 * var(--u)); align-items: center; padding: 0 calc(24 * var(--u)); }
 .halte-cols { height: calc(52 * var(--u)); border-bottom: 2px solid var(--line-ops); color: var(--text-muted-ops); font-size: calc(18 * var(--u)); font-weight: bold; }
 .halte-cols span:last-child, .lega-eta { text-align: right; }
 .halte-status:empty { display: none; }
@@ -139,8 +139,11 @@ lega-arrival-row { height: calc(130 * var(--u)); border-bottom: 1px solid var(--
 lega-arrival-row[data-state="stale"] lega-bus-glyph { opacity: 0.6; }
 .lega-dest { display: flex; flex-direction: column; gap: calc(5 * var(--u)); }
 .lega-to { font-size: calc(30 * var(--u)); font-weight: bold; line-height: 1.1; }
+.lega-density { padding-right: calc(12 * var(--u)); }
+.lega-to.long { font-size: calc(26 * var(--u)); }
 .lega-door { margin-left: calc(12 * var(--u)); color: var(--text-muted-ops); font-size: calc(16 * var(--u)); font-weight: normal; }
-.lega-bus { display: flex; align-items: center; gap: calc(12 * var(--u)); font-size: calc(22 * var(--u)); font-weight: bold; }
+.lega-bus { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2 * var(--u)) calc(12 * var(--u)); font-size: calc(22 * var(--u)); font-weight: bold; }
+.lega-bus lega-level { white-space: nowrap; }
 lega-bus-glyph svg { display: block; width: auto; height: calc(42 * var(--u)); overflow: visible; }
 lega-bus-glyph .body.l0 { fill: var(--level-nodata); } lega-bus-glyph .body.l1 { fill: var(--level-seats); } lega-bus-glyph .body.l2 { fill: var(--level-standing); }
 lega-bus-glyph .body.l3 { fill: var(--level-crowded); } lega-bus-glyph .body.l4 { fill: var(--level-full); }
