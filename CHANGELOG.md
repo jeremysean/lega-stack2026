@@ -6,6 +6,8 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 
 ## [Unreleased]
 
+- GTFS-Realtime VehiclePositions feed at `/gtfs-rt/vehicle-positions.pb`, with occupancy per bus and per area (#40).
+
 - Readings can be kept in SQLite: set `LEGA_DB` to a file path. A retried capture overwrites its row (#31).
 
 ### Changed

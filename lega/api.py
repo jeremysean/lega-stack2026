@@ -34,7 +34,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from . import feedback
+from . import feedback, gtfsrt
 from .capture import CaptureWorker, FrameBankSource, TruthReader, engine_counter
 from .framebank import FrameBank
 from .live import LiveCapture
@@ -338,6 +338,15 @@ async def route_stream(trip: str, _: None = Depends(sse_connects)) -> StreamingR
             await asyncio.sleep(2)
 
     return StreamingResponse(events(), media_type="text/event-stream")
+
+
+@app.get("/gtfs-rt/vehicle-positions.pb")
+async def gtfs_rt_vehicle_positions() -> Response:
+    """The feed TJ's own backend would pull (plan 2.3). Public, like the levels on the screens."""
+    # ponytail: built on each request, about 800 buses. Build every 15 s if many clients poll it.
+    body = gtfsrt.feed(network, int(time.time()))
+    headers = {"Cache-Control": "public, max-age=15"}
+    return Response(body, media_type="application/x-protobuf", headers=headers)
 
 
 @app.get("/api/levels", response_model=Levels)

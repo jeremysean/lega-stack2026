@@ -1,5 +1,6 @@
 fastapi==0.166.0
 uvicorn==0.56.0
+gtfs-realtime-bindings==3.0.0
 sqlalchemy==2.1.10
 # Development: tests, lint, git hooks
 pytest>=8
