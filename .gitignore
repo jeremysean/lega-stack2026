@@ -10,6 +10,9 @@ dist/
 # Caches and local run outputs
 .cache/
 runs/
+*.db
+*.db-wal
+*.db-shm
 
 # Secrets and local settings
 .env

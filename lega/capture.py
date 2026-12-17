@@ -102,6 +102,17 @@ class CaptureWorker:
         )
 
 
+class TruthReader(CaptureWorker):
+    """The simulator's own counts as a Reading, for corridors that run without the engine."""
+
+    def __init__(self, start: datetime):
+        self.start = start
+        self.model_version = "simulator-truth"
+
+    def _estimate(self, passengers: int, views: int, v: SimVehicle) -> int:
+        return passengers
+
+
 def engine_counter() -> tuple[Callable[[bytes], int], str]:
     """The champion head detector as a counter of JPEG bytes, and its model version."""
     import cv2

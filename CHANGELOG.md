@@ -6,6 +6,8 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 
 ## [Unreleased]
 
+- Readings can be kept in SQLite: set `LEGA_DB` to a file path. A retried capture overwrites its row (#31).
+
 ### Changed
 
 - README screenshots are retaken from the current screens: the light bus stop screen, the Stop Details passenger view and the network operator monitor.

@@ -5,11 +5,14 @@ LABEL org.opencontainers.image.source=https://github.com/jeremysean/lega-stack20
 WORKDIR /app
 COPY requirements.txt .
 # Constraints file: versions come from requirements.txt, dev tools stay out of the image.
-RUN pip install --no-cache-dir -c requirements.txt fastapi uvicorn
+RUN pip install --no-cache-dir -c requirements.txt fastapi uvicorn sqlalchemy
 
 COPY lega lega
 COPY data data
 COPY web web
+
+# A volume for LEGA_DB mounts here. It takes this owner, so the app can write to it.
+RUN install -d -o nobody /data
 
 USER nobody
 EXPOSE 8000

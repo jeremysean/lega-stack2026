@@ -5,6 +5,7 @@
 | Library | Use | Licence |
 |---|---|---|
 | FastAPI, Uvicorn | API server | MIT, BSD-3-Clause |
+| SQLAlchemy | Optional store of readings | MIT |
 | pytest | Tests | MIT |
 | Ultralytics | Detector training and inference | AGPL-3.0 |
 | OpenCV | Image handling, homography | Apache-2.0 |
