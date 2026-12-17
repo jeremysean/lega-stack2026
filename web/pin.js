@@ -9,6 +9,32 @@ const savePins = () => localStorage.setItem(PINS_KEY, JSON.stringify(pins));
 const pinUrl = p => `pin.html?stop=${encodeURIComponent(p.stop)}&trip=${encodeURIComponent(p.trip)}`;
 const platform = s => s.doors ? `${s.name} · Platform ${s.doors}` : s.name;
 
+// The button shows only where the browser can receive a push and the server has push turned on.
+async function offerPush(stop, trip) {
+  if (!("serviceWorker" in navigator && "PushManager" in window)) return;
+  const res = await fetch("/api/push/key");
+  if (!res.ok) return;
+  const { key } = await res.json();
+  const say = text => { $("notify-status").textContent = text; };
+  $("notify").hidden = false;
+  $("notify").onclick = async () => {
+    try {
+      if (await Notification.requestPermission() !== "granted") { say("Notifications are blocked for this site."); return; }
+      await navigator.serviceWorker.register("sw.js");
+      const worker = await navigator.serviceWorker.ready;
+      const subscription = await worker.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+      const sent = await fetch("/api/push/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ subscription: subscription.toJSON(), stop_id: stop, trip_id: trip }),
+      });
+      say(sent.ok ? "We will notify you once, for the next bus." : "Could not set the notification. Try again.");
+    } catch {
+      say("This browser could not set up notifications.");
+    }
+  };
+}
+
 async function showPinned(stop, trip) {
   $("pinned").hidden = false;
   const tripsUrl = `/api/stops/${encodeURIComponent(stop)}/trips`;
@@ -36,6 +62,7 @@ async function showPinned(stop, trip) {
     location.replace(pins.length ? pinUrl(pins[0]) : "pin.html?new=1");
   };
 
+  offerPush(stop, trip);
   const es = new EventSource(`/api/stops/${encodeURIComponent(stop)}/stream?trip=${encodeURIComponent(trip)}&limit=3`);
   let shown = null;
   es.onmessage = ev => {

@@ -128,6 +128,7 @@ The passenger view asks for your location only on a button press, and the browse
 | `LEGA_SPEED` | `5` | Simulated seconds per real second |
 | `LEGA_SEED` | `7` | Random seed, so a demo repeats |
 | `LEGA_DB` | unset | Path of a SQLite file that keeps the latest 6 hours of readings. Unset, nothing is stored. |
+| `LEGA_VAPID_PRIVATE_KEY` | unset | Turns web push on for the pinned page. `python -m lega.push` prints a new key. |
 | `LEGA_OPERATOR_TOKEN` | unset | Bearer token for the operator routes. Unset, they refuse every request. |
 | `LEGA_CORS_ORIGINS` | none | Other sites, comma-separated, that may read the public API from a browser |
 | `LEGA_ENGINE` | unset | `1` runs the detector on stand-in frames for corridor 1. Needs `engine/` installed and its weights and data. |
@@ -192,7 +193,8 @@ On `main` on 16 Dec 2026 the suites held 236 app tests, 9 page logic tests and 4
 - **False and missed heads.** The detector reports some false heads on empty buses and misses small heads at the far end of the aisle.
 - **Floor mapping** uses an example camera profile. No real Transjakarta camera is calibrated.
 - **GTFS-Realtime** VehiclePositions are served at `/gtfs-rt/vehicle-positions.pb` for simulated buses.
-- **Not built yet:** web push for the pinned page. Feedback answers go to the server log and an in-memory tally, and a restart clears the tally. Readings are stored only when `LEGA_DB` is set, and the screens still read from memory.
+- **Web push** on the pinned page is off unless `LEGA_VAPID_PRIVATE_KEY` is set. It has not been tried on a phone.
+- Feedback answers go to the server log and an in-memory tally, and a restart clears the tally. Readings are stored only when `LEGA_DB` is set, and the screens still read from memory.
 - **Rate limits** live in the app's memory, so a restart resets them. The Docker image trusts the proxy's `X-Forwarded-For` header, so the demo counts real client IPs. Running uvicorn yourself behind a proxy needs `--forwarded-allow-ips`.
 - **The operator monitor** still has an inline script, so its content security policy allows inline scripts. The other pages have none and forbid them.
 - **Screens at a distance.** The bus stop screen follows the concept C mockup, so its level words are about 26 px at 1080p. They are readable from about 1 to 2 m, not from 6 m. The passenger distance test has not run.

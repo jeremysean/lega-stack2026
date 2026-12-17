@@ -6,6 +6,7 @@
 |---|---|---|
 | FastAPI, Uvicorn | API server | MIT, BSD-3-Clause |
 | gtfs-realtime-bindings, protobuf | GTFS-Realtime feed | Apache-2.0, BSD-3-Clause |
+| pywebpush, py-vapid, cryptography | Web push for a pinned route | MPL-2.0, MPL-2.0, Apache-2.0 or BSD-3-Clause |
 | SQLAlchemy | Optional store of readings | MIT |
 | pytest | Tests | MIT |
 | Ultralytics | Detector training and inference | AGPL-3.0 |

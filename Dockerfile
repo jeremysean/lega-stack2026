@@ -5,7 +5,7 @@ LABEL org.opencontainers.image.source=https://github.com/jeremysean/lega-stack20
 WORKDIR /app
 COPY requirements.txt .
 # Constraints file: versions come from requirements.txt, dev tools stay out of the image.
-RUN pip install --no-cache-dir -c requirements.txt fastapi uvicorn sqlalchemy gtfs-realtime-bindings
+RUN pip install --no-cache-dir -c requirements.txt fastapi uvicorn sqlalchemy gtfs-realtime-bindings pywebpush
 
 COPY lega lega
 COPY data data

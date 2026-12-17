@@ -6,6 +6,7 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 
 ## [Unreleased]
 
+- Web push for a pinned route: one notification when the next bus is 2 stops away. Off unless `LEGA_VAPID_PRIVATE_KEY` is set (#41).
 - GTFS-Realtime VehiclePositions feed at `/gtfs-rt/vehicle-positions.pb`, with occupancy per bus and per area (#40).
 
 - Readings can be kept in SQLite: set `LEGA_DB` to a file path. A retried capture overwrites its row (#31).
