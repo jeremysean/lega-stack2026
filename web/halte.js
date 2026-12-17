@@ -78,6 +78,7 @@ function render(board) {
     empty.className = "empty";
     empty.textContent = MSG.empty;
     $("rows").replaceChildren(empty);
+    $("pages").replaceChildren();
     return;
   }
   $("rows").replaceChildren(...arrivals.map(a => {
