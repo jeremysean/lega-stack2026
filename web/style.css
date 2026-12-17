@@ -72,7 +72,7 @@ body.dash { background: var(--surface-ops); color: var(--ink); }
 .ops-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 14px 28px; background: var(--surface-ops-card); border-bottom: 1px solid var(--line-ops); }
 .ops-bar h1 { margin: 0; color: var(--brand-blue); font-size: 26px; }
 .ops-bar .legend { margin: 0 0 0 auto; }
-.ops-kpis { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.ops-kpis { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; min-height: 62px; }
 .ops-kpis div { min-width: 96px; padding: 6px 14px; border: 1px solid var(--line-ops); border-radius: var(--radius-md); background: var(--surface-ops); }
 .ops-kpis div.bad { border-color: var(--level-full); box-shadow: inset 4px 0 0 var(--level-full); }
 .ops-kpis dt { color: var(--text-muted-ops); font-size: var(--fs-12); }
@@ -218,6 +218,8 @@ body.pin .pin-trip { display: grid; grid-template-columns: 44px 1fr; align-items
 body.pin .pin-head lega-route-badge, body.pin .pin-trip lega-route-badge { width: 44px; height: 44px; flex: none; font-size: var(--fs-16); }
 .pin-head { display: flex; gap: 14px; align-items: center; margin-top: 8px; }
 .pin-head h1 { margin: 0; font-size: var(--fs-20); }
+/* Three bus cards high, so the buttons below do not drop when the buses arrive. */
+body.pin #buses { min-height: 560px; }
 .pin-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 .pin-actions a { min-height: 44px; }
 #other-pins a { display: flex; align-items: center; min-height: 44px; }
