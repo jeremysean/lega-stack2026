@@ -244,6 +244,10 @@ body.app a { display: inline-flex; align-items: center; min-height: 44px; color:
 body.app :focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 2px; }
 body.app [hidden] { display: none; }
 body.app lega-picker input { width: 100%; background: var(--surface-board); color: var(--ink); border: 1px solid var(--line-ops); }
+/* The footer used to sit under an empty page and drop as the views filled in (CLS 0.24).
+   Hide it until a view is shown and keep the view at least one screen tall, so it starts below the fold. */
+body.app:not(:has(> main:not([hidden]))) .board-foot { display: none; }
+body.app > main:not([hidden]) { min-height: 100svh; }
 body.app .board-foot { color: var(--text-muted-ops); }
 body.app .board-foot a { color: inherit; }
 .app-hero { margin: 0 -16px; padding: 12px 16px 20px; background: var(--brand-blue); color: var(--text); }
