@@ -1,3 +1,4 @@
+import json
 import re
 from pathlib import Path
 
@@ -107,11 +108,20 @@ def test_no_page_writes_a_raw_colour():
 
 
 def test_theme_colour_meta_matches_the_top_of_the_page():
-    # The passenger view opens with the blue header band, the dark pages with their screen surface.
+    # The passenger view and the pinned page open with the blue header band, the dark pages with their screen surface.
     for page in WEB.glob("*.html"):
-        want = DARK["brand-blue"] if page.name == "app.html" else DARK["surface-screen"]
+        want = (
+            DARK["brand-blue"] if page.name in {"app.html", "pin.html"} else DARK["surface-screen"]
+        )
         for colour in THEME_COLOUR.findall(page.read_text(encoding="utf-8")):
             assert colour == want, page.name
+
+
+@pytest.mark.parametrize("manifest", ["app.webmanifest", "pin.webmanifest"])
+def test_manifest_colours_match_the_light_pages(manifest):
+    data = json.loads((WEB / manifest).read_text(encoding="utf-8"))
+    assert data["theme_color"] == DARK["brand-blue"]
+    assert data["background_color"] == LIGHT["surface-board"]
 
 
 def test_theme_colour_pattern_matches_the_tag_in_the_passenger_view():
@@ -138,6 +148,11 @@ def test_chip_text_on_its_tint(level):
 )
 def test_bus_stop_screen_pairs(fg, bg, minimum):
     assert contrast(fg, bg, LIGHT) >= minimum
+
+
+@pytest.mark.parametrize("line", [*range(1, 15), "other"])
+def test_route_badge_text_on_its_colour(line):
+    assert contrast(f"route-{line}-fg", f"route-{line}", LIGHT) >= 4.5
 
 
 def test_font_files_exist():
