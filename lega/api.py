@@ -4,6 +4,7 @@ Run:  uvicorn lega.api:app --reload      (from the lega/ folder)
 Env:  LEGA_SPEED           simulated seconds per real second (default 5)
       LEGA_SEED            random seed for a repeatable demo (default 7)
       LEGA_OPERATOR_TOKEN  bearer token for the operator routes. Unset, they refuse every request.
+      LEGA_DB              path of a SQLite file that keeps the readings. Unset, nothing is stored.
       LEGA_ENGINE          1 runs the head detector on frame bank frames for corridor 1 (needs
                            engine/ and engine/data). Unset, every reading is simulator truth.
 """
@@ -34,12 +35,13 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import feedback
-from .capture import CaptureWorker, FrameBankSource, engine_counter
+from .capture import CaptureWorker, FrameBankSource, TruthReader, engine_counter
 from .framebank import FrameBank
 from .live import LiveCapture
-from .models import Levels
+from .models import Levels, Reading
 from .security import RateLimit, SecurityHeaders
-from .sim import load_network
+from .sim import StopEvent, load_network
+from .store import Store
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 LEVELS = Levels.model_validate_json(
@@ -63,6 +65,7 @@ ENGINE = os.getenv("LEGA_ENGINE") == "1"
 # Corridor 1 both ways, the demo story. A laptop CPU reads about 25 frames/s (LOAD_TEST.md), and
 # every BRT route would need about 100.
 ENGINE_TRIPS = ("1-R07", "1-R08")
+DB_PATH = os.getenv("LEGA_DB", "")
 
 network = load_network(seed=SEED)
 log = logging.getLogger(__name__)
@@ -99,6 +102,10 @@ class SimHealth:
 
 health = SimHealth()
 live: LiveCapture | None = None
+store: Store | None = None
+truth = TruthReader(SIM_EPOCH)
+# Stop events of the corridors without the engine, waiting to be stored.
+stop_events: list[StopEvent] = []
 
 
 def _start_engine() -> LiveCapture:
@@ -121,9 +128,18 @@ access_log.addHandler(logging.StreamHandler())
 access_log.propagate = False
 
 
+def _save(events: list[StopEvent], captured: list[Reading]) -> None:
+    assert store
+    # Only a T2 or T3 bus has a camera reading to store.
+    simulated = [truth.capture(e) for e in events if e.vehicle.tier in ("T2", "T3")]
+    store.save(simulated + captured)
+
+
 async def _run_sim() -> None:
+    store_error = None
     while True:
         await asyncio.sleep(TICK_REAL_S)
+        captured: list[Reading] = []
         # One failed tick must not stop the simulator. The error is logged once until it changes,
         # and /api/health and the screens show the simulator as stalled after STALE_S.
         try:
@@ -131,10 +147,22 @@ async def _run_sim() -> None:
             # One at a time, so a reading that fails to apply does not lose the ones after it.
             while live and (reading := live.take()):
                 network.apply(reading, SIM_EPOCH)
+                captured.append(reading)
             health.ok(time.monotonic())
         except Exception as e:
             if health.failed(e):
                 log.exception("simulator tick failed")
+        if store:
+            events = stop_events.copy()
+            stop_events.clear()
+            # The disk must never stop the simulator. The error is logged once until it changes.
+            try:
+                await asyncio.to_thread(_save, events, captured)
+                store_error = None
+            except Exception as e:
+                if repr(e) != store_error:
+                    log.exception("readings were not stored")
+                store_error = repr(e)
 
 
 def _sim_ok() -> bool:
@@ -143,11 +171,18 @@ def _sim_ok() -> bool:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    global live
+    global live, store
     await asyncio.to_thread(network.run, WARMUP_S)
     # Attached after the warm-up, which would otherwise queue 5 h of departures.
     if ENGINE:
         live = await asyncio.to_thread(_start_engine)
+    if DB_PATH:
+        store = Store(DB_PATH)
+        # An engine corridor stores what the engine reads instead, taken from live above.
+        for corridor in network.corridors:
+            if not corridor.engine:
+                corridor.on_arrival.append(stop_events.append)
+                corridor.on_departure.append(stop_events.append)
     health.ok(time.monotonic())
     task = asyncio.create_task(_run_sim())
     yield

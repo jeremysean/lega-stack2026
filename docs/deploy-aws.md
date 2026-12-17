@@ -52,6 +52,26 @@ This needs the Session Manager plugin for the AWS CLI. There is no SSH key and p
 3. Run `docker compose pull app && docker compose up -d` in `/opt/lega`. After a `Caddyfile` change, also run `docker compose restart caddy`. To roll back, run `TAG=<full 40-character commit SHA> docker compose up -d`.
 4. Point the Route 53 health check at `/api/health` once #57 merges. It returns 200 while the simulator runs and 503 after 10 s without a good tick.
 
+## Keep readings (optional)
+
+Without this, the app stores nothing. To keep the latest 6 hours of readings across restarts and deploys, add to the `app` service in `compose.yml`:
+
+```yaml
+    environment:
+      LEGA_DB: /data/lega.db
+    volumes:
+      - readings:/data
+```
+
+and at the top level of the file:
+
+```yaml
+volumes:
+  readings:
+```
+
+Then run `docker compose up -d`. Keep the `environment` entries the service already has. At the demo speed the file holds about 200 MB.
+
 ## Auto-deploy and freeze
 
 A systemd timer on the server, `lega-deploy.timer`, runs `lega-deploy.service` every minute. The service pulls `latest` and runs `docker compose up -d --remove-orphans` in `/opt/lega`. A merge to `main` goes live about 3 minutes later, after CI pushes the image. The app restarts for a few seconds, so the demo shows a 502 during each deploy.
