@@ -150,6 +150,11 @@ def test_bus_stop_screen_pairs(fg, bg, minimum):
     assert contrast(fg, bg, LIGHT) >= minimum
 
 
+@pytest.mark.parametrize("line", [*range(1, 15), "other"])
+def test_route_badge_text_on_its_colour(line):
+    assert contrast(f"route-{line}-fg", f"route-{line}", LIGHT) >= 4.5
+
+
 def test_font_files_exist():
     files = re.findall(r'url\("([^"]+)"\)', TOKENS)
     assert files

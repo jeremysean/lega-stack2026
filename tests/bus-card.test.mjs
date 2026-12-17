@@ -94,6 +94,7 @@ test("a stale reading is marked and a reading past 15 min has no level bars", ()
   assert.equal(gone.dataset.state, "nodata");
   assert.equal(gone.withClass("mini-meter").length, 0);
   assert.equal(gone.all("lega-level")[0].getAttribute("state"), "nodata");
+  assert.equal(gone.all("lega-area-badge").length + gone.withClass("lega-chip").length, 0);
 });
 
 test("an area chip with the bars attribute draws as many bars as its level", () => {

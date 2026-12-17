@@ -77,8 +77,12 @@ class LegaBusCard extends HTMLElement {
     word.append(glyph, make("lega-level", { level: a.levels.bus, state }), ...(nodata ? [] : [meter(a.levels.bus)]));
     const chips = el("div", "sd-chips");
     // A T2 bus has no level per area, so one chip says the level is an estimate for the whole bus.
-    if (whole) chips.append(el("span", `lega-chip ${nodata ? "l0" : levelClass(a.levels.bus)}`, nodata ? t.noData : t.estimate));
-    else chips.append(...["women", "mixed"].map(area => make("lega-area-badge", { area, level: a.levels[area], state, bars: "" })));
+    // With no data the level word already says so, so no chips follow it.
+    if (!nodata) {
+      chips.append(...(whole
+        ? [el("span", `lega-chip ${levelClass(a.levels.bus)}`, t.estimate)]
+        : ["women", "mixed"].map(area => make("lega-area-badge", { area, level: a.levels[area], state, bars: "" }))));
+    }
     const at = el("div", "sd-at");
     at.append(el("span", "sd-lab", t.measuredAt), make("lega-measured-at", { stop: a.measured_at_stop, state }));
     const crowd = el("div", "sd-crowd");

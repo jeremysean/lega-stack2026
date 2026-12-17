@@ -25,7 +25,7 @@ const STR = {
     doors: d => `Doors ${d}`,
     eta: "Estimated Arrival",
     now: "Now",
-    destination: "Last Stop",
+    destination: "Destination",
     measuredAt: "Measured at",
     stopsAway: n => (n === 1 ? "1 stop away" : `${n} stops away`),
   },
