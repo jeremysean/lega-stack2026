@@ -113,7 +113,7 @@ body.dash { background: var(--surface-ops); color: var(--ink); }
 
 /* ---------- bus stop screen, concept C. Sizes are in u, 1/1600 of the window width, so the 1600 px
    semifinal mockup scales to any 16:9 panel ---------- */
-body.halte { --u: 0.0625vw; min-height: 100svh; display: flex; flex-direction: column; background: var(--surface-board); color: var(--ink); }
+body.halte { --u: min(0.0625vw, 0.1111svh); min-height: 100svh; overflow-x: hidden; display: flex; flex-direction: column; background: var(--surface-board); color: var(--ink); }
 .halte .sim-banner { padding: calc(4 * var(--u)); font-size: calc(13 * var(--u)); }
 .halte-head { display: flex; align-items: center; gap: calc(14 * var(--u)); padding: calc(14 * var(--u)) calc(44 * var(--u)) calc(10 * var(--u)); }
 .halte-head h1 { margin: 0; color: var(--brand-blue); font-size: calc(42 * var(--u)); line-height: 1.1; }
