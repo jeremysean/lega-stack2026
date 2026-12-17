@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { articulated, formatClock, levelClass, levelState, place, rowKey } from "../web/components/format.js";
+import { articulated, clockAt, formatClock, levelClass, levelState, place, rowKey } from "../web/components/format.js";
 
 test("a reading is fresh for 5 min, stale until 15 min, then gone", () => {
   assert.equal(levelState(0), "fresh");
@@ -42,4 +42,11 @@ test("the clock reads Jakarta time, in Indonesian, as on a Transjakarta screen",
   assert.equal(formatClock(new Date("2026-11-24T10:45:00Z")), "17:45 WIB | Selasa, 24 November");
   // 17:05 UTC is five past midnight in Jakarta, already the next day.
   assert.equal(formatClock(new Date("2026-11-24T17:05:00Z")), "00:05 WIB | Rabu, 25 November");
+});
+
+test("an arrival shows as a Jakarta clock time, minutes from now", () => {
+  const from = new Date("2026-12-17T10:45:00Z");
+  assert.equal(clockAt(0, from), "17:45");
+  assert.equal(clockAt(2, from), "17:47");
+  assert.equal(clockAt(20, from), "18:05");
 });

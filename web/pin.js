@@ -1,12 +1,7 @@
-const LEVEL = {
-  SEATS_AVAILABLE: { en: "Seats", id: "Ada kursi", bars: 1, cls: "l1" },
-  STANDING:        { en: "Standing", id: "Bisa berdiri", bars: 2, cls: "l2" },
-  CROWDED:         { en: "Crowded", id: "Padat", bars: 3, cls: "l3" },
-  FULL:            { en: "Full", id: "Penuh", bars: 4, cls: "l4" },
-};
 // The passenger view dims a reading after 5 min and shows no data after 15 min.
 const STALE_S = 300;
 const NO_DATA_S = 900;
+const readingState = seconds => (seconds > NO_DATA_S ? "nodata" : seconds > STALE_S ? "stale" : "fresh");
 const PINS_KEY = "lega.pins";
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -14,34 +9,6 @@ const pins = JSON.parse(localStorage.getItem(PINS_KEY) || "[]");
 const savePins = () => localStorage.setItem(PINS_KEY, JSON.stringify(pins));
 const pinUrl = p => `pin.html?stop=${encodeURIComponent(p.stop)}&trip=${encodeURIComponent(p.trip)}`;
 const platform = s => s.doors ? `${s.name} · doors ${s.doors}` : s.name;
-
-function level(code, label) {
-  const L = LEVEL[code];
-  const bars = [0, 1, 2, 3].map(i =>
-    `<span class="bar ${i < L.bars ? L.cls : "off"}" style="height:${8 + i * 5}px"></span>`).join("");
-  return `<div class="pin-level"><span class="sub">${label}</span>
-    <span class="meter" aria-hidden="true">${bars}</span>
-    <span class="word t-${L.cls}">${L.en}</span> <span class="sub">${L.id}</span></div>`;
-}
-
-function bus(a) {
-  const ago = Math.max(1, Math.round(a.measured_ago_s / 60));
-  const away = a.stops_away === 1 ? "1 stop away" : `${a.stops_away} stops away`;
-  const whole = a.tier === "T2";
-  const noData = a.measured_ago_s > NO_DATA_S;
-  const state = noData ? "nodata" : a.measured_ago_s > STALE_S ? "stale" : "fresh";
-  const glyph = `<lega-bus-glyph type="${a.bus_type}" women="${whole ? a.levels.bus : a.levels.women}" mixed="${whole ? a.levels.bus : a.levels.mixed}" state="${state}"></lega-bus-glyph>`;
-  const levels = noData
-    ? '<div class="sub">No recent reading · Belum ada data terbaru</div>'
-    : level(a.levels.bus, "Bus") + (whole
-      ? '<div class="sub">Estimate from the bus type only · Perkiraan dari tipe bus saja</div>'
-      : level(a.levels.women, "Women's area") + level(a.levels.mixed, "Mixed area"));
-  return `<section class="pin-bus app-bus${state === "fresh" ? "" : " stale"}">
-    <div class="pin-eta"><span class="mins">${a.eta_min} min</span> <span class="sub">${away}</span><span class="pin-glyph">${glyph}</span></div>
-    ${levels}
-    <div class="fresh">Measured at ${a.measured_at_stop}, ${ago} min ago</div>
-  </section>`;
-}
 
 async function showPinned(stop, trip) {
   $("pinned").hidden = false;
@@ -72,11 +39,26 @@ async function showPinned(stop, trip) {
   es.onmessage = ev => {
     const board = JSON.parse(ev.data);
     $("pin-status").textContent = "";
-    const html = board.arrivals.length
-      ? board.arrivals.map(bus).join("")
-      : `<p class="empty">No bus on this route with a reading yet.</p>`;
     // The stream repeats every 2 s. Rewrite only on change so screen readers announce real updates.
-    if (html !== shown) $("buses").innerHTML = shown = html;
+    const key = board.arrivals.map(a => [a.bus_id, a.eta_min, a.stops_away, a.tier, a.bus_type, a.levels.bus, a.levels.women,
+      a.levels.mixed, a.measured_at_stop, readingState(a.measured_ago_s)].join("|")).join("\n");
+    if (key === shown) return;
+    shown = key;
+    if (!board.arrivals.length) {
+      $("buses").innerHTML = `<p class="empty">No bus on this route with a reading yet.</p>`;
+      return;
+    }
+    const list = document.createElement("div");
+    list.className = "sd-list";
+    for (const a of board.arrivals) {
+      const item = document.createElement("section");
+      item.className = "sd-item";
+      const card = document.createElement("lega-bus-card");
+      card.arrival = a;
+      item.append(card);
+      list.append(item);
+    }
+    $("buses").replaceChildren(list);
   };
   // The browser retries a dropped connection by itself, but gives up for good on an error
   // response, such as the 404 for a pin whose route no longer stops here.

@@ -43,6 +43,11 @@
   /* Bus stop screen, concept C (semifinal mockup): a white page with a blue headline, red route badges,
      orange minutes and a pale chip per area. Chip text is darker than the level text so it passes on the tint. */
   --surface-board: #ffffff;
+  --surface-panel: #f2f7fb;
+  --chip-grey: #e3e8ee;
+  --line-dash: #cfd8e3;
+  --bus-icon: #3d5070;
+  --surface-pill: #e7f0ff;
   --brand-blue: #1d4a9d;
   --route-red: #c4262b;
   --eta: #c2410c;

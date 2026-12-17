@@ -80,7 +80,7 @@ def _assets(page: Path) -> set[Path]:
 def test_the_pinned_page_loads_the_modules_for_the_elements_its_script_writes():
     page = (WEB / "pin.html").read_text(encoding="utf-8")
     script = (WEB / "pin.js").read_text(encoding="utf-8")
-    for element, module in [("lega-route-badge", "route-badge"), ("lega-bus-glyph", "bus-glyph")]:
+    for element, module in [("lega-route-badge", "route-badge"), ("lega-bus-card", "bus-card")]:
         assert element in script + page
         assert f'src="components/{module}.js"' in page, element
 

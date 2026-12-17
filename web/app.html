@@ -18,7 +18,8 @@
 <body class="app">
   <div class="sim-banner" data-t="banner">DATA SIMULASI · bukan data Transjakarta asli</div>
   <header class="app-head">
-    <span class="app-name">Lega</span>
+    <a class="app-back" id="back" href="app.html" data-t-label="back" hidden><svg viewBox="0 0 10 17" aria-hidden="true"><path d="M8.5 1.5 1.8 8.5l6.7 7"/></svg></a>
+    <span class="app-title" id="app-title" data-t="appTitle">Lega</span>
     <button type="button" id="lang" class="app-lang"></button>
   </header>
 
@@ -39,8 +40,9 @@
   </main>
 
   <main id="board" hidden>
-    <a class="app-back" href="app.html" data-t="back"></a>
-    <h1 id="halte-name"></h1>
+    <h1 id="halte-name" class="sd-h"></h1>
+    <p class="sd-disc" data-t="disclaimer"></p>
+    <p class="sd-note"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.2"/><path d="M7 6.2v4M7 3.8v.1"/></svg><span data-t="camNote"></span></p>
     <div id="chips" class="chips" role="group" data-t-label="routeFilter"></div>
     <p class="app-status" id="board-status" role="status"></p>
     <div id="arrivals"></div>
@@ -48,7 +50,6 @@
   </main>
 
   <main id="route" hidden>
-    <a class="app-back" href="app.html" data-t="back"></a>
     <div class="app-route-head"><lega-route-badge id="route-badge"></lega-route-badge><h1 id="route-title"></h1></div>
     <p class="sub" id="route-dir"></p>
     <p class="app-status" id="route-status" role="status"></p>
@@ -64,6 +65,7 @@
 <script type="module" src="components/bus-glyph.js"></script>
 <script type="module" src="components/route-badge.js"></script>
 <script type="module" src="components/level.js"></script>
+<script type="module" src="components/bus-card.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

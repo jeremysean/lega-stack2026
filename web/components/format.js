@@ -22,6 +22,11 @@ export const rowKey = a =>
   [a.bus_id, a.route, a.eta_min, a.bus_type, a.levels.bus, a.levels.women, a.levels.mixed,
     a.measured_at_stop, levelState(a.measured_ago_s), a.doors].join("|");
 
+// The clock time a bus arrives, "17:47", `minutes` from now in Jakarta time.
+export const clockAt = (minutes, from = new Date()) =>
+  new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+    .format(new Date(from.getTime() + minutes * 60000));
+
 // "17:45 WIB | Selasa, 24 November", the clock bar of a Transjakarta bus stop screen.
 export const formatClock = (date = new Date()) => {
   const part = Object.fromEntries(

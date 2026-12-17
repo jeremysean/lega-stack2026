@@ -8,6 +8,11 @@ const STR = {
     estimate: "Perkiraan seluruh bus",
     min: "mnt",
     doors: d => `Pintu ${d}`,
+    eta: "Perkiraan tiba",
+    now: "Sekarang",
+    destination: "Tujuan",
+    measuredAt: "Diukur di",
+    stopsAway: n => (n === 1 ? "1 halte lagi" : `${n} halte lagi`),
   },
   en: {
     levels: { SEATS_AVAILABLE: "Seats", STANDING: "Standing", CROWDED: "Crowded", FULL: "Full" },
@@ -18,6 +23,11 @@ const STR = {
     estimate: "Whole-bus estimate",
     min: "min",
     doors: d => `Doors ${d}`,
+    eta: "Estimated Arrival",
+    now: "Now",
+    destination: "Last Stop",
+    measuredAt: "Measured at",
+    stopsAway: n => (n === 1 ? "1 stop away" : `${n} stops away`),
   },
 };
 

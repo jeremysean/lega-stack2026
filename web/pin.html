@@ -13,7 +13,8 @@
 <body class="app pin">
   <div class="sim-banner">SIMULATED DATA · not real Transjakarta data</div>
   <header class="app-head">
-    <span class="app-name">Lega</span>
+    <a class="app-back" href="app.html" aria-label="Back"><svg viewBox="0 0 10 17" aria-hidden="true"><path d="M8.5 1.5 1.8 8.5l6.7 7"/></svg></a>
+    <span class="app-title">Pinned route</span>
   </header>
 
   <main id="setup" hidden>
@@ -33,13 +34,14 @@
   </main>
 
   <main id="pinned" hidden>
-    <header class="pin-head">
+    <section class="pin-head">
       <lega-route-badge id="pin-route"></lega-route-badge>
       <div>
         <h1 id="pin-direction"></h1>
         <div class="sub" id="pin-stop"></div>
       </div>
-    </header>
+    </section>
+    <p class="sd-note"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.2"/><path d="M7 6.2v4M7 3.8v.1"/></svg>Crowding from cabin cameras, as of each bus's last stop</p>
     <p class="sub" id="pin-status" role="status"></p>
     <div id="buses" aria-live="polite"></div>
     <div class="pin-actions">
@@ -59,7 +61,7 @@
 
 <script type="module" src="components/picker.js"></script>
 <script type="module" src="components/route-badge.js"></script>
-<script type="module" src="components/bus-glyph.js"></script>
+<script type="module" src="components/bus-card.js"></script>
 <script src="pin.js"></script>
 </body>
 </html>
