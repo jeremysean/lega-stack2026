@@ -14,7 +14,6 @@ const STR = {
     search: "Cari halte…",
     change: "Ganti halte",
     toward: "Arah",
-    bus: "Bus",
     women: "Area wanita",
     mixed: "Area campuran",
     noData: "Tidak ada data terbaru",
@@ -67,7 +66,6 @@ const STR = {
     search: "Search bus stops…",
     change: "Change bus stop",
     toward: "Toward",
-    bus: "Bus",
     women: "Women's area",
     mixed: "Mixed area",
     noData: "No recent data",
@@ -215,7 +213,7 @@ function render() {
   const byBus = new Map(list.map(a => [a.bus_id, a]));
   $("arrivals").querySelectorAll("lega-bus-card").forEach(c => {
     const a = byBus.get(c.dataset.bus);
-    c.arrival = { ...a, doors: doorsOf[a.stop_id] };
+    c.arrival = { ...a, doors: doorsOf[a.stop_id], at: board.generated_at };
   });
   if (focused && $(focused)) $(focused).focus();
 }

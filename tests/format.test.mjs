@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { articulated, clockAt, formatClock, levelClass, levelState, place, rowKey } from "../web/components/format.js";
+import { articulated, boardKey, clockAt, formatClock, levelClass, levelState, place, rowKey } from "../web/components/format.js";
 
 test("a reading is fresh for 5 min, stale until 15 min, then gone", () => {
   assert.equal(levelState(0), "fresh");
@@ -49,4 +49,21 @@ test("an arrival shows as a Jakarta clock time, minutes from now", () => {
   assert.equal(clockAt(0, from), "17:45");
   assert.equal(clockAt(2, from), "17:47");
   assert.equal(clockAt(20, from), "18:05");
+});
+
+test("a list of arrivals has a key that changes with what a passenger sees", () => {
+  const bus = { bus_id: "TJ-1", route: "2A", eta_min: 3, stops_away: 2, tier: "T1", bus_type: "SB", measured_at_stop: "Tosari", measured_ago_s: 10,
+    levels: { bus: "STANDING", women: "STANDING", mixed: "SEATS_AVAILABLE" } };
+  const key = boardKey([bus]);
+  assert.equal(boardKey([{ ...bus, measured_ago_s: 200 }]), key, "ageing inside the same state is no change");
+  assert.notEqual(boardKey([{ ...bus, measured_ago_s: 400 }]), key);
+  assert.notEqual(boardKey([{ ...bus, eta_min: 2 }]), key);
+  assert.notEqual(boardKey([{ ...bus, stops_away: 1 }]), key);
+  assert.notEqual(boardKey([{ ...bus, levels: { ...bus.levels, bus: "FULL" } }]), key);
+});
+
+test("an empty list has a key of its own, so a screen that starts with nothing drawn still draws it", () => {
+  assert.notEqual(boardKey([]), "");
+  assert.notEqual(boardKey([]), boardKey([{ bus_id: "TJ-1", route: "1", eta_min: 1, stops_away: 1, tier: "T1", bus_type: "SB",
+    measured_at_stop: "A", measured_ago_s: 0, levels: { bus: "FULL", women: "FULL", mixed: "FULL" } }]));
 });

@@ -1,7 +1,6 @@
-// The passenger view dims a reading after 5 min and shows no data after 15 min.
-const STALE_S = 300;
-const NO_DATA_S = 900;
-const readingState = seconds => (seconds > NO_DATA_S ? "nodata" : seconds > STALE_S ? "stale" : "fresh");
+import { el } from "./components/dom.js";
+import { boardKey } from "./components/format.js";
+
 const PINS_KEY = "lega.pins";
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -26,8 +25,11 @@ async function showPinned(stop, trip) {
   $("pin-route").setAttribute("route", pin.route);
   $("pin-direction").textContent = pin.direction;
   $("pin-stop").textContent = pin.platform;
-  $("other-pins").innerHTML = pins.filter(p => p !== pin).map(p =>
-    `<a href="${pinUrl(p)}">${p.route} · ${p.direction} at ${p.platform}</a>`).join("");
+  $("other-pins").replaceChildren(...pins.filter(p => p !== pin).map(p => {
+    const link = el("a", "", `${p.route} · ${p.direction} at ${p.platform}`);
+    link.href = pinUrl(p);
+    return link;
+  }));
   $("unpin").onclick = () => {
     pins.splice(pins.indexOf(pin), 1);
     savePins();
@@ -35,17 +37,16 @@ async function showPinned(stop, trip) {
   };
 
   const es = new EventSource(`/api/stops/${encodeURIComponent(stop)}/stream?trip=${encodeURIComponent(trip)}&limit=3`);
-  let shown = "";
+  let shown = null;
   es.onmessage = ev => {
     const board = JSON.parse(ev.data);
     $("pin-status").textContent = "";
     // The stream repeats every 2 s. Rewrite only on change so screen readers announce real updates.
-    const key = board.arrivals.map(a => [a.bus_id, a.eta_min, a.stops_away, a.tier, a.bus_type, a.levels.bus, a.levels.women,
-      a.levels.mixed, a.measured_at_stop, readingState(a.measured_ago_s)].join("|")).join("\n");
+    const key = boardKey(board.arrivals);
     if (key === shown) return;
     shown = key;
     if (!board.arrivals.length) {
-      $("buses").innerHTML = `<p class="empty">No bus on this route with a reading yet.</p>`;
+      $("buses").replaceChildren(el("p", "empty", "No bus on this route with a reading yet."));
       return;
     }
     const list = document.createElement("div");
@@ -54,7 +55,7 @@ async function showPinned(stop, trip) {
       const item = document.createElement("section");
       item.className = "sd-item";
       const card = document.createElement("lega-bus-card");
-      card.arrival = a;
+      card.arrival = { ...a, at: board.generated_at };
       item.append(card);
       list.append(item);
     }
@@ -66,7 +67,8 @@ async function showPinned(stop, trip) {
     if (es.readyState !== EventSource.CLOSED) { $("pin-status").textContent = "Reconnecting…"; return; }
     const res = await fetch(tripsUrl);
     const served = res.ok && (await res.json()).some(t => t.trip === trip);
-    $("buses").innerHTML = shown = "";
+    $("buses").replaceChildren();
+    shown = null;
     $("pin-status").textContent = served ? "Updates stopped. Reload the page to try again." : stale;
   };
 }
@@ -76,23 +78,30 @@ function distanceM(lat1, lon1, lat2, lon2) {
   return Math.round(Math.hypot(x, y) * 6371000);
 }
 
-async function chooseStop(stop) {
-  const trips = await (await fetch(`/api/stops/${encodeURIComponent(stop.id)}/trips`)).json();
-  $("trips").hidden = false;
-  $("trips-stop").textContent = platform(stop);
-  $("trip-list").innerHTML = trips.length
-    ? trips.map((t, i) => `<button type="button" class="app-card app-route-card pin-trip" data-i="${i}">
-        <lega-route-badge route="${t.route}"></lega-route-badge><span><b>Pin ${t.direction}</b></span></button>`).join("")
-    : `<p class="empty">No route boards here.</p>`;
-  $("trip-list").querySelectorAll("button").forEach(b => b.onclick = () => {
-    const t = trips[b.dataset.i];
+function tripButton(stop, t) {
+  const button = el("button", "app-card app-route-card pin-trip");
+  button.type = "button";
+  const badge = document.createElement("lega-route-badge");
+  badge.setAttribute("route", t.route);
+  const label = el("span");
+  label.append(el("b", "", `Pin ${t.direction}`));
+  button.append(badge, label);
+  button.onclick = () => {
     const pin = { stop: stop.id, trip: t.trip, route: t.route, direction: t.direction, platform: platform(stop) };
     const old = pins.findIndex(p => p.stop === pin.stop && p.trip === pin.trip);
     if (old >= 0) pins.splice(old, 1);
     pins.unshift(pin);
     savePins();
     location.href = pinUrl(pin);
-  });
+  };
+  return button;
+}
+
+async function chooseStop(stop) {
+  const trips = await (await fetch(`/api/stops/${encodeURIComponent(stop.id)}/trips`)).json();
+  $("trips").hidden = false;
+  $("trips-stop").textContent = platform(stop);
+  $("trip-list").replaceChildren(...(trips.length ? trips.map(t => tripButton(stop, t)) : [el("p", "empty", "No route boards here.")]));
   $("trips").scrollIntoView();
 }
 
@@ -114,9 +123,13 @@ async function showSetup() {
         .sort((a, b) => a.m - b.m).slice(0, 5);
       // GPS error at a long bus stop is often 10 to 30 m, so the passenger confirms the platform.
       $("locate-status").textContent = "Nearest bus stops. Confirm yours:";
-      $("nearby").innerHTML = near.map(({ s, m }, i) =>
-        `<button type="button" class="app-card pin-stop" data-i="${i}"><b>${platform(s)}</b><span class="sub">${m} m</span></button>`).join("");
-      $("nearby").querySelectorAll("button").forEach(b => b.onclick = () => chooseStop(near[b.dataset.i].s));
+      $("nearby").replaceChildren(...near.map(({ s, m }) => {
+        const button = el("button", "app-card pin-stop");
+        button.type = "button";
+        button.append(el("b", "", platform(s)), el("span", "sub", `${m} m`));
+        button.onclick = () => chooseStop(s);
+        return button;
+      }));
     }, () => { $("locate-status").textContent = "Location was not shared. Choose your bus stop below."; });
   };
 }

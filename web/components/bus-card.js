@@ -5,12 +5,14 @@ import "./measured-at.js";
 import "./route-badge.js";
 import { el, svg } from "./dom.js";
 import { clockAt, levelClass, levelState, place } from "./format.js";
+import { meter } from "./meter.js";
 import { strings } from "./strings.js";
 
 // One bus of the phone "Stop Details" list, drawn from the semifinal mockup (fig4_app_screens.png): bus icon,
 // route and plate chips, the destination, the arrival in minutes and clock time, then a dashed rule and
 // Lega's crowding row. Set `arrival` to an item of the arrivals board. `arrival.doors` says where to wait.
-const BARS = { SEATS_AVAILABLE: 1, STANDING: 2, CROWDED: 3, FULL: 4 };
+// `arrival.at` is the board's generated_at. The clock time adds the minutes to it, because the simulator's
+// clock runs ahead of the real one.
 
 const make = (tag, attributes) => {
   const node = document.createElement(tag);
@@ -29,18 +31,6 @@ const busIcon = () => {
     svg("rect", { x: 10.5, y: 16, width: 3, height: 2.5, rx: 0.8 }),
   );
   return icon;
-};
-
-// Four bars, as many filled as the level. The word beside it says the same, so colour is never alone.
-const meter = level => {
-  const bars = el("span", "mini-meter");
-  bars.setAttribute("aria-hidden", "true");
-  for (let i = 0; i < 4; i++) {
-    const bar = el("span", `bar ${i < (BARS[level] ?? 0) ? levelClass(level) : "off"}`);
-    bar.style.height = `${5 + i * 3}px`;
-    bars.append(bar);
-  }
-  return bars;
 };
 
 class LegaBusCard extends HTMLElement {
@@ -79,7 +69,7 @@ class LegaBusCard extends HTMLElement {
     } else {
       const mins = el("span", "sd-mins", String(a.eta_min));
       mins.append(el("small", "", t.min));
-      eta.append(el("span", "sd-lab", t.eta), mins, el("span", "sd-clock", clockAt(a.eta_min)));
+      eta.append(el("span", "sd-lab", t.eta), mins, el("span", "sd-clock", clockAt(a.eta_min, a.at ? new Date(a.at) : undefined)));
     }
 
     const word = el("div", "sd-word");
@@ -88,7 +78,7 @@ class LegaBusCard extends HTMLElement {
     const chips = el("div", "sd-chips");
     // A T2 bus has no level per area, so one chip says the level is an estimate for the whole bus.
     if (whole) chips.append(el("span", `lega-chip ${nodata ? "l0" : levelClass(a.levels.bus)}`, nodata ? t.noData : t.estimate));
-    else chips.append(...["women", "mixed"].map(area => make("lega-area-badge", { area, level: a.levels[area], state })));
+    else chips.append(...["women", "mixed"].map(area => make("lega-area-badge", { area, level: a.levels[area], state, bars: "" })));
     const at = el("div", "sd-at");
     at.append(el("span", "sd-lab", t.measuredAt), make("lega-measured-at", { stop: a.measured_at_stop, state }));
     const crowd = el("div", "sd-crowd");

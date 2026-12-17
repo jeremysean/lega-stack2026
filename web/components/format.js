@@ -22,6 +22,11 @@ export const rowKey = a =>
   [a.bus_id, a.route, a.eta_min, a.bus_type, a.levels.bus, a.levels.women, a.levels.mixed,
     a.measured_at_stop, levelState(a.measured_ago_s), a.doors].join("|");
 
+// What a passenger sees of a list of arrivals. A screen that rewrites only when this changes needs an empty
+// list to differ from "nothing drawn yet", so an empty list has a key of its own.
+export const boardKey = arrivals =>
+  arrivals.length ? arrivals.map(a => `${rowKey(a)}|${a.stops_away}|${a.tier}`).join("\n") : "empty";
+
 // The clock time a bus arrives, "17:47", `minutes` from now in Jakarta time.
 export const clockAt = (minutes, from = new Date()) =>
   new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })

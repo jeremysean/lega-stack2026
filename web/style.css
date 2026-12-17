@@ -279,7 +279,7 @@ body.app .chip[data-line="all"] { --chip: var(--brand-blue); --chip-fg: var(--te
 .sd-item summary::after { content: ""; position: absolute; left: calc(50% - 4px); bottom: 7px; width: 7px; height: 7px; border-right: 2px solid var(--line-strong-ops); border-bottom: 2px solid var(--line-strong-ops); transform: rotate(45deg); }
 .sd-item[open] summary::after { bottom: 3px; transform: rotate(225deg); }
 lega-bus-card { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 12px 13px 11px; color: var(--ink); }
-.sd-item lega-bus-card { padding-bottom: 20px; }
+.sd-item summary lega-bus-card { padding-bottom: 20px; }
 .sd-tags { display: flex; align-items: center; gap: 4px; }
 .sd-bus-icon { flex: none; width: 16px; height: 19px; }
 .sd-bus-icon rect { fill: var(--bus-icon); }
@@ -303,13 +303,15 @@ lega-bus-card[data-state="stale"] lega-bus-glyph { opacity: 0.6; }
 .sd-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
 lega-bus-card .lega-chip { gap: 4px; padding: 2px 7px 2px 6px; font-size: 11px; line-height: 1.2; }
 lega-bus-card .lega-chip svg { height: 12px; }
+lega-bus-card .lega-chip .mini-meter { height: 11px; vertical-align: baseline; }
+lega-bus-card .mini-meter .bar { width: 4px; }
 .sd-at { text-align: right; }
 .sd-at .sd-lab { display: block; color: var(--text-muted-ops); }
 .sd-at lega-measured-at { display: block; margin-top: 2px; font-size: var(--fs-14); font-weight: bold; }
 .sd-at .lega-note { font-size: var(--fs-12); }
-.app-nodata { color: var(--text-muted-ops); }
 body.app .lega-plate { padding: 2px 10px; border-radius: var(--radius-sm); background: var(--route-red); color: var(--text); font-size: var(--fs-16); font-weight: bold; }
 .rv-bus lega-bus-glyph svg { display: block; width: auto; height: 34px; }
+.app-nodata { color: var(--text-muted-ops); }
 .app-detail { padding: 0 13px 12px; }
 .app-fb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .app-fb button { background: var(--surface-board); border: 1px solid var(--line-ops); }
