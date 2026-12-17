@@ -52,7 +52,9 @@ def test_an_old_reading_sends_no_occupancy():
 
 
 def test_the_route_serves_protobuf():
-    res = TestClient(app).get("/gtfs-rt/vehicle-positions.pb")
+    # Entering the client runs the warm-up, which fills the routes with buses.
+    with TestClient(app) as client:
+        res = client.get("/gtfs-rt/vehicle-positions.pb")
     assert res.status_code == 200
     assert res.headers["content-type"] == "application/x-protobuf"
     assert parse(res.content).entity
