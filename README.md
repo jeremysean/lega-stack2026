@@ -18,7 +18,7 @@ Team InfokanPiaoLiang · STACK 2026 (GDGoC ITB) · Case 2: Stronger Communities 
 
 > **This prototype runs on simulated buses.** None of the bus data comes from Transjakarta, and every screen fed by simulated data shows a "SIMULATED DATA" banner. Not affiliated with or endorsed by PT Transjakarta.
 
-**Live demo:** https://15-233-30-0.sslip.io (simulated data, taken down after the Final)
+**Live demo:** https://15-233-30-0.sslip.io (simulated data, taken down after the Final). The link opens the landing page, which links to the four screens.
 
 <p align="center">
   <img src="docs/images/bus-stop-screen.png" alt="The bus stop screen: a table of five buses on route 1 toward Kali Besar Barat, each with a bus drawn in the level of its areas, a level word, a chip per area, the last stop, the bus number and the minutes to arrive" width="900">
@@ -26,8 +26,8 @@ Team InfokanPiaoLiang · STACK 2026 (GDGoC ITB) · Case 2: Stronger Communities 
 
 <table>
   <tr>
-    <td align="center"><img src="docs/images/passenger-view.png" alt="The passenger view on a phone: the next buses toward Kali Besar Barat with the level of the whole bus, the women's area and the mixed area as a word and a bar count" width="260"></td>
-    <td align="center"><img src="docs/images/operator-monitor.png" alt="The operator monitor: a strip of route 1 with a dot per bus, pipeline health cards and a fleet table with tier, confidence and level" width="620"></td>
+    <td align="center"><img src="docs/images/passenger-view.png" alt="The passenger view on a phone, Stop Details: the next buses toward Kali Besar Barat with the arrival time, the level of the bus as a word and a bar count, and a chip for the women's area and the mixed area" width="260"></td>
+    <td align="center"><img src="docs/images/operator-monitor.png" alt="The operator monitor: KPI tiles, a route list with a strip of buses per route, a schematic network map with a dot per bus coloured by level, and an alert queue" width="620"></td>
   </tr>
   <tr>
     <td align="center">Passenger view</td>
