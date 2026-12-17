@@ -113,7 +113,7 @@ body.dash { background: var(--surface-ops); color: var(--ink); }
 
 /* ---------- bus stop screen, concept C. Sizes are in u, 1/1600 of the window width, so the 1600 px
    semifinal mockup scales to any 16:9 panel ---------- */
-body.halte { --u: 0.0625vw; min-height: 100svh; display: flex; flex-direction: column; background: var(--surface-board); color: var(--ink); }
+body.halte { --u: min(0.0625vw, 0.1111svh); min-height: 100svh; overflow-x: hidden; display: flex; flex-direction: column; background: var(--surface-board); color: var(--ink); }
 .halte .sim-banner { padding: calc(4 * var(--u)); font-size: calc(13 * var(--u)); }
 .halte-head { display: flex; align-items: center; gap: calc(14 * var(--u)); padding: calc(14 * var(--u)) calc(44 * var(--u)) calc(10 * var(--u)); }
 .halte-head h1 { margin: 0; color: var(--brand-blue); font-size: calc(42 * var(--u)); line-height: 1.1; }
@@ -177,6 +177,45 @@ lega-level[data-state="nodata"] { color: var(--level-nodata-fg); }
 .halte-clockbar { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(8 * var(--u)); background: var(--ticker-dark); color: var(--text); }
 .halte-clock { min-height: 1.2em; font-size: calc(26 * var(--u)); font-weight: bold; }
 .halte-concept { color: var(--text-muted); font-size: calc(12 * var(--u)); }
+
+/* Far mode, halte.html?far=1: read from about 6 m on a 43" 1080p screen (plan 8.3). Three buses, the level word at
+   about 90 px (76 u at 1080p), the bus number and last bus stop on a small second line. */
+.far .halte-head { padding-bottom: calc(6 * var(--u)); }
+.far .halte-head h1 { font-size: calc(54 * var(--u)); }
+.far .halte-head lega-picker, .far .halte-side, .far .halte-cols { display: none; }
+.far .halte-doors { font-size: calc(26 * var(--u)); }
+.far lega-route-badge { width: calc(112 * var(--u)); height: calc(112 * var(--u)); font-size: calc(50 * var(--u)); }
+.far .halte-head lega-route-badge { width: calc(54 * var(--u)); height: calc(54 * var(--u)); font-size: calc(24 * var(--u)); }
+.far .halte-body { grid-template-columns: 1fr; padding-bottom: calc(10 * var(--u)); }
+.far .halte-table { display: flex; flex-direction: column; }
+.far .halte-rows { flex: 1; display: grid; grid-template-rows: repeat(3, 1fr); }
+.far .halte-pages { display: flex; justify-content: center; gap: calc(12 * var(--u)); padding: calc(6 * var(--u)) 0; }
+.far .halte-pages span { width: calc(14 * var(--u)); height: calc(14 * var(--u)); border-radius: 50%; background: var(--line-ops); }
+.far .halte-pages span.on { background: var(--brand-blue); }
+.far .halte-pages:empty { display: none; }
+
+lega-far-row { display: grid; grid-template-columns: calc(112 * var(--u)) 1fr calc(260 * var(--u)); column-gap: calc(28 * var(--u)); align-items: center; padding: 0 calc(32 * var(--u)); border-bottom: 1px solid var(--line-ops); }
+lega-far-row[data-state="stale"] .far-blocks { opacity: 0.7; }
+.far-main { display: flex; flex-direction: column; gap: calc(6 * var(--u)); min-width: 0; }
+.far-to { font-size: calc(46 * var(--u)); font-weight: bold; line-height: 1.05; }
+.far-blocks { display: flex; gap: calc(16 * var(--u)); }
+.far-block { flex: 1; display: flex; align-items: center; gap: calc(14 * var(--u)); min-width: 0; padding: calc(8 * var(--u)) calc(18 * var(--u)); border-radius: calc(16 * var(--u)); border-left: calc(14 * var(--u)) solid; }
+.far-block.l0 { background: var(--chip-nodata-bg); border-color: var(--level-nodata); }
+.far-block.l1 { background: var(--chip-seats-bg); border-color: var(--level-seats); }
+.far-block.l2 { background: var(--chip-standing-bg); border-color: var(--level-standing); }
+.far-block.l3 { background: var(--chip-crowded-bg); border-color: var(--level-crowded); }
+.far-block.l4 { background: var(--chip-full-bg); border-color: var(--level-full); }
+.far-block svg { flex: none; width: auto; height: calc(46 * var(--u)); fill: currentColor; }
+.far-block lega-level { font-size: calc(76 * var(--u)); font-weight: bold; line-height: 1; white-space: nowrap; }
+.far-block .mini-meter { flex: none; height: calc(56 * var(--u)); margin-left: auto; gap: calc(4 * var(--u)); vertical-align: baseline; }
+.far-block .mini-meter .bar { width: calc(10 * var(--u)); }
+.far-block .mini-meter .bar.off { background: var(--bar-off); }
+.far-tag { flex: none; align-self: flex-start; color: var(--text-muted-ops); font-size: calc(22 * var(--u)); font-weight: bold; }
+.far-sub { color: var(--text-muted-ops); font-size: calc(24 * var(--u)); }
+.far-eta { text-align: right; }
+.far-min { color: var(--eta); font-size: calc(110 * var(--u)); font-weight: bold; line-height: 1; }
+.far-unit { margin-left: calc(8 * var(--u)); color: var(--eta); font-size: calc(40 * var(--u)); font-weight: bold; }
+.far .halte-note { font-size: calc(26 * var(--u)); }
 
 @media (max-width: 760px) {
   body.halte { --u: 0.75px; }
