@@ -175,7 +175,7 @@ docs/        build plan, decision records, public data notes, deploy notes, foot
 ruff check . && ruff format --check .
 mypy
 python -m pytest -q tests
-node --test tests/format.test.mjs tests/search.test.mjs
+node --test tests/*.test.mjs
 python -m pytest -q engine/tests
 ```
 

@@ -14,15 +14,8 @@ const STR = {
     search: "Cari halte…",
     change: "Ganti halte",
     toward: "Arah",
-    min: "mnt",
-    stopsAway: n => (n === 1 ? "1 halte lagi" : `${n} halte lagi`),
-    doors: d => `Pintu ${d}`,
-    bus: "Bus",
-    estimate: "Perkiraan dari tipe bus saja",
     women: "Area wanita",
     mixed: "Area campuran",
-    measured: (stop, m) => `Diukur di ${stop}, ${m} mnt lalu`,
-    stale: "Data lama",
     noData: "Tidak ada data terbaru",
     full: p => `${p}% terisi`,
     type: { SB: "Bus tunggal", MB: "Bus sedang", AB: "Bus gandeng", MAXI: "Bus maxi", LE: "Bus low entry" },
@@ -43,9 +36,13 @@ const STR = {
     privacy: "Privasi",
     all: "Semua",
     stopTag: "Halte",
-    eta: "Perkiraan tiba",
     wholeRoute: "Lihat seluruh rute",
-    back: "‹ Kembali",
+    back: "Kembali",
+    appTitle: "Lega",
+    detailsTitle: "Detail halte",
+    routeTitle: "Detail rute",
+    disclaimer: "Waktu kedatangan bus dapat berbeda tergantung kondisi lalu lintas, kondisi bus dan koneksi internet.",
+    camNote: "Kepadatan dari kamera kabin, per halte terakhir tiap bus",
     tabStops: "Halte",
     tabRoutes: "Rute",
     routeFilter: "Filter rute",
@@ -69,15 +66,8 @@ const STR = {
     search: "Search bus stops…",
     change: "Change bus stop",
     toward: "Toward",
-    min: "min",
-    stopsAway: n => (n === 1 ? "1 stop away" : `${n} stops away`),
-    doors: d => `Doors ${d}`,
-    bus: "Bus",
-    estimate: "Estimate from the bus type only",
     women: "Women's area",
     mixed: "Mixed area",
-    measured: (stop, m) => `Measured at ${stop}, ${m} min ago`,
-    stale: "Old data",
     noData: "No recent data",
     full: p => `${p}% full`,
     type: { SB: "Single bus", MB: "Medium bus", AB: "Articulated bus", MAXI: "Maxi bus", LE: "Low-entry bus" },
@@ -98,9 +88,13 @@ const STR = {
     privacy: "Privacy",
     all: "All",
     stopTag: "Bus stop",
-    eta: "Estimated arrival",
     wholeRoute: "See the whole route",
-    back: "‹ Back",
+    back: "Back",
+    appTitle: "Lega",
+    detailsTitle: "Stop Details",
+    routeTitle: "Route Details",
+    disclaimer: "Bus arrival times may vary depending on traffic conditions, the bus's condition and internet connectivity.",
+    camNote: "Crowding from cabin cameras, as of each bus's last stop",
     tabStops: "Bus stops",
     tabRoutes: "Routes",
     routeFilter: "Route filter",
@@ -187,27 +181,13 @@ function feedback(a) {
 }
 
 function card(a) {
-  const ago = Math.max(1, Math.round(a.measured_ago_s / 60));
   const noData = a.measured_ago_s > NO_DATA_S;
-  const stale = a.measured_ago_s > STALE_S;
-  const doors = doorsOf[a.stop_id];
   const whole = a.tier === "T2";
-  const bus = whole ? a.levels.bus : null;
-  const glyph = `<lega-bus-glyph type="${esc(a.bus_type)}" women="${bus ?? a.levels.women}" mixed="${bus ?? a.levels.mixed}" state="${glyphState(a.measured_ago_s)}"></lega-bus-glyph>`;
-  const areas = whole ? t.estimate : `${t.women}: ${t.levels[a.levels.women]} · ${t.mixed}: ${t.levels[a.levels.mixed]}`;
   const trip = trips.find(x => x.route === a.route && x.direction === a.direction);
-  return `<details class="app-bus${stale ? " stale" : ""}" data-bus="${esc(a.bus_id)}"${open.has(a.bus_id) ? " open" : ""}>
-    <summary id="s-${esc(a.bus_id)}">
-      <span class="app-bus-top">
-        <lega-route-badge route="${esc(a.route)}"></lega-route-badge>
-        <span class="lega-plate">${esc(a.bus_id)}</span>
-        <span class="app-eta"><span class="sub">${t.eta}</span><span class="mins">${a.eta_min} ${t.min}</span></span>
-      </span>
-      <span class="app-dest sub">${t.stopsAway(a.stops_away)}${doors ? ` · ${t.doors(doors)}` : ""}</span>
-      <span class="app-level">${noData ? `<span class="app-nodata">${t.noData}</span>` : `${glyph}<lega-level level="${a.levels.bus}"></lega-level>`}</span>
-      ${noData ? "" : `<span class="app-areas">${areas}</span>`}
-      <span class="fresh">${t.measured(esc(a.measured_at_stop), ago)}${stale && !noData ? ` · ${t.stale}` : ""}</span>
-    </summary>
+  const key = [a.route, a.direction, a.eta_min, a.stops_away, a.tier, a.bus_type, a.levels.bus, a.levels.women, a.levels.mixed,
+    a.measured_at_stop, glyphState(a.measured_ago_s), doorsOf[a.stop_id]].join("|");
+  return `<details class="sd-item" data-bus="${esc(a.bus_id)}"${open.has(a.bus_id) ? " open" : ""}>
+    <summary id="s-${esc(a.bus_id)}"><lega-bus-card data-bus="${esc(a.bus_id)}" data-key="${esc(key)}"></lega-bus-card></summary>
     <div class="app-detail">
       ${noData || whole ? "" : `<p>${t.women}: ${t.full(a.load_pct.women)} · ${t.mixed}: ${t.full(a.load_pct.mixed)}</p>`}
       <p>${t.type[a.bus_type] || esc(a.bus_type)}</p>
@@ -224,14 +204,17 @@ function render() {
     if (list.length < 3 || selected) list.push(a);
     groups.set(a.direction, list);
   }
-  const html = groups.size
-    ? [...groups].map(([dir, list]) =>
-      `<section class="app-dir"><h2>${t.toward} ${place(dir)}</h2>${list.map(card).join("")}</section>`).join("")
-    : `<p class="empty">${t.empty}</p>`;
+  const list = [...groups.values()].flat().sort((a, b) => a.eta_min - b.eta_min);
+  const html = list.length ? `<div class="sd-list">${list.map(card).join("")}</div>` : `<p class="empty">${t.empty}</p>`;
   if (html === shown) return;
   // Rewriting the list would drop keyboard focus, so it goes back to the same control.
   const focused = document.activeElement && document.activeElement.id;
   $("arrivals").innerHTML = shown = html;
+  const byBus = new Map(list.map(a => [a.bus_id, a]));
+  $("arrivals").querySelectorAll("lega-bus-card").forEach(c => {
+    const a = byBus.get(c.dataset.bus);
+    c.arrival = { ...a, doors: doorsOf[a.stop_id], at: board.generated_at };
+  });
   if (focused && $(focused)) $(focused).focus();
 }
 
@@ -260,7 +243,14 @@ async function send(a, right) {
   if (answered.get(a.bus_id) === "sent") $(`s-${a.bus_id}`).focus();
 }
 
+function setTitle(key) {
+  $("back").hidden = false;
+  $("app-title").dataset.t = key;
+  $("app-title").textContent = t[key];
+}
+
 function showBoard(ids) {
+  setTitle("detailsTitle");
   $("board").hidden = false;
   $("arrivals").addEventListener("toggle", ev => {
     const id = ev.target.dataset.bus;
@@ -324,6 +314,7 @@ function drawRoute() {
 }
 
 async function showRoute(trip) {
+  setTitle("routeTitle");
   $("route").hidden = false;
   const routes = await (await fetch("/api/routes")).json();
   routeData = routes.find(r => r.trip === trip);

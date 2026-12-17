@@ -1,10 +1,11 @@
 import "./level.js";
 import { el, svg } from "./dom.js";
 import { levelClass } from "./format.js";
+import { meter } from "./meter.js";
 import { strings } from "./strings.js";
 
 // One cabin area as a chip: a pictogram (a woman for the women's area, a man and a woman for the mixed
-// area), then the level word. The chip is tinted by level.
+// area), then the level word, and the bar count when the `bars` attribute is set. The chip is tinted by level.
 const person = (x, woman) => [
   svg("circle", { cx: x + 4, cy: 3, r: 2.4 }),
   woman
@@ -13,7 +14,7 @@ const person = (x, woman) => [
 ];
 
 class LegaAreaBadge extends HTMLElement {
-  static observedAttributes = ["area", "level", "state"];
+  static observedAttributes = ["area", "level", "state", "bars"];
 
   connectedCallback() {
     this.render();
@@ -33,6 +34,7 @@ class LegaAreaBadge extends HTMLElement {
     level.setAttribute("level", this.getAttribute("level") ?? "");
     level.setAttribute("state", state);
     chip.append(icon, level);
+    if (this.hasAttribute("bars") && state !== "nodata") chip.append(meter(this.getAttribute("level")));
     this.replaceChildren(chip);
   }
 }
