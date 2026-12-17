@@ -1,3 +1,4 @@
+import json
 import re
 from pathlib import Path
 
@@ -114,6 +115,13 @@ def test_theme_colour_meta_matches_the_top_of_the_page():
         )
         for colour in THEME_COLOUR.findall(page.read_text(encoding="utf-8")):
             assert colour == want, page.name
+
+
+@pytest.mark.parametrize("manifest", ["app.webmanifest", "pin.webmanifest"])
+def test_manifest_colours_match_the_light_pages(manifest):
+    data = json.loads((WEB / manifest).read_text(encoding="utf-8"))
+    assert data["theme_color"] == DARK["brand-blue"]
+    assert data["background_color"] == LIGHT["surface-board"]
 
 
 def test_theme_colour_pattern_matches_the_tag_in_the_passenger_view():

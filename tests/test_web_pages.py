@@ -77,6 +77,14 @@ def _assets(page: Path) -> set[Path]:
     return found
 
 
+def test_the_pinned_page_loads_the_modules_for_the_elements_its_script_writes():
+    page = (WEB / "pin.html").read_text(encoding="utf-8")
+    script = (WEB / "pin.js").read_text(encoding="utf-8")
+    for element, module in [("lega-route-badge", "route-badge"), ("lega-bus-glyph", "bus-glyph")]:
+        assert element in script + page
+        assert f'src="components/{module}.js"' in page, element
+
+
 def test_the_pinned_page_stays_under_50_kb_as_the_proxy_serves_it():
     # Plan section 16. The proxy gzips text (docs/deploy-aws.md). Fonts are already compressed.
     size = len(gzip.compress((WEB / "pin.html").read_bytes()))

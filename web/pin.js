@@ -4,6 +4,9 @@ const LEVEL = {
   CROWDED:         { en: "Crowded", id: "Padat", bars: 3, cls: "l3" },
   FULL:            { en: "Full", id: "Penuh", bars: 4, cls: "l4" },
 };
+// The passenger view dims a reading after 5 min and shows no data after 15 min.
+const STALE_S = 300;
+const NO_DATA_S = 900;
 const PINS_KEY = "lega.pins";
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -25,13 +28,17 @@ function bus(a) {
   const ago = Math.max(1, Math.round(a.measured_ago_s / 60));
   const away = a.stops_away === 1 ? "1 stop away" : `${a.stops_away} stops away`;
   const whole = a.tier === "T2";
-  const glyph = `<lega-bus-glyph type="${a.bus_type}" women="${whole ? a.levels.bus : a.levels.women}" mixed="${whole ? a.levels.bus : a.levels.mixed}"></lega-bus-glyph>`;
-  return `<section class="pin-bus app-bus">
-    <div class="pin-eta"><span class="mins">${a.eta_min} min</span> <span class="sub">${away}</span><span class="pin-glyph">${glyph}</span></div>
-    ${level(a.levels.bus, "Bus")}
-    ${a.tier === "T2"
+  const noData = a.measured_ago_s > NO_DATA_S;
+  const state = noData ? "nodata" : a.measured_ago_s > STALE_S ? "stale" : "fresh";
+  const glyph = `<lega-bus-glyph type="${a.bus_type}" women="${whole ? a.levels.bus : a.levels.women}" mixed="${whole ? a.levels.bus : a.levels.mixed}" state="${state}"></lega-bus-glyph>`;
+  const levels = noData
+    ? '<div class="sub">No recent reading · Belum ada data terbaru</div>'
+    : level(a.levels.bus, "Bus") + (whole
       ? '<div class="sub">Estimate from the bus type only · Perkiraan dari tipe bus saja</div>'
-      : level(a.levels.women, "Women's area") + level(a.levels.mixed, "Mixed area")}
+      : level(a.levels.women, "Women's area") + level(a.levels.mixed, "Mixed area"));
+  return `<section class="pin-bus app-bus${state === "fresh" ? "" : " stale"}">
+    <div class="pin-eta"><span class="mins">${a.eta_min} min</span> <span class="sub">${away}</span><span class="pin-glyph">${glyph}</span></div>
+    ${levels}
     <div class="fresh">Measured at ${a.measured_at_stop}, ${ago} min ago</div>
   </section>`;
 }

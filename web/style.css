@@ -230,6 +230,7 @@ body.pin .pin-head lega-route-badge { border: 3px solid var(--text); }
 .pin-level .sub { margin: 0; }
 .pin-level .word { font-size: 20px; }
 .pin-level .meter { height: 24px; }
+body.app .app-hero :focus-visible, body.app .app-head :focus-visible { outline-color: var(--text); }
 body.pin .bar.off { background: var(--line-ops); }
 .pin-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 .pin-actions a { min-height: 44px; }
