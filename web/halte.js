@@ -1,11 +1,18 @@
 import "./components/picker.js";
 import "./components/sim-banner.js";
 import "./components/arrival-row.js";
+import "./components/far-row.js";
 import "./components/route-badge.js";
 import { formatClock, rowKey } from "./components/format.js";
 
 // One screen covers one or more platforms (door groups): ?stop=G00117 or ?stop=G00117,G00120.
-const SHOWN = 5;
+// ?far=1 is the screen for reading from about 6 m (plan 8.3): three buses at a time, the level in large blocks.
+// With more buses it shows them in pages of three, one page every 8 s.
+const FAR = new URLSearchParams(location.search).has("far");
+const PAGE = FAR ? 3 : 5;
+const SHOWN = FAR ? 9 : 5;
+const PAGE_S = 8;
+if (FAR) document.body.classList.add("far");
 const MSG = {
   empty: "Belum ada bus dengan data di halte ini.",
   reconnecting: "Menyambung ulang…",
@@ -46,18 +53,24 @@ async function fillPicker() {
 }
 
 let shown = "";
+let latest = null;
+let page = 0;
 function render(board) {
+  latest = board;
   $("stall").hidden = board.sim_ok !== false;
   $("stop-name").textContent = board.stop.name;
   const doors = board.stop.doors.filter(Boolean);
   $("doors").textContent = doors.length ? `Platform ${doors.join(" · ")}` : "";
   $("status").textContent = "";
 
-  const arrivals = board.arrivals.slice(0, SHOWN).map(a => ({
+  const pages = Math.max(1, Math.ceil(Math.min(board.arrivals.length, SHOWN) / PAGE));
+  page %= pages;
+  const first = page * PAGE;
+  const arrivals = board.arrivals.slice(0, SHOWN).slice(first, first + PAGE).map(a => ({
     ...a,
     doors: ids.length > 1 ? board.stop.doors[ids.indexOf(a.stop_id)] : "",
   }));
-  const key = arrivals.map(rowKey).join("\n");
+  const key = `${page}/${pages}\n${arrivals.map(rowKey).join("\n")}`;
   if (key === shown) return;
   shown = key;
   if (!arrivals.length) {
@@ -68,10 +81,11 @@ function render(board) {
     return;
   }
   $("rows").replaceChildren(...arrivals.map(a => {
-    const row = document.createElement("lega-arrival-row");
+    const row = document.createElement(FAR ? "lega-far-row" : "lega-arrival-row");
     row.arrival = a;
     return row;
   }));
+  if (FAR) $("pages").replaceChildren(...Array.from({ length: pages }, (_, n) => Object.assign(document.createElement("span"), { className: n === page ? "on" : "" })));
 }
 
 function connect() {
@@ -84,6 +98,8 @@ function connect() {
     $("status").textContent = res.ok ? MSG.stopped : MSG.unknown;
   };
 }
+
+if (FAR) setInterval(() => { if (latest) { page += 1; render(latest); } }, PAGE_S * 1000);
 
 const tick = () => { $("clock").textContent = formatClock(); };
 setInterval(tick, 1000);
