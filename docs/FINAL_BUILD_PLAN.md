@@ -215,7 +215,7 @@ Same engine container for both places (x86 for the control centre, ARM build for
 
 | Step | Model | Why it is enough |
 |---|---|---|
-| Count heads | YOLO26n head detector, 5.6 MB, fine-tuned on public bus CCTV (count error 1.18 on XiamenBus test, recall 0.46 to 0.68 on three bus cameras it never saw) | Runs on CPU in 60 to 85 ms. A ceiling camera sees heads best. We report a level with 4 steps, so a count error of 1 to 2 passengers rarely changes the level. |
+| Count heads | YOLO26n head detector, 5.6 MB, already fine-tuned on bus CCTV (count error 1.32 on XiamenBus test) | Runs on CPU in 60 to 85 ms. A ceiling camera sees heads best. We report a level with 4 steps, so a count error of 1 to 2 passengers rarely changes the level. |
 | Count to level | Plain arithmetic: load factor = estimated passengers / TJ capacity for that bus type | Transjakarta judges crowding by capacity per bus type (written answer, point 5). No model needed. |
 | Split by area | Homography from a per-layout camera profile | Geometry, no model. Only where a layout profile exists. |
 | Hidden passengers | Per-layout visibility factor (share of the cabin each camera sees), fitted from door counts or labelled frames | One number per layout, no model. |
@@ -526,8 +526,8 @@ Unseen layout test set, as Judge 1 asked. No frame here is used in training, and
 | Door view | Same dataset, door cameras | 82 (182), 9 of them empty | Closest public angle to a TJ door camera |
 | Bus aisle, fisheye | [Bus Head Detection](https://universe.roboflow.com/hihi159753/bus-head-detection-qlwge) (Roboflow, CC BY 4.0), real camera frames only | 21 (183) | Unseen layout, low light |
 | TJ cabin CCTV | Neutral TV news clips of TJ cabin cameras, faces blurred. So far 1 clip (`nHsBe3Q0mNk`) | 6 so far (heads to label) | Real TJ camera angle |
-| TJ eye level | Our 42 frames from passenger and bus fan videos (`docs/TJ_FOOTAGE_LOG.md`) | 42 | TJ cabins at every level. Level labels and kappa come from this slice |
-| Empty bus | The 9 empty door view frames and the empty frames among the TJ 42 | about 20 | False heads |
+| TJ eye level | Our clear frames from passenger, bus fan and ride vlog videos: 40 from clips 1 to 9 and 47 from clips 13 to 18 (`docs/TJ_FOOTAGE_LOG.md`) | 87 | TJ cabins at every level. Level labels and kappa come from this slice |
+| Empty bus | The 9 empty door view frames and the empty frames among the TJ eye level frames | about 20 | False heads |
 | Blocked aisle | Frames where front passengers hide the rear, picked from the slices above | 20 | Far-aisle misses |
 | TJ footage, if it arrives | Clips from PPID | any | Real target |
 
@@ -552,13 +552,13 @@ A retrained model replaces the champion only if it beats it on the test slices a
 
 Metrics: level accuracy (4 steps), within-one-level rate, count error, false heads per empty frame, recall in the top quarter of the frame. Labels by two team members with agreement (kappa), using `benchmarks/eval_levels.py`.
 
-Report rule: show each slice as its own row. Never merge them into one flattering number. Present XiamenBus 1.18 only with its caveat (its test shares cameras with its training set).
+Report rule: show each slice as its own row. Never merge them into one flattering number. Present XiamenBus numbers only with their caveat (its test shares cameras with its training set).
 
 Rules for TJ footage (item 30):
-- Footage we collect ourselves (news clips, passenger and bus fan videos, the TJ 42, PPID clips) is evaluation only. Never train on it.
+- Footage we collect ourselves (news clips, passenger and bus fan videos, the TJ eye level frames, PPID clips) is evaluation only. Never train on it.
 - A public dataset with an open licence may be used for training, even when it shows TJ scenes. Name the source and licence, and keep the frames out of `lega-stack2026`. The TJ bus stop CCTV set above is the only one so far. A third party uploaded it, so TJ never released it themselves.
 - Use news segments and official TJ uploads with neutral cabin scenes only. Skip incident and harassment clips (theft, crashes, harassment), because they show victims who never agreed to this use. Blurring does not change that.
-- Blur faces before labelling. Keep frames in local storage or the private `lega` repo, never in `lega-stack2026`.
+- Label on clear frames (changed 16 Dec). The engine sees clear frames in production, and blur cuts what the champion finds from 47% to 26% of visible heads, so a blurred test understates it. Clear frames stay on a local disk outside every repo, go to nobody outside the team and are deleted after the Final. Record each frame's SHA-256 in `docs/tj_clear_frames.sha256`. Keep the blurred set for the champion's blurred baseline and for anything shown outside the team, including the deck and the video.
 - Log the source URL and timestamp of each frame.
 - An empty-bus frame we take ourselves at a terminus, with no passenger in view, is also fine and helps the calibration demo.
 
@@ -599,6 +599,7 @@ Start from what exists: `web/style.css` level colours, the semifinal mockups, th
 | `lega-level` | all | seats, standing, crowded, full, no data. States: fresh, stale (older than 5 min, greyed with time), low confidence (dashed outline + "estimate") |
 | `lega-bus-glyph` | all | single, articulated (per carriage), women-only bus (one level) |
 | `lega-area-badge` | all | women, mixed |
+| `lega-route-badge` | all | route number in its line colour (2A takes the colour of line 2) |
 | `lega-measured-at` | all | "Measured at Karet, 1 min ago" |
 | `lega-arrival-row` | passenger view, bus stop screen | compact (phone), large (screen) |
 | `lega-feedback` | passenger view | idle, sent, error. Yes or no only. |
@@ -630,6 +631,8 @@ Rules:
 - Check with the distance test and the icon comprehension test in section 7.
 
 Update 16 Dec: the bus stop screen follows the concept C mockup (`halte_screen_lega.png` in the semifinal figures) in place of the three bus layout above. It shows five buses in the real Transjakarta table: Rute, Arah with a bus drawn in the level of each area and a chip per area, Halte Terakhir, No Bus and Estimasi. Passengers already know that table. The sizes are the mockup's, scaled to the window: about 26 px for the level word and 20 px for the chips at 1080p, readable from about 1 to 2 m. The 100 px rule and the 7:1 text rule above are not met. Every colour pair still passes 4.5:1, which `tests/test_tokens.py` checks.
+
+Update 17 Dec: the team has no TV at the viewing distance, so the distance check uses the same visual angle on a laptop. A 43" screen seen from 6 m spans 9.1 degrees. A 15.6" laptop (345 mm wide) spans the same angle from 2.2 m, and a 24" monitor from 3.3 m. Open `halte.html` full screen at 1920 by 1080, step back to that distance and read the level words and bus numbers. Any TV or classroom projector at hand is a bonus. Record the result with a photo on #35.
 
 ---
 

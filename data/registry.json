@@ -39,10 +39,10 @@
     "mb_oc500": {"name": "Mercedes-Benz OC 500", "bus_type": "MAXI", "layout": null}
   },
   "fleet_mix": {
-    "note": "Relative share of each bus model per route. PLACEHOLDER: TJ publishes no assignment of models to routes. Corridor 1 uses the models in its fleet list (TJ_PUBLIC_DATA.md section 2). Other BRT routes get a default mix of SB, AB and MAXI.",
-    "default": {"mb_oh1626": 3, "mb_oh1526": 2, "skywell_njl6126bev": 2, "scania_k320ia": 1, "mb_oc500": 1},
+    "note": "Relative share of each bus model per route. PLACEHOLDER: TJ publishes no assignment of models to routes. Corridor 1 uses the models in its fleet list (TJ_PUBLIC_DATA.md section 2). Other BRT routes get a default mix of SB, AB and MAXI. The weights lean toward the calibrated Skywell (about half of the buses) so the demo shows both tiers.",
+    "default": {"mb_oh1626": 2, "mb_oh1526": 1, "skywell_njl6126bev": 5, "scania_k320ia": 1, "mb_oc500": 1},
     "routes": {
-      "1": {"zhongtong_lck6180gc": 3, "scania_k320ia": 2, "mb_oh1626": 2, "skywell_njl6126bev": 2, "mb_oc500": 1}
+      "1": {"zhongtong_lck6180gc": 2, "scania_k320ia": 1, "mb_oh1626": 2, "skywell_njl6126bev": 6, "mb_oc500": 1}
     }
   }
 }

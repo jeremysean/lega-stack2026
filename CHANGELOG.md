@@ -6,8 +6,20 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 
 ## [Unreleased]
 
+### Changed
+
+- Door groups read "Platform K-L-M" instead of "Pintu K-L-M" or "Doors K-L-M" on the bus stop screen, the passenger view and the pinned page.
+
 ### Added
 
+- Landing page at `/` ([#96](https://github.com/jeremysean/lega-stack2026/issues/96)): a hero with the Senen bus stop art, the four screens in device frames, an animated flow from the cabin camera to the level shown to passengers, and a map of the system. It replaces the redirect to the bus stop screen.
+- New logo: a bus front with four rising bars in the windshield, in one blue and white. It replaces the icon, the favicon, the Apple touch icon and the social card, and the install manifests gain 192 and 512 px PNG icons.
+- Bus glyph redrawn from the semifinal mockup: raked windshield, window band, doors, roof pod and wheel arches, one solid colour per area, and a bellows between the two carriages of an articulated bus.
+- Route badges (`lega-route-badge`) take the line colour of the route on the bus stop screen, the passenger view and the operator monitor.
+- Operator monitor shows every route at once: a route list with a strip of buses per route, a schematic network map from stop coordinates, an alert queue across routes and KPI tiles. `GET /api/network` (operator token) feeds it, and `GET /api/routes` now lists each route's stops.
+- Passenger stop view and pinned page follow the semifinal Stop Details mockup (`fig4_app_screens.png`): a white header with a back button, one panel of bus rows with route and plate chips, the destination, arrival minutes with clock time, and a crowding row with the glyph, level word, bar count and a chip per area. Both pages share one `lega-bus-card` element. The pinned page stays under the 50 KB budget.
+- Passenger view in the TJ app's light style: route filter chips at a bus stop, bus cards with the glyph and the level per area, a Routes tab, and a route view that lists every stop with the buses between them (`GET /api/routes/{trip}/stream`).
+- Smaller PT Sans files (93 KB to 20 KB, hinting removed) and a test that keeps the pinned page under 50 KB as the proxy serves it.
 - `CHANGELOG.md` and the `semifinal-baseline` tag.
 - Docker image of the app and simulator, pushed to GitHub Container Registry on every merge to `main`.
 - Pinned route page (`web/pin.html`): pick a bus stop by location, pin one route and direction, and reopen its next 3 buses from the home screen ([#68](https://github.com/jeremysean/lega-stack2026/pull/68)).
@@ -17,3 +29,4 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 - Bus stop screen follows concept C, the semifinal mockup: a table of Rute, Arah, Halte Terakhir, No Bus and Estimasi, with a bus drawn in the level of each area and a chip per area, built from six shared web components ([#35](https://github.com/jeremysean/lega-stack2026/issues/35)).
 - Bus stop pickers on the bus stop screen, the passenger view and the pinned page are search boxes: type part of a name to find one of the 527 platforms.
 - Area levels follow each area's own seats and standing places from the bus layout, so the simulator and the engine give the same level for the same count. An SB women's area now has 15 places and shows STANDING from 7 women (it showed it from 9 on 20 places) ([#78](https://github.com/jeremysean/lega-stack2026/pull/78)).
+- Uncalibrated buses (tier T2) show one level for the whole bus, marked as an estimate, on the bus stop screen, the passenger view and the operator monitor. The simulator now gives a T2 bus one level for all three fields, as the engine does, so a new bus model with only its type needs a registry change and nothing else ([#42](https://github.com/jeremysean/lega-stack2026/issues/42)).

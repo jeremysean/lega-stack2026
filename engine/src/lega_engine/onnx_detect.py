@@ -6,7 +6,7 @@ multiple of 32 (so a dynamic-shape export), confidence filter, then NMS at IoU 0
 benchmarks/load_test.py checks that the counts match PyTorch frame by frame.
 
 Export the champion once (the .onnx is git-ignored, like the .pt):
-  python -m lega_engine.onnx_detect --export            -> runs/onnx/lega_bus_v3.onnx
+  python -m lega_engine.onnx_detect --export            -> runs/onnx/lega_bus_best.onnx
 """
 
 from __future__ import annotations

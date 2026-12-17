@@ -14,14 +14,8 @@ const STR = {
     search: "Cari halte…",
     change: "Ganti halte",
     toward: "Arah",
-    min: "mnt",
-    stopsAway: n => (n === 1 ? "1 halte lagi" : `${n} halte lagi`),
-    doors: d => `Pintu ${d}`,
-    bus: "Bus",
     women: "Area wanita",
     mixed: "Area campuran",
-    measured: (stop, m) => `Diukur di ${stop}, ${m} mnt lalu`,
-    stale: "Data lama",
     noData: "Tidak ada data terbaru",
     full: p => `${p}% terisi`,
     type: { SB: "Bus tunggal", MB: "Bus sedang", AB: "Bus gandeng", MAXI: "Bus maxi", LE: "Bus low entry" },
@@ -34,12 +28,28 @@ const STR = {
     reconnect: "Menyambung ulang…",
     stopped: "Pembaruan berhenti. Muat ulang halaman.",
     unknown: "Halte ini tidak ditemukan.",
-    announce: (route, dir, bus, women) => `Rute ${route} ${dir}: bus ${bus}, area wanita ${women}`,
+    announce: (route, dir, bus, women) => `Rute ${route} ${dir}: bus ${bus}${women ? `, area wanita ${women}` : ""}`,
     other: "en",
     langButton: "English",
     langLabel: "Switch to English",
     note: "Kepadatan diukur saat bus meninggalkan halte dan bisa berubah di halte berikutnya.",
     privacy: "Privasi",
+    all: "Semua",
+    stopTag: "Halte",
+    wholeRoute: "Lihat seluruh rute",
+    back: "Kembali",
+    appTitle: "Lega",
+    detailsTitle: "Detail halte",
+    routeTitle: "Detail rute",
+    disclaimer: "Waktu kedatangan bus dapat berbeda tergantung kondisi lalu lintas, kondisi bus dan koneksi internet.",
+    camNote: "Kepadatan dari kamera kabin, per halte terakhir tiap bus",
+    tabStops: "Halte",
+    tabRoutes: "Rute",
+    routeFilter: "Filter rute",
+    routeUnknown: "Rute ini tidak ditemukan.",
+    nearbyTitle: m => `${m} m dari lokasimu`,
+    atStop: s => `di ${s}`,
+    betweenStops: "dalam perjalanan",
     levels: { SEATS_AVAILABLE: "Ada kursi", STANDING: "Bisa berdiri", CROWDED: "Padat", FULL: "Penuh" },
   },
   en: {
@@ -56,14 +66,8 @@ const STR = {
     search: "Search bus stops…",
     change: "Change bus stop",
     toward: "Toward",
-    min: "min",
-    stopsAway: n => (n === 1 ? "1 stop away" : `${n} stops away`),
-    doors: d => `Doors ${d}`,
-    bus: "Bus",
     women: "Women's area",
     mixed: "Mixed area",
-    measured: (stop, m) => `Measured at ${stop}, ${m} min ago`,
-    stale: "Old data",
     noData: "No recent data",
     full: p => `${p}% full`,
     type: { SB: "Single bus", MB: "Medium bus", AB: "Articulated bus", MAXI: "Maxi bus", LE: "Low-entry bus" },
@@ -76,12 +80,28 @@ const STR = {
     reconnect: "Reconnecting…",
     stopped: "Updates stopped. Reload the page to try again.",
     unknown: "This bus stop was not found.",
-    announce: (route, dir, bus, women) => `Route ${route} ${dir}: bus ${bus}, women's area ${women}`,
+    announce: (route, dir, bus, women) => `Route ${route} ${dir}: bus ${bus}${women ? `, women's area ${women}` : ""}`,
     other: "id",
     langButton: "Bahasa Indonesia",
     langLabel: "Ganti ke Bahasa Indonesia",
     note: "Load is measured as each bus leaves a bus stop and can change at the next stop.",
     privacy: "Privacy",
+    all: "All",
+    stopTag: "Bus stop",
+    wholeRoute: "See the whole route",
+    back: "Back",
+    appTitle: "Lega",
+    detailsTitle: "Stop Details",
+    routeTitle: "Route Details",
+    disclaimer: "Bus arrival times may vary depending on traffic conditions, the bus's condition and internet connectivity.",
+    camNote: "Crowding from cabin cameras, as of each bus's last stop",
+    tabStops: "Bus stops",
+    tabRoutes: "Routes",
+    routeFilter: "Route filter",
+    routeUnknown: "This route was not found.",
+    nearbyTitle: m => `${m} m from you`,
+    atStop: s => `at ${s}`,
+    betweenStops: "on the way",
     levels: { SEATS_AVAILABLE: "Seats", STANDING: "Standing", CROWDED: "Crowded", FULL: "Full" },
   },
 };
@@ -96,6 +116,11 @@ let t = STR[lang];
 let board = null;
 let doorsOf = {};
 let shown = "";
+let trips = [];
+let selected = params.get("route") || "";
+let routeData = null;
+let routeBuses = [];
+let drawPick = null;
 const open = new Set();
 const answered = new Map();
 const lastLevels = new Map();
@@ -114,6 +139,7 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.title = t.title;
   document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
+  document.querySelectorAll("[data-t-label]").forEach(el => el.setAttribute("aria-label", t[el.dataset.tLabel]));
   $("halte-select").setAttribute("label", t.orChoose);
   $("halte-select").setAttribute("placeholder", t.search);
   const button = $("lang");
@@ -124,15 +150,25 @@ function applyLang() {
     shown = "";
     render();
   }
+  if (trips.length) drawChips();
+  if (routeData) drawRoute();
+  if (drawPick) drawPick();
 }
 
-function level(code, label) {
-  const [bars, cls] = BARS[code];
-  const meter = [0, 1, 2, 3].map(i =>
-    `<span class="bar ${i < bars ? cls : "off"}" style="height:${8 + i * 5}px"></span>`).join("");
-  return `<span class="pin-level"><span class="sub">${label}</span>
-    <span class="meter" aria-hidden="true">${meter}</span>
-    <span class="word t-${cls}">${t.levels[code]}</span></span>`;
+const esc = text => String(text ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const byRoute = (a, b) => a.localeCompare(b, undefined, { numeric: true });
+const lineOf = route => { const n = parseInt(route, 10); return n >= 1 && n <= 14 ? n : 0; };
+const glyphState = ago => (ago > NO_DATA_S ? "nodata" : ago > STALE_S ? "stale" : "fresh");
+
+function drawChips() {
+  const routes = [...new Set(trips.map(x => x.route))].sort(byRoute);
+  const chip = (route, label) =>
+    `<button type="button" class="chip" data-line="${lineOf(route)}" data-route="${esc(route)}" aria-pressed="${selected === route}">${esc(label)}</button>`;
+  // Replacing the row destroys the focused chip, so focus goes back to the chip for the same route.
+  const box = $("chips");
+  const focused = box.contains(document.activeElement) ? document.activeElement.dataset.route : null;
+  box.innerHTML = chip("", t.all).replace('data-line="0"', 'data-line="all"') + routes.map(r => chip(r, r)).join("");
+  if (focused !== null) box.querySelector(`[data-route="${CSS.escape(focused)}"]`)?.focus();
 }
 
 function feedback(a) {
@@ -145,24 +181,17 @@ function feedback(a) {
 }
 
 function card(a) {
-  const ago = Math.max(1, Math.round(a.measured_ago_s / 60));
   const noData = a.measured_ago_s > NO_DATA_S;
-  const stale = a.measured_ago_s > STALE_S;
-  const doors = doorsOf[a.stop_id];
-  const levels = noData
-    ? `<span class="app-nodata">${t.noData}</span>`
-    : level(a.levels.bus, t.bus) + level(a.levels.women, t.women) + level(a.levels.mixed, t.mixed);
-  return `<details class="app-bus${stale ? " stale" : ""}" data-bus="${a.bus_id}"${open.has(a.bus_id) ? " open" : ""}>
-    <summary id="s-${a.bus_id}">
-      <span class="app-bus-top"><span class="badge">${a.route}</span>
-        <span class="mins">${a.eta_min} ${t.min}</span>
-        <span class="sub">${t.stopsAway(a.stops_away)}${doors ? ` · ${t.doors(doors)}` : ""}</span></span>
-      ${levels}
-      <span class="fresh">${t.measured(a.measured_at_stop, ago)}${stale && !noData ? ` · ${t.stale}` : ""}</span>
-    </summary>
+  const whole = a.tier === "T2";
+  const trip = trips.find(x => x.route === a.route && x.direction === a.direction);
+  const key = [a.route, a.direction, a.eta_min, a.stops_away, a.tier, a.bus_type, a.levels.bus, a.levels.women, a.levels.mixed,
+    a.measured_at_stop, glyphState(a.measured_ago_s), doorsOf[a.stop_id]].join("|");
+  return `<details class="sd-item" data-bus="${esc(a.bus_id)}"${open.has(a.bus_id) ? " open" : ""}>
+    <summary id="s-${esc(a.bus_id)}"><lega-bus-card data-bus="${esc(a.bus_id)}" data-key="${esc(key)}"></lega-bus-card></summary>
     <div class="app-detail">
-      ${noData ? "" : `<p>${t.women}: ${t.full(a.load_pct.women)} · ${t.mixed}: ${t.full(a.load_pct.mixed)}</p>`}
-      <p>${t.type[a.bus_type] || a.bus_type}</p>
+      ${noData || whole ? "" : `<p>${t.women}: ${t.full(a.load_pct.women)} · ${t.mixed}: ${t.full(a.load_pct.mixed)}</p>`}
+      <p>${t.type[a.bus_type] || esc(a.bus_type)}</p>
+      ${trip ? `<p><a class="app-link" href="app.html?trip=${encodeURIComponent(trip.trip)}">${t.wholeRoute}</a></p>` : ""}
       ${noData ? "" : feedback(a)}
     </div>
   </details>`;
@@ -170,19 +199,22 @@ function card(a) {
 
 function render() {
   const groups = new Map();
-  for (const a of board.arrivals) {
+  for (const a of board.arrivals.filter(x => !selected || x.route === selected)) {
     const list = groups.get(a.direction) || [];
-    if (list.length < 3) list.push(a);
+    if (list.length < 3 || selected) list.push(a);
     groups.set(a.direction, list);
   }
-  const html = groups.size
-    ? [...groups].map(([dir, list]) =>
-      `<section class="app-dir"><h2>${t.toward} ${place(dir)}</h2>${list.map(card).join("")}</section>`).join("")
-    : `<p class="empty">${t.empty}</p>`;
+  const list = [...groups.values()].flat().sort((a, b) => a.eta_min - b.eta_min);
+  const html = list.length ? `<div class="sd-list">${list.map(card).join("")}</div>` : `<p class="empty">${t.empty}</p>`;
   if (html === shown) return;
   // Rewriting the list would drop keyboard focus, so it goes back to the same control.
   const focused = document.activeElement && document.activeElement.id;
   $("arrivals").innerHTML = shown = html;
+  const byBus = new Map(list.map(a => [a.bus_id, a]));
+  $("arrivals").querySelectorAll("lega-bus-card").forEach(c => {
+    const a = byBus.get(c.dataset.bus);
+    c.arrival = { ...a, doors: doorsOf[a.stop_id], at: board.generated_at };
+  });
   if (focused && $(focused)) $(focused).focus();
 }
 
@@ -192,7 +224,7 @@ function announce(arrivals) {
     const now = `${a.levels.bus}/${a.levels.women}`;
     const before = lastLevels.get(a.bus_id);
     if (before !== undefined && before !== now) {
-      changes.push(t.announce(a.route, `${t.toward} ${place(a.direction)}`, t.levels[a.levels.bus], t.levels[a.levels.women]));
+      changes.push(t.announce(a.route, `${t.toward} ${place(a.direction)}`, t.levels[a.levels.bus], a.tier === "T2" ? "" : t.levels[a.levels.women]));
     }
     lastLevels.set(a.bus_id, now);
   }
@@ -211,7 +243,14 @@ async function send(a, right) {
   if (answered.get(a.bus_id) === "sent") $(`s-${a.bus_id}`).focus();
 }
 
+function setTitle(key) {
+  $("back").hidden = false;
+  $("app-title").dataset.t = key;
+  $("app-title").textContent = t[key];
+}
+
 function showBoard(ids) {
+  setTitle("detailsTitle");
   $("board").hidden = false;
   $("arrivals").addEventListener("toggle", ev => {
     const id = ev.target.dataset.bus;
@@ -227,6 +266,19 @@ function showBoard(ids) {
   });
 
   const path = ids.map(encodeURIComponent).join(",");
+  fetch(`/api/stops/${path}/trips`).then(r => (r.ok ? r.json() : [])).then(list => { trips = list; drawChips(); shown = ""; if (board) render(); });
+  $("chips").addEventListener("click", ev => {
+    const chip = ev.target.closest("[data-route]");
+    if (!chip) return;
+    selected = chip.dataset.route;
+    const next = new URL(location.href);
+    if (selected) next.searchParams.set("route", selected);
+    else next.searchParams.delete("route");
+    history.replaceState(null, "", next);
+    drawChips();
+    shown = "";
+    render();
+  });
   const es = new EventSource(`/api/stops/${path}/stream?limit=30`);
   es.onmessage = ev => {
     board = JSON.parse(ev.data);
@@ -249,7 +301,31 @@ function distanceM(lat1, lon1, lat2, lon2) {
   return Math.round(Math.hypot(x, y) * 6371000);
 }
 
-const go = halte => { location.href = `app.html?stop=${halte.ids.map(encodeURIComponent).join(",")}`; };
+const go = busStop => { location.href = `app.html?stop=${busStop.ids.map(encodeURIComponent).join(",")}`; };
+
+function drawRoute() {
+  const buses = routeBuses;
+  const busItem = b => `<span class="rv-bus"><lega-bus-glyph type="${esc(b.bus_type)}" women="${b.tier === "T2" ? b.levels?.bus ?? "" : b.levels?.women ?? ""}" mixed="${b.tier === "T2" ? b.levels?.bus ?? "" : b.levels?.mixed ?? ""}" state="${b.levels ? glyphState(b.measured_ago_s) : "nodata"}"></lega-bus-glyph>${b.levels ? `<lega-level level="${b.levels.bus}"></lega-level>` : `<span class="app-nodata">${t.noData}</span>`}<span class="lega-plate">${esc(b.bus_id)}</span></span>`;
+  $("route-line").innerHTML = routeData.stops.map((stop, i) => {
+    const at = buses.filter(b => b.position === i).map(busItem).join("");
+    const between = buses.filter(b => b.position === i + 0.5).map(busItem).join("");
+    return `<li class="rv-stop"><span class="rv-name">${esc(stop.name)}</span>${at}</li>${between ? `<li class="rv-gap"><span class="sub">${t.betweenStops}</span>${between}</li>` : ""}`;
+  }).join("");
+}
+
+async function showRoute(trip) {
+  setTitle("routeTitle");
+  $("route").hidden = false;
+  const routes = await (await fetch("/api/routes")).json();
+  routeData = routes.find(r => r.trip === trip);
+  if (!routeData) { say("route-status", "routeUnknown"); return; }
+  $("route-badge").setAttribute("route", routeData.route);
+  $("route-title").textContent = routeData.name;
+  $("route-dir").textContent = `${t.toward} ${place(routeData.direction)}`;
+  const es = new EventSource(`/api/routes/${encodeURIComponent(trip)}/stream`);
+  es.onmessage = ev => { routeBuses = JSON.parse(ev.data).buses; say("route-status", null); drawRoute(); };
+  es.onerror = () => { if (es.readyState !== EventSource.CLOSED) say("route-status", "reconnect"); };
+}
 
 async function showPick() {
   $("pick").hidden = false;
@@ -265,26 +341,50 @@ async function showPick() {
     byName.set(s.name, h);
   }
   const mean = xs => xs.reduce((sum, x) => sum + x, 0) / xs.length;
-  const haltes = [...byName.values()]
+  const busStops = [...byName.values()]
     .map(h => ({ name: h.name, ids: h.ids, lat: mean(h.lats), lon: mean(h.lons), routes: [...h.routes].sort() }))
     .sort((a, b) => a.name.localeCompare(b.name, "id"));
   // The page script runs before the module that defines the picker, so wait for it.
   await customElements.whenDefined("lega-picker");
   const picker = $("halte-select");
-  picker.items = haltes.map((h, i) => ({ value: String(i), label: `${h.name} · ${h.routes.join(", ")}` }));
-  picker.addEventListener("pick", ev => go(haltes[ev.detail]));
+  picker.items = busStops.map((h, i) => ({ value: String(i), label: `${h.name} · ${h.routes.join(", ")}` }));
+  picker.addEventListener("pick", ev => go(busStops[ev.detail]));
+
+  // Before the passenger shares a location, the bus stops with the most routes are the likeliest picks.
+  // The notes are functions so a language switch redraws them in the new language.
+  let cards = [...busStops].sort((a, b) => b.routes.length - a.routes.length).slice(0, 8)
+    .map(h => ({ h, note: () => h.routes.join(" · ") }));
+  let routes = [];
+  drawPick = () => {
+    $("nearby").innerHTML = cards.map(({ h, note }) =>
+      `<button type="button" class="app-card"><span class="app-tag">${t.stopTag}</span><b>${esc(h.name)}</b><span class="sub">${esc(note())}</span></button>`).join("");
+    $("nearby").querySelectorAll("button").forEach((b, i) => { b.onclick = () => go(cards[i].h); });
+    $("routes").innerHTML = routes.map(r =>
+      `<a class="app-card app-route-card" href="app.html?trip=${encodeURIComponent(r.trip)}"><lega-route-badge route="${esc(r.route)}"></lega-route-badge><span><b>${esc(r.name)}</b><span class="sub">${t.toward} ${esc(place(r.direction))}</span></span></a>`).join("");
+  };
+  drawPick();
+  routes = (await (await fetch("/api/routes")).json())
+    .sort((a, b) => byRoute(a.route, b.route) || a.trip.localeCompare(b.trip));
+  drawPick();
+  for (const [tab, other, list, otherList] of [["tab-stops", "tab-routes", "nearby", "routes"], ["tab-routes", "tab-stops", "routes", "nearby"]]) {
+    $(tab).onclick = () => {
+      $(tab).setAttribute("aria-pressed", "true");
+      $(other).setAttribute("aria-pressed", "false");
+      $(list).hidden = false;
+      $(otherList).hidden = true;
+    };
+  }
 
   $("locate").onclick = () => {
     if (!navigator.geolocation) { say("locate-status", "noGeo"); return; }
     say("locate-status", "locating");
     navigator.geolocation.getCurrentPosition(pos => {
       const { latitude: lat, longitude: lon } = pos.coords;
-      const near = haltes.map(h => ({ h, m: distanceM(lat, lon, h.lat, h.lon) }))
+      const near = busStops.map(h => ({ h, m: distanceM(lat, lon, h.lat, h.lon) }))
         .sort((a, b) => a.m - b.m).slice(0, 5);
       say("locate-status", "nearest");
-      $("nearby").innerHTML = near.map(({ h, m }, i) =>
-        `<button type="button" data-i="${i}">${h.name} <span class="sub">${m} m</span></button>`).join("");
-      $("nearby").querySelectorAll("button").forEach(b => { b.onclick = () => go(near[b.dataset.i].h); });
+      cards = near.map(({ h, m }) => ({ h, note: () => t.nearbyTitle(m) }));
+      drawPick();
     }, () => say("locate-status", "denied"));
   };
 }
@@ -296,5 +396,7 @@ $("lang").onclick = () => {
 };
 applyLang();
 const stopParam = params.get("stop");
+const tripParam = params.get("trip");
 if (stopParam) showBoard(stopParam.split(",").filter(Boolean));
+else if (tripParam) showRoute(tripParam);
 else showPick();

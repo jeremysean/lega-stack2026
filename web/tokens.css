@@ -43,6 +43,11 @@
   /* Bus stop screen, concept C (semifinal mockup): a white page with a blue headline, red route badges,
      orange minutes and a pale chip per area. Chip text is darker than the level text so it passes on the tint. */
   --surface-board: #ffffff;
+  --surface-panel: #f2f7fb;
+  --chip-grey: #e3e8ee;
+  --line-dash: #cfd8e3;
+  --bus-icon: #3d5070;
+  --surface-pill: #e7f0ff;
   --brand-blue: #1d4a9d;
   --route-red: #c4262b;
   --eta: #c2410c;
@@ -51,6 +56,25 @@
   --chip-standing-bg: #f4eadb;  --chip-standing-fg: #865a13;
   --chip-crowded-bg: #f8e8dd;   --chip-crowded-fg: #994f1d;
   --chip-full-bg: #fbe2e3;      --chip-full-fg: #ad373a;
+  /* Route colours by line number, read from the TJ app screenshots and bus stop photos (lines 1 to 8, 10 and 14)
+     and chosen to stay apart for 9, 11, 12 and 13. A route such as 2A takes the colour of line 2. */
+  --route-1: #d8232a; --route-1-fg: #ffffff;
+  --route-2: #2f4a9b; --route-2-fg: #ffffff;
+  --route-3: #ffcc1a; --route-3-fg: #1f2a44;
+  --route-4: #522b63; --route-4-fg: #ffffff;
+  --route-5: #b95b1e; --route-5-fg: #ffffff;
+  --route-6: #2c8553; --route-6-fg: #ffffff;
+  --route-7: #7a4a2a; --route-7-fg: #ffffff;
+  --route-8: #d33288; --route-8-fg: #ffffff;
+  --route-9: #2aa3d6; --route-9-fg: #1f2a44;
+  --route-10: #7a1f2b; --route-10-fg: #ffffff;
+  --route-11: #8a4fb0; --route-11-fg: #ffffff;
+  --route-12: #1e3a6e; --route-12-fg: #ffffff;
+  --route-13: #178383; --route-13-fg: #ffffff;
+  --route-14: #b08a5a; --route-14-fg: #1f2a44;
+  --route-other: #5b6475; --route-other-fg: #ffffff;
+
+  --bus-glass: #ffffff; --bus-pod: #b9c0cc; --bus-bellows: #6b7280; --bus-fold: #a3aab8; --bus-tyre: #1a1a1a; --bus-hub: #c9ced8;
   --chip-nodata-bg: #e5e6e9;    --chip-nodata-fg: #586171;
 
   --font-ui: "PT Sans", Arial, Helvetica, sans-serif;
@@ -69,13 +93,59 @@
 }
 
 /* Light surfaces (the operator monitor and the bus stop screen). The same names, darker: fills reach 3:1 and text 4.5:1. */
-body.dash, body.halte {
+body.dash, body.halte, body.app {
   --level-seats: #2e9d68;      --level-seats-fg: #258054;
   --level-standing: #ba7d1b;   --level-standing-fg: #986616;
   --level-crowded: #d56e28;    --level-crowded-fg: #ae5a21;
   --level-full: #e5484d;       --level-full-fg: #c73f43;
   --level-nodata: #5b6475;     --level-nodata-fg: #5b6475;
   --l4: var(--level-full); --l0: var(--level-nodata);
+}
+
+/* Landing page (index.html): sky, navy band, panels and device frames. */
+:root {
+  --white: #ffffff;
+  --lp-pill: #e7f0ff;
+  --bezel: #0b0f17;
+  --bezel-edge: #2b3547;
+  --bezel-lens: #1d2433;
+  --lp-alert: #d12b2b;
+  --lp-amber: #e3a008;
+  --lp-amber-pale: #f8e3c0;
+  --lp-bar-blue: #a4bbe2;
+  --lp-blue-deep: #143a7c;
+  --lp-blue-pale: #a9bfe6;
+  --lp-blue-soft: #7aa2ec;
+  --lp-green-pale: #cfe9dc;
+  --lp-ink: #14213d;
+  --lp-line: #dbe6f5;
+  --lp-line-blue: #c5d6ef;
+  --lp-line-blue-2: #b9cae6;
+  --lp-line-soft: #e8edf5;
+  --lp-live: #2fd37a;
+  --lp-metal-hi: #e4e8ef;
+  --lp-metal-lo: #b6bdca;
+  --lp-metal-notch: #a3abb8;
+  --lp-ok: #2f9e66;
+  --lp-on-blue: #d6e3fb;
+  --lp-panel: #f4f8fd;
+  --lp-panel-2: #e3effa;
+  --lp-panel-3: #dfeaf7;
+  --lp-platform: #cdd8ea;
+  --lp-red-pale: #f6d2d4;
+  --lp-screen-pale: #eaf1fc;
+  --lp-sky-low: #a9dcf5;
+  --lp-slate: #4f5d78;
+  --lp-steel: #6f7f9d;
+  --lp-tile: #e6eefb;
+  --lp-wash: #e6f0fb;
+  --lp-wash-2: #eef5fd;
+  --lp-wash-3: #f5f9ff;
+  --lp-wash-4: #f7fbff;
+  --lp-yellow: #f5b700;
+  --navy-2: #16264a;
+  --sky: #eaf6fd;
+  --sky-top: #cfeaf9;
 }
 
 @media (prefers-reduced-motion: reduce) {

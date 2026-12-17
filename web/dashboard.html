@@ -4,19 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lega · Operator monitor</title>
+<link rel="icon" href="lega-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script type="module" src="components/route-badge.js"></script>
 </head>
 <body class="dash">
   <div class="sim-banner">SIMULATED DATA · not real Transjakarta data</div>
   <div class="stall-banner" id="stall" role="alert" hidden>Simulator stalled · bus positions are not updating</div>
-  <header class="dash-head">
-    <h1 id="title">Loading route</h1>
-    <select id="route-pick" aria-label="Route"></select>
-    <div class="sub">Each dot is a bus, with its level as bars. A red ring and "Bunching" in the table mark two buses within one stop, the leader at least two levels fuller.</div>
+  <header class="ops-bar">
+    <h1>Operator monitor</h1>
+    <dl class="ops-kpis" id="kpis" aria-label="Network now"></dl>
+    <div class="legend" id="legend"></div>
   </header>
-  <div id="corridor" class="corridor"></div>
+  <main>
   <div id="alerts" class="alerts" role="status"></div>
-  <div class="legend" id="legend"></div>
+
+  <div class="ops-grid">
+    <nav class="ops-routes" aria-label="Routes">
+      <div class="ops-filter" role="group" aria-label="Filter routes">
+        <button type="button" id="filter-all" aria-pressed="true">All routes</button>
+        <button type="button" id="filter-attention" aria-pressed="false">Needs attention</button>
+      </div>
+      <div id="routes"></div>
+    </nav>
+    <section class="ops-map" aria-label="Network map">
+      <svg id="map" role="img" aria-label="Schematic map of every route with its buses"></svg>
+      <p class="sub">Schematic map from stop coordinates. Each dot is a bus, coloured by level, with a red ring for bunching. Digits show the level on the selected route.</p>
+    </section>
+    <aside class="ops-side">
+      <h2>Alert queue</h2>
+      <ul id="queue" class="ops-queue"></ul>
+    </aside>
+  </div>
+
+  <section class="panel" aria-labelledby="title">
+    <h2 id="title">Loading route</h2>
+    <div id="corridor" class="corridor"></div>
+  </section>
 
   <section class="panel" aria-labelledby="pipeline-title">
     <h2 id="pipeline-title">Pipeline</h2>
@@ -36,6 +60,7 @@
       <tbody id="fleet"></tbody>
     </table>
   </section>
+  </main>
   <footer class="dash-foot">Concept for Transjakarta. Not affiliated.</footer>
 
 <script>
@@ -47,7 +72,7 @@ const LEVEL = {
 };
 const UNREAD = { en: "Not read yet", bars: 0, cls: "l0" };
 
-const trip = new URLSearchParams(location.search).get("trip") || "1-R07";
+let trip = new URLSearchParams(location.search).get("trip") || "1-R07";
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c =>
@@ -69,15 +94,6 @@ function ago(s) {
 
 document.getElementById("legend").innerHTML = Object.values(LEVEL)
   .map(L => `<span>${bars(L)} ${L.en}</span>`).join("") + `<span>${bars(UNREAD)} ${UNREAD.en}</span>`;
-
-async function pickRoute() {
-  const routes = (await (await fetch("/api/routes")).json())
-    .sort((a, b) => a.trip.localeCompare(b.trip, undefined, { numeric: true }));
-  const pick = document.getElementById("route-pick");
-  pick.innerHTML = routes.map(r =>
-    `<option value="${esc(r.trip)}" ${r.trip === trip ? "selected" : ""}>${esc(r.route)} · ${esc(r.direction)}</option>`).join("");
-  pick.onchange = () => { location.search = "?trip=" + encodeURIComponent(pick.value); };
-}
 
 let token = sessionStorage.getItem("lega-operator-token");
 let timer;
@@ -125,30 +141,206 @@ async function pipeline() {
   document.getElementById("pipeline").innerHTML = rows.join("");
 }
 
-async function refresh() {
+// One place asks for the token, so two requests that fail together prompt once.
+async function api(path) {
   const sent = token;
-  const res = await fetch("/api/fleet?trip=" + encodeURIComponent(trip),
-    { headers: sent ? { Authorization: `Bearer ${sent}` } : {} });
-  if (res.status === 401) {
-    if (token !== sent) return;
-    token = prompt("Operator token");
-    if (token) {
-      sessionStorage.setItem("lega-operator-token", token);
-    } else {
-      clearInterval(timer);
-      say("alerts", "Operator token required. Reload the page to enter it.");
-    }
-    return;
+  const res = await fetch(path, { headers: sent ? { Authorization: `Bearer ${sent}` } : {} });
+  if (res.status !== 401) return res;
+  if (token !== sent) return null;
+  token = prompt("Operator token");
+  if (token) {
+    sessionStorage.setItem("lega-operator-token", token);
+  } else {
+    clearInterval(timer);
+    say("alerts", "Operator token required. Reload the page to enter it.");
   }
+  return null;
+}
+
+const lineOf = route => { const n = parseInt(route, 10); return n >= 1 && n <= 14 ? n : null; };
+const routeVar = route => `var(--${lineOf(route) ? "route-" + lineOf(route) : "route-other"})`;
+const place = direction => direction.replace(/^Toward /, "");
+
+let corridors = [];          // geometry, once: trip, route, direction, stops with lat and lon
+let live = new Map();        // trip -> buses, every 2 s
+let filter = "all";
+const NS = "http://www.w3.org/2000/svg";
+
+// Equirectangular projection fitted to every stop. 1 degree of longitude is cos(latitude) as wide as one of latitude.
+const project = (() => {
+  let lat0 = 0, lat1 = 0, lon0 = 0, lon1 = 0;
+  return {
+    fit(all) {
+      const lats = all.map(s => s.lat), lons = all.map(s => s.lon);
+      [lat0, lat1, lon0, lon1] = [Math.min(...lats), Math.max(...lats), Math.min(...lons), Math.max(...lons)];
+      this.k = Math.cos(((lat0 + lat1) / 2) * Math.PI / 180);
+      this.w = 1000;
+      this.h = Math.max(300, Math.round(this.w * (lat1 - lat0) / ((lon1 - lon0) * this.k)));
+      this.pad = 24;
+    },
+    xy(lat, lon) {
+      const sx = (this.w - 2 * this.pad) / (lon1 - lon0), sy = (this.h - 2 * this.pad) / (lat1 - lat0);
+      return [this.pad + (lon - lon0) * sx, this.pad + (lat1 - lat) * sy];
+    },
+  };
+})();
+
+function onLine(c, position) {
+  const i = Math.min(Math.floor(position), c.stops.length - 1), j = Math.min(i + 1, c.stops.length - 1);
+  const f = position - i;
+  const [x0, y0] = project.xy(c.stops[i].lat, c.stops[i].lon), [x1, y1] = project.xy(c.stops[j].lat, c.stops[j].lon);
+  return [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f];
+}
+
+const svgEl = (tag, attrs) => {
+  const node = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+};
+
+function drawMap() {
+  const map = document.getElementById("map");
+  map.setAttribute("viewBox", `0 0 ${project.w} ${project.h}`);
+  const nodes = [];
+  const ordered = [...corridors].sort((a, b) => (a.trip === trip) - (b.trip === trip));
+  for (const c of ordered) {
+    const on = c.trip === trip;
+    const line = svgEl("polyline", {
+      class: `map-line${on ? " on" : ""}`, fill: "none", "data-trip": c.trip,
+      points: c.stops.map(s => project.xy(s.lat, s.lon).map(v => v.toFixed(1)).join(",")).join(" "),
+    });
+    line.style.stroke = routeVar(c.route);
+    line.append(svgEl("title", {}));
+    line.firstChild.textContent = `Route ${c.route} ${place(c.direction)}`;
+    nodes.push(line);
+    if (on) {
+      for (const s of c.stops) {
+        const [x, y] = project.xy(s.lat, s.lon);
+        nodes.push(svgEl("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 3, class: "map-stop" }));
+      }
+    }
+  }
+  for (const c of ordered) {
+    const on = c.trip === trip;
+    for (const b of live.get(c.trip) || []) {
+      const L = LEVEL[b.level] || UNREAD;
+      const [x, y] = onLine(c, b.position);
+      const g = svgEl("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, class: `map-bus ${L.cls}${on ? " on" : ""}${b.bunching_alert ? " alert" : ""}` });
+      g.append(svgEl("circle", { r: on ? 9 : 5.5 }));
+      if (on) {
+        const t = svgEl("text", { "text-anchor": "middle", dy: "0.35em" });
+        t.textContent = L.bars || "?";
+        g.append(t);
+      }
+      const tip = svgEl("title", {});
+      tip.textContent = `${b.bus_id}: ${L.en}${b.tier === "T2" && b.level ? " (estimate)" : ""}`;
+      g.append(tip);
+      nodes.push(g);
+    }
+  }
+  map.replaceChildren(...nodes);
+}
+
+function summary(buses) {
+  const count = k => buses.filter(b => b.level === k).length;
+  return { total: buses.length, full: count("FULL"), crowded: count("CROWDED"), alerts: buses.filter(b => b.bunching_alert).length };
+}
+
+// Replacing a list destroys the focused button, so focus goes back to the button for the same trip.
+function fill(id, html) {
+  const box = document.getElementById(id);
+  if (box.dataset.html === html) return;
+  const focused = box.contains(document.activeElement) ? document.activeElement.dataset.trip : null;
+  box.innerHTML = html;
+  box.dataset.html = html;
+  if (focused) box.querySelector(`[data-trip="${CSS.escape(focused)}"]`)?.focus();
+}
+
+function drawRoutes() {
+  const items = corridors.map(c => {
+    const buses = live.get(c.trip) || [];
+    const sum = summary(buses);
+    return { c, buses, sum, attention: sum.alerts > 0 || sum.full > 0 };
+  }).filter(i => filter === "all" || i.attention);
+  const n = c => c.stops.length - 1;
+  fill("routes", items.map(({ c, buses, sum }) => `
+    <button type="button" class="ops-route${c.trip === trip ? " on" : ""}" data-trip="${esc(c.trip)}" aria-pressed="${c.trip === trip}">
+      <lega-route-badge route="${esc(c.route)}"></lega-route-badge>
+      <span class="ops-route-name">${esc(place(c.direction))}</span>
+      <span class="ops-route-count">${sum.total} buses · ${sum.full} full${sum.alerts ? ` · <b>${sum.alerts} bunching</b>` : ""}</span>
+      <span class="ops-strip" aria-hidden="true">${buses.map(b => {
+        const L = LEVEL[b.level] || UNREAD;
+        return `<i class="${L.cls}${b.bunching_alert ? " alert" : ""}" style="left:${(100 * b.position / n(c)).toFixed(1)}%"></i>`;
+      }).join("")}</span>
+    </button>`).join("") || `<p class="muted">No route needs attention.</p>`);
+}
+
+function drawKpis() {
+  const all = [...live.values()].flat();
+  const by = k => all.filter(b => b.level === k).length;
+  const kpi = (label, value, cls = "") => `<div class="${cls}"><dt>${label}</dt><dd>${value}</dd></div>`;
+  document.getElementById("kpis").innerHTML = [
+    kpi("Buses on the road", all.length),
+    kpi("Full", by("FULL"), by("FULL") ? "bad" : ""),
+    kpi("Crowded", by("CROWDED")),
+    kpi("Bunching alerts", all.filter(b => b.bunching_alert).length, all.some(b => b.bunching_alert) ? "bad" : ""),
+    kpi("Routes", corridors.length),
+  ].join("");
+}
+
+function drawQueue() {
+  const rows = corridors.flatMap(c => (live.get(c.trip) || []).filter(b => b.bunching_alert).map(b => ({ c, b })));
+  fill("queue", rows.map(({ c, b }) => `
+    <li><button type="button" class="ops-alert" data-trip="${esc(c.trip)}">
+      <lega-route-badge route="${esc(c.route)}"></lega-route-badge>
+      <span><b>Bunching</b> ${esc(b.bus_id)}<br><span class="muted">${esc(place(c.direction))} · ${(LEVEL[b.level] || UNREAD).en}</span></span>
+    </button></li>`).join("") || `<li class="muted">No alerts.</li>`);
+}
+
+function select(next) {
+  if (next === trip) return;
+  history.replaceState(null, "", "?trip=" + encodeURIComponent(next));
+  trip = next;
+  drawAll();
+  refresh();
+}
+
+function drawAll() { drawKpis(); drawRoutes(); drawQueue(); drawMap(); }
+
+document.addEventListener("click", ev => {
+  const node = ev.target.closest("[data-trip]");
+  if (node) select(node.dataset.trip);
+});
+for (const [id, value] of [["filter-all", "all"], ["filter-attention", "attention"]]) {
+  document.getElementById(id).onclick = () => {
+    filter = value;
+    document.getElementById("filter-all").setAttribute("aria-pressed", String(value === "all"));
+    document.getElementById("filter-attention").setAttribute("aria-pressed", String(value === "attention"));
+    drawRoutes();
+  };
+}
+
+async function loadNetwork() {
+  const res = await api("/api/network");
+  if (!res) return;
+  if (!res.ok) throw new Error(`network ${res.status}`);
+  const data = await res.json();
+  document.getElementById("stall").hidden = data.sim_ok !== false;
+  live = new Map(data.corridors.map(c => [c.trip, c.buses]));
+  drawAll();
+}
+
+async function refresh() {
+  const res = await api("/api/fleet?trip=" + encodeURIComponent(trip));
+  if (!res) return;
   if (res.status === 404) {
     clearInterval(timer);
-    say("alerts", `Route "${esc(trip)}" not found. Pick a route above.`);
+    say("alerts", `Route "${esc(trip)}" not found. Pick a route in the list.`);
     document.getElementById("title").textContent = "Unknown route";
     return;
   }
   if (!res.ok) throw new Error(`fleet ${res.status}`);
   const data = await res.json();
-  document.getElementById("stall").hidden = data.sim_ok !== false;
   document.getElementById("title").textContent = `Route ${data.route} · ${data.name} · ${data.direction}`;
   const n = data.stops.length - 1;
   const pct = p => (100 * p / n).toFixed(2) + "%";
@@ -157,7 +349,7 @@ async function refresh() {
   const buses = data.buses.map(b => {
     const L = LEVEL[b.level] || UNREAD;
     return `<div class="bus-dot ${L.cls} ${b.bunching_alert ? "alert" : ""}" style="left:${pct(b.position)}"
-          title="${esc(b.bus_id)}: ${L.en}">${L.bars || "?"}</div>`;
+          title="${esc(b.bus_id)}: ${L.en}${b.tier === "T2" ? " (estimate)" : ""}">${L.bars || "?"}</div>`;
   }).join("");
   document.getElementById("corridor").innerHTML = `<div class="line"></div>${stops}${buses}`;
 
@@ -167,26 +359,31 @@ async function refresh() {
       ? `${esc(b.measured_at_stop)}, ${ago(b.measured_ago_s)}` : "not yet";
     return `<tr class="${b.bunching_alert ? "alert-row" : ""}">
       <td>${esc(b.bus_id)}</td><td>${esc(b.bus_model)} (${esc(b.bus_type)})</td><td>${esc(b.tier)}</td>
-      <td>${esc(b.confidence)}</td><td>${levelCell(L)}</td><td>${measured}</td>
+      <td>${esc(b.confidence)}</td><td>${levelCell(L)}${b.tier === "T2" && b.level ? ' <span class="muted">estimate</span>' : ""}</td><td>${measured}</td>
       <td>${b.model_version ? `engine ${esc(b.model_version)}` : "simulator"}</td>
       <td>${b.bunching_alert ? "<strong>Bunching</strong>" : ""}</td>
     </tr>`;
   }).join("");
-
-  const alerts = data.buses.filter(b => b.bunching_alert);
-  say("alerts", alerts.length
-    ? `<b>Bunching alert:</b> ${alerts.map(b => esc(b.bus_id)).join(", ")}`
-    : "No bunching alert.");
 }
+
+const UNREACHABLE = "Cannot read from the server. Trying again every 2 s.";
 
 async function tick() {
-  const results = await Promise.allSettled([refresh(), pipeline()]);
-  const failed = results.some(r => r.status === "rejected");
-  if (failed) say("alerts", "Cannot read from the server. Trying again every 2 s.");
+  const results = await Promise.allSettled([loadNetwork(), refresh(), pipeline()]);
+  if (results.some(r => r.status === "rejected")) say("alerts", UNREACHABLE);
+  else if (document.getElementById("alerts").dataset.html === UNREACHABLE) say("alerts", "");
 }
-pickRoute();
-tick();
-timer = setInterval(tick, 2000);
+
+async function start() {
+  const routes = await (await fetch("/api/routes")).json();
+  corridors = routes.sort((a, b) => parseInt(a.route, 10) - parseInt(b.route, 10) || a.route.localeCompare(b.route) || a.trip.localeCompare(b.trip));
+  project.fit(corridors.flatMap(c => c.stops));
+  if (!corridors.some(c => c.trip === trip)) trip = corridors[0].trip;
+  drawAll();
+  tick();
+  timer = setInterval(tick, 2000);
+}
+start();
 </script>
 </body>
 </html>

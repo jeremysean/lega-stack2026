@@ -65,9 +65,9 @@ def test_reading_levels_use_the_area_cutoffs():
     c = Corridor(load_config(), seed=1)
     c.run(60)
     bus = c.buses[0]
-    bus.vehicle = default_registry().vehicle("x", "mb_oh1626")
+    bus.vehicle = default_registry().vehicle("x", "skywell_njl6126bev")
     bus.women, bus.mixed = 7, 7
     # 7 of the 15 places in the SB women's area is STANDING. The same 7 in the 50-place mixed area is
-    # still SEATS_AVAILABLE.
+    # still SEATS_AVAILABLE. Only a T3 bus has a level per area.
     assert c.make_reading(bus).levels["women"] == "STANDING"
     assert c.make_reading(bus).levels["mixed"] == "SEATS_AVAILABLE"

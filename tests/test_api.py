@@ -120,7 +120,33 @@ def test_every_operator_request_is_logged(client):
     assert not any(TOKEN in line for line in lines)
 
 
-def test_index_redirects_to_a_bus_stop_screen(client):
+def test_index_serves_the_landing_page(client):
     resp = client.get("/", follow_redirects=False)
-    assert resp.status_code == 307
-    assert resp.headers["location"].startswith("/halte.html?stop=")
+    assert resp.status_code == 200
+    assert resp.headers["content-type"].startswith("text/html")
+    assert "See how full the bus is" in resp.text
+
+
+def test_routes_list_their_stops_with_coordinates(client):
+    route = client.get("/api/routes").json()[0]
+    assert route["stops"][0].keys() == {"id", "name", "lat", "lon"}
+
+
+def test_route_buses_are_public(client):
+    trip = client.get("/api/routes").json()[0]["trip"]
+    body = client.get(f"/api/routes/{trip}/buses").json()
+    assert body["buses"]
+    assert body["buses"][0].keys() >= {"bus_id", "position", "levels", "tier"}
+    assert client.get("/api/routes/nope/buses").status_code == 404
+
+
+def test_network_overview_needs_the_token_and_covers_every_corridor(client):
+    assert client.get("/api/network").status_code == 401
+    body = client.get("/api/network", headers=AUTH).json()
+    assert len(body["corridors"]) == len(client.get("/api/routes").json())
+    assert body["corridors"][0]["buses"][0].keys() >= {
+        "bus_id",
+        "position",
+        "level",
+        "bunching_alert",
+    }

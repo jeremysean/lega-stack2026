@@ -5,36 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lega · Pinned route</title>
 <meta name="description" content="Next buses on your pinned Transjakarta route, with how full each one is.">
+<meta name="theme-color" content="#1d4a9d">
 <link rel="manifest" href="pin.webmanifest">
 <link rel="icon" href="lega-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="screen pin">
+<body class="app pin">
   <div class="sim-banner">SIMULATED DATA · not real Transjakarta data</div>
+  <header class="app-head">
+    <a class="app-back" href="app.html" aria-label="Back"><svg viewBox="0 0 10 17" aria-hidden="true"><path d="M8.5 1.5 1.8 8.5l6.7 7"/></svg></a>
+    <span class="app-title">Pinned route</span>
+  </header>
 
   <main id="setup" hidden>
-    <h1>Pin your route</h1>
-    <p class="sub">Pick your bus stop, then the route and direction you wait for. The pin opens straight to its next buses.</p>
-    <button type="button" id="locate">Use my location</button>
-    <p class="sub" id="locate-status" role="status"></p>
-    <div id="nearby"></div>
-    <p class="sub">Or choose a bus stop</p>
-    <lega-picker id="stop-select" label="Or choose a bus stop" placeholder="Search bus stops…"></lega-picker>
+    <section class="app-hero">
+      <h1>Pin your route</h1>
+      <p>Pick your bus stop, then the route and direction you wait for. The pin opens straight to its next buses.</p>
+      <lega-picker id="stop-select" label="Choose a bus stop" placeholder="Search bus stops…"></lega-picker>
+      <button type="button" id="locate">Use my location</button>
+      <p class="app-status" id="locate-status" role="status"></p>
+    </section>
+    <div id="nearby" class="app-list"></div>
     <section id="trips" hidden>
       <h2 id="trips-stop"></h2>
       <p class="sub">Choose the platform where you wait. Then pick your route and direction.</p>
-      <div id="trip-list"></div>
+      <div id="trip-list" class="app-list"></div>
     </section>
   </main>
 
   <main id="pinned" hidden>
-    <header class="pin-head">
-      <div class="badge" id="pin-route"></div>
+    <section class="pin-head">
+      <lega-route-badge id="pin-route"></lega-route-badge>
       <div>
         <h1 id="pin-direction"></h1>
         <div class="sub" id="pin-stop"></div>
       </div>
-    </header>
+    </section>
+    <p class="sd-note"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.2"/><path d="M7 6.2v4M7 3.8v.1"/></svg>Crowding from cabin cameras, as of each bus's last stop</p>
     <p class="sub" id="pin-status" role="status"></p>
     <div id="buses" aria-live="polite"></div>
     <div class="pin-actions">
@@ -53,6 +60,8 @@
   </footer>
 
 <script type="module" src="components/picker.js"></script>
-<script src="pin.js"></script>
+<script type="module" src="components/route-badge.js"></script>
+<script type="module" src="components/bus-card.js"></script>
+<script type="module" src="pin.js"></script>
 </body>
 </html>

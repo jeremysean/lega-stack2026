@@ -1,6 +1,7 @@
 import "./components/picker.js";
 import "./components/sim-banner.js";
 import "./components/arrival-row.js";
+import "./components/route-badge.js";
 import { formatClock, rowKey } from "./components/format.js";
 
 // One screen covers one or more platforms (door groups): ?stop=G00117 or ?stop=G00117,G00120.
@@ -22,9 +23,8 @@ const byRoute = (a, b) => a.localeCompare(b, undefined, { numeric: true });
 
 function showRoutes(routes) {
   const badges = routes.sort(byRoute).map(route => {
-    const badge = document.createElement("span");
-    badge.className = "badge";
-    badge.textContent = route;
+    const badge = document.createElement("lega-route-badge");
+    badge.setAttribute("route", route);
     return badge;
   });
   $("routes").replaceChildren(...badges);
@@ -50,7 +50,7 @@ function render(board) {
   $("stall").hidden = board.sim_ok !== false;
   $("stop-name").textContent = board.stop.name;
   const doors = board.stop.doors.filter(Boolean);
-  $("doors").textContent = doors.length ? `Pintu ${doors.join(" · ")}` : "";
+  $("doors").textContent = doors.length ? `Platform ${doors.join(" · ")}` : "";
   $("status").textContent = "";
 
   const arrivals = board.arrivals.slice(0, SHOWN).map(a => ({

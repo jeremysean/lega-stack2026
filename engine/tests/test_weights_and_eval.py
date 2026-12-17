@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_models_dir_env_override(monkeypatch, tmp_path):
     monkeypatch.setenv("LEGA_MODELS_DIR", str(tmp_path))
     assert W.models_dir() == tmp_path
-    assert W.path_of("bus") == tmp_path / "lega_bus_v3.pt"
+    assert W.path_of("bus") == tmp_path / "lega_bus_best.pt"
 
 
 def test_resolve_falls_back_to_base_with_warning(monkeypatch, tmp_path, capsys):
@@ -52,7 +52,6 @@ def test_score_perfect_and_threshold():
     [
         ("make_scut_notebook.py", "scut_head_finetune.ipynb"),
         ("make_bus_notebook.py", "bus_finetune.ipynb"),
-        ("make_bus_v2_notebook.py", "bus_v2_publicmix.ipynb"),
     ],
 )
 def test_committed_notebooks_match_their_generators(gen, nb, tmp_path):

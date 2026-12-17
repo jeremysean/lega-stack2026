@@ -22,9 +22,9 @@ We asked whether the MVP (`lega/`) has a proper design system and a proper repo.
 *Design system*
 1. **Level definitions live in four places.** `sim.py` holds `LEVELS` and `GTFS_RT`, `halte.html` holds `LEVEL` (English and Bahasa labels, bar count, class), `dashboard.html` holds `CLS`, and `lega-engine` holds its own `LEVELS`. Renaming a level or adding a fifth means four edits, and nothing checks that they match.
 2. **Tokens cover colour only, and partially.** The stylesheet hard-codes nine more colours (`#fff2a8`, `#8a93a6`, `#3a4560`, `#5b6475`, `#e1e4ea`, `#f7f8fa` and others). It has no type scale or spacing scale: font sizes run 11, 13, 14, 16, 24, 26, 28, 30, 34 and 38 px.
-3. **Contrast on the halte screen passes WCAG AA.** Level words on navy measure 4.4–8.5:1 (bold 28 px counts as large text, so 3:1 suffices), muted text 7.0:1, the freshness stamp 5.6:1.
-4. **The dashboard fails for colour-blind operators.** Bus dots carry the level by colour alone. The amber dot on the light background measures 1.9:1 and the green 2.97:1, both under the 3:1 minimum for graphics. The halte screen avoids this because it pairs colour with a word and a bar count.
-5. **`aria-live="polite"` on the halte rows** makes a screen reader re-read every row each 2 s push.
+3. **Contrast on the bus stop screen passes WCAG AA.** Level words on navy measure 4.4–8.5:1 (bold 28 px counts as large text, so 3:1 suffices), muted text 7.0:1, the freshness stamp 5.6:1.
+4. **The dashboard fails for colour-blind operators.** Bus dots carry the level by colour alone. The amber dot on the light background measures 1.9:1 and the green 2.97:1, both under the 3:1 minimum for graphics. The bus stop screen avoids this because it pairs colour with a word and a bar count.
+5. **`aria-live="polite"` on the bus stop rows** makes a screen reader re-read every row each 2 s push.
 6. **The rider's mobile view does not exist.** The proposal's ✓ ✗ feedback prompt, which supplies free labels for the model, has nowhere to live.
 
 *Repo*
@@ -35,7 +35,7 @@ We asked whether the MVP (`lega/`) has a proper design system and a proper repo.
 11. **No packaging or CI.** `requirements.txt` only, and the app runs only from its own folder.
 12. **Pages build HTML with `innerHTML` from API data.** The data comes from our config today, so the risk is low. Once TJ data flows in (stop names, bus IDs), this becomes an injection path.
 
-**Forces:** the proposal is due 30 Nov and the Final Day build session is 16 Dec. Three people, one of them on the engine. The video must show the halte display and dashboard. Judges score Solution Design (25%) and Technical Feasibility (20%).
+**Forces:** the proposal is due 30 Nov and the Final Day build session is 16 Dec. Three people, one of them on the engine. The video must show the bus stop screen and dashboard. Judges score Solution Design (25%) and Technical Feasibility (20%).
 
 ## Decision
 
@@ -105,7 +105,7 @@ The MVP's weak points sit in consistency and contracts, not in rendering technol
 5. [ ] Pydantic response models; check `/docs` (OpenAPI) renders
 6. [ ] `tests/test_api.py` with `TestClient`
 7. [ ] Dashboard: level number or shape in each dot; dot fills at ≥3:1 on the light background
-8. [ ] Halte rows: replace row-level `aria-live` with one summary line announced on change
+8. [ ] Bus stop rows: replace row-level `aria-live` with one summary line announced on change
 9. [x] Move `docs/adr/` and `HANDOVER.md` into `lega/docs/`; fix the README link (24 Nov; the proposal folders moved too)
 10. [ ] Escape API strings before `innerHTML` (or build nodes with `textContent`) before TJ data arrives
 11. [ ] Later: `pyproject.toml` and a GitHub Actions job running `pytest` in both repos

@@ -2,7 +2,7 @@
 
 Models the bunching mechanism: a bus that meets more waiting riders dwells longer,
 falls behind, and is caught by the next bus, which then runs emptier.
-Each time a bus leaves a halte it produces an occupancy *reading*, the same thing the
+Each time a bus leaves a bus stop it produces an occupancy *reading*, the same thing the
 real occupancy engine would produce from cabin camera frames.
 """
 
@@ -45,7 +45,7 @@ WOMEN_PREFER_WOMEN_AREA = 0.6
 @dataclass
 class Reading:
     bus_id: str
-    stop_index: int  # halte the bus just left
+    stop_index: int  # bus stop the bus just left
     time_s: float
     women: int
     mixed: int
@@ -80,7 +80,7 @@ class Bus:
     started_s: float
     women: int = 0
     mixed: int = 0
-    stop_index: int = 0  # current halte (dwelling) or last halte left (travelling)
+    stop_index: int = 0  # current bus stop (dwelling) or last bus stop left (travelling)
     state: str = "dwell"  # "dwell" | "travel" | "done"
     remaining_s: float = 0.0
     reading: Reading | None = None
@@ -119,6 +119,9 @@ class Corridor:
     def make_reading(self, bus: Bus) -> Reading:
         v = bus.vehicle
         lf = bus.riders / v.capacity
+        whole = v.level(lf)
+        # Only T3 has a level per area. T2 has one level for the whole bus, as in apply().
+        t3 = v.tier == "T3"
         return Reading(
             bus_id=bus.bus_id,
             stop_index=bus.stop_index,
@@ -126,9 +129,9 @@ class Corridor:
             women=bus.women,
             mixed=bus.mixed,
             levels={
-                "women": v.area_level("women", bus.women),
-                "mixed": v.area_level("mixed", bus.mixed),
-                "bus": v.level(lf),
+                "women": v.area_level("women", bus.women) if t3 else whole,
+                "mixed": v.area_level("mixed", bus.mixed) if t3 else whole,
+                "bus": whole,
             },
             load_factor=round(lf, 2),
         )
@@ -293,7 +296,7 @@ class Corridor:
             return []
         out = []
         for bus in self.buses:
-            # Only buses that have already left a halte before the target have a reading.
+            # Only buses that have already left a bus stop before the target have a reading.
             if bus.reading is None or bus.stop_index >= target:
                 continue
             r = bus.reading
@@ -321,6 +324,20 @@ class Corridor:
             )
         out.sort(key=lambda a: a["eta_min"])
         return out[:limit]
+
+    def live_buses(self) -> list[dict]:
+        """Every bus of the trip with the levels of its last reading, for the passenger route view."""
+        return [
+            {
+                "bus_id": bus.bus_id,
+                "position": bus.stop_index + (0.5 if bus.state == "travel" else 0.0),
+                "bus_type": bus.vehicle.bus_type,
+                "tier": bus.vehicle.tier,
+                "levels": bus.reading.levels if bus.reading else None,
+                "measured_ago_s": round(self.time_s - bus.reading.time_s) if bus.reading else None,
+            }
+            for bus in self.buses
+        ]
 
     def fleet(self) -> list[dict]:
         """Corridor view for the operator monitor, with a simple bunching flag."""

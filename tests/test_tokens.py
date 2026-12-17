@@ -1,3 +1,4 @@
+import json
 import re
 from pathlib import Path
 
@@ -18,7 +19,7 @@ def scope(selector: str) -> dict[str, str]:
 
 
 DARK = scope(":root")
-LIGHT = DARK | scope("body.dash, body.halte")
+LIGHT = DARK | scope("body.dash, body.halte, body.app")
 
 
 def colour(name: str, tokens: dict[str, str]) -> str:
@@ -94,7 +95,7 @@ def test_the_digit_in_a_bus_dot_on_the_light_monitor(level):
 
 def test_the_light_monitor_overrides_every_level_colour():
     # A level colour written once in the dark block and read on the light page would be too pale.
-    light = scope("body.dash, body.halte")
+    light = scope("body.dash, body.halte, body.app")
     for level in [*LEVELS, "nodata"]:
         assert f"level-{level}" in light and f"level-{level}-fg" in light
 
@@ -106,10 +107,21 @@ def test_no_page_writes_a_raw_colour():
             assert not HEX.findall(text), page.name
 
 
-def test_theme_colour_meta_matches_the_screen_surface():
+def test_theme_colour_meta_matches_the_top_of_the_page():
+    # The passenger view and the pinned page open with the blue header band, the dark pages with their screen surface.
     for page in WEB.glob("*.html"):
+        want = (
+            DARK["brand-blue"] if page.name in {"app.html", "pin.html"} else DARK["surface-screen"]
+        )
         for colour in THEME_COLOUR.findall(page.read_text(encoding="utf-8")):
-            assert colour == DARK["surface-screen"], page.name
+            assert colour == want, page.name
+
+
+@pytest.mark.parametrize("manifest", ["app.webmanifest", "pin.webmanifest"])
+def test_manifest_colours_match_the_light_pages(manifest):
+    data = json.loads((WEB / manifest).read_text(encoding="utf-8"))
+    assert data["theme_color"] == DARK["brand-blue"]
+    assert data["background_color"] == LIGHT["surface-board"]
 
 
 def test_theme_colour_pattern_matches_the_tag_in_the_passenger_view():
@@ -136,6 +148,11 @@ def test_chip_text_on_its_tint(level):
 )
 def test_bus_stop_screen_pairs(fg, bg, minimum):
     assert contrast(fg, bg, LIGHT) >= minimum
+
+
+@pytest.mark.parametrize("line", [*range(1, 15), "other"])
+def test_route_badge_text_on_its_colour(line):
+    assert contrast(f"route-{line}-fg", f"route-{line}", LIGHT) >= 4.5
 
 
 def test_font_files_exist():

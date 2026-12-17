@@ -14,15 +14,15 @@
 
 | Font | Use | Licence |
 |---|---|---|
-| PT Sans (ParaType), Latin subset, regular and bold, in `web/fonts/` | All screens | SIL Open Font License 1.1, text in `web/fonts/OFL.txt` |
+| PT Sans (ParaType), regular and bold, in `web/fonts/`. Subset to Basic Latin, Latin-1 and common punctuation, hinting removed, 20 KB for both (`pyftsubset --unicodes=U+0020-007E,U+00A0-00FF,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+2022,U+2026 --layout-features=kern,liga --no-hinting --drop-tables+=hdmx,gasp --flavor=woff2`) | All screens | SIL Open Font License 1.1, text in `web/fonts/OFL.txt` |
 
 ## Models
 
 | Model | Use | Licence |
 |---|---|---|
 | YOLO26n CrowdHuman head detector by wesjos (Hugging Face) | Base model for fine-tuning | AGPL-3.0 and CC BY-NC 4.0 (trained on CrowdHuman) |
-| `lega_bus_v3.pt` (ours) | Champion head detector, `lega_bus_best.pt` fine-tuned on public bus CCTV from Roboflow Universe (CC BY 4.0, listed in engine/docs/datasets.md) and XiamenBus | Inherits the terms above. Research and competition use only. |
-| `lega_bus_best.pt` (ours) | Earlier champion, fine-tuned on SCUT-HEAD then XiamenBus | Inherits the terms above. Research and competition use only. |
+| `lega_bus_v3.pt` (ours) | Candidate head detector, `lega_bus_best.pt` fine-tuned on public bus CCTV from Roboflow Universe (CC BY 4.0, listed in engine/docs/datasets.md) and XiamenBus. Not the champion | Inherits the terms above. Research and competition use only. |
+| `lega_bus_best.pt` (ours) | Champion head detector, fine-tuned on SCUT-HEAD then XiamenBus | Inherits the terms above. Research and competition use only. |
 
 ## Datasets
 
