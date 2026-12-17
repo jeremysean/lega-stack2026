@@ -107,9 +107,11 @@ def test_no_page_writes_a_raw_colour():
 
 
 def test_theme_colour_meta_matches_the_top_of_the_page():
-    # The passenger view opens with the blue header band, the dark pages with their screen surface.
+    # The passenger view and the pinned page open with the blue header band, the dark pages with their screen surface.
     for page in WEB.glob("*.html"):
-        want = DARK["brand-blue"] if page.name == "app.html" else DARK["surface-screen"]
+        want = (
+            DARK["brand-blue"] if page.name in {"app.html", "pin.html"} else DARK["surface-screen"]
+        )
         for colour in THEME_COLOUR.findall(page.read_text(encoding="utf-8")):
             assert colour == want, page.name
 

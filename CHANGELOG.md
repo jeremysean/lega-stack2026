@@ -11,6 +11,7 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 - Bus glyph redrawn from the semifinal mockup: raked windshield, window band, doors, roof pod and wheel arches, one solid colour per area, and a bellows between the two carriages of an articulated bus.
 - Route badges (`lega-route-badge`) take the line colour of the route on the bus stop screen, the passenger view and the operator monitor.
 - Operator monitor shows every route at once: a route list with a strip of buses per route, a schematic network map from stop coordinates, an alert queue across routes and KPI tiles. `GET /api/network` (operator token) feeds it, and `GET /api/routes` now lists each route's stops.
+- Pinned route page moves to the light passenger style: blue header, route badge, bus cards with the glyph and a level word plus bar count per area. It stays under the 50 KB budget.
 - Passenger view in the TJ app's light style: route filter chips at a bus stop, bus cards with the glyph and the level per area, a Routes tab, and a route view that lists every stop with the buses between them (`GET /api/routes/{trip}/stream`).
 - Smaller PT Sans files (93 KB to 20 KB, hinting removed) and a test that keeps the pinned page under 50 KB as the proxy serves it.
 - `CHANGELOG.md` and the `semifinal-baseline` tag.

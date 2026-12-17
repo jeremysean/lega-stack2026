@@ -24,8 +24,10 @@ function level(code, label) {
 function bus(a) {
   const ago = Math.max(1, Math.round(a.measured_ago_s / 60));
   const away = a.stops_away === 1 ? "1 stop away" : `${a.stops_away} stops away`;
-  return `<section class="pin-bus">
-    <div class="pin-eta"><span class="mins">${a.eta_min} min</span> <span class="sub">${away}</span></div>
+  const whole = a.tier === "T2";
+  const glyph = `<lega-bus-glyph type="${a.bus_type}" women="${whole ? a.levels.bus : a.levels.women}" mixed="${whole ? a.levels.bus : a.levels.mixed}"></lega-bus-glyph>`;
+  return `<section class="pin-bus app-bus">
+    <div class="pin-eta"><span class="mins">${a.eta_min} min</span> <span class="sub">${away}</span><span class="pin-glyph">${glyph}</span></div>
     ${level(a.levels.bus, "Bus")}
     ${a.tier === "T2"
       ? '<div class="sub">Estimate from the bus type only · Perkiraan dari tipe bus saja</div>'
@@ -47,7 +49,7 @@ async function showPinned(stop, trip) {
     if (!t) { $("pin-status").textContent = stale; return; }
     pin = { stop, trip, route: t.route, direction: t.direction, platform: platform({ name: board.stop.name, doors: board.stop.doors[0] }) };
   }
-  $("pin-route").textContent = pin.route;
+  $("pin-route").setAttribute("route", pin.route);
   $("pin-direction").textContent = pin.direction;
   $("pin-stop").textContent = pin.platform;
   $("other-pins").innerHTML = pins.filter(p => p !== pin).map(p =>
@@ -90,8 +92,8 @@ async function chooseStop(stop) {
   $("trips").hidden = false;
   $("trips-stop").textContent = platform(stop);
   $("trip-list").innerHTML = trips.length
-    ? trips.map((t, i) => `<button type="button" class="pin-trip" data-i="${i}">
-        <span class="badge">${t.route}</span> Pin ${t.direction}</button>`).join("")
+    ? trips.map((t, i) => `<button type="button" class="app-card app-route-card pin-trip" data-i="${i}">
+        <lega-route-badge route="${t.route}"></lega-route-badge><span><b>Pin ${t.direction}</b></span></button>`).join("")
     : `<p class="empty">No route boards here.</p>`;
   $("trip-list").querySelectorAll("button").forEach(b => b.onclick = () => {
     const t = trips[b.dataset.i];
@@ -124,7 +126,7 @@ async function showSetup() {
       // GPS error at a long bus stop is often 10 to 30 m, so the passenger confirms the platform.
       $("locate-status").textContent = "Nearest bus stops. Confirm yours:";
       $("nearby").innerHTML = near.map(({ s, m }, i) =>
-        `<button type="button" class="pin-stop" data-i="${i}">${platform(s)} <span class="sub">${m} m</span></button>`).join("");
+        `<button type="button" class="app-card pin-stop" data-i="${i}"><b>${platform(s)}</b><span class="sub">${m} m</span></button>`).join("");
       $("nearby").querySelectorAll("button").forEach(b => b.onclick = () => chooseStop(near[b.dataset.i].s));
     }, () => { $("locate-status").textContent = "Location was not shared. Choose your bus stop below."; });
   };

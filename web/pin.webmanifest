@@ -5,7 +5,7 @@
   "start_url": "/pin.html",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#121a2b",
-  "theme_color": "#121a2b",
+  "background_color": "#ffffff",
+  "theme_color": "#1d4a9d",
   "icons": [{ "src": "/lega-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }
