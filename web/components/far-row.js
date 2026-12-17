@@ -1,7 +1,7 @@
 import "./level.js";
 import "./route-badge.js";
-import { el, svg } from "./dom.js";
-import { person } from "./area-badge.js";
+import { el } from "./dom.js";
+import { areaIcon } from "./area-badge.js";
 import { levelClass, levelState, place } from "./format.js";
 import { meter } from "./meter.js";
 import { strings } from "./strings.js";
@@ -24,11 +24,7 @@ class LegaFarRow extends HTMLElement {
 
     const block = (level, area) => {
       const node = el("div", `far-block ${nodata ? "l0" : levelClass(level)}`);
-      if (area) {
-        const icon = svg("svg", { viewBox: area === "women" ? "0 0 8 16" : "0 0 17 16", role: "img", "aria-label": t.areas[area] });
-        icon.append(...person(0, area === "women"), ...(area === "women" ? [] : person(9, true)));
-        node.append(icon);
-      }
+      if (area) node.append(areaIcon(area, t.areas[area]));
       const word = document.createElement("lega-level");
       word.setAttribute("level", level ?? "");
       word.setAttribute("state", state);
