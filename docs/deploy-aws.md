@@ -72,6 +72,22 @@ volumes:
 
 Then run `docker compose up -d`. Keep the `environment` entries the service already has. At the demo speed the file holds about 200 MB.
 
+## Web push (optional)
+
+The pinned page offers a notification only when the server has a VAPID key. Make one on the server and add it to `.env` in `/opt/lega`. The key is a secret and stays on the server:
+
+```bash
+echo "LEGA_VAPID_PRIVATE_KEY=$(docker compose run --rm --no-deps app python -m lega.push)" | sudo tee -a .env >/dev/null
+```
+
+Add it to the `app` service in `compose.yml`, next to the other `environment` entries:
+
+```yaml
+      LEGA_VAPID_PRIVATE_KEY: ${LEGA_VAPID_PRIVATE_KEY}
+```
+
+Then run `docker compose up -d`. On Android, open a pinned route in Chrome and tap "Notify me". An iPhone delivers web push only to a page added to the home screen.
+
 ## Auto-deploy and freeze
 
 A systemd timer on the server, `lega-deploy.timer`, runs `lega-deploy.service` every minute. The service pulls `latest` and runs `docker compose up -d --remove-orphans` in `/opt/lega`. A merge to `main` goes live about 3 minutes later, after CI pushes the image. The app restarts for a few seconds, so the demo shows a 502 during each deploy.

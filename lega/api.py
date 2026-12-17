@@ -5,6 +5,7 @@ Env:  LEGA_SPEED           simulated seconds per real second (default 5)
       LEGA_SEED            random seed for a repeatable demo (default 7)
       LEGA_OPERATOR_TOKEN  bearer token for the operator routes. Unset, they refuse every request.
       LEGA_DB              path of a SQLite file that keeps the readings. Unset, nothing is stored.
+      LEGA_VAPID_PRIVATE_KEY  turns web push on. `python -m lega.push` prints a new key.
       LEGA_ENGINE          1 runs the head detector on frame bank frames for corridor 1 (needs
                            engine/ and engine/data). Unset, every reading is simulator truth.
 """
@@ -34,7 +35,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from . import feedback
+from . import feedback, push
 from .capture import CaptureWorker, FrameBankSource, TruthReader, engine_counter
 from .framebank import FrameBank
 from .live import LiveCapture
@@ -165,6 +166,17 @@ async def _run_sim() -> None:
                 store_error = repr(e)
 
 
+async def _run_push() -> None:
+    """Its own task, so a slow push service never holds up the simulator."""
+    while True:
+        await asyncio.sleep(2)
+        try:
+            if ready := push.due():
+                await asyncio.to_thread(push.deliver, ready)
+        except Exception:
+            log.exception("web push failed")
+
+
 def _sim_ok() -> bool:
     return health.report(time.monotonic())["ok"]
 
@@ -184,9 +196,12 @@ async def lifespan(_: FastAPI):
                 corridor.on_arrival.append(stop_events.append)
                 corridor.on_departure.append(stop_events.append)
     health.ok(time.monotonic())
-    task = asyncio.create_task(_run_sim())
+    tasks = [asyncio.create_task(_run_sim())]
+    if push.enabled():
+        tasks.append(asyncio.create_task(_run_push()))
     yield
-    task.cancel()
+    for task in tasks:
+        task.cancel()
 
 
 app = FastAPI(title="Lega occupancy API (simulated data)", lifespan=lifespan)
@@ -236,6 +251,8 @@ app.add_middleware(
 )
 app.add_middleware(SecurityHeaders)
 app.include_router(feedback.router)
+app.include_router(push.router)
+push.network = network
 # A dropped stream reconnects about every 3 s (20 a minute), and judges at the venue share one
 # IP, so 60 a minute only stops a client that opens streams in a loop.
 sse_connects = RateLimit(60)
