@@ -10,7 +10,7 @@ const params = new URLSearchParams(location.search);
 const pins = JSON.parse(localStorage.getItem(PINS_KEY) || "[]");
 const savePins = () => localStorage.setItem(PINS_KEY, JSON.stringify(pins));
 const pinUrl = p => `pin.html?stop=${encodeURIComponent(p.stop)}&trip=${encodeURIComponent(p.trip)}`;
-const platform = s => s.doors ? `${s.name} · doors ${s.doors}` : s.name;
+const platform = s => s.doors ? `${s.name} · Platform ${s.doors}` : s.name;
 
 function level(code, label) {
   const L = LEVEL[code];

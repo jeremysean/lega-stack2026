@@ -7,7 +7,7 @@ const STR = {
     stale: "Data lama",
     estimate: "Perkiraan seluruh bus",
     min: "mnt",
-    doors: d => `Pintu ${d}`,
+    doors: d => `Platform ${d}`,
   },
   en: {
     levels: { SEATS_AVAILABLE: "Seats", STANDING: "Standing", CROWDED: "Crowded", FULL: "Full" },
@@ -17,7 +17,7 @@ const STR = {
     stale: "Old data",
     estimate: "Whole-bus estimate",
     min: "min",
-    doors: d => `Doors ${d}`,
+    doors: d => `Platform ${d}`,
   },
 };
 

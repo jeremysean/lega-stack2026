@@ -50,7 +50,7 @@ function render(board) {
   $("stall").hidden = board.sim_ok !== false;
   $("stop-name").textContent = board.stop.name;
   const doors = board.stop.doors.filter(Boolean);
-  $("doors").textContent = doors.length ? `Pintu ${doors.join(" · ")}` : "";
+  $("doors").textContent = doors.length ? `Platform ${doors.join(" · ")}` : "";
   $("status").textContent = "";
 
   const arrivals = board.arrivals.slice(0, SHOWN).map(a => ({

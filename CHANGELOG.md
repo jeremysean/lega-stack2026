@@ -6,6 +6,10 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 
 ## [Unreleased]
 
+### Changed
+
+- Door groups read "Platform K-L-M" instead of "Pintu K-L-M" or "Doors K-L-M" on the bus stop screen, the passenger view and the pinned page.
+
 ### Added
 
 - New logo: a bus front with four rising bars in the windshield, in one blue and white. It replaces the icon, the favicon, the Apple touch icon and the social card, and the install manifests gain 192 and 512 px PNG icons.
