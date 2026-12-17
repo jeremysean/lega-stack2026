@@ -120,10 +120,11 @@ def test_every_operator_request_is_logged(client):
     assert not any(TOKEN in line for line in lines)
 
 
-def test_index_redirects_to_a_bus_stop_screen(client):
+def test_index_serves_the_landing_page(client):
     resp = client.get("/", follow_redirects=False)
-    assert resp.status_code == 307
-    assert resp.headers["location"].startswith("/halte.html?stop=")
+    assert resp.status_code == 200
+    assert resp.headers["content-type"].startswith("text/html")
+    assert "See how full the bus is" in resp.text
 
 
 def test_routes_list_their_stops_with_coordinates(client):

@@ -28,7 +28,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.encoders import jsonable_encoder
 from fastapi.exception_handlers import http_exception_handler
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -410,8 +410,8 @@ async def stream(
 
 
 @app.get("/")
-async def index() -> RedirectResponse:
-    return RedirectResponse("/halte.html?stop=G00034")
+async def index() -> FileResponse:
+    return FileResponse(WEB / "index.html")
 
 
 app.mount("/", StaticFiles(directory=WEB), name="web")

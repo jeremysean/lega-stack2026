@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lega · See how full the bus is before it arrives</title>
+<meta name="description" content="Lega reads the cabin camera in each bus and shows every area as seats, standing, crowded or full, at the bus stop and on your phone. Concept for Transjakarta, simulated data.">
+<meta property="og:title" content="Lega · See how full the bus is before it arrives">
+<meta property="og:description" content="Level per bus and per area, on the bus stop screen and on your phone. Concept for Transjakarta, simulated data.">
+<meta property="og:image" content="/og.png">
+<link rel="icon" href="lega-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body class="landing">
+<div class="nav"><div class="wrap in">
+<a href="#top"><img src="img/lega-lockup.svg" alt="Lega"></a>
+<nav><a href="#screens">Product</a><a href="#how">How it works</a><a href="#system">The system</a>
+<a class="gh" href="https://github.com/jeremysean/lega-stack2026"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+<a class="btn primary" href="app.html">Open the demo</a></nav>
+</div></div>
+
+<header class="hero3" id="top">
+<div class="art"><img src="img/hero.svg" alt="A Transjakarta-style articulated bus arriving at the Senen bus stop where passengers wait"></div>
+<div class="wrap copy">
+<span class="eyebrow reveal">Concept for Transjakarta. The demo runs on simulated data.</span>
+<h1 class="reveal" style="--d:.08s">See how full the bus is <em>before it arrives.</em></h1>
+<p class="lead reveal" style="--d:.16s">Lega reads the camera inside each bus and shows every area as seats, standing, crowded or full. Passengers see it at the bus stop and on their phone.</p>
+<div class="row reveal" style="--d:.24s"><a class="btn primary" href="app.html">Open the demo</a><a class="btn ghost" href="https://github.com/jeremysean/lega-stack2026"><svg class="gh-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a></div>
+</div>
+</header>
+
+<div class="proof"><div class="wrap in">
+<div class="st reveal"><b>31</b><span>BRT routes in the simulator</span></div>
+<div class="st reveal" style="--d:.08s"><b>527</b><span>platforms from the Transjakarta GTFS feed</span></div>
+<div class="st reveal" style="--d:.16s"><b>4</b><span>levels, each a word and a bar count</span></div>
+<div class="st reveal" style="--d:.24s"><b>4</b><span>screens, from the bus stop to the control room</span></div>
+</div></div>
+
+<main id="screens">
+
+<section class="feat"><div class="wrap g">
+<div class="copy reveal">
+<span class="kicker"><span class="num">1</span>Bus stop screen</span>
+<h2>The display above the boarding door.</h2>
+<p class="lead">Passengers already read this table. Lega adds a bus drawn in the level of each area, a level word and the minutes to arrive.</p>
+<ul class="ticks"><li>Made for a 1080p panel, with one screen covering several door groups.</li><li>Level words come with a bar count, so colour never carries the meaning alone.</li><li>New readings arrive by push, so the board never needs a refresh.</li></ul>
+<a class="btn primary" href="halte.html?stop=G00034">Open the bus stop screen</a>
+</div>
+<div class="stage reveal" style="--d:.1s"><div class="tvwrap"><div class="tv"><img src="img/tv-2.webp" width="1440" height="810" loading="lazy" alt="The bus stop screen"></div></div></div>
+</div></section>
+
+<section class="feat flip"><div class="wrap g">
+<div class="copy reveal">
+<span class="kicker"><span class="num">2</span>Passenger view</span>
+<h2>Pick a stop and see the next buses.</h2>
+<p class="lead">The phone page lists the coming buses by direction. Open one to see how full the women's area and the mixed area are.</p>
+<ul class="ticks"><li>Indonesian and English.</li><li>Your location is asked only when you press the button.</li><li>A "Was this right?" answer after each bus, so the team learns where the count misses.</li></ul>
+<a class="btn primary" href="app.html">Open the passenger view</a>
+</div>
+<div class="stage reveal" style="--d:.1s"><div class="phone"><img src="img/phone-2.webp" width="780" height="1600" loading="lazy" alt="The passenger view on a phone"></div></div>
+</div></section>
+
+<section class="feat"><div class="wrap g">
+<div class="copy reveal">
+<span class="kicker"><span class="num">3</span>Pinned route</span>
+<h2>One tap to the bus you take every day.</h2>
+<p class="lead">Pin one stop and one direction. The page opens straight to it from the home screen and shows the next buses with how full each one is.</p>
+<ul class="ticks"><li>The same bus row, level word and bars as the app.</li><li>Built as a page that installs to the home screen.</li><li>The widget on the right is a concept for what comes next.</li></ul>
+<a class="btn primary" href="pin.html">Open the pinned route</a>
+</div>
+<div class="stage reveal" style="--d:.1s"><div class="stage-col"><img class="pinned" src="img/widget.webp" width="640" height="1280" loading="lazy" alt="A phone home screen with a Lega widget listing the next buses on route 2A and how full each one is"><div class="cap">Concept mockup</div></div></div>
+</div></section>
+
+<section class="feat flip"><div class="wrap g">
+<div class="copy reveal">
+<span class="kicker"><span class="num">4</span>Operator monitor</span>
+<h2>The whole corridor at a glance.</h2>
+<p class="lead">Control room staff see every bus on a route with its level, where buses bunch up and whether the pipeline is healthy.</p>
+<ul class="ticks"><li>A network map with one dot per bus, coloured by level.</li><li>A fleet table with the capability tier and the confidence of each reading.</li><li>An alert queue for bunching, behind an operator token.</li></ul>
+<a class="btn primary" href="dashboard.html">Open the operator monitor</a>
+</div>
+<div class="stage reveal" style="--d:.1s"><div class="laptop"><div class="lid"><img src="img/operator.webp" width="1800" height="1012" loading="lazy" alt="The operator monitor with a network map and an alert queue"></div><div class="lbase"></div></div></div>
+</div></section>
+
+<section class="how" id="how"><div class="wrap">
+<div class="head reveal">
+<span class="kicker">How it works</span>
+<h2>From a cabin camera to a level word.</h2>
+<p class="lead">Heads counted on one cabin frame become a level for each area.</p>
+</div>
+
+<div class="lvtabs" role="group" aria-label="Pick a level to follow">
+<button class="lvtab" type="button" aria-pressed="false"><span class="lv s"><i><b></b><b></b><b></b><b></b></i>Seats</span><small>Few passengers</small><span class="bar"></span></button>
+<button class="lvtab" type="button" aria-pressed="false"><span class="lv t"><i><b></b><b></b><b></b><b></b></i>Standing</span><small>Seats taken</small><span class="bar"></span></button>
+<button class="lvtab" type="button" aria-pressed="false"><span class="lv c"><i><b></b><b></b><b></b><b></b></i>Crowded</span><small>Tight to move</small><span class="bar"></span></button>
+<button class="lvtab" type="button" aria-pressed="false"><span class="lv f"><i><b></b><b></b><b></b><b></b></i>Full</span><small>No room</small><span class="bar"></span></button>
+</div>
+
+<div class="flowc reveal"><div class="flow" id="flow">
+<div class="r1">
+<div class="pn"><div class="lab"><b>1</b><span>Cabin camera</span><em>One frame at each stop</em></div><div class="view" data-v="cam"></div></div>
+<div class="arw"><i></i></div>
+<div class="pn"><div class="lab"><b>2</b><span>Head detector</span><em data-t="det"></em></div><div class="view" data-v="det"></div></div>
+</div>
+<div class="arv"><i></i></div>
+<div class="pn"><div class="lab"><b>3</b><span>Floor map</span><em data-t="floor"></em></div><div class="view fl" data-v="floor"></div></div>
+<div class="arv"><i></i></div>
+<div class="pn"><div class="lab"><b>4</b><span>Level</span><em>Each area and the whole bus</em></div><div class="lvpanel" data-v="level"></div></div>
+<div class="forkv"><svg viewBox="0 0 1000 64" aria-hidden="true"><path id="fk1" d="M500 0 V14 C500 40 250 28 250 52"/><path id="fk2" d="M500 0 V14 C500 40 750 28 750 52"/><path class="ah" d="M243 48 L250 60 L257 48Z"/><path class="ah" d="M743 48 L750 60 L757 48Z"/><circle r="4"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#fk1"/></animateMotion></circle><circle r="4"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#fk2"/></animateMotion></circle></svg></div>
+<div class="devs">
+<div class="dv"><div class="lab"><b>5</b><span>Bus stop screen</span><em>Above the boarding door</em></div><div class="dvbox" data-v="tv"></div></div>
+<div class="dv"><div class="lab"><b>5</b><span>Passenger phone</span><em>Pushed live to the app</em></div><div class="dvbox" data-v="ph"></div></div>
+</div>
+</div></div>
+
+<div class="subhead reveal"><h3>What each level means</h3></div>
+<div class="lvcards">
+<button type="button" class="lvcard" aria-pressed="false"><span class="lv s"><i><b></b><b></b><b></b><b></b></i>Seats</span><h4>You can sit.</h4><p>Free seats remain in this area.</p><div class="rule"><span>Rule</span>Fewer passengers than seats</div></button>
+<button type="button" class="lvcard" aria-pressed="false"><span class="lv t"><i><b></b><b></b><b></b><b></b></i>Standing</span><h4>Seats taken, room to stand.</h4><p>Board, hold a grip and expect to stand.</p><div class="rule"><span>Rule</span>Seats full, hand grips not</div></button>
+<button type="button" class="lvcard" aria-pressed="false"><span class="lv c"><i><b></b><b></b><b></b><b></b></i>Crowded</span><h4>Tight to move.</h4><p>You can still board, but reaching the door takes effort.</p><div class="rule"><span>Rule</span>Below full capacity</div></button>
+<button type="button" class="lvcard" aria-pressed="false"><span class="lv f"><i><b></b><b></b><b></b><b></b></i>Full</span><h4>No room for more.</h4><p>The next bus is the better choice.</p><div class="rule"><span>Rule</span>At capacity</div></button>
+</div>
+
+<details class="adv" open><summary><span>Advanced: how the scoring works</span><small>Four steps, two tiers and confidence</small></summary>
+<div class="advbody">
+<ol class="steps">
+<li><b>1</b><h4>Count heads</h4><p>Each head is placed on the cabin floor, in the women's or the mixed area.</p></li>
+<li><b>2</b><h4>Correct the count</h4><p>The camera misses far heads, so the count is divided by each area's coverage. Seats fill before standing places, and several frames are combined by the median.</p></li>
+<li><b>3</b><h4>Compare with capacity</h4><p>Load is passengers divided by seats plus hand grips.</p></li>
+<li><b>4</b><h4>Name the level</h4><p>Seats below the seat count. Standing below the seats plus half the grips. Crowded below capacity. Full at capacity.</p></li>
+</ol>
+<div class="advgrid">
+<div class="card"><h4>Two capability tiers</h4>
+<p><span class="tier">T3</span>Calibrated camera layout. A level for each area and the whole bus.</p>
+<p><span class="tier">T2</span>Known by bus type only. One level for the whole bus.</p></div>
+<div class="card"><h4>How sure is each reading</h4>
+<p>Areas the camera sees poorly, such as the joint, get a wider error band. The operator monitor shows it next to the level.</p></div>
+</div>
+</div>
+</details>
+</div></section>
+
+<section class="eco" id="system"><div class="wrap">
+<div class="head reveal"><span class="kicker">The system</span><h2 style="margin-top:12px">One engine, three audiences.</h2><p>One live picture, three views, and passengers can answer back.</p></div>
+
+<div class="econ reveal">
+<svg viewBox="0 24 1100 492" role="img" aria-label="Diagram. The bus sends a cabin frame to Lega. Lega sends levels to the bus stop screen, the passenger phone and the monitoring center. Passengers send feedback back to Lega.">
+<defs>
+<path id="p1" d="M294 270 H430"/>
+<path id="p2" d="M670 236 C725 236 725 100 780 100"/>
+<path id="p3" d="M670 258 H780"/>
+<path id="p4" d="M670 304 C725 304 725 440 780 440"/>
+<path id="p5" d="M780 292 H670"/>
+</defs>
+<use href="#p1" class="base"/><use href="#p2" class="base"/><use href="#p3" class="base"/><use href="#p4" class="base"/>
+<use href="#p1" class="flowl"/><use href="#p2" class="flowl"/><use href="#p3" class="flowl"/><use href="#p4" class="flowl"/><use href="#p5" class="back"/>
+<circle r="6" class="pk"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+<circle r="6" class="pk"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+<circle r="6" class="pk"><animateMotion dur="2.4s" begin=".4s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+<circle r="6" class="pk"><animateMotion dur="2.4s" begin=".9s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+<circle r="6" class="pk"><animateMotion dur="2.4s" begin="1.4s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+<circle r="5" class="pkb"><animateMotion dur="3s" begin="1s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+<text x="362" y="252" text-anchor="middle" class="pill">cabin frame</text>
+<text x="712" y="160" text-anchor="end" class="pill">arrivals and levels</text>
+<text x="725" y="281" text-anchor="middle" class="pill" style="fill:var(--eta)">Was this right?</text>
+<text x="712" y="428" text-anchor="end" class="pill">alerts and health</text>
+
+<g>
+<rect x="24" y="166" width="270" height="208" rx="24" fill="var(--white)" stroke="var(--lp-line-blue)" stroke-width="2"/>
+<image href="img/bus-articulated.svg" x="38" y="196" width="242" height="57"/>
+
+<text x="44" y="296" class="t">Bus</text>
+<text x="44" y="322" class="s">Cabin camera</text>
+</g>
+
+<g>
+<circle cx="550" cy="270" r="124" class="pulse"/>
+<rect x="430" y="186" width="240" height="168" rx="28" fill="var(--brand-blue)"/>
+<image href="img/lega-lockup-white.svg" x="462" y="212" width="132" height="46"/>
+<text x="462" y="304" class="s" style="fill:var(--lp-on-blue)">Counts heads, names levels</text>
+</g>
+
+<g>
+<rect x="780" y="40" width="312" height="120" rx="24" fill="var(--white)" stroke="var(--lp-line-blue)" stroke-width="2"/>
+<g transform="translate(800 58)"><rect width="84" height="84" rx="20" fill="var(--lp-tile)"/><rect x="12" y="62" width="60" height="6" rx="3" fill="var(--lp-platform)"/><rect x="12" y="62" width="60" height="2.4" rx="1.2" fill="var(--lp-yellow)"/><rect x="17" y="26" width="4" height="36" rx="2" fill="var(--lp-steel)"/><rect x="63" y="26" width="4" height="36" rx="2" fill="var(--lp-steel)"/><rect x="21" y="26" width="42" height="26" fill="var(--white)" fill-opacity=".7" stroke="var(--lp-line-blue-2)" stroke-width="1.2"/><rect x="10" y="17" width="64" height="9" rx="4.5" fill="var(--brand-blue)"/><rect x="27" y="30" width="30" height="18" rx="2.5" fill="var(--bezel)"/><rect x="29" y="32" width="26" height="14" rx="1.5" fill="var(--lp-screen-pale)"/><rect x="31.5" y="35" width="12" height="2.6" rx="1.3" fill="var(--brand-blue)"/><rect x="31.5" y="40" width="19" height="2.6" rx="1.3" fill="var(--lp-bar-blue)"/><rect x="24" y="54" width="36" height="4" rx="2" fill="var(--brand-blue)"/></g>
+<text x="930" y="92" class="t">Bus stop</text><text x="930" y="116" class="s">Screen above the door</text>
+</g>
+
+<g>
+<rect x="780" y="210" width="312" height="120" rx="24" fill="var(--white)" stroke="var(--lp-line-blue)" stroke-width="2"/>
+<g transform="translate(800 228)"><rect width="84" height="84" rx="20" fill="var(--lp-tile)"/><rect x="25" y="10" width="30" height="58" rx="7" fill="var(--bezel)"/><rect x="28" y="15" width="24" height="48" rx="3.5" fill="var(--white)"/><rect x="31" y="19" width="14" height="3.4" rx="1.7" fill="var(--brand-blue)"/><rect x="31" y="26" width="18" height="9.5" rx="2.5" fill="var(--lp-green-pale)"/><rect x="31" y="38" width="18" height="9.5" rx="2.5" fill="var(--lp-amber-pale)"/><rect x="31" y="50" width="18" height="9.5" rx="2.5" fill="var(--lp-red-pale)"/><clipPath id="pbc"><circle cx="58" cy="57" r="13"/></clipPath><circle cx="58" cy="57" r="14.5" fill="var(--white)"/><circle cx="58" cy="57" r="13" fill="var(--brand-blue)"/><g clip-path="url(#pbc)" fill="var(--white)"><circle cx="58" cy="52.5" r="4.4"/><path d="M48.5,72 C48.5,63 52.5,60.5 58,60.5 C63.5,60.5 67.5,63 67.5,72Z"/></g></g>
+<text x="930" y="262" class="t">Passenger</text><text x="930" y="286" class="s">Phone page and pin</text>
+</g>
+
+<g>
+<rect x="780" y="380" width="312" height="120" rx="24" fill="var(--white)" stroke="var(--lp-line-blue)" stroke-width="2"/>
+<g transform="translate(800 398)"><rect width="84" height="84" rx="20" fill="var(--lp-tile)"/><rect x="11" y="15" width="62" height="40" rx="4.5" fill="var(--bezel)"/><rect x="14.5" y="18.5" width="55" height="33" rx="2.5" fill="var(--lp-screen-pale)"/><path d="M20,44 L30,31 L42,39 L54,27 L64,34" stroke="var(--brand-blue)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="31" r="3.4" fill="var(--lp-ok)"/><circle cx="42" cy="39" r="3.4" fill="var(--lp-amber)"/><circle cx="54" cy="27" r="3.4" fill="var(--lp-alert)"/><circle cx="64" cy="34" r="3.4" fill="var(--lp-ok)"/><rect x="38.5" y="55" width="7" height="6" fill="var(--lp-steel)"/><rect x="28" y="60" width="28" height="4.5" rx="2.2" fill="var(--lp-steel)"/><circle cx="71" cy="15" r="8" fill="var(--lp-alert)" stroke="var(--white)" stroke-width="2"/><rect x="70" y="10.5" width="2" height="5.5" rx="1" fill="var(--white)"/><circle cx="71" cy="18.8" r="1.1" fill="var(--white)"/></g>
+<text x="930" y="426" class="t" style="font-size:20px">Monitoring</text><text x="930" y="448" class="t" style="font-size:20px">center</text><text x="930" y="474" class="s">Corridor map and alerts</text>
+</g>
+</svg>
+</div>
+
+<div class="eco-m">
+<div class="n"><img class="mi" src="img/bus-articulated.svg" alt=""><h3>Bus</h3><p>Cabin camera.</p></div><div class="ar"></div>
+<div class="n lega"><img class="mi" src="img/lega-lockup-white.svg" alt="Lega"><p style="color:var(--lp-on-blue)">Counts heads, names levels.</p></div><div class="ar"></div>
+<div class="n"><h3>Bus stop</h3><p>Screen above the door.</p></div><div class="ar"></div>
+<div class="n"><h3>Passenger</h3><p>Phone page, pinned route and feedback.</p></div><div class="ar"></div>
+<div class="n"><h3>Monitoring center</h3><p>Corridor map and alerts.</p></div>
+</div>
+</div></section>
+
+</main>
+
+<div class="cta" style="padding-top:56px"><div class="wrap"><div class="box">
+<h2>Try the four screens yourself.</h2>
+<div class="row"><a class="btn light" href="app.html">Passenger view</a><a class="btn line" href="halte.html?stop=G00034">Bus stop screen</a><a class="btn line" href="pin.html">Pinned route</a><a class="btn line" href="dashboard.html">Operator monitor</a></div>
+</div></div></div>
+
+<footer class="foot"><div class="wrap in">
+<img src="img/lega-lockup.svg" alt="Lega">
+<div>Concept for Transjakarta. Not affiliated.<br>Team InfokanPiaoLiang, STACK 2026 (GDGoC ITB), Case 2.</div>
+<a href="https://github.com/jeremysean/lega-stack2026">Source on GitHub</a>
+</div></footer>
+
+<script src="landing.js"></script>
+</body></html>

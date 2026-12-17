@@ -97,6 +97,52 @@ body.dash, body.halte, body.app {
   --l4: var(--level-full); --l0: var(--level-nodata);
 }
 
+/* Landing page (index.html): sky, navy band, panels and device frames. */
+:root {
+  --white: #ffffff;
+  --lp-pill: #e7f0ff;
+  --bezel: #0b0f17;
+  --bezel-edge: #2b3547;
+  --bezel-lens: #1d2433;
+  --lp-alert: #d12b2b;
+  --lp-amber: #e3a008;
+  --lp-amber-pale: #f8e3c0;
+  --lp-bar-blue: #a4bbe2;
+  --lp-blue-deep: #143a7c;
+  --lp-blue-pale: #a9bfe6;
+  --lp-blue-soft: #7aa2ec;
+  --lp-green-pale: #cfe9dc;
+  --lp-ink: #14213d;
+  --lp-line: #dbe6f5;
+  --lp-line-blue: #c5d6ef;
+  --lp-line-blue-2: #b9cae6;
+  --lp-line-soft: #e8edf5;
+  --lp-live: #2fd37a;
+  --lp-metal-hi: #e4e8ef;
+  --lp-metal-lo: #b6bdca;
+  --lp-metal-notch: #a3abb8;
+  --lp-ok: #2f9e66;
+  --lp-on-blue: #d6e3fb;
+  --lp-panel: #f4f8fd;
+  --lp-panel-2: #e3effa;
+  --lp-panel-3: #dfeaf7;
+  --lp-platform: #cdd8ea;
+  --lp-red-pale: #f6d2d4;
+  --lp-screen-pale: #eaf1fc;
+  --lp-sky-low: #a9dcf5;
+  --lp-slate: #4f5d78;
+  --lp-steel: #6f7f9d;
+  --lp-tile: #e6eefb;
+  --lp-wash: #e6f0fb;
+  --lp-wash-2: #eef5fd;
+  --lp-wash-3: #f5f9ff;
+  --lp-wash-4: #f7fbff;
+  --lp-yellow: #f5b700;
+  --navy-2: #16264a;
+  --sky: #eaf6fd;
+  --sky-top: #cfeaf9;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root { --motion-fast: 0ms; --motion-base: 0ms; }
 }

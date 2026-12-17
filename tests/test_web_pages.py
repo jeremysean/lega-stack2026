@@ -45,7 +45,9 @@ def test_a_page_with_a_picker_loads_it_as_a_module():
 
 def test_every_page_class_has_rules_in_the_stylesheet():
     # A rebuild of one screen once dropped the rules of the passenger view and left the page unstyled.
-    css = (WEB / "style.css").read_text(encoding="utf-8")
+    css = (WEB / "style.css").read_text(encoding="utf-8") + (WEB / "landing.css").read_text(
+        encoding="utf-8"
+    )
     for page in WEB.glob("*.html"):
         body = re.search(r'<body class="([^"]+)"', page.read_text(encoding="utf-8"))
         assert body, page.name
@@ -75,6 +77,14 @@ def _assets(page: Path) -> set[Path]:
                 if asset.suffix in {".css", ".js"}:
                     todo.append(asset)
     return found
+
+
+def test_the_landing_page_files_exist_and_it_links_the_four_screens():
+    html = (WEB / "index.html").read_text(encoding="utf-8")
+    for ref in re.findall(r"""(?:src|href)="((?:img/)?[\w./-]+\.(?:css|js|svg|webp|png))""", html):
+        assert (WEB / ref).is_file(), f"index.html links {ref}"
+    for screen in ("halte.html", "app.html", "pin.html", "dashboard.html"):
+        assert f'href="{screen}' in html
 
 
 def test_the_pinned_page_stays_under_50_kb_as_the_proxy_serves_it():
