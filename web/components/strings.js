@@ -1,7 +1,7 @@
 const STR = {
   id: {
     levels: { SEATS_AVAILABLE: "Ada kursi", STANDING: "Bisa berdiri", CROWDED: "Padat", FULL: "Penuh" },
-    areas: { women: "Area wanita", mixed: "Area campuran" },
+    areas: { women: "Area khusus wanita", mixed: "Area campuran" },
     banner: "DATA SIMULASI · bukan data Transjakarta asli",
     noData: "Tidak ada data",
     stale: "Data lama",
