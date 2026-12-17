@@ -24,14 +24,15 @@ def test_every_response_has_security_headers(path):
     assert "geolocation=(self)" in resp.headers["permissions-policy"]
 
 
-@pytest.mark.parametrize("page", ["pin.html", "app.html", "halte.html"])
+@pytest.mark.parametrize("page", ["index.html", "pin.html", "app.html", "halte.html"])
 def test_pages_without_inline_scripts_forbid_them(page):
     client = TestClient(app)
     assert script_src(client.get(f"/{page}")) == "'self'"
+    assert script_src(client.get("/")) == "'self'"
     assert "'unsafe-inline'" in script_src(client.get("/dashboard.html"))
 
 
-@pytest.mark.parametrize("page", ["pin.html", "app.html", "halte.html"])
+@pytest.mark.parametrize("page", ["index.html", "pin.html", "app.html", "halte.html"])
 def test_pages_with_a_strict_policy_have_no_inline_script(page):
     html = (WEB / page).read_text(encoding="utf-8")
     assert "<script>" not in html
@@ -66,7 +67,9 @@ def test_privacy_page_is_linked_from_the_pinned_page():
 def test_every_local_link_in_the_web_pages_resolves():
     client = TestClient(app)
     for page in WEB.glob("*.html"):
-        for link in re.findall(r'(?:href|src)="([^"#:]+)', page.read_text(encoding="utf-8")):
+        for link in re.findall(
+            r'(?:href|src)="(?!https?:)([^"#:]+)', page.read_text(encoding="utf-8")
+        ):
             path = "/" + link.split("?")[0].lstrip("/")
             assert client.get(path).status_code == 200, f"{page.name} links to missing {link}"
 

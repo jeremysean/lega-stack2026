@@ -14,7 +14,7 @@ CSP = (
     "form-action 'self'"
 )
 CSP_STRICT = CSP.replace("script-src 'self' 'unsafe-inline'", "script-src 'self'")
-STRICT_PAGES = {"/pin.html", "/app.html", "/halte.html"}
+STRICT_PAGES = {"/", "/index.html", "/pin.html", "/app.html", "/halte.html"}
 OPERATOR_PAGES = {"/dashboard.html"}
 HEADERS = [
     (b"x-content-type-options", b"nosniff"),

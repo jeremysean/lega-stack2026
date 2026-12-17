@@ -67,7 +67,7 @@ test("a fresh bus shows its plates, the arrival with a clock time, a level with 
   const areas = node.all("lega-area-badge");
   assert.deepEqual(areas.map(a => a.getAttribute("area")), ["women", "mixed"]);
   assert.ok(areas.every(a => a.hasAttribute("bars")), "each area chip asks for its bar count");
-  assert.equal(node.withClass("sd-hint")[0].textContent, "3 stops away · Doors A");
+  assert.equal(node.withClass("sd-hint")[0].textContent, "3 stops away · Platform A");
 });
 
 test("a bus that is due says Now and prints no clock time", () => {

@@ -114,6 +114,7 @@ On Windows PowerShell, set the token first with `$env:LEGA_OPERATOR_TOKEN = "dem
 
 | Page | URL |
 |---|---|
+| Landing page | http://localhost:8000/ |
 | Bus stop screen | http://localhost:8000/halte.html?stop=G00034 |
 | Passenger view | http://localhost:8000/app.html |
 | Pinned route page | http://localhost:8000/pin.html |
