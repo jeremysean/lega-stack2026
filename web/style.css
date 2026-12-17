@@ -278,7 +278,7 @@ body.app .chip[data-line="all"] { --chip: var(--brand-blue); --chip-fg: var(--te
 .app-bus summary::-webkit-details-marker { display: none; }
 .app-bus-top { display: flex; align-items: center; gap: 10px; }
 .app-bus lega-route-badge { width: 40px; height: 40px; font-size: var(--fs-16); }
-.lega-plate { padding: 2px 10px; border-radius: var(--radius-sm); background: var(--route-red); color: var(--text); font-size: var(--fs-16); font-weight: bold; }
+body.app .lega-plate { padding: 2px 10px; border-radius: var(--radius-sm); background: var(--route-red); color: var(--text); font-size: var(--fs-16); font-weight: bold; }
 .app-eta { display: grid; margin-left: auto; text-align: right; }
 .app-bus .mins { color: var(--eta); font-size: 28px; font-weight: bold; }
 .app-level { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: bold; }
@@ -296,7 +296,7 @@ body.app .chip[data-line="all"] { --chip: var(--brand-blue); --chip-fg: var(--te
 .rv-name { font-weight: bold; }
 .rv-gap { padding-left: 4px; }
 .rv-bus { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: var(--radius-md); background: var(--surface-ops); font-weight: bold; }
-.rv-bus .lega-plate { font-size: var(--fs-12); }
+body.app .rv-bus .lega-plate { font-size: var(--fs-12); }
 .chips::-webkit-scrollbar { height: 4px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 body.app .chip[data-line="1"] { --chip: var(--route-1); --chip-fg: var(--route-1-fg); }

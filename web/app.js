@@ -268,7 +268,7 @@ function showBoard(ids) {
   });
 
   const path = ids.map(encodeURIComponent).join(",");
-  fetch(`/api/stops/${path}/trips`).then(r => r.json()).then(list => { trips = list; drawChips(); shown = ""; if (board) render(); });
+  fetch(`/api/stops/${path}/trips`).then(r => (r.ok ? r.json() : [])).then(list => { trips = list; drawChips(); shown = ""; if (board) render(); });
   $("chips").addEventListener("click", ev => {
     const chip = ev.target.closest("[data-route]");
     if (!chip) return;

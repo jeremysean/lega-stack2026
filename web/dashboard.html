@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lega · Operator monitor</title>
+<link rel="icon" href="lega-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="components/route-badge.js"></script>
 </head>
@@ -15,6 +16,7 @@
     <dl class="ops-kpis" id="kpis" aria-label="Network now"></dl>
     <div class="legend" id="legend"></div>
   </header>
+  <main>
   <div id="alerts" class="alerts" role="status"></div>
 
   <div class="ops-grid">
@@ -58,6 +60,7 @@
       <tbody id="fleet"></tbody>
     </table>
   </section>
+  </main>
   <footer class="dash-foot">Concept for Transjakarta. Not affiliated.</footer>
 
 <script>
@@ -243,6 +246,16 @@ function summary(buses) {
   return { total: buses.length, full: count("FULL"), crowded: count("CROWDED"), alerts: buses.filter(b => b.bunching_alert).length };
 }
 
+// Replacing a list destroys the focused button, so focus goes back to the button for the same trip.
+function fill(id, html) {
+  const box = document.getElementById(id);
+  if (box.dataset.html === html) return;
+  const focused = box.contains(document.activeElement) ? document.activeElement.dataset.trip : null;
+  box.innerHTML = html;
+  box.dataset.html = html;
+  if (focused) box.querySelector(`[data-trip="${CSS.escape(focused)}"]`)?.focus();
+}
+
 function drawRoutes() {
   const items = corridors.map(c => {
     const buses = live.get(c.trip) || [];
@@ -250,7 +263,7 @@ function drawRoutes() {
     return { c, buses, sum, attention: sum.alerts > 0 || sum.full > 0 };
   }).filter(i => filter === "all" || i.attention);
   const n = c => c.stops.length - 1;
-  document.getElementById("routes").innerHTML = items.map(({ c, buses, sum }) => `
+  fill("routes", items.map(({ c, buses, sum }) => `
     <button type="button" class="ops-route${c.trip === trip ? " on" : ""}" data-trip="${esc(c.trip)}" aria-pressed="${c.trip === trip}">
       <lega-route-badge route="${esc(c.route)}"></lega-route-badge>
       <span class="ops-route-name">${esc(place(c.direction))}</span>
@@ -259,7 +272,7 @@ function drawRoutes() {
         const L = LEVEL[b.level] || UNREAD;
         return `<i class="${L.cls}${b.bunching_alert ? " alert" : ""}" style="left:${(100 * b.position / n(c)).toFixed(1)}%"></i>`;
       }).join("")}</span>
-    </button>`).join("") || `<p class="muted">No route needs attention.</p>`;
+    </button>`).join("") || `<p class="muted">No route needs attention.</p>`);
 }
 
 function drawKpis() {
@@ -277,11 +290,11 @@ function drawKpis() {
 
 function drawQueue() {
   const rows = corridors.flatMap(c => (live.get(c.trip) || []).filter(b => b.bunching_alert).map(b => ({ c, b })));
-  document.getElementById("queue").innerHTML = rows.map(({ c, b }) => `
+  fill("queue", rows.map(({ c, b }) => `
     <li><button type="button" class="ops-alert" data-trip="${esc(c.trip)}">
       <lega-route-badge route="${esc(c.route)}"></lega-route-badge>
       <span><b>Bunching</b> ${esc(b.bus_id)}<br><span class="muted">${esc(place(c.direction))} · ${(LEVEL[b.level] || UNREAD).en}</span></span>
-    </button></li>`).join("") || `<li class="muted">No alerts.</li>`;
+    </button></li>`).join("") || `<li class="muted">No alerts.</li>`);
 }
 
 function select(next) {
