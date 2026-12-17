@@ -8,6 +8,7 @@
 | gtfs-realtime-bindings, protobuf | GTFS-Realtime feed | Apache-2.0, BSD-3-Clause |
 | pywebpush, py-vapid, cryptography | Web push for a pinned route | MPL-2.0, MPL-2.0, Apache-2.0 or BSD-3-Clause |
 | SQLAlchemy | Optional store of readings | MIT |
+| Leaflet 1.9.4, in `web/vendor/leaflet/` | Street map on the operator monitor | BSD-2-Clause |
 | pytest | Tests | MIT |
 | Ultralytics | Detector training and inference | AGPL-3.0 |
 | OpenCV | Image handling, homography | Apache-2.0 |
@@ -36,6 +37,10 @@ The repository contains no dataset files. Full list with links and roles: [engin
 | CrowdHuman | Inside the base model | CC BY-NC 4.0 |
 | SCUT-HEAD | Fine-tuning stage 1 | See its release page |
 | XiamenBus (github.com/AIOTGzg/PA-CAE) | Fine-tuning stage 2 and frozen test set. Test split frames also stand in for cabin cameras in the simulated demo (`data/frame_bank.json` lists names and counts only). | No imagery licence stated |
+
+## Map tiles
+
+The street map on the operator monitor loads tiles from tile.openstreetmap.org at view time. Map data © OpenStreetMap contributors, ODbL 1.0, shown as an attribution on the map. Only the operator monitor loads them, and only when the operator picks the street map.
 
 ## Transjakarta information
 

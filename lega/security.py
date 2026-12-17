@@ -14,6 +14,10 @@ CSP = (
     "form-action 'self'"
 )
 CSP_STRICT = CSP.replace("script-src 'self' 'unsafe-inline'", "script-src 'self'")
+# The operator monitor can show a street map, so it alone may load OpenStreetMap tiles.
+CSP_OPERATOR = CSP.replace(
+    "img-src 'self' data:", "img-src 'self' data: https://tile.openstreetmap.org"
+)
 STRICT_PAGES = {"/", "/index.html", "/pin.html", "/app.html", "/halte.html"}
 OPERATOR_PAGES = {"/dashboard.html"}
 HEADERS = [
@@ -35,7 +39,9 @@ class SecurityHeaders:
             await self.app(scope, receive, send)
             return
         path = scope["path"]
-        csp = CSP_STRICT if path in STRICT_PAGES else CSP
+        csp = (
+            CSP_STRICT if path in STRICT_PAGES else CSP_OPERATOR if path in OPERATOR_PAGES else CSP
+        )
         extra = [*HEADERS, (b"content-security-policy", csp.encode())]
         if path in OPERATOR_PAGES:
             extra.append((b"x-robots-tag", b"noindex"))

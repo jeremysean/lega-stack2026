@@ -93,7 +93,7 @@ body.dash { background: var(--surface-ops); color: var(--ink); }
 .ops-strip i { position: absolute; top: -2px; width: 8px; height: 12px; border-radius: 3px; transform: translateX(-50%); }
 .ops-strip i.alert { box-shadow: 0 0 0 2px var(--level-full); }
 .ops-map { padding: 10px 12px; }
-.ops-map svg { display: block; width: 100%; height: auto; max-height: 600px; border-radius: var(--radius-md); background: var(--surface-ops); }
+.ops-map #map { display: block; width: 100%; height: auto; max-height: 600px; border-radius: var(--radius-md); background: var(--surface-ops); }
 .ops-map .sub { margin: 8px 0 0; color: var(--text-muted-ops); font-size: var(--fs-12); }
 .map-line { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.4; cursor: pointer; }
 .map-line:hover { opacity: 0.85; }
@@ -103,6 +103,15 @@ body.dash { background: var(--surface-ops); color: var(--ink); }
 .map-bus.l0 circle { fill: var(--level-nodata-fg); } .map-bus.l1 circle { fill: var(--level-seats-fg); } .map-bus.l2 circle { fill: var(--level-standing-fg); }
 .map-bus.l3 circle { fill: var(--level-crowded-fg); } .map-bus.l4 circle { fill: var(--level-full-fg); }
 .map-bus.alert circle { stroke: var(--level-full); stroke-width: 3; }
+.map-switch { display: flex; gap: 8px; margin: 0 0 8px; }
+.map-switch button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line-ops); border-radius: var(--radius-md); background: var(--surface-ops); color: var(--ink); font: inherit; cursor: pointer; }
+.map-switch button[aria-pressed="true"] { border-color: var(--brand-blue); background: var(--brand-blue); color: var(--text); font-weight: bold; }
+#osm { height: 560px; border-radius: var(--radius-md); background: var(--surface-ops); }
+#osm[hidden], .ops-map #map[hidden] { display: none; }
+.osm-bus { display: grid; place-items: center; width: 100%; height: 100%; border: 2px solid var(--surface-ops-card); border-radius: 50%; color: var(--text); font: bold 12px/1 var(--font, inherit); box-sizing: border-box; }
+.osm-bus.l0 { background: var(--level-nodata-fg); } .osm-bus.l1 { background: var(--level-seats-fg); } .osm-bus.l2 { background: var(--level-standing-fg); }
+.osm-bus.l3 { background: var(--level-crowded-fg); } .osm-bus.l4 { background: var(--level-full-fg); }
+.osm-bus.alert { border: 3px solid var(--level-full); }
 .map-bus text { fill: var(--text); font-size: 11px; font-weight: bold; pointer-events: none; }
 .ops-side { max-height: 640px; padding: 12px; overflow-y: auto; }
 .ops-side h2 { margin: 0 0 8px; font-size: 18px; }
@@ -161,7 +170,7 @@ lega-level[data-state="nodata"] { color: var(--level-nodata-fg); }
 
 .lega-chips { display: flex; flex-wrap: wrap; gap: calc(12 * var(--u)); }
 .lega-chip { display: inline-flex; align-items: center; gap: calc(6 * var(--u)); padding: calc(3 * var(--u)) calc(12 * var(--u)); border-radius: 999px; font-size: calc(17 * var(--u)); font-weight: bold; }
-.lega-chip svg { width: auto; height: calc(15 * var(--u)); fill: currentColor; }
+.lega-chip svg { width: auto; height: calc(19 * var(--u)); fill: currentColor; }
 .lega-chip.l0 { background: var(--chip-nodata-bg); color: var(--chip-nodata-fg); }
 .lega-chip.l1 { background: var(--chip-seats-bg); color: var(--chip-seats-fg); }
 .lega-chip.l2 { background: var(--chip-standing-bg); color: var(--chip-standing-fg); }
@@ -312,7 +321,7 @@ lega-bus-card lega-bus-glyph svg { height: 16px; }
 lega-bus-card[data-state="stale"] lega-bus-glyph { opacity: 0.6; }
 .sd-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
 lega-bus-card .lega-chip { gap: 4px; padding: 2px 7px 2px 6px; font-size: 11px; line-height: 1.2; }
-lega-bus-card .lega-chip svg { height: 12px; }
+lega-bus-card .lega-chip svg { height: 15px; }
 lega-bus-card .lega-chip .mini-meter { height: 11px; vertical-align: baseline; }
 lega-bus-card .mini-meter .bar { width: 4px; }
 .sd-at { text-align: right; }
