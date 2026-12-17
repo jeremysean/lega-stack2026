@@ -6,6 +6,8 @@ Env:  LEGA_SPEED           simulated seconds per real second (default 5)
       LEGA_OPERATOR_TOKEN  bearer token for the operator routes. Unset, they refuse every request.
       LEGA_ENGINE          1 runs the head detector on frame bank frames for corridor 1 (needs
                            engine/ and engine/data). Unset, every reading is simulator truth.
+      LEGA_CLIP            with LEGA_ENGINE, a video clip to grab frames from instead of the frame bank
+      LEGA_DOOR_CLOSE      seconds into the clip where doors close, comma separated (default 0)
 """
 
 from __future__ import annotations
@@ -34,7 +36,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import feedback
-from .capture import CaptureWorker, FrameBankSource, engine_counter
+from .capture import CaptureWorker, ClipSource, FrameBankSource, FrameSource, engine_counter
 from .framebank import FrameBank
 from .live import LiveCapture
 from .models import Levels
@@ -60,6 +62,7 @@ SIM_EPOCH = datetime.now(timezone.utc) - timedelta(seconds=WARMUP_S)
 # No good tick for this long and the simulator counts as stalled.
 STALE_S = 10.0
 ENGINE = os.getenv("LEGA_ENGINE") == "1"
+CLIP = os.getenv("LEGA_CLIP")
 # Corridor 1 both ways, the demo story. A laptop CPU reads about 25 frames/s (LOAD_TEST.md), and
 # every BRT route would need about 100.
 ENGINE_TRIPS = ("1-R07", "1-R08")
@@ -101,9 +104,16 @@ health = SimHealth()
 live: LiveCapture | None = None
 
 
+def _frame_source() -> FrameSource:
+    if CLIP:
+        door_close = [float(t) for t in os.getenv("LEGA_DOOR_CLOSE", "0").split(",")]
+        return ClipSource(Path(CLIP), door_close)
+    return FrameBankSource(FrameBank.load(), random.Random(SEED))
+
+
 def _start_engine() -> LiveCapture:
     count, version = engine_counter()
-    frames = FrameBankSource(FrameBank.load(), random.Random(SEED))
+    frames = _frame_source()
     capture = LiveCapture(CaptureWorker(frames, count, version, SIM_EPOCH))
     for trip in ENGINE_TRIPS:
         corridor = network.corridor(trip)
