@@ -1,0 +1,56 @@
+{
+  "data": "data/xiamenbus/XiamenBus",
+  "split": "test",
+  "images": 222,
+  "heads": 3074,
+  "rows": [
+    {
+      "weights": "lega_bus_v5.pt",
+      "imgsz": 640,
+      "conf": 0.15,
+      "count_MAE": 2.3,
+      "count_RMSE": 3.17,
+      "bias": 1.9,
+      "rel_err": 0.179,
+      "precision": 0.812,
+      "recall": 0.923,
+      "F1": 0.864
+    },
+    {
+      "weights": "lega_bus_v5.pt",
+      "imgsz": 640,
+      "conf": 0.2,
+      "count_MAE": 1.45,
+      "count_RMSE": 2.06,
+      "bias": 0.56,
+      "rel_err": 0.122,
+      "precision": 0.864,
+      "recall": 0.899,
+      "F1": 0.881
+    },
+    {
+      "weights": "lega_bus_v5.pt",
+      "imgsz": 640,
+      "conf": 0.25,
+      "count_MAE": 1.4,
+      "count_RMSE": 1.95,
+      "bias": -0.3,
+      "rel_err": 0.117,
+      "precision": 0.893,
+      "recall": 0.873,
+      "F1": 0.883
+    },
+    {
+      "weights": "lega_bus_v5.pt",
+      "imgsz": 640,
+      "conf": 0.3,
+      "count_MAE": 1.58,
+      "count_RMSE": 2.21,
+      "bias": -0.97,
+      "rel_err": 0.121,
+      "precision": 0.916,
+      "recall": 0.852,
+      "F1": 0.883
+    }
+  ]
+}

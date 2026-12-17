@@ -36,3 +36,15 @@ A CPU rerun with `benchmarks/eval_points.py` (`benchmarks/results/2026-11-24_xia
 ## Licence
 
 The weights inherit AGPL-3.0 + CC-BY-NC-4.0 from the base model and Ultralytics, and XiamenBus states no licence for its images. Use them for research and the competition only.
+
+## Candidate: `bus_v3` (`lega_bus_v3.pt`, not promoted)
+
+Trained from `bus_v1` on a public bus CCTV mix, Transjakarta bus stop CCTV and TJ-style degraded copies (13 Dec 2026, `training/bus_v2_publicmix.ipynb`, `training/make_publicmix_yolo.py`). SHA-256 `f3e46d36b83814ceea35574474d1c1b045fb397d9d0c3a68300cf8f36de4aa5c`, conf 0.3.
+
+| Slice | `bus_v1` | `bus_v3` |
+|---|---|---|
+| XiamenBus test, count MAE | 1.32 | 1.18 |
+| Unseen bus cameras, recall (aisle_fisheye, standing_area, door_view) | 0.15, 0.39, 0.30 | 0.68, 0.49, 0.46 |
+| TJ eye-level frames (72), recall | 0.48 | 0.18 |
+
+Better on public bus cameras, worse on Transjakarta eye-level footage, where it finds 18% of the clicked heads. That view is not our ceiling camera, but no slice shows a clear gain on Transjakarta, so `bus_v1` stays the champion. Every run is in [../benchmarks/LEADERBOARD.md](../benchmarks/LEADERBOARD.md). The cabin stills are not labelled yet.

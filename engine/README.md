@@ -11,6 +11,7 @@ The rider-facing app (simulator, API, bus stop screen, dashboard) lives in a sep
 | Model | Trained on | XiamenBus test (222 bus-cabin frames, 3,074 heads) |
 |---|---|---|
 | `lega_bus_best.pt` (`bus`) | CrowdHuman → SCUT-HEAD → XiamenBus pseudo-boxes | **count MAE 1.32 heads/frame** (10.7%), precision 0.89, recall 0.90 at conf 0.25 |
+| `lega_bus_v3.pt` (`bus_v3`, candidate) | `bus_v1` → public bus CCTV mix + TJ bus stop CCTV + TJ-style copies | count MAE 1.18, precision 0.92, recall 0.89 at conf 0.3. Recall on 3 unseen bus cameras 0.46 to 0.68, but **0.18 on Transjakarta eye-level frames against 0.48 for `bus_v1`**. Not promoted |
 | `yolo26n_crowdhuman_head.pt` (`base`) | CrowdHuman | count MAE 4.48 (6.2 on CPU at conf ≥ 0.1), recall 0.54 |
 
 [benchmarks/LEADERBOARD.md](benchmarks/LEADERBOARD.md) holds every run; [docs/model_card.md](docs/model_card.md) covers training and caveats.

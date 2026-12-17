@@ -1,0 +1,186 @@
+{
+  "before": {
+    "val": {
+      "conf": 0.3,
+      "n": 679,
+      "count_MAE": 0.56,
+      "bias": -0.01,
+      "precision": 0.924,
+      "recall": 0.923
+    },
+    "aisle_fisheye": {
+      "conf": 0.3,
+      "n": 21,
+      "count_MAE": 2.52,
+      "bias": -0.71,
+      "precision": 0.738,
+      "recall": 0.678
+    },
+    "door_view": {
+      "conf": 0.3,
+      "n": 82,
+      "count_MAE": 1.3,
+      "bias": -1.23,
+      "precision": 0.955,
+      "recall": 0.444
+    },
+    "standing_area": {
+      "conf": 0.3,
+      "n": 36,
+      "count_MAE": 2.72,
+      "bias": -2.72,
+      "precision": 0.96,
+      "recall": 0.487
+    },
+    "xiamenbus": {
+      "conf": 0.3,
+      "n": 222,
+      "count_MAE": 1.18,
+      "bias": -0.32,
+      "precision": 0.915,
+      "recall": 0.894
+    }
+  },
+  "after": {
+    "val": {
+      "conf": 0.25,
+      "n": 679,
+      "count_MAE": 0.53,
+      "bias": 0.14,
+      "precision": 0.913,
+      "recall": 0.937
+    },
+    "aisle_fisheye": {
+      "conf": 0.25,
+      "n": 21,
+      "count_MAE": 3.05,
+      "bias": -2.0,
+      "precision": 0.745,
+      "recall": 0.574
+    },
+    "door_view": {
+      "conf": 0.25,
+      "n": 82,
+      "count_MAE": 1.46,
+      "bias": -1.34,
+      "precision": 0.747,
+      "recall": 0.312
+    },
+    "standing_area": {
+      "conf": 0.25,
+      "n": 36,
+      "count_MAE": 2.75,
+      "bias": -2.75,
+      "precision": 0.95,
+      "recall": 0.477
+    },
+    "xiamenbus": {
+      "conf": 0.25,
+      "n": 222,
+      "count_MAE": 1.36,
+      "bias": 0.15,
+      "precision": 0.896,
+      "recall": 0.906
+    }
+  },
+  "after_640": {
+    "val": {
+      "conf": 0.25,
+      "n": 679,
+      "count_MAE": 0.53,
+      "bias": 0.03,
+      "precision": 0.921,
+      "recall": 0.925
+    },
+    "aisle_fisheye": {
+      "conf": 0.25,
+      "n": 21,
+      "count_MAE": 2.86,
+      "bias": -2.1,
+      "precision": 0.748,
+      "recall": 0.568
+    },
+    "door_view": {
+      "conf": 0.25,
+      "n": 82,
+      "count_MAE": 1.48,
+      "bias": -1.45,
+      "precision": 0.957,
+      "recall": 0.354
+    },
+    "standing_area": {
+      "conf": 0.25,
+      "n": 36,
+      "count_MAE": 3.14,
+      "bias": -3.08,
+      "precision": 0.955,
+      "recall": 0.422
+    },
+    "xiamenbus": {
+      "conf": 0.25,
+      "n": 222,
+      "count_MAE": 1.24,
+      "bias": 0.17,
+      "precision": 0.894,
+      "recall": 0.905
+    }
+  },
+  "recall_gain_unseen": {
+    "aisle_fisheye": -0.104,
+    "door_view": -0.132,
+    "standing_area": -0.01
+  },
+  "start": "champion",
+  "epochs": 300,
+  "train_hours": 6,
+  "imgsz": 960,
+  "aug_copies": 1,
+  "manifest": {
+    "counts": {
+      "xiamenbus": {
+        "train": 769,
+        "val": 100
+      },
+      "mono": {
+        "val": 206,
+        "train": 968
+      },
+      "passengerhead": {
+        "val": 199,
+        "train": 1447
+      },
+      "buscounter": {
+        "train": 2124,
+        "val": 174
+      },
+      "synthetic": {
+        "train": 313
+      },
+      "tjhalte": {
+        "train": 1000
+      }
+    },
+    "tests": {
+      "aisle_fisheye": 21,
+      "door_view": 82,
+      "standing_area": 36,
+      "xiamenbus": 222
+    },
+    "leak_check_max_similarity_to_train": {
+      "val": 0.949,
+      "test:aisle_fisheye": 0.573,
+      "test:door_view": 0.733,
+      "test:standing_area": 0.652,
+      "test:xiamenbus": 0.683
+    },
+    "sources": {
+      "xiamenbus": "github.com/AIOTGzg/PA-CAE, no licence stated, keep private",
+      "mono": "universe.roboflow.com (train_mono-bus-head), CC BY 4.0",
+      "passengerhead": "universe.roboflow.com (train_passengerhead), CC BY 4.0",
+      "buscounter": "universe.roboflow.com (train_bus-counter), CC BY 4.0",
+      "synthetic": "universe.roboflow.com (test_bus-head-detection-hihi), CC BY 4.0",
+      "tjhalte": "universe.roboflow.com (train_tj-halte-head), CC BY 4.0"
+    }
+  },
+  "protocol": "conf chosen on val; tests scored against head points"
+}
