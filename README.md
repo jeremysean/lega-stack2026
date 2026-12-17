@@ -21,13 +21,13 @@ Team InfokanPiaoLiang · STACK 2026 (GDGoC ITB) · Case 2: Stronger Communities 
 **Live demo:** https://15-233-30-0.sslip.io (simulated data, taken down after the Final). The link opens the landing page, which links to the four screens.
 
 <p align="center">
-  <img src="docs/images/bus-stop-screen.png" alt="The bus stop screen: a table of five buses on route 1 toward Kali Besar Barat, each with a bus drawn in the level of its areas, a level word, a chip per area, the last stop, the bus number and the minutes to arrive" width="900">
+  <img src="docs/images/bus-stop-screen.png" alt="The bus stop screen: a table of buses on route 1 toward Kali Besar Barat with columns for route, direction, Kepadatan (a bus drawn in the level of its areas, a level word and a chip per area), last stop, bus number and minutes to arrive" width="900">
 </p>
 
 <table>
   <tr>
     <td align="center"><img src="docs/images/passenger-view.png" alt="The passenger view on a phone, Stop Details: the next buses toward Kali Besar Barat with the arrival time, the level of the bus as a word and a bar count, and a chip for the women's area and the mixed area" width="260"></td>
-    <td align="center"><img src="docs/images/operator-monitor.png" alt="The operator monitor: KPI tiles, a route list with a strip of buses per route, a schematic network map with a dot per bus coloured by level, and an alert queue" width="620"></td>
+    <td align="center"><img src="docs/images/operator-monitor.png" alt="The operator monitor: KPI tiles, a route list with a strip of buses per route, a network map with a dot per bus coloured by level (schematic, or a street map on OpenStreetMap), and an alert queue" width="620"></td>
   </tr>
   <tr>
     <td align="center">Passenger view</td>
@@ -46,10 +46,10 @@ Lega counts heads on the cabin CCTV that buses already carry, turns the count in
 ## Features
 
 - **Simulator for all 31 BRT routes** (49 corridors, 527 platforms) built from Transjakarta's GTFS feed, with bus types and capacity from Transjakarta's written answer.
-- **Bus stop screen** for a 1080p panel: the table passengers already know, with a bus drawn in the level of each area. A screen can cover several door groups.
+- **Bus stop screen** for a 1080p panel: the table passengers already know, with a Kepadatan column that shows a bus drawn in the level of each area, a level word and a chip per area. The screen fits any window height. A screen can cover several door groups.
 - **Passenger view** for phones, in Indonesian and English: pick a bus stop or use your location, see the next buses by direction, open one for its load per area, and answer "Was this right?".
-- **Pinned route page**: pin one route and direction at a bus stop and reopen it from the home screen. Web push is not built.
-- **Operator monitor** behind a token: corridor strip, fleet table with tier and confidence, bunching alert, pipeline health.
+- **Pinned route page**: pin one route and direction at a bus stop and reopen it from the home screen. Web push is off unless a VAPID key is set.
+- **Operator monitor** behind a token: every route at once with a strip of buses per route, a schematic or street network map, a fleet table with tier and confidence, an alert queue for bunching, pipeline health.
 - **Live push** to every screen over Server-Sent Events.
 - **Occupancy engine** (`engine/`): a YOLO26n head detector, floor mapping from image to cabin zones, and zone levels. With `LEGA_ENGINE=1` the app runs it on stand-in cabin frames for corridor 1.
 - **Capability tiers**: a bus with a calibrated camera layout (T3) gets a level per area. A bus known only by type (T2) gets one level for the whole bus.
@@ -184,7 +184,7 @@ python -m pytest -q engine/tests
 
 CI runs these on every pull request, then builds the Docker image and smoke-tests it.
 
-On `main` on 16 Dec 2026 the suites held 236 app tests, 9 page logic tests and 49 engine tests. All pass in CI. A few skip when weights or data are missing, such as the engine test that needs the Ultralytics weights. The tests cover the simulator and its demand, the registry and level cutoffs, the API routes, token check and rate limits, the data contract, the design token contrast pairs, and the engine's geometry and scoring. They do not cover the page markup in a browser. Contrast is checked from the tokens, and no Lighthouse run is recorded.
+On `main` on 18 Dec 2026 the suites held 273 app tests, 18 page logic tests and 62 engine tests. All pass in CI. A few skip when weights or data are missing, such as the engine test that needs the Ultralytics weights. The tests cover the simulator and its demand, the registry and level cutoffs, the API routes, token check and rate limits, the data contract, the design token contrast pairs, and the engine's geometry and scoring. They do not cover the page markup in a browser. Contrast is checked from the tokens, and no Lighthouse run is recorded.
 
 ## Status and limitations
 
@@ -197,18 +197,20 @@ On `main` on 16 Dec 2026 the suites held 236 app tests, 9 page logic tests and 4
 - Feedback answers go to the server log and an in-memory tally, and a restart clears the tally. Readings are stored only when `LEGA_DB` is set, and the screens still read from memory.
 - **Rate limits** live in the app's memory, so a restart resets them. The Docker image trusts the proxy's `X-Forwarded-For` header, so the demo counts real client IPs. Running uvicorn yourself behind a proxy needs `--forwarded-allow-ips`.
 - **The operator monitor** still has an inline script, so its content security policy allows inline scripts. The other pages have none and forbid them.
-- **Screens at a distance.** The bus stop screen follows the concept C mockup, so its level words are about 26 px at 1080p. They are readable from about 1 to 2 m, not from 6 m. The passenger distance test has not run.
+- **Screens at a distance.** The bus stop screen follows the concept C mockup, so its level words are small at 1080p. They are readable from about 1 to 2 m, not from 6 m. A far reading mode was built on 18 Dec and removed the same day, when the Kepadatan column replaced it. The passenger distance test has not run.
 - **Passenger survey, no usability test yet.** A two minute form in Indonesian, open 26 to 30 Nov and 17 to 18 Dec 2026. It has 30 responses and 21 completed by passengers who ride at least once a week: 15 men in the first round, 6 women in the second, 20 aged 18 to 24, none needing extra space. 86 percent had boarded a very full bus in the last month, and 81 percent then saw a lighter bus of the same route soon after. 57 percent would wait for the lighter bus when shown both levels. 12 of 21 found text plus a coloured bus picture easiest to understand. 19 of 21 found a separate women's area level useful, and 18 of 21 were comfortable with the cabin cameras. The sample is small, young and answered a hypothetical scenario. The task test on the screens, the icon test and a passenger who needs extra space (plan section 7) have not run.
 - **Changes made from the survey: none.** The answers matched the design (text plus a coloured bus, a level per area), so no screen changed because of them.
 - **Model weights** carry research-only licences, see [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## Final Day record
 
+The Final Day Pocket Book has no build session, so the Final build started right after the finalists were announced. The team worked in this repository from 10 Dec 2026.
+
 | Item | Value |
 |---|---|
-| Starting commit | to be tagged `final-start` at check-in, 16 Dec 2026 |
-| Final commit | to be tagged `final-submitted` at the cutoff |
-| Final Day changes | to be filled at the cutoff |
+| Starting commit | [`0289c07`](https://github.com/jeremysean/lega-stack2026/commit/0289c07), tagged `semifinal-baseline`: the semifinal app plus the engine, 8 Dec 2026. The first Final build commit is on 10 Dec 2026. |
+| Final commit | to be tagged `final-submitted` at submission, 18 Dec 2026 |
+| Final Day changes | [Compare `semifinal-baseline` with `main`](https://github.com/jeremysean/lega-stack2026/compare/semifinal-baseline...main), and one line per merged pull request in [CHANGELOG.md](CHANGELOG.md) |
 
 ## History of this repository
 
