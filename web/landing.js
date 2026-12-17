@@ -139,7 +139,7 @@
     });
     return s;
   }
-  var CABIN = cabinBG().replace('url(#cabfloor)', 'url(#cabfloor)');
+  var CABIN = cabinBG();
   var POLES = [[3.0, 0.72], [4.62, 0.72], [7.2, 0.72], [8.7, 0.72], [3.4, -0.72], [5.4, -0.72], [7.4, -0.72], [8.7, -0.72]];
   function poleSVG(x, y) { return Q([[x - 0.028, y, 0], [x + 0.028, y, 0], [x + 0.028, y, 2.12], [x - 0.028, y, 2.12]], YEL); }
   function seatSVG(st) {
