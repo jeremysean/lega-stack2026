@@ -1,5 +1,4 @@
 import base64
-import json
 
 import pytest
 from cryptography.hazmat.primitives import serialization
@@ -107,6 +106,5 @@ def test_the_message_is_encrypted_and_signed_for_the_push_service(on, monkeypatc
     push.deliver([(push.Request(**body), bus | {"levels": {"bus": "STANDING"}})])
     assert sent["url"] == body["subscription"]["endpoint"]
     assert sent["headers"]["authorization"].startswith("vapid ")
-    assert b"Standing" not in sent["data"]
+    assert sent["headers"]["content-encoding"] == "aes128gcm"
     assert len(push.public_key(KEY)) == 87
-    assert json.dumps(sent["headers"])

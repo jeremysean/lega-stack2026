@@ -77,7 +77,7 @@ Then run `docker compose up -d`. Keep the `environment` entries the service alre
 The pinned page offers a notification only when the server has a VAPID key. Make one on the server and add it to `.env` in `/opt/lega`. The key is a secret and stays on the server:
 
 ```bash
-echo "LEGA_VAPID_PRIVATE_KEY=$(docker compose run --rm --no-deps app python -m lega.push)" | sudo tee -a .env >/dev/null
+echo "LEGA_VAPID_PRIVATE_KEY=$(docker compose run --rm --no-deps -T app python -m lega.push)" | sudo tee -a .env >/dev/null
 ```
 
 Add it to the `app` service in `compose.yml`, next to the other `environment` entries:
