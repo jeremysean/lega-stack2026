@@ -16,6 +16,7 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 
 ### Changed
 
+- README and landing page text describe the Kepadatan column, the street map toggle and the test counts of 18 Dec, and the README Final Day record points to `semifinal-baseline`.
 - README screenshots are retaken from the current screens: the light bus stop screen, the Stop Details passenger view and the network operator monitor.
 - Door groups read "Platform K-L-M" instead of "Pintu K-L-M" or "Doors K-L-M" on the bus stop screen, the passenger view and the pinned page.
 
