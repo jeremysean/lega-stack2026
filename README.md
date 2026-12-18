@@ -18,7 +18,7 @@ Team InfokanPiaoLiang · STACK 2026 (GDGoC ITB) · Case 2: Stronger Communities 
 
 > **This prototype runs on simulated buses.** None of the bus data comes from Transjakarta, and every screen fed by simulated data shows a "SIMULATED DATA" banner. Not affiliated with or endorsed by PT Transjakarta.
 
-**Live demo:** https://15-233-30-0.sslip.io (simulated data, taken down after the Final). The link opens the landing page, which links to the four screens.
+**Live demo:** https://lega.living (simulated data, taken down after the Final). The link opens the landing page, which links to the four screens.
 
 <p align="center">
   <img src="docs/images/bus-stop-screen.png" alt="The bus stop screen: a table of buses on route 1 toward Kali Besar Barat with columns for route, direction, Kepadatan (a bus drawn in the level of its areas, a level word and a chip per area), last stop, bus number and minutes to arrive" width="900">
