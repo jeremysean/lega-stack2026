@@ -7,8 +7,8 @@ import { el } from "./dom.js";
 import { levelClass, levelState, place } from "./format.js";
 import { strings } from "./strings.js";
 
-// One bus as a row of the bus stop table (plan 8.2, large variant): Rute, Arah with the bus and a chip
-// per area, Halte Terakhir, No Bus and Estimasi. Set `arrival` to an item of the arrivals board.
+// One bus as a row of the bus stop table (plan 8.2, large variant): Rute, Arah, Kepadatan (the bus with its
+// level word and a chip per area), Halte Terakhir, No Bus and Estimasi. Set `arrival` to an item of the arrivals board.
 // `arrival.doors`, when set, says where to wait, for a screen over several door groups.
 class LegaArrivalRow extends HTMLElement {
   set arrival(arrival) {
@@ -34,7 +34,8 @@ class LegaArrivalRow extends HTMLElement {
     };
     const area = name => make("lega-area-badge", { area: name, level: a.levels[name], state });
 
-    const to = el("div", "lega-to", place(a.direction));
+    const dest = place(a.direction);
+    const to = el("div", `lega-to${dest.length > 22 ? " long" : ""}`, dest);
     if (a.doors) to.append(el("span", "lega-door", t.doors(a.doors)));
     const bus = el("div", "lega-bus");
     bus.append(
@@ -54,7 +55,8 @@ class LegaArrivalRow extends HTMLElement {
     this.setAttribute("role", "row");
     this.replaceChildren(
       cell("lega-route", make("lega-route-badge", { route: a.route })),
-      cell("lega-dest", to, bus, chips),
+      cell("lega-dest", to),
+      cell("lega-density", bus, chips),
       cell("lega-last", make("lega-measured-at", { stop: a.measured_at_stop, state })),
       cell("lega-plate-cell", el("span", "lega-plate", a.bus_id)),
       cell("lega-eta", el("span", "lega-min", a.eta_min), el("span", "lega-unit", t.min)),

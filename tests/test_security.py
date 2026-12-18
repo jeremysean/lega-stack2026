@@ -111,3 +111,11 @@ def test_rate_limit_forgets_requests_older_than_a_minute(monkeypatch):
         limit(from_ip("10.0.0.1"))
     now[0] += 61
     limit(from_ip("10.0.0.1"))
+
+
+def test_only_the_operator_monitor_may_load_map_tiles():
+    client = TestClient(app)
+    monitor = client.get("/dashboard.html").headers["content-security-policy"]
+    assert "https://tile.openstreetmap.org" in monitor
+    for page in ["/", "/app.html", "/pin.html", "/halte.html", "/no-such-page"]:
+        assert "openstreetmap" not in client.get(page).headers["content-security-policy"]

@@ -29,8 +29,13 @@
       <div id="routes"></div>
     </nav>
     <section class="ops-map" aria-label="Network map">
+      <div class="map-switch" role="group" aria-label="Map type">
+        <button type="button" id="mode-schematic" aria-pressed="true">Schematic</button>
+        <button type="button" id="mode-osm" aria-pressed="false">Street map</button>
+      </div>
       <svg id="map" role="img" aria-label="Schematic map of every route with its buses"></svg>
-      <p class="sub">Schematic map from stop coordinates. Each dot is a bus, coloured by level, with a red ring for bunching. Digits show the level on the selected route.</p>
+      <div id="osm" role="region" aria-label="Street map of every route with its buses" hidden></div>
+      <p class="sub" id="map-note">Schematic map from stop coordinates. Each dot is a bus, with a red ring for bunching. On the selected route a digit gives the level. On other routes the dot fills like the bars: a quarter for Seats, whole for Full, an empty ring when not read yet.</p>
     </section>
     <aside class="ops-side">
       <h2 id="queue-title" tabindex="-1">Alert queue</h2>
@@ -199,6 +204,12 @@ const svgEl = (tag, attrs) => {
   return node;
 };
 
+// A dot too small for a digit fills clockwise from the top by the level's share of 4 bars, so colour is not the only cue.
+function wedge(r, share) {
+  const a = share * 2 * Math.PI;
+  return `M0 0V${-r}A${r} ${r} 0 ${share > 0.5 ? 1 : 0} 1 ${(r * Math.sin(a)).toFixed(2)} ${(-r * Math.cos(a)).toFixed(2)}Z`;
+}
+
 function drawMap() {
   const map = document.getElementById("map");
   map.setAttribute("viewBox", `0 0 ${project.w} ${project.h}`);
@@ -226,8 +237,10 @@ function drawMap() {
     for (const b of live.get(c.trip) || []) {
       const L = LEVEL[b.level] || UNREAD;
       const [x, y] = onLine(c, b.position);
-      const g = svgEl("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, class: `map-bus ${L.cls}${on ? " on" : ""}${b.bunching_alert ? " alert" : ""}` });
+      const pie = !on && L.bars < 4;
+      const g = svgEl("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, class: `map-bus ${L.cls}${on ? " on" : ""}${pie ? " pie" : ""}${b.bunching_alert ? " alert" : ""}` });
       g.append(svgEl("circle", { r: on ? 9 : 5.5 }));
+      if (pie && L.bars) g.append(svgEl("path", { d: wedge(5.5, L.bars / 4), class: "wedge" }));
       if (on) {
         const t = svgEl("text", { "text-anchor": "middle", dy: "0.35em" });
         t.textContent = L.bars || "?";
@@ -306,7 +319,94 @@ function select(next) {
   refresh();
 }
 
-function drawAll() { drawKpis(); drawRoutes(); drawQueue(); drawMap(); }
+// Street map: Leaflet draws OpenStreetMap tiles and we draw the same routes and buses over them. Leaflet loads
+// only when the operator picks the map, so the page stays light. Without a network the schematic stays.
+const OSM_TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+let mapMode = "schematic";
+let osm = null;
+const cssVar = name => getComputedStyle(document.body).getPropertyValue(name).trim();
+
+function loadLeaflet() {
+  if (window.L) return Promise.resolve();
+  return new Promise((done, fail) => {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "vendor/leaflet/leaflet.css";
+    const js = document.createElement("script");
+    js.src = "vendor/leaflet/leaflet.js";
+    js.onload = done;
+    js.onerror = () => fail(new Error("leaflet"));
+    document.head.append(css, js);
+  });
+}
+
+function latLngOn(c, position) {
+  const i = Math.min(Math.floor(position), c.stops.length - 1), j = Math.min(i + 1, c.stops.length - 1);
+  const f = position - i;
+  return [c.stops[i].lat + (c.stops[j].lat - c.stops[i].lat) * f, c.stops[i].lon + (c.stops[j].lon - c.stops[i].lon) * f];
+}
+
+function drawOsm() {
+  if (mapMode !== "osm" || !window.L || !corridors.length) return;
+  if (!osm) {
+    const map = L.map("osm");
+    const tiles = L.tileLayer(OSM_TILES, { maxZoom: 19, attribution: "© OpenStreetMap contributors", referrerPolicy: "origin" }).addTo(map);
+    tiles.on("tileerror", () => { document.getElementById("map-note").textContent = "Map tiles did not load. Check the network or use the schematic map."; });
+    osm = { map, lines: L.layerGroup().addTo(map), buses: L.layerGroup().addTo(map), key: "" };
+    map.fitBounds(corridors.flatMap(c => c.stops.map(s => [s.lat, s.lon])), { padding: [20, 20] });
+  }
+  const key = `${trip}|${corridors.length}`;
+  if (osm.key !== key) {
+    osm.key = key;
+    osm.lines.clearLayers();
+    for (const c of [...corridors].sort((a, b) => (a.trip === trip) - (b.trip === trip))) {
+      const on = c.trip === trip;
+      const line = L.polyline(c.stops.map(s => [s.lat, s.lon]), {
+        color: cssVar(`--${lineOf(c.route) ? "route-" + lineOf(c.route) : "route-other"}`),
+        weight: on ? 6 : 3, opacity: on ? 1 : 0.55, interactive: true, bubblingMouseEvents: false,
+      }).bindTooltip(`Route ${c.route} ${place(c.direction)}`, { sticky: true });
+      line.on("click", () => select(c.trip));
+      osm.lines.addLayer(line);
+      if (on) c.stops.forEach(s => osm.lines.addLayer(L.circleMarker([s.lat, s.lon], { radius: 4, color: cssVar("--ink"), weight: 1, fillColor: cssVar("--surface-ops-card"), fillOpacity: 1, interactive: false })));
+    }
+  }
+  osm.buses.clearLayers();
+  for (const c of corridors) {
+    const on = c.trip === trip;
+    for (const b of live.get(c.trip) || []) {
+      const lv = LEVEL[b.level] || UNREAD;
+      const size = on ? 24 : 14;
+      const icon = L.divIcon({ className: "", iconSize: [size, size], html: `<div class="osm-bus ${lv.cls}${!on && lv.bars < 4 ? " pie" : ""}${b.bunching_alert ? " alert" : ""}">${on ? lv.bars || "?" : ""}</div>` });
+      const marker = L.marker(latLngOn(c, b.position), { icon, keyboard: false, title: `${b.bus_id}: ${lv.en}${b.tier === "T2" && b.level ? " (estimate)" : ""}`, zIndexOffset: on ? 1000 : 0 });
+      marker.on("click", () => select(c.trip));
+      osm.buses.addLayer(marker);
+    }
+  }
+}
+
+async function setMapMode(next) {
+  if (next === "osm") {
+    try { await loadLeaflet(); } catch {
+      say("map-note", "The street map could not load. The schematic map stays.");
+      return;
+    }
+  }
+  mapMode = next;
+  localStorage.setItem("lega-map", next === "osm" ? "1" : "0");
+  document.getElementById("mode-schematic").setAttribute("aria-pressed", String(next === "schematic"));
+  document.getElementById("mode-osm").setAttribute("aria-pressed", String(next === "osm"));
+  // The schematic is an SVG element, which has no `hidden` property, so the attribute is set directly.
+  document.getElementById("map").toggleAttribute("hidden", next === "osm");
+  document.getElementById("osm").toggleAttribute("hidden", next !== "osm");
+  document.getElementById("map-note").textContent = next === "osm"
+    ? "Street map from OpenStreetMap. Each dot is a bus, with a red ring for bunching. On the selected route a digit gives the level. On other routes the dot fills like the bars: a quarter for Seats, whole for Full, an empty ring when not read yet."
+    : "Schematic map from stop coordinates. Each dot is a bus, with a red ring for bunching. On the selected route a digit gives the level. On other routes the dot fills like the bars: a quarter for Seats, whole for Full, an empty ring when not read yet.";
+  if (next === "osm") { drawOsm(); osm?.map.invalidateSize(); }
+}
+document.getElementById("mode-schematic").onclick = () => setMapMode("schematic");
+document.getElementById("mode-osm").onclick = () => setMapMode("osm");
+
+function drawAll() { drawKpis(); drawRoutes(); drawQueue(); drawMap(); drawOsm(); }
 
 document.addEventListener("click", ev => {
   const node = ev.target.closest("[data-trip]");
@@ -383,6 +483,8 @@ async function start() {
   drawAll();
   tick();
   timer = setInterval(tick, 2000);
+  // ?map=1 opens on the street map, and the last choice is remembered on this laptop.
+  if (new URLSearchParams(location.search).has("map") || localStorage.getItem("lega-map") === "1") setMapMode("osm");
 }
 start();
 </script>

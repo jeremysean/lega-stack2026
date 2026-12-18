@@ -93,16 +93,28 @@ body.dash { background: var(--surface-ops); color: var(--ink); }
 .ops-strip i { position: absolute; top: -2px; width: 8px; height: 12px; border-radius: 3px; transform: translateX(-50%); }
 .ops-strip i.alert { box-shadow: 0 0 0 2px var(--level-full); }
 .ops-map { padding: 10px 12px; }
-.ops-map svg { display: block; width: 100%; height: auto; max-height: 600px; border-radius: var(--radius-md); background: var(--surface-ops); }
+.ops-map #map { display: block; width: 100%; height: auto; max-height: 600px; border-radius: var(--radius-md); background: var(--surface-ops); }
 .ops-map .sub { margin: 8px 0 0; color: var(--text-muted-ops); font-size: var(--fs-12); }
 .map-line { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.4; cursor: pointer; }
 .map-line:hover { opacity: 0.85; }
 .map-line.on { stroke-width: 5; opacity: 1; }
 .map-stop { fill: var(--surface-ops-card); stroke: var(--ink); stroke-width: 1; }
-.map-bus circle { stroke: var(--surface-ops-card); stroke-width: 1.5; }
-.map-bus.l0 circle { fill: var(--level-nodata-fg); } .map-bus.l1 circle { fill: var(--level-seats-fg); } .map-bus.l2 circle { fill: var(--level-standing-fg); }
-.map-bus.l3 circle { fill: var(--level-crowded-fg); } .map-bus.l4 circle { fill: var(--level-full-fg); }
+.map-bus, .osm-bus { --lv: var(--level-nodata-fg); --share: 0%; }
+.map-bus.l1, .osm-bus.l1 { --lv: var(--level-seats-fg); --share: 25%; } .map-bus.l2, .osm-bus.l2 { --lv: var(--level-standing-fg); --share: 50%; }
+.map-bus.l3, .osm-bus.l3 { --lv: var(--level-crowded-fg); --share: 75%; } .map-bus.l4, .osm-bus.l4 { --lv: var(--level-full-fg); --share: 100%; }
+.map-bus circle { fill: var(--lv); stroke: var(--surface-ops-card); stroke-width: 1.5; }
+.map-bus.pie circle { fill: var(--surface-ops-card); stroke: var(--lv); }
+.map-bus .wedge { fill: var(--lv); }
 .map-bus.alert circle { stroke: var(--level-full); stroke-width: 3; }
+.map-switch { display: flex; gap: 8px; margin: 0 0 8px; }
+.map-switch button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line-ops); border-radius: var(--radius-md); background: var(--surface-ops); color: var(--ink); font: inherit; cursor: pointer; }
+.map-switch button[aria-pressed="true"] { border-color: var(--brand-blue); background: var(--brand-blue); color: var(--text); font-weight: bold; }
+#osm { height: 560px; border-radius: var(--radius-md); background: var(--surface-ops); }
+#osm[hidden], .ops-map #map[hidden] { display: none; }
+.osm-bus { display: grid; place-items: center; width: 100%; height: 100%; border: 2px solid var(--surface-ops-card); border-radius: 50%; color: var(--text); font: bold 12px/1 var(--font, inherit); box-sizing: border-box; }
+.osm-bus { background: var(--lv); }
+.osm-bus.pie { border-color: var(--lv); background: conic-gradient(var(--lv) var(--share), var(--surface-ops-card) 0); }
+.osm-bus.alert { border: 3px solid var(--level-full); }
 .map-bus text { fill: var(--text); font-size: 11px; font-weight: bold; pointer-events: none; }
 .ops-side { max-height: 640px; padding: 12px; overflow-y: auto; }
 .ops-side h2 { margin: 0 0 8px; font-size: 18px; }
@@ -115,7 +127,7 @@ body.dash { background: var(--surface-ops); color: var(--ink); }
 
 /* ---------- bus stop screen, concept C. Sizes are in u, 1/1600 of the window width, so the 1600 px
    semifinal mockup scales to any 16:9 panel ---------- */
-body.halte { --u: 0.0625vw; min-height: 100svh; display: flex; flex-direction: column; background: var(--surface-board); color: var(--ink); }
+body.halte { --u: min(0.0625vw, 0.1111svh); min-height: 100svh; overflow-x: hidden; display: flex; flex-direction: column; background: var(--surface-board); color: var(--ink); }
 .halte .sim-banner { padding: calc(4 * var(--u)); font-size: calc(13 * var(--u)); }
 .halte-head { display: flex; align-items: center; gap: calc(14 * var(--u)); padding: calc(14 * var(--u)) calc(44 * var(--u)) calc(10 * var(--u)); }
 .halte-head h1 { margin: 0; color: var(--brand-blue); font-size: calc(42 * var(--u)); line-height: 1.1; }
@@ -131,7 +143,7 @@ body.halte lega-picker input { background: var(--surface-ops); color: var(--ink)
 .halte-video { flex: 1; }
 .halte-info { height: calc(147 * var(--u)); }
 .halte-table { border-radius: calc(16 * var(--u)); background: var(--surface-ops); overflow: hidden; }
-.halte-cols, lega-arrival-row { display: grid; grid-template-columns: calc(70 * var(--u)) 1fr calc(215 * var(--u)) calc(165 * var(--u)) calc(110 * var(--u)); align-items: center; padding: 0 calc(24 * var(--u)); }
+.halte-cols, lega-arrival-row { display: grid; grid-template-columns: calc(70 * var(--u)) minmax(calc(150 * var(--u)), 1fr) minmax(calc(290 * var(--u)), 0.8fr) calc(165 * var(--u)) calc(140 * var(--u)) calc(95 * var(--u)); align-items: center; padding: 0 calc(24 * var(--u)); }
 .halte-cols { height: calc(52 * var(--u)); border-bottom: 2px solid var(--line-ops); color: var(--text-muted-ops); font-size: calc(18 * var(--u)); font-weight: bold; }
 .halte-cols span:last-child, .lega-eta { text-align: right; }
 .halte-status:empty { display: none; }
@@ -141,8 +153,11 @@ lega-arrival-row { height: calc(130 * var(--u)); border-bottom: 1px solid var(--
 lega-arrival-row[data-state="stale"] lega-bus-glyph { opacity: 0.6; }
 .lega-dest { display: flex; flex-direction: column; gap: calc(5 * var(--u)); }
 .lega-to { font-size: calc(30 * var(--u)); font-weight: bold; line-height: 1.1; }
+.lega-density { padding-right: calc(12 * var(--u)); }
+.lega-to.long { font-size: calc(26 * var(--u)); }
 .lega-door { margin-left: calc(12 * var(--u)); color: var(--text-muted-ops); font-size: calc(16 * var(--u)); font-weight: normal; }
-.lega-bus { display: flex; align-items: center; gap: calc(12 * var(--u)); font-size: calc(22 * var(--u)); font-weight: bold; }
+.lega-bus { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2 * var(--u)) calc(12 * var(--u)); font-size: calc(22 * var(--u)); font-weight: bold; }
+.lega-bus lega-level { white-space: nowrap; }
 lega-bus-glyph svg { display: block; width: auto; height: calc(42 * var(--u)); overflow: visible; }
 lega-bus-glyph .body.l0 { fill: var(--level-nodata); } lega-bus-glyph .body.l1 { fill: var(--level-seats); } lega-bus-glyph .body.l2 { fill: var(--level-standing); }
 lega-bus-glyph .body.l3 { fill: var(--level-crowded); } lega-bus-glyph .body.l4 { fill: var(--level-full); }
@@ -160,7 +175,7 @@ lega-level[data-state="nodata"] { color: var(--level-nodata-fg); }
 
 .lega-chips { display: flex; flex-wrap: wrap; gap: calc(12 * var(--u)); }
 .lega-chip { display: inline-flex; align-items: center; gap: calc(6 * var(--u)); padding: calc(3 * var(--u)) calc(12 * var(--u)); border-radius: 999px; font-size: calc(17 * var(--u)); font-weight: bold; }
-.lega-chip svg { width: auto; height: calc(15 * var(--u)); fill: currentColor; }
+.lega-chip svg { width: auto; height: calc(19 * var(--u)); fill: currentColor; }
 .lega-chip.l0 { background: var(--chip-nodata-bg); color: var(--chip-nodata-fg); }
 .lega-chip.l1 { background: var(--chip-seats-bg); color: var(--chip-seats-fg); }
 .lega-chip.l2 { background: var(--chip-standing-bg); color: var(--chip-standing-fg); }
@@ -186,9 +201,10 @@ lega-level[data-state="nodata"] { color: var(--level-nodata-fg); }
   .halte-head lega-picker { width: 100%; margin-left: 0; }
   .halte-body { grid-template-columns: 1fr; padding: 0 calc(12 * var(--u)) calc(14 * var(--u)); }
   .halte-side, .halte-cols, .lega-plate-cell { display: none; }
-  lega-arrival-row { grid-template-columns: calc(64 * var(--u)) 1fr auto; grid-template-rows: auto auto; column-gap: calc(10 * var(--u)); height: auto; padding: calc(12 * var(--u)); }
-  .lega-route { grid-row: 1 / 3; align-self: start; }
-  .lega-last { grid-column: 2 / -1; grid-row: 2; margin-top: calc(6 * var(--u)); font-size: calc(18 * var(--u)); }
+  lega-arrival-row { grid-template-columns: calc(64 * var(--u)) 1fr auto; grid-template-rows: auto auto auto; column-gap: calc(10 * var(--u)); height: auto; padding: calc(12 * var(--u)); }
+  .lega-route { grid-row: 1 / 4; align-self: start; }
+  .lega-density { grid-column: 2 / -1; grid-row: 2; }
+  .lega-last { grid-column: 2 / -1; grid-row: 3; margin-top: calc(6 * var(--u)); font-size: calc(18 * var(--u)); }
   .lega-last::before { content: "Halte terakhir: "; color: var(--text-muted-ops); font-weight: normal; }
   .halte-ticker { grid-template-columns: 1fr; }
 }
@@ -310,7 +326,7 @@ lega-bus-card lega-bus-glyph svg { height: 16px; }
 lega-bus-card[data-state="stale"] lega-bus-glyph { opacity: 0.6; }
 .sd-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
 lega-bus-card .lega-chip { gap: 4px; padding: 2px 7px 2px 6px; font-size: 11px; line-height: 1.2; }
-lega-bus-card .lega-chip svg { height: 12px; }
+lega-bus-card .lega-chip svg { height: 15px; }
 lega-bus-card .lega-chip .mini-meter { height: 11px; vertical-align: baseline; }
 lega-bus-card .mini-meter .bar { width: 4px; }
 .sd-at { text-align: right; }
