@@ -9,6 +9,7 @@
 <script type="module" src="components/route-badge.js"></script>
 </head>
 <body class="dash">
+  <a class="skip-link" href="#queue-title">Skip to the alert queue</a>
   <div class="sim-banner">SIMULATED DATA · not real Transjakarta data</div>
   <div class="stall-banner" id="stall" role="alert" hidden>Simulator stalled · bus positions are not updating</div>
   <header class="ops-bar">
@@ -37,7 +38,7 @@
       <p class="sub" id="map-note">Schematic map from stop coordinates. Each dot is a bus, with a red ring for bunching. On the selected route a digit gives the level. On other routes the dot fills like the bars: a quarter for Seats, whole for Full, an empty ring when not read yet.</p>
     </section>
     <aside class="ops-side">
-      <h2>Alert queue</h2>
+      <h2 id="queue-title" tabindex="-1">Alert queue</h2>
       <ul id="queue" class="ops-queue"></ul>
     </aside>
   </div>
