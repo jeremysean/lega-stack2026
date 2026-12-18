@@ -102,3 +102,13 @@ def test_the_pinned_page_stays_under_50_kb_as_the_proxy_serves_it():
         data = asset.read_bytes()
         size += len(data) if asset.suffix == ".woff2" else len(gzip.compress(data))
     assert size <= 50_000, f"the pinned page transfers {size} bytes"
+
+
+def test_map_dots_off_the_selected_route_show_the_level_by_fill_not_colour_alone():
+    page = (WEB / "dashboard.html").read_text(encoding="utf-8")
+    css = (WEB / "style.css").read_text(encoding="utf-8")
+    assert page.count("On other routes the dot fills like the bars") == 3
+    assert re.search(r'class: "wedge"', page)
+    for level, share in [("l1", "25%"), ("l2", "50%"), ("l3", "75%"), ("l4", "100%")]:
+        assert re.search(rf"\.map-bus\.{level}, \.osm-bus\.{level} {{[^}}]*--share: {share}", css)
+    assert ".osm-bus.pie {" in css and ".map-bus.pie circle {" in css
