@@ -16,6 +16,8 @@ The starting point is the tag [`semifinal-baseline`](https://github.com/jeremyse
 
 ### Changed
 
+- A bus stop screen can open a named physical display from `data/screens.json`, for example `halte.html?screen=senen-monas`. Senen TOYOTA Rangga has two displays that cover two platforms each, `GET /api/screens` lists them, and the bus stop picker offers them first.
+
 - README and landing page text describe the Kepadatan column, the street map toggle and the test counts of 18 Dec, and the README Final Day record points to `semifinal-baseline`.
 - README screenshots are retaken from the current screens: the light bus stop screen, the Stop Details passenger view and the network operator monitor.
 - Door groups read "Platform K-L-M" instead of "Pintu K-L-M" or "Doors K-L-M" on the bus stop screen, the passenger view and the pinned page.

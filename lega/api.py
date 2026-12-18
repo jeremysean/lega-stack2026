@@ -41,7 +41,7 @@ from .framebank import FrameBank
 from .live import LiveCapture
 from .models import Levels, Reading
 from .security import RateLimit, SecurityHeaders
-from .sim import StopEvent, load_network
+from .sim import DATA, StopEvent, load_network
 from .store import Store
 
 WEB = Path(__file__).resolve().parent.parent / "web"
@@ -69,6 +69,18 @@ ENGINE_TRIPS = ("1-R07", "1-R08")
 DB_PATH = os.getenv("LEGA_DB", "")
 
 network = load_network(seed=SEED)
+
+
+def _load_screens() -> list[dict]:
+    """Physical displays that cover several platforms. A platform the network lacks fails at start."""
+    screens = json.loads((DATA / "screens.json").read_text(encoding="utf-8"))["screens"]
+    for screen in screens:
+        for stop_id in screen["stops"]:
+            network.stop(stop_id)
+    return screens
+
+
+SCREENS = _load_screens()
 log = logging.getLogger(__name__)
 # The norm for a GTFS-Realtime feed (plan 2.3).
 GTFS_RT_S = 15
@@ -303,6 +315,11 @@ def _board(stop_ids: str, trip: str | None, limit: int) -> dict:
 @app.get("/api/stops")
 async def stops(request: Request) -> Response:
     return _cached(request, network.stops())
+
+
+@app.get("/api/screens")
+async def screens(request: Request) -> Response:
+    return _cached(request, SCREENS)
 
 
 @app.get("/api/stops/{stop_ids}/arrivals")

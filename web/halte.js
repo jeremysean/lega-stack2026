@@ -5,6 +5,7 @@ import "./components/route-badge.js";
 import { formatClock, rowKey } from "./components/format.js";
 
 // One screen covers one or more platforms (door groups): ?stop=G00117 or ?stop=G00117,G00120.
+// A physical display listed in data/screens.json opens by name: ?screen=senen-monas.
 const SHOWN = 5;
 const MSG = {
   empty: "Belum ada bus dengan data di halte ini.",
@@ -14,7 +15,11 @@ const MSG = {
 };
 
 const $ = id => document.getElementById(id);
-const stopParam = new URLSearchParams(location.search).get("stop") || "G00034";
+const query = new URLSearchParams(location.search);
+const screens = await (await fetch("/api/screens")).json();
+const screen = screens.find(s => s.id === query.get("screen"));
+const stopParam = screen ? screen.stops.join(",") : query.get("stop") || "G00034";
+const screenValue = id => `screen:${id}`;
 const ids = stopParam.split(",").filter(Boolean);
 const path = ids.map(encodeURIComponent).join(",");
 
@@ -33,16 +38,20 @@ function showRoutes(routes) {
 async function fillPicker() {
   const stops = await (await fetch("/api/stops")).json();
   const items = stops.map(s => ({ value: s.id, label: `${s.name} · ${s.doors || "-"} · ${s.routes.join(", ")}` }));
-  if (ids.length > 1) {
-    // A screen over several platforms has no single entry in the list, so it gets its own.
+  items.unshift(...screens.map(s => ({ value: screenValue(s.id), label: `${s.name} · ${s.stops.length}` })));
+  if (ids.length > 1 && !screen) {
+    // A hand listed set of platforms has no entry in the list, so it gets its own.
     const first = stops.find(s => s.id === ids[0]);
     items.unshift({ value: stopParam, label: `${first ? first.name : stopParam} · ${ids.length}` });
   }
   showRoutes([...new Set(stops.filter(s => ids.includes(s.id)).flatMap(s => s.routes))]);
   const picker = $("stop-select");
   picker.items = items;
-  picker.value = stopParam;
-  picker.addEventListener("pick", ev => { location.search = `?stop=${ev.detail}`; });
+  picker.value = screen ? screenValue(screen.id) : stopParam;
+  picker.addEventListener("pick", ev => {
+    const named = ev.detail.startsWith("screen:");
+    location.search = named ? `?screen=${ev.detail.slice(7)}` : `?stop=${ev.detail}`;
+  });
 }
 
 let shown = "";
