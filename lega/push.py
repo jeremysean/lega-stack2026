@@ -27,7 +27,7 @@ from .sim import Network
 
 PRIVATE_KEY = os.getenv("LEGA_VAPID_PRIVATE_KEY", "")
 # Push services want a way to reach the sender.
-SUBJECT = os.getenv("LEGA_VAPID_SUBJECT", "https://15-233-30-0.sslip.io")
+SUBJECT = os.getenv("LEGA_VAPID_SUBJECT", "https://lega.living")
 STOPS_AWAY = 2
 EXPIRES_S = 2 * 3600
 MAX_REQUESTS = 500
