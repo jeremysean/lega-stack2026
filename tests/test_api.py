@@ -150,3 +150,19 @@ def test_network_overview_needs_the_token_and_covers_every_corridor(client):
         "level",
         "bunching_alert",
     }
+
+
+def test_screens_list_the_platforms_each_display_covers(client):
+    screens = client.get("/api/screens").json()
+    assert {s["id"] for s in screens} >= {"senen-monas", "senen-pulo-gadung"}
+    for screen in screens:
+        board = client.get(f"/api/stops/{','.join(screen['stops'])}/arrivals").json()
+        assert board["stop"]["doors"] == [
+            client.get(f"/api/stops/{i}/arrivals").json()["stop"]["doors"][0]
+            for i in screen["stops"]
+        ]
+
+
+def test_each_platform_belongs_to_at_most_one_screen(client):
+    stops = [i for s in client.get("/api/screens").json() for i in s["stops"]]
+    assert len(stops) == len(set(stops))

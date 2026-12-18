@@ -1,0 +1,7 @@
+{
+  "_note": "A bus stop screen shows one GTFS platform (door group) unless listed here. Each entry is one physical display and the platforms it covers. GTFS does not say which display faces which platforms, so only bus stops the team has checked on site are listed. Open one as halte.html?screen=<id>.",
+  "screens": [
+    {"id": "senen-monas", "name": "Senen TOYOTA Rangga, arah Monumen Nasional", "stops": ["G00106", "G00107"]},
+    {"id": "senen-pulo-gadung", "name": "Senen TOYOTA Rangga, arah Pulo Gadung", "stops": ["G00108", "G00109"]}
+  ]
+}
