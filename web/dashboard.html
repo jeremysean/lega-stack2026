@@ -34,7 +34,7 @@
       </div>
       <svg id="map" role="img" aria-label="Schematic map of every route with its buses"></svg>
       <div id="osm" role="region" aria-label="Street map of every route with its buses" hidden></div>
-      <p class="sub" id="map-note">Schematic map from stop coordinates. Each dot is a bus, coloured by level, with a red ring for bunching. Digits show the level on the selected route.</p>
+      <p class="sub" id="map-note">Schematic map from stop coordinates. Each dot is a bus, with a red ring for bunching. On the selected route a digit gives the level. On other routes the dot fills like the bars: a quarter for Seats, whole for Full, an empty ring when not read yet.</p>
     </section>
     <aside class="ops-side">
       <h2>Alert queue</h2>
@@ -203,6 +203,12 @@ const svgEl = (tag, attrs) => {
   return node;
 };
 
+// A dot too small for a digit fills clockwise from the top by the level's share of 4 bars, so colour is not the only cue.
+function wedge(r, share) {
+  const a = share * 2 * Math.PI;
+  return `M0 0V${-r}A${r} ${r} 0 ${share > 0.5 ? 1 : 0} 1 ${(r * Math.sin(a)).toFixed(2)} ${(-r * Math.cos(a)).toFixed(2)}Z`;
+}
+
 function drawMap() {
   const map = document.getElementById("map");
   map.setAttribute("viewBox", `0 0 ${project.w} ${project.h}`);
@@ -230,8 +236,10 @@ function drawMap() {
     for (const b of live.get(c.trip) || []) {
       const L = LEVEL[b.level] || UNREAD;
       const [x, y] = onLine(c, b.position);
-      const g = svgEl("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, class: `map-bus ${L.cls}${on ? " on" : ""}${b.bunching_alert ? " alert" : ""}` });
+      const pie = !on && L.bars < 4;
+      const g = svgEl("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, class: `map-bus ${L.cls}${on ? " on" : ""}${pie ? " pie" : ""}${b.bunching_alert ? " alert" : ""}` });
       g.append(svgEl("circle", { r: on ? 9 : 5.5 }));
+      if (pie && L.bars) g.append(svgEl("path", { d: wedge(5.5, L.bars / 4), class: "wedge" }));
       if (on) {
         const t = svgEl("text", { "text-anchor": "middle", dy: "0.35em" });
         t.textContent = L.bars || "?";
@@ -367,7 +375,7 @@ function drawOsm() {
     for (const b of live.get(c.trip) || []) {
       const lv = LEVEL[b.level] || UNREAD;
       const size = on ? 24 : 14;
-      const icon = L.divIcon({ className: "", iconSize: [size, size], html: `<div class="osm-bus ${lv.cls}${b.bunching_alert ? " alert" : ""}">${on ? lv.bars || "?" : ""}</div>` });
+      const icon = L.divIcon({ className: "", iconSize: [size, size], html: `<div class="osm-bus ${lv.cls}${!on && lv.bars < 4 ? " pie" : ""}${b.bunching_alert ? " alert" : ""}">${on ? lv.bars || "?" : ""}</div>` });
       const marker = L.marker(latLngOn(c, b.position), { icon, keyboard: false, title: `${b.bus_id}: ${lv.en}${b.tier === "T2" && b.level ? " (estimate)" : ""}`, zIndexOffset: on ? 1000 : 0 });
       marker.on("click", () => select(c.trip));
       osm.buses.addLayer(marker);
@@ -390,8 +398,8 @@ async function setMapMode(next) {
   document.getElementById("map").toggleAttribute("hidden", next === "osm");
   document.getElementById("osm").toggleAttribute("hidden", next !== "osm");
   document.getElementById("map-note").textContent = next === "osm"
-    ? "Street map from OpenStreetMap. Each dot is a bus, coloured by level, with a red ring for bunching. Digits show the level on the selected route."
-    : "Schematic map from stop coordinates. Each dot is a bus, coloured by level, with a red ring for bunching. Digits show the level on the selected route.";
+    ? "Street map from OpenStreetMap. Each dot is a bus, with a red ring for bunching. On the selected route a digit gives the level. On other routes the dot fills like the bars: a quarter for Seats, whole for Full, an empty ring when not read yet."
+    : "Schematic map from stop coordinates. Each dot is a bus, with a red ring for bunching. On the selected route a digit gives the level. On other routes the dot fills like the bars: a quarter for Seats, whole for Full, an empty ring when not read yet.";
   if (next === "osm") { drawOsm(); osm?.map.invalidateSize(); }
 }
 document.getElementById("mode-schematic").onclick = () => setMapMode("schematic");

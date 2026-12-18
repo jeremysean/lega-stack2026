@@ -99,9 +99,12 @@ body.dash { background: var(--surface-ops); color: var(--ink); }
 .map-line:hover { opacity: 0.85; }
 .map-line.on { stroke-width: 5; opacity: 1; }
 .map-stop { fill: var(--surface-ops-card); stroke: var(--ink); stroke-width: 1; }
-.map-bus circle { stroke: var(--surface-ops-card); stroke-width: 1.5; }
-.map-bus.l0 circle { fill: var(--level-nodata-fg); } .map-bus.l1 circle { fill: var(--level-seats-fg); } .map-bus.l2 circle { fill: var(--level-standing-fg); }
-.map-bus.l3 circle { fill: var(--level-crowded-fg); } .map-bus.l4 circle { fill: var(--level-full-fg); }
+.map-bus, .osm-bus { --lv: var(--level-nodata-fg); --share: 0%; }
+.map-bus.l1, .osm-bus.l1 { --lv: var(--level-seats-fg); --share: 25%; } .map-bus.l2, .osm-bus.l2 { --lv: var(--level-standing-fg); --share: 50%; }
+.map-bus.l3, .osm-bus.l3 { --lv: var(--level-crowded-fg); --share: 75%; } .map-bus.l4, .osm-bus.l4 { --lv: var(--level-full-fg); --share: 100%; }
+.map-bus circle { fill: var(--lv); stroke: var(--surface-ops-card); stroke-width: 1.5; }
+.map-bus.pie circle { fill: var(--surface-ops-card); stroke: var(--lv); }
+.map-bus .wedge { fill: var(--lv); }
 .map-bus.alert circle { stroke: var(--level-full); stroke-width: 3; }
 .map-switch { display: flex; gap: 8px; margin: 0 0 8px; }
 .map-switch button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line-ops); border-radius: var(--radius-md); background: var(--surface-ops); color: var(--ink); font: inherit; cursor: pointer; }
@@ -109,8 +112,8 @@ body.dash { background: var(--surface-ops); color: var(--ink); }
 #osm { height: 560px; border-radius: var(--radius-md); background: var(--surface-ops); }
 #osm[hidden], .ops-map #map[hidden] { display: none; }
 .osm-bus { display: grid; place-items: center; width: 100%; height: 100%; border: 2px solid var(--surface-ops-card); border-radius: 50%; color: var(--text); font: bold 12px/1 var(--font, inherit); box-sizing: border-box; }
-.osm-bus.l0 { background: var(--level-nodata-fg); } .osm-bus.l1 { background: var(--level-seats-fg); } .osm-bus.l2 { background: var(--level-standing-fg); }
-.osm-bus.l3 { background: var(--level-crowded-fg); } .osm-bus.l4 { background: var(--level-full-fg); }
+.osm-bus { background: var(--lv); }
+.osm-bus.pie { border-color: var(--lv); background: conic-gradient(var(--lv) var(--share), var(--surface-ops-card) 0); }
 .osm-bus.alert { border: 3px solid var(--level-full); }
 .map-bus text { fill: var(--text); font-size: 11px; font-weight: bold; pointer-events: none; }
 .ops-side { max-height: 640px; padding: 12px; overflow-y: auto; }
