@@ -18,8 +18,6 @@ Team InfokanPiaoLiang · STACK 2026 (GDGoC ITB) · Case 2: Stronger Communities 
 
 > **This prototype runs on simulated buses.** None of the bus data comes from Transjakarta, and every screen fed by simulated data shows a "SIMULATED DATA" banner. Not affiliated with or endorsed by PT Transjakarta.
 
-**Live demo:** https://lega.living or https://www.lega.living (simulated data, taken down after the Final). The link opens the landing page, which links to the four screens.
-
 <p align="center">
   <img src="docs/images/bus-stop-screen.png" alt="The bus stop screen: a table of buses on route 1 toward Kali Besar Barat with columns for route, direction, Kepadatan (a bus drawn in the level of its areas, a level word and a chip per area), last stop, bus number and minutes to arrive" width="900">
 </p>
@@ -141,7 +139,7 @@ lega-engine weights                          # lists the weight files and whethe
 lega-engine count <folder of images> --out runs/count
 ```
 
-The champion weights are a GitHub release asset, see [engine/models/README.md](engine/models/README.md). Host setup and teardown for the demo: [docs/deploy-aws.md](docs/deploy-aws.md). The demo runs on AWS behind Caddy with HTTPS and redeploys itself about 3 minutes after a merge to `main`. It is taken down after the Final.
+The champion weights are a GitHub release asset, see [engine/models/README.md](engine/models/README.md). The demo for the Final ran on AWS and is now offline. Its setup and teardown notes are in [docs/deploy-aws.md](docs/deploy-aws.md).
 
 ## API overview
 
@@ -210,7 +208,7 @@ The Final Day Pocket Book has no build session, so the Final build started right
 | Item | Value |
 |---|---|
 | Starting commit | [`0289c07`](https://github.com/jeremysean/lega-stack2026/commit/0289c07), tagged `semifinal-baseline`: the semifinal app plus the engine, 8 Dec 2026. The first Final build commit is on 10 Dec 2026. |
-| Final commit | to be tagged `final-submitted` at submission, 18 Dec 2026 |
+| Final commit | tagged `final-submitted`, 18 Dec 2026 |
 | Final Day changes | [Compare `semifinal-baseline` with `main`](https://github.com/jeremysean/lega-stack2026/compare/semifinal-baseline...main), and one line per merged pull request in [CHANGELOG.md](CHANGELOG.md) |
 
 ## History of this repository
